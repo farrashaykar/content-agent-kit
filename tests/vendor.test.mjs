@@ -80,6 +80,9 @@ test("sync copies files and license, removes stale files, and check detects drif
     assert.equal(manifest.commit, null);
     assert.equal(manifest.files["LICENSE"], sha256("MIT License\n\nCopyright (c) 2026 Fake\n"));
     assert.equal(syncSkill({ from: upstream, dest, manifestPath, check: true }).ok, true);
+    const noOp = syncSkill({ from: upstream, dest, manifestPath, syncedAt: "2026-01-03" });
+    assert.equal(JSON.parse(readFileSync(manifestPath, "utf8")).syncedAt, "2026-01-02", "an unchanged re-sync keeps the old date and produces no manifest diff");
+    assert.equal(noOp.manifest.syncedAt, "2026-01-02");
     writeFileSync(join(skill, "references", "content.md"), "# Content changed upstream\n");
     const upstreamDrift = syncSkill({ from: upstream, dest, manifestPath, check: true });
     assert.equal(upstreamDrift.ok, false);

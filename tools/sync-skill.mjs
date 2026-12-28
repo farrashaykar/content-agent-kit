@@ -139,6 +139,14 @@ export function syncSkill({ from, dest, manifestPath, check = false, syncedAt, c
 
   if (!sourceExists) throw new Error(`Upstream path does not exist: ${resolve(candidate)}. Pass --from <checkout> or set NOT_JUST_X_DIR.`);
   const manifest = buildManifest(candidate, { syncedAt });
+  // Keep the previous sync date when the upstream snapshot is identical, so a scheduled run does not open a no-op PR every day.
+  if (existsSync(recordPath)) {
+    try {
+      const previous = JSON.parse(readFileSync(recordPath, "utf8"));
+      const sameFiles = JSON.stringify(previous.files ?? {}) === JSON.stringify(manifest.files);
+      if (previous.commit === manifest.commit && previous.dirty === manifest.dirty && previous.treeSha256 === manifest.treeSha256 && sameFiles && previous.syncedAt) manifest.syncedAt = previous.syncedAt;
+    } catch { /* an unreadable old manifest is replaced */ }
+  }
   rmSync(destination, { recursive: true, force: true });
   mkdirSync(destination, { recursive: true });
   for (const file of Object.keys(manifest.files)) {
