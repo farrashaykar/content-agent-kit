@@ -51,7 +51,7 @@ Before publishing the new repository:
 2. Run `npm test`, `node tools/links.mjs`, and `node tools/visuals.mjs --check`.
 3. Decide the final GitHub owner and repository URL, then update `CITATION.cff` if needed.
 4. Push only when the owner explicitly allows it.
-5. Keep the old `konten` repository private or archive it privately. Do not make its history public while voice data and personal content remain in it.
+5. Keep the old `konten` repository private or archive it privately. Do not make its history public while voice data and personal content remain in it. The GitHub repository `farrashaykar/konten` was archived as private on 2026-12-28; the local folder remains on disk as the private archive.
 
 ## Neutral branding and credit
 

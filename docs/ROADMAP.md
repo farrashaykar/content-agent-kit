@@ -7,7 +7,7 @@
 | Phase | Focus | Status |
 |---|---|---|
 | 0 | Audit private `konten` workspace and design the public split | Done |
-| 1 | Text core: 12 formats, 11 channels, agents, workflows, prompts, templates, CLI, QA, evaluation, `not-just-x` auto-sync | Done in local Phase 1; release not yet tagged |
+| 1 | Text core: 12 formats, 11 channels, agents, workflows, prompts, templates, CLI, QA, evaluation, `not-just-x` auto-sync | Done; public repository and auto-merge enabled, release not yet tagged |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Planned |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Planned |
 | 4 | Publishing and analytics adapters with human approval gates | Planned |
@@ -26,7 +26,7 @@
 - [x] Pattern-based English and Indonesian spelling checker.
 - [x] Practice set, frozen official test set covering all 12 formats, deterministic grader, optional OpenCode default-model runner.
 - [x] CI on Linux and Windows (hosted macOS runners were unavailable, so macOS is not in the required matrix); README switcher; link and visual checks; banner and real terminal demo.
-- [ ] Publish repository and enable auto-merge. Requires explicit owner approval and was not done in Phase 1.
+- [x] Publish public repository at `farrashaykar/content-agent-kit`, enable auto-merge, and allow GitHub Actions to create update pull requests. No release or tag has been created yet.
 
 ## Phase 2: production adapters
 
