@@ -92,7 +92,7 @@ test("CI workflow runs tests, links, and visuals on Linux, Windows, and macOS", 
   const yml = read(".github/workflows/test.yml");
   assert.match(yml, /node: \[20, 22, 26\]/);
   assert.match(yml, /windows-latest/);
-  assert.match(yml, /macos-latest/);
+  assert.match(yml, /macos-(?:latest|15)/);
   assert.match(yml, /node --test tests\/\*\.test\.mjs/);
   assert.match(yml, /node tools\/links\.mjs/);
   assert.match(yml, /node tools\/visuals\.mjs --check/);
