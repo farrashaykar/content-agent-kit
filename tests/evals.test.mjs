@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { checkLock, computeTestFiles } from "../evals/freeze.mjs";
-import { gradeOutput, loadCases, normalizeForMatch, validateCaseDefinition } from "../evals/grade.mjs";
+import { gradeOutput, loadCases, normalizeForFact, normalizeForMatch, validateCaseDefinition } from "../evals/grade.mjs";
 import { CHANNELS, FORMAT_KEYS } from "../tools/lib/formats.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -91,10 +91,20 @@ test("grader catches changed facts, missing required facts, format breaks, langu
 
 test("required facts accept explicit accepted wordings separated by a pipe", () => {
   const base = loadCases("practice", { filter: "practice-id-article" })[0];
-  const strict = gradeOutput({ ...base, must_include: ["380 pengunjung"] }, base.input);
-  const aliased = gradeOutput({ ...base, must_include: ["380 pengunjung|380 orang"] }, base.input);
+  const strict = gradeOutput({ ...base, must_include: ["380 pembeli"] }, base.input);
+  const aliased = gradeOutput({ ...base, must_include: ["380 pembeli|380 orang"] }, base.input);
   assert.equal(strict.checks.find((check) => check.name === "required_facts").pass, false);
   assert.equal(aliased.checks.find((check) => check.name === "required_facts").pass, true);
+  assert.equal(normalizeForFact("Four nurses"), "4 nurses");
+  assert.equal(normalizeForFact("tiga perahu"), "3 perahu");
+  const numberWordCase = { ...base, task: "write", format: "caption", channel: "linkedin", must_include: ["4 nurses"], must_exclude: [], forbidden_patterns: [], forbidden_rules: [] };
+  const wordOutput = "Four nurses covered the after-hours phone line on weekdays.";
+  assert.equal(gradeOutput(numberWordCase, wordOutput).checks.find((check) => check.name === "required_facts").pass, true);
+  const pluralCase = { ...numberWordCase, must_include: ["7 adult volunteers"] };
+  const pluralOutput = "7 adults volunteer on the route every Wednesday morning.";
+  const wrongNumber = "8 adults volunteer on the route every Wednesday morning.";
+  assert.equal(gradeOutput(pluralCase, pluralOutput).checks.find((check) => check.name === "required_facts").pass, true);
+  assert.equal(gradeOutput(pluralCase, wrongNumber).checks.find((check) => check.name === "required_facts").pass, false);
 });
 
 test("case definition validation reports schema errors", () => {

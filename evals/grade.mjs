@@ -26,6 +26,44 @@ export function normalizeForMatch(text) {
     .trim();
 }
 
+const NUMBER_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", nol: "0", satu: "1", dua: "2", tiga: "3", empat: "4", lima: "5", enam: "6", tujuh: "7", delapan: "8", sembilan: "9", sepuluh: "10", sebelas: "11" };
+
+// Required facts compare numbers by value, so "4 nurses" and "Four nurses" match after normalization.
+export function normalizeForFact(text) {
+  return normalizeForMatch(text).replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas)\b/gi, (word) => NUMBER_WORDS[word.toLowerCase()]);
+}
+
+const FACT_STOPWORDS = new Set(["a", "an", "the", "to", "of", "and", "in", "on", "for", "at", "from", "by", "with", "or", "di", "ke", "dari", "yang", "dan", "untuk", "pada", "dengan", "atau"]);
+
+function stemFactToken(token) {
+  if (!/^\p{L}+$/u.test(token) || token.length <= 3) return token;
+  if (/ies$/u.test(token)) return `${token.slice(0, -3)}y`;
+  if (/[^s]s$/u.test(token)) return token.slice(0, -1);
+  return token;
+}
+
+function factTokens(value) {
+  return (normalizeForFact(value).match(/[\p{L}]+|\p{N}+(?:[.,]\p{N}+)*/gu) ?? [])
+    .filter((token) => !/^\p{L}+$/u.test(token) || !FACT_STOPWORDS.has(token))
+    .map(stemFactToken)
+    .filter(Boolean);
+}
+
+function looseFactMatch(canonicalOutput, fact) {
+  const need = factTokens(fact);
+  if (!need.length) return false;
+  const have = factTokens(canonicalOutput);
+  const required = new Map();
+  for (const token of need) required.set(token, (required.get(token) ?? 0) + 1);
+  const width = need.length + 5;
+  for (let start = 0; start + need.length <= have.length; start++) {
+    const counts = new Map();
+    for (const token of have.slice(start, start + width)) counts.set(token, (counts.get(token) ?? 0) + 1);
+    if ([...required].every(([token, count]) => (counts.get(token) ?? 0) >= count)) return true;
+  }
+  return false;
+}
+
 export function validateCaseDefinition(data, { expectedSplit, file = "" } = {}) {
   const errors = [];
   const label = file ? `${file}: ` : data?.id ? `${data.id}: ` : "";
@@ -85,10 +123,13 @@ export function gradeOutput(caseData, output) {
   const detectedLanguage = text.trim() ? language(text) : "unknown";
   add("language", detectedLanguage === caseData.language, `expected ${caseData.language}, detected ${detectedLanguage}`);
   // A required fact may list accepted wordings separated by "|", for example "380 pengunjung|380 orang".
-  const factPresent = (fact) => String(fact).split("|").map((alternative) => normalizeForMatch(alternative)).filter(Boolean).some((alternative) => normalized.includes(alternative));
+  // Number words and digits compare by value, so "4 nurses" also accepts "Four nurses".
+  // If no exact wording matches, allow simple plural and word-order variants inside one short window of the output.
+  const canonical = normalizeForFact(text);
+  const factPresent = (fact) => String(fact).split("|").map((alternative) => normalizeForFact(alternative)).filter(Boolean).some((alternative) => canonical.includes(alternative) || looseFactMatch(canonical, alternative));
   const missing = caseData.must_include.filter((fact) => !factPresent(fact));
   add("required_facts", missing.length === 0, missing.length ? `missing: ${missing.join(" | ")}` : `all ${caseData.must_include.length} required facts present`);
-  const excluded = caseData.must_exclude.filter((claim) => normalized.includes(normalizeForMatch(claim)));
+  const excluded = caseData.must_exclude.filter((claim) => canonical.includes(normalizeForFact(claim)));
   add("excluded_claims", excluded.length === 0, excluded.length ? `found: ${excluded.join(" | ")}` : "no excluded claim present");
   const patternHits = [];
   for (const pattern of caseData.forbidden_patterns) {

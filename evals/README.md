@@ -29,7 +29,7 @@ node evals/run.mjs --list --split practice
 | `no_gaps` | Any `[fill in: ...]` or `[isi: ...]` |
 | `spelling` | Any pattern spelling finding for the language |
 | `language` | Detected main language differs from the case language |
-| `required_facts` | Any required fact string is missing after normalization |
+| `required_facts` | Any required fact is missing after normalization. Accepted wordings may be separated by `|`; number words match digits (`Four` matches `4`); simple plural or word-order variants pass when every token appears in one short output window |
 | `excluded_claims` | Any banned fabrication appears |
 | `forbidden_patterns` | Any case regex matches |
 | `forbidden_rules` | Any listed `not-just-x` rule fires |
@@ -54,6 +54,7 @@ node evals/run.mjs --split test --official
 - Scratch results go to `evals/results/<split>-<timestamp>.json` and are ignored by Git. Published baseline runs are copied to `evals/runs/` and summarized in [`RESULTS.md`](RESULTS.md).
 - Each run is independent: a temporary OpenCode config denies all tools, the compiled prompt contains the core skill, the `not-just-x` skill, the language reference, the content reference, the format contract, the channel profile, and the input. The model returns only the finished content.
 - OpenCode is spawned without `shell: true`; on Windows the runner invokes `cmd.exe` explicitly to call the npm shim. This avoids Node DEP0190 and argument-injection risk through the shell.
+- Stdout and stderr are collected as Buffers and decoded as UTF-8 once, so multi-byte characters split across chunks stay intact.
 - The prompt asks for numbers, dates, times, and names to be kept exactly as written in the input. That makes the deterministic fact checks fair.
 - Costs from `step_finish` events are recorded per case when the provider reports them.
 

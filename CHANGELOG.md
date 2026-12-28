@@ -41,6 +41,8 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Format configs, stage prompts, format docs, and the evaluation prompt now state explicitly that required section headings must be level 2 Markdown (`## Subject`, `## Preview`, `## Body`, and so on). Practice case `practice-en-newsletter` failed when a run used `# Subject`; the clarified contract fixed it on practice rerun.
 - The same guidance now states the email exception explicitly: email starts with a plain `Subject:` or `Subjek:` line and contains no Markdown headings. Practice case `practice-id-email` failed when a run used `## Subject` and `## Body`; the clarified contract fixed it on practice rerun.
 - The evaluation runner no longer emits Node DEP0190 on Windows and kills timed-out process trees.
+- The evaluation runner collects stdout and stderr as Buffers and decodes UTF-8 once at the end, so multi-byte characters such as `€` and `×` split across chunks no longer turn into replacement characters.
+- The grader compares number words and digits by value (`4 nurses` accepts `Four nurses`) and accepts simple plural or word-order variants when every token of a required fact appears in one short output window. Missing or changed numbers still fail.
 
 ### Migrated and archived
 

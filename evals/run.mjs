@@ -135,16 +135,19 @@ export function callOpenCode(prompt, { model, timeoutMinutes = 10 } = {}) {
   const started = Date.now();
   return new Promise((done) => {
     const child = spawnOpenCode(["run", "-m", model, "--format", "json", "--auto", "--archived"], { cwd, env, stdio: ["pipe", "pipe", "pipe"] });
-    let out = "";
-    let err = "";
+    const outChunks = [];
+    const errChunks = [];
     let late = false;
     const stop = setTimeout(() => { late = true; killProcess(child); }, timeoutMinutes * 60000);
-    child.stdout.on("data", (chunk) => { out += chunk; });
-    child.stderr.on("data", (chunk) => { err += chunk; });
-    child.on("error", (error) => { err += error.message; });
+    child.stdout.on("data", (chunk) => { outChunks.push(chunk); });
+    child.stderr.on("data", (chunk) => { errChunks.push(chunk); });
+    child.on("error", (error) => { errChunks.push(Buffer.from(error.message)); });
     child.stdin.on("error", () => {});
     child.on("close", () => {
       clearTimeout(stop);
+      // Decode once after collecting all bytes so multi-byte UTF-8 characters split across chunks stay intact.
+      const out = Buffer.concat(outChunks).toString("utf8");
+      const err = Buffer.concat(errChunks).toString("utf8");
       let cost = 0;
       let steps = 0;
       let sawError = null;
