@@ -1,7 +1,7 @@
 # Docs and developer writing
 
 Technical documentation: READMEs, quickstarts, API references, ADRs, runbooks, postmortems, changelogs, release notes and migration
-guides. For code comments, commits, pull requests and issue text, see `code.md`. The reader has a task and little time. Every claim
+guides. For code comments, commits, pull requests and issue text, see `../code/core.md`. The reader has a task and little time. Every claim
 must match the code, the version or the incident.
 
 ## Read first

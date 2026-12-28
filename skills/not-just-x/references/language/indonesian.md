@@ -9,6 +9,7 @@ Written from Indonesian text, not translated from the English file. Advice for E
 |---|---|---|
 | Hope or moral at the end | "Diharapkan langkah ini dapat memberikan manfaat bagi kita semua." | End on the last fact, or on what happens next and when. In our news sample 31% of machine texts end on hope, against 2% of human ones |
 | Announced importance | "sangat penting", "pentingnya", "memainkan peran penting", "tak dapat dipungkiri" | Give the fact that makes it important |
+| Empty praise of an event | "kegiatan yang luar biasa", "acara yang hebat sekali" | Cut it or say what happened; do not swap in another cheer |
 | Report vocabulary | "upaya meningkatkan kualitas", "dampak positif", "berkelanjutan", "solusi", "komitmen" | Sebut siapa melakukan apa: "dua orang memeriksa tiap pesanan", if that is what happens |
 | "Yang lebih ..." without a comparison | "layanan yang lebih baik dan jangkauan yang lebih luas" | Lebih baik dari apa, seberapa? Or drop it |
 | Connector at every opening | "Selain itu, ... Oleh karena itu, ... Dengan demikian, ... Hal ini ..." | Drop most of them. Name the thing instead of "hal ini" |
@@ -41,7 +42,7 @@ This is what makes many Indonesian texts by models feel foreign even when every 
 
 - **Subjects can disappear.** "Sudah saya kirim kemarin." "Tinggal klik, lalu tunggu." Repeating *Anda* or *kami* in every sentence is an
   English habit.
-- **The passive is normal,** above all "sudah saya cek", "barang dikirim Senin". Do not turn it into *kami* + verb because an English guide says so.
+- **The passive is normal,** above all "sudah saya cek", "barang dikirim Senin". Do not turn it into *kami* + verb because an English guide says so. A newsletter or community announcement is the exception when sentence after sentence uses press-release passives ("telah dipasang", "didanai oleh", "akan diadakan"): put the doer first (*kami memasang...*, *relawan mengecat...*, *hibah kelurahan membiayai...*) and speak to readers directly.
 - **Not every noun needs *sebuah* or *suatu*,** and not every plural needs *para* or a doubled word.
 - **Spoken word order is fine** in posts and chat: "Mahal sih, tapi awet."
 - **Work words stay as people say them:** meeting, deadline, deploy, invoice. Translating them can sound more artificial than leaving them. In
@@ -95,7 +96,7 @@ work on what stands between them.
 *di mana, di sini, ke depan* apart, *dikirim, diubah* together. *Memengaruhi, mengubah*, not *mempengaruhi, merubah*. *Purnawaktu* is one
 word; write *kepada Anda* in letters, not *pada Anda*. Decimal comma and thousands point: 1.250,5. *Rp35.000* without a space. When the user
 asks for a clean-up, fix these and wrong collocations before touching style, and do not spend an edit on a phrase that is already standard.
-In casual text leave spoken spellings as they are.
+In casual text leave spoken spellings as they are; inside quotation marks, leave them as spoken in any register, even a formal bulletin, and flag a likely mishearing instead of fixing it.
 
 ## Example
 
