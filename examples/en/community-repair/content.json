@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "title": "Harbor Lane repair morning",
+  "language": "en",
+  "format": "article",
+  "channel": "blog",
+  "register": "neutral",
+  "targets": ["caption", "thread", "newsletter", "email", "script", "carousel"]
+}

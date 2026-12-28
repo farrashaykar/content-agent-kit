@@ -1,0 +1,18 @@
+{
+  "id": "test-en-report",
+  "split": "test",
+  "title": "Pinewood clinic after-hours line report",
+  "task": "write",
+  "language": "en",
+  "format": "report",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a report for the Pinewood Community Clinic board from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the answer on page one and keep the data limits visible. Return only the report.",
+  "input": "Fictional notes. Pinewood Community Clinic tested an after-hours phone line from 5 January to 29 March 2026. 4 nurses covered 18:00 to 22:00 on weekdays. The line answered 612 calls. 148 callers were advised to visit the emergency department, 64 were booked for a next-day appointment, and 400 received advice only. Before the pilot, all after-hours calls went to voicemail. A survey of 210 callers found 162 said they would use the line again. The pilot cost €9,800. The clinic board will decide on 14 May 2026 whether to continue.",
+  "must_include": ["Pinewood Community Clinic", "5 January to 29 March 2026", "4 nurses", "18:00 to 22:00", "612 calls", "148", "64", "400", "210 callers", "162", "€9,800", "14 May 2026", "voicemail"],
+  "must_exclude": ["reduced emergency visits", "saved lives", "clinically proven"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:reduced emergency visits|saved lives|clinically proven)\\b", "\\bproves that\\b"],
+  "check_spelling": true,
+  "notes": "Held-out report: decision-first summary, call-outcome arithmetic, cost, survey base, and limits."
+}

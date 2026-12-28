@@ -1,0 +1,18 @@
+{
+  "id": "test-en-newsletter",
+  "split": "test",
+  "title": "Alder Library reopening newsletter",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the member newsletter about the Alder Library reopening from these notes. Use the newsletter format and write as 'we' to 'you'. Return only the finished newsletter.",
+  "input": "Fictional notes. The Alder Library renovation finished on 9 March 2026. It added a new roof and 2 study rooms. The opening celebration is Saturday 21 March 2026, 10:00 to 14:00. Story time starts at 11:00, and there is a book repair table. No registration is needed. The library is open Monday to Saturday, 09:00 to 18:00.",
+  "must_include": ["Alder Library", "9 March 2026", "2 study rooms", "21 March 2026", "10:00", "14:00", "11:00", "Monday to Saturday", "09:00", "18:00"],
+  "must_exclude": ["thousands of new books", "free coffee"],
+  "forbidden_rules": ["en-contrast-frame", "en-generic-cta", "en-participle-tail", "en-inflated-business", "en-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:countless|thousands of) (?:books|visitors)\\b", "\\bfree coffee\\b"],
+  "check_spelling": true,
+  "notes": "Held-out newsletter: reopening news, member voice, and exact hours and event times."
+}

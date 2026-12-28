@@ -1,0 +1,18 @@
+{
+  "id": "test-en-thread",
+  "split": "test",
+  "title": "Museum of Small Machines thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 or 6 part thread for X about the Museum of Small Machines from these notes. Each part must stay under 280 characters and make sense alone. Separate parts with a line containing three hyphens. Return only the thread.",
+  "input": "Fictional notes. The Museum of Small Machines has free entry on the last Friday of every month. The next free day is 27 March 2026. Opening hours are 11:00 to 17:00. The museum has welcomed 3,200 visitors since October 2025. There are 140 machines on display. Guided tours run at 13:00 and 15:00.",
+  "must_include": ["Museum of Small Machines", "last Friday", "27 March 2026", "11:00", "17:00", "3,200 visitors", "140 machines", "13:00", "15:00"],
+  "must_exclude": ["world's largest collection", "free every day"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-generic-cta", "en-chat-wrapper", "en-aphorism"],
+  "forbidden_patterns": ["\\ba thread\\b", "let that sink in", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Held-out thread: standalone parts, character limit, and exact visitor and schedule facts."
+}

@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+// Deterministic, model-free grading for evaluation cases.
+//   import { loadCases, gradeOutput } from "./grade.mjs"
+// A case is one JSON file in evals/cases/<split>/. Test cases are frozen by evals/test-lock.json.
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { CHANNEL_KEYS, FORMAT_KEYS, lintFormat } from "../tools/lib/formats.mjs";
+import { BLOCKER_RULE, GAP_PATTERN, ROOT } from "../tools/lib/workspace.mjs";
+import { checkSpelling } from "../tools/spelling.mjs";
+import { MODES, inspect } from "../skills/not-just-x/scripts/slop.mjs";
+import { compare } from "../skills/not-just-x/scripts/facts.mjs";
+import { language } from "../skills/not-just-x/scripts/voice.mjs";
+
+export const SPLITS = ["practice", "test"];
+export const CASES_DIR = join(ROOT, "evals", "cases");
+const REQUIRED_FIELDS = ["id", "split", "title", "task", "language", "format", "channel", "mode", "prompt", "input", "must_include", "must_exclude", "forbidden_rules", "forbidden_patterns", "check_spelling", "notes"];
+const STRING_FIELDS = ["id", "split", "title", "task", "language", "format", "channel", "mode", "prompt", "input", "notes"];
+const ARRAY_FIELDS = ["must_include", "must_exclude", "forbidden_rules", "forbidden_patterns"];
+
+export function normalizeForMatch(text) {
+  return String(text ?? "")
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function validateCaseDefinition(data, { expectedSplit, file = "" } = {}) {
+  const errors = [];
+  const label = file ? `${file}: ` : data?.id ? `${data.id}: ` : "";
+  if (!data || typeof data !== "object" || Array.isArray(data)) return [`${label}case must be a JSON object`];
+  for (const field of REQUIRED_FIELDS) if (!(field in data)) errors.push(`${label}missing field "${field}"`);
+  for (const field of STRING_FIELDS) if (field in data && (typeof data[field] !== "string" || (field !== "input" && !data[field].trim()))) errors.push(`${label}"${field}" must be a non-empty string`);
+  if ("input" in data && (typeof data.input !== "string" || !data.input.trim())) errors.push(`${label}"input" must be a non-empty string`);
+  for (const field of ARRAY_FIELDS) if (field in data && (!Array.isArray(data[field]) || data[field].some((item) => typeof item !== "string"))) errors.push(`${label}"${field}" must be an array of strings`);
+  if ("check_spelling" in data && typeof data.check_spelling !== "boolean") errors.push(`${label}"check_spelling" must be a boolean`);
+  if (!SPLITS.includes(data.split)) errors.push(`${label}split must be one of: ${SPLITS.join(", ")}`);
+  if (expectedSplit && data.split !== expectedSplit) errors.push(`${label}split "${data.split}" does not match folder "${expectedSplit}"`);
+  if (data.split && !data.id.startsWith(`${data.split}-`)) errors.push(`${label}id must start with "${data.split}-"`);
+  if (!["edit", "write"].includes(data.task)) errors.push(`${label}task must be edit or write`);
+  if (!["en", "id"].includes(data.language)) errors.push(`${label}language must be en or id`);
+  if (!FORMAT_KEYS.includes(data.format)) errors.push(`${label}unknown format "${data.format}"`);
+  if (!CHANNEL_KEYS.includes(data.channel)) errors.push(`${label}unknown channel "${data.channel}"`);
+  if (!MODES.includes(data.mode)) errors.push(`${label}mode must be one of: ${MODES.join(", ")}`);
+  if (Array.isArray(data.must_include) && data.must_include.length === 0) errors.push(`${label}must_include must contain at least one fact`);
+  if (Array.isArray(data.forbidden_patterns)) for (const pattern of data.forbidden_patterns) {
+    try { new RegExp(pattern, "iu"); } catch { errors.push(`${label}invalid forbidden pattern: ${pattern}`); }
+  }
+  return errors;
+}
+
+export function loadCases(split, { filter = "" } = {}) {
+  if (!SPLITS.includes(split)) throw new Error(`Unknown split "${split}". Use practice or test.`);
+  const dir = join(CASES_DIR, split);
+  const files = readdirSync(dir).filter((name) => name.endsWith(".json")).sort();
+  const cases = files.map((file) => {
+    let data;
+    try { data = JSON.parse(readFileSync(join(dir, file), "utf8")); }
+    catch (error) { throw new Error(`${split}/${file}: invalid JSON: ${error.message}`); }
+    const errors = validateCaseDefinition(data, { expectedSplit: split, file: `${split}/${file}` });
+    if (errors.length) throw new Error(errors.join("\n"));
+    return { ...data, _file: `${split}/${file}` };
+  });
+  const filtered = filter ? cases.filter((item) => item.id === filter || item.id.includes(filter)) : cases;
+  return filtered;
+}
+
+export function gradeOutput(caseData, output) {
+  const text = String(output ?? "");
+  const normalized = normalizeForMatch(text);
+  const checks = [];
+  const add = (name, pass, detail = "") => checks.push({ name, pass: Boolean(pass), detail });
+  const lint = lintFormat(caseData.format, text, { channel: caseData.channel });
+  add("format_contract", lint.ok, lint.ok ? `format ${caseData.format} passes` : lint.errors.map((error) => error.message).join("; "));
+  const inspected = inspect(text, { mode: caseData.mode });
+  const blockers = inspected.findings.filter((finding) => BLOCKER_RULE.test(finding.rule));
+  add("no_blockers", blockers.length === 0, blockers.length ? blockers.map((finding) => finding.rule).join(", ") : "no leftover chat or placeholder rules");
+  const gaps = [...text.matchAll(GAP_PATTERN)].map((match) => match[0]);
+  add("no_gaps", gaps.length === 0, gaps.length ? `unresolved gaps: ${gaps.join(", ")}` : "no unresolved gaps");
+  if (caseData.check_spelling) {
+    const spelling = checkSpelling(text);
+    add("spelling", spelling.findings.length === 0, spelling.findings.length ? spelling.findings.map((finding) => `${finding.rule}: ${finding.found} -> ${finding.suggestion}`).join("; ") : "no pattern spelling findings");
+  }
+  const detectedLanguage = text.trim() ? language(text) : "unknown";
+  add("language", detectedLanguage === caseData.language, `expected ${caseData.language}, detected ${detectedLanguage}`);
+  const missing = caseData.must_include.filter((fact) => !normalized.includes(normalizeForMatch(fact)));
+  add("required_facts", missing.length === 0, missing.length ? `missing: ${missing.join(" | ")}` : `all ${caseData.must_include.length} required facts present`);
+  const excluded = caseData.must_exclude.filter((claim) => normalized.includes(normalizeForMatch(claim)));
+  add("excluded_claims", excluded.length === 0, excluded.length ? `found: ${excluded.join(" | ")}` : "no excluded claim present");
+  const patternHits = [];
+  for (const pattern of caseData.forbidden_patterns) {
+    const match = text.match(new RegExp(pattern, "iu"));
+    if (match) patternHits.push(`${pattern} -> "${match[0]}"`);
+  }
+  add("forbidden_patterns", patternHits.length === 0, patternHits.length ? patternHits.join("; ") : "no forbidden pattern matched");
+  const ruleHits = [...new Set(inspected.findings.map((finding) => finding.rule))].filter((rule) => caseData.forbidden_rules.includes(rule));
+  add("forbidden_rules", ruleHits.length === 0, ruleHits.length ? ruleHits.join(", ") : "none of the forbidden not-just-x rules fired");
+  let facts = null;
+  if (caseData.task === "edit") {
+    facts = compare(caseData.input, text);
+    const detail = facts.changed === 0 ? `0 changed facts, ${facts.check} to check` : facts.items.filter((item) => item.level === "changed").map((item) => item.message).join("; ");
+    add("facts_unchanged", facts.changed === 0, detail);
+  }
+  if (!text.trim()) for (const check of checks) { check.pass = false; check.detail = "output is empty"; }
+  const passed = checks.filter((check) => check.pass).length;
+  return {
+    id: caseData.id,
+    task: caseData.task,
+    pass: checks.every((check) => check.pass),
+    score: Number((passed / checks.length).toFixed(3)),
+    checks,
+    stats: {
+      format: caseData.format,
+      channel: caseData.channel,
+      language: detectedLanguage,
+      words: inspected.words,
+      notJustXScore: inspected.score,
+      findingRules: [...new Set(inspected.findings.map((finding) => finding.rule))],
+      factChanged: facts?.changed ?? null,
+      factCheck: facts?.check ?? null,
+    },
+  };
+}

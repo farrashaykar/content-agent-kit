@@ -1,0 +1,18 @@
+{
+  "id": "test-id-caption-facebook",
+  "split": "test",
+  "title": "Danau Kenari community clean-up Facebook post",
+  "task": "write",
+  "language": "id",
+  "format": "caption",
+  "channel": "facebook",
+  "mode": "content",
+  "prompt": "Tulis caption Facebook untuk kerja bakti Danau Kenari dari catatan berikut. Taruh kabar penting di dua baris pertama, pakai 'kami' dan 'Anda', dan hindari ajakan share generik. Kembalikan hanya caption jadi.",
+  "input": "Catatan fiktif. Kerja bakti Danau Kenari berlangsung Sabtu, 18 April 2026, pukul 07.30 sampai 11.00. Panitia menyiapkan 40 relawan, 60 kantong sampah, 3 perahu, dan 2 pos kesehatan. Panitia menyediakan sarung tangan dan air minum. Peserta membawa sepatu tertutup. Pendaftaran di pos RW paling lambat 15 April 2026. Acara gratis.",
+  "must_include": ["Danau Kenari", "18 April 2026", "07.30", "11.00", "40 relawan", "60 kantong sampah", "3 perahu", "2 pos kesehatan", "15 April 2026"],
+  "must_exclude": ["hadiah menarik", "gratis makan siang"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-generic-cta", "id-casual-cta", "id-importance-claim"],
+  "forbidden_patterns": ["yuk,?\\s*(?:share|ikuti|daftar)", "di kolom komentar", "follow (?:akun|kami|saya)"],
+  "check_spelling": true,
+  "notes": "Held-out Indonesian Facebook caption: community register, event logistics, registration deadline, and no invented perks."
+}

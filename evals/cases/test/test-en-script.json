@@ -1,0 +1,18 @@
+{
+  "id": "test-en-script",
+  "split": "test",
+  "title": "Maple Grove bike bus Shorts script",
+  "task": "write",
+  "language": "en",
+  "format": "script",
+  "channel": "youtube-shorts",
+  "mode": "content",
+  "prompt": "Write a 45 to 60 second YouTube Shorts script about the Maple Grove bike bus from these notes. Use Hook, Body, and CTA sections. Put visual notes in square brackets. Return only the script.",
+  "input": "Fictional notes. The Maple Grove bike bus started on 12 January 2026 with 18 students on its first morning. It now has 34 students. The route is 2.4 km long and has 7 adult volunteers. It meets at 07:15 at Maple Grove Park and arrives at 07:40 at Maple Grove School. It runs on Wednesdays only and costs nothing to join.",
+  "must_include": ["Maple Grove bike bus", "12 January 2026", "18 students", "34 students", "2.4 km", "7 adult volunteers", "07:15", "07:40", "Maple Grove School", "Wednesdays"],
+  "must_exclude": ["hundreds of students", "safest route in the country"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-generic-cta", "en-chat-wrapper", "en-aphorism", "en-product-cliche"],
+  "forbidden_patterns": ["smash that (?:like|subscribe)", "follow for more", "like and subscribe"],
+  "check_spelling": true,
+  "notes": "Held-out script: hook/body/CTA structure, spoken length, and exact participation numbers and times."
+}

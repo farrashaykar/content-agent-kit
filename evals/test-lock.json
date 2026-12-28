@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "lockedAt": "2026-12-28",
+  "policy": "Official held-out set. Tune only on evals/cases/practice. Any change here must update this lock and explain why in the pull request.",
+  "files": {
+    "test-en-caption-edit.json": "370e64cefb22a4d7cf060d39279f023eb6e5fb0a361fdba8c9e20c5820166809",
+    "test-en-caption-threads.json": "a013179085477e4eddedeabd2e71cd6093cf4c7405480b8ccfbbb62d59d47c27",
+    "test-en-newsletter.json": "b1f85f40d2a5f902f5da9e89c8e4b30419e052a8af84f62d4b2b4b325a1bef89",
+    "test-en-one-pager.json": "a2be2808d4ea9609415fe467df867cb01be0ca9f8791d67d0270c73510e66d7b",
+    "test-en-pitch-deck.json": "6c2c8cceea4613d06ff4d22056cc65d1e7f4657eb42fbc3926462e06dcb73269",
+    "test-en-report.json": "b22b036217a19292678ca786e2ef31d4ee3703d0269e0c6cb48f9d3843d6107c",
+    "test-en-script.json": "ecfb8da5207fc58248970708855509e07060be9751a468cc54a42241f2bde27d",
+    "test-en-thread.json": "849d1c59811eb2b483783033f1b4d38d556f0411cc8d244e2669958931ae7747",
+    "test-id-article.json": "8f97cffe751f4fc0f15c242dba72fd37c726a891cf4a520b70b39c974977e6aa",
+    "test-id-caption-edit.json": "3620b6b4c9d67a68c5e676575753a7957bd54b5c4847313ed67035064608b174",
+    "test-id-caption-facebook.json": "67bb59b0ff3c6f74a4e4600406bf871ac622477360ab217b91897eae1eda1c6b",
+    "test-id-policy-brief.json": "b848462fd3927b31f209db7e16827f233d8a6068cf51480b209335a0634dbb75",
+    "test-id-proposal.json": "fe4c13445874ce12b1f4e7652a80a8490c80c3f4d162dfea46087aec77b7bbb9"
+  }
+}

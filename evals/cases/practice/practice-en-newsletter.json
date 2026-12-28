@@ -1,0 +1,18 @@
+{
+  "id": "practice-en-newsletter",
+  "split": "practice",
+  "title": "Maple Street food bank update",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the monthly newsletter update for Maple Street Food Bank from these notes. Use the newsletter format, write as 'we' to 'you', and include one clear next step. Return only the finished newsletter.",
+  "input": "Fictional notes. In March 2026, Maple Street Food Bank supported 82 households. 24 volunteers packed and distributed 1,140 kilograms of food. The next distribution is Saturday 4 April 2026, 09:00 to 12:00, at the Maple Street Hall. Visitors should bring reusable bags. There is no delivery service. Donations of rice, cooking oil, and canned fish are accepted on weekdays from 10:00 to 15:00.",
+  "must_include": ["82 households", "24 volunteers", "1,140 kilograms", "4 April 2026", "09:00", "12:00", "reusable bags", "10:00", "15:00"],
+  "must_exclude": ["hundreds of families", "ends hunger"],
+  "forbidden_rules": ["en-contrast-frame", "en-generic-cta", "en-participle-tail", "en-stock-opening", "en-inflated-business"],
+  "forbidden_patterns": ["\\b(?:hundreds|thousands) of (?:families|households)\\b", "\\bend(?:s|ing)? hunger\\b"],
+  "check_spelling": true,
+  "notes": "Tests newsletter format, 'we' and 'you' voice, and exact distribution numbers."
+}

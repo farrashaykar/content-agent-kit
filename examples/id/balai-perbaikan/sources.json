@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Catatan sesi Balai Perbaikan Harbor Lane (contoh fiktif)",
+      "publisher": "content-agent-kit example",
+      "url": "",
+      "published": "2026-03-07",
+      "accessed": "2026-03-07",
+      "kind": "primary",
+      "license": "CC0-1.0",
+      "status": "provided",
+      "privacy": "public"
+    }
+  ],
+  "claims": [
+    { "id": "c1", "text": "Sesi berlangsung pada Sabtu, 7 Maret 2026, pukul 09.00 sampai 13.00 di Aula Komunitas Harbor Lane.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c2", "text": "6 relawan menyiapkan meja dengan obeng, multimeter, dan steker cadangan.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c3", "text": "13 barang masuk dan 9 berhasil diperbaiki.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c4", "text": "Barang yang berhasil diperbaiki: 3 lampu meja, 2 kipas angin, 2 rice cooker, 1 pemanggang roti, dan 1 mesin jahit.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c5", "text": "Kerusakan umum: sambungan longgar, steker aus, dan sakelar berdebu.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c6", "text": "4 barang tidak berhasil diperbaiki: TV butuh suku cadang yang tidak tersedia, motor blender terbakar, sepeda butuh las, dan ketel tertutup rapat tanpa bagian yang bisa diperbaiki.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c7", "text": "Pemilik diberi tahu apa yang salah dan apa yang perlu diperiksa berikutnya.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c8", "text": "Acara gratis, tidak ada yang dipungut biaya. Tidak ada drop-off; pemilik menunggu di meja selama relawan memeriksa barang.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c9", "text": "Lampu meja yang 3 tahun disimpan di lemari memiliki sambungan solder longgar, disolder ulang sekitar 15 menit, menyala saat pertama dicoba, dan akan dipakai lagi di meja belajar.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c10", "text": "Sesi berikutnya pada Sabtu, 4 April 2026, pukul 09.00 sampai 13.00, di aula yang sama.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c11", "text": "Pengunjung membawa barangnya, kabel daya jika bisa dilepas, dan catatan singkat kapan barang mulai rusak.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c12", "text": "Panitia membutuhkan relawan yang bisa mengecek sekring, menyolder kabel, atau menjelaskan kerusakan dengan bahasa sederhana.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" }
+  ]
+}

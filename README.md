@@ -1,0 +1,184 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="content-agent-kit: from brief to every channel, without the slop" width="100%">
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 or newer"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
+  <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-0f172a.svg" alt="version 0.1.0"></a>
+  <img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="English and Indonesian">
+  <img src="https://img.shields.io/badge/tests-node%20--test-339933.svg" alt="Tests run with node --test">
+</p>
+
+<p align="center">
+  <strong>English</strong> &middot; <a href="README.id.md">Bahasa Indonesia</a>
+</p>
+
+# content-agent-kit
+
+A content workflow kit for AI agents. It carries one idea from brief and research to outline, draft, humanizing, fact-check, QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
+
+The anti-slop, humanizer, voice, and fact-guard engine is the MIT-licensed [`not-just-x`](https://github.com/farrashaykar/not-just-x) skill, vendored without changes to its logic and kept current by an automated sync workflow. This kit adds the workflow, source ledger, format contracts, channel profiles, prompts, templates, examples, and evaluation harness around it.
+
+## See it on a real edit
+
+<img src="docs/assets/demo.svg" alt="Real terminal output of kit edit comparing draft.md and final.md: format article ok, spelling ok, slop score 98 to 0, words 330 to 419, no new patterns, facts 0 changed and 1 check, Result PASS." width="100%">
+
+The output above is a real run on [`examples/en/community-repair`](examples/en/community-repair/final.md), captured in [`docs/assets/demo.txt`](docs/assets/demo.txt). The draft contains all the facts and several machine-shaped habits. The final keeps every fact and number, and `not-just-x` drops the score from 98 to 0. The same workspace exists in Indonesian at [`examples/id/balai-perbaikan`](examples/id/balai-perbaikan/final.md).
+
+## What you get
+
+| Stage | Agent | Output | Gate |
+|---|---|---|---|
+| Brief | `content-director` | `brief.md` | One audience, one core message, available evidence known |
+| Research | `research-analyst` | `sources.json`, `research.md` | Every claim verified or user-provided, no unopened source cited |
+| Outline | `outline-architect` | `outline.md` | Every section mapped to a claim id or first-hand note |
+| Draft | `draft-writer` | `draft.md` | Format contract passes, gaps marked, no invented facts |
+| Edit | `humanizer-editor` | `final.md` | `not-just-x` edit check passes, changed facts explained or undone |
+| QA | `qa-editor` | `qa.md` | Independent decision: PASS, REVISE, or BLOCKED |
+| Repurpose | `repurposer` | `repurpose/<format>.md` | Each piece stands alone and passes its own format check |
+
+The kit also includes five workflow guides in [`workflows/`](workflows/full-pipeline.md), seven stage prompts in [`prompts/01-brief.md`](prompts/01-brief.md), seven agent roles in [`agents/content-director.md`](agents/content-director.md), and bilingual templates in [`templates/`](templates/en/brief.md).
+
+## Formats
+
+| Group | Formats | What the linter checks |
+|---|---|---|
+| Social | caption, thread, carousel | Character limits, part limits, hashtag cap, first-slide length, no Markdown headings in captions |
+| Audio and video | script | Hook, body, and CTA sections, spoken word count, stage directions excluded |
+| Long-form | article, newsletter | H1 and section structure, word range, subject and preview limits, required headings |
+| Direct | email | Subject line, body word range, no Markdown headings |
+| Business | report, pitch deck, one-pager, proposal, policy brief | Answer-first sections, slide count and word cap, risk and source sections, word ranges |
+
+Every format has a machine-readable contract in [`config/formats.json`](config/formats.json), a guide in [`docs/FORMATS.md`](docs/FORMATS.md), and English and Indonesian templates. Hard checks live in [`tools/lib/formats.mjs`](tools/lib/formats.mjs) and are tested without a model.
+
+## Channels
+
+| Channel | Default format | Also supports |
+|---|---|---|
+| LinkedIn | caption | thread, carousel, article, report, pitch deck, script |
+| X | thread | caption |
+| Threads | caption | thread |
+| Instagram | caption | carousel, script |
+| TikTok | script | caption |
+| YouTube Shorts | script | caption |
+| Facebook | caption | carousel, script |
+| Blog and SEO | article | report, one-pager, policy brief |
+| Newsletter | newsletter | article |
+| Email | email | one-pager |
+| Business documents | report | pitch deck, one-pager, proposal, policy brief, article |
+
+Channel profiles live in [`config/channels.json`](config/channels.json) and [`docs/CHANNELS.md`](docs/CHANNELS.md). They carry limits, checklists, and traps such as first lines before "see more", standalone thread parts, alt text notes, and no engagement bait. Platform limits change, so verify them before publishing.
+
+## Quick start
+
+No install step and no dependencies. You need Node 20 or newer for the tools, or you can use the Markdown references and templates with any agent.
+
+```text
+node tools/kit.mjs init ./my-campaign --lang en --format article --channel blog --title "My campaign"
+```
+
+Fill `brief.md` and `notes.md` in the workspace, then assemble each stage prompt:
+
+```text
+node tools/kit.mjs prompt brief --workspace ./my-campaign > brief-prompt.md
+node tools/kit.mjs prompt research --workspace ./my-campaign > research-prompt.md
+node tools/kit.mjs prompt outline --workspace ./my-campaign > outline-prompt.md
+node tools/kit.mjs prompt draft --workspace ./my-campaign > draft-prompt.md
+node tools/kit.mjs prompt edit --workspace ./my-campaign > edit-prompt.md
+node tools/kit.mjs prompt qa --workspace ./my-campaign > qa-prompt.md
+node tools/kit.mjs prompt repurpose --workspace ./my-campaign > repurpose-prompt.md
+```
+
+Paste a compiled prompt into your agent or let an agent with file tools run it. The prompt already contains the workspace files, format contract, channel profile, workflow rules, and the `not-just-x` skill. Check and validate as you go:
+
+```text
+node tools/kit.mjs lint article draft.md
+node tools/kit.mjs edit draft.md final.md --format article --mode content
+node tools/kit.mjs check final.md --format article --mode content
+node tools/spelling.mjs final.md
+node tools/kit.mjs validate ./my-campaign
+```
+
+To inspect the examples:
+
+```text
+node tools/kit.mjs validate examples/en/community-repair
+node tools/kit.mjs validate examples/id/balai-perbaikan
+```
+
+## Bring your own agent
+
+[`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, including OpenCode, Claude Code, Codex, and Cursor. The skills are plain folders under `skills/`: copy `skills/content-agent-kit` and `skills/not-just-x` into your agent's skills directory when your host expects one, or point the agent at `AGENTS.md` and `skills/`.
+
+The kit does not modify global agent configuration, does not add model or agent routing, and does not call Claude Code. Use the default model already configured in your host.
+
+## `not-just-x` stays current
+
+`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file.
+
+| Action | Command or workflow |
+|---|---|
+| Refresh from a sibling checkout | `npm run sync:skill` |
+| Verify manifest and local drift | `npm run sync:check` |
+| Automatic update after publishing | GitHub Actions `sync-not-just-x`, daily at 02:23 UTC and manual dispatch |
+
+The update workflow checks out upstream `farrashaykar/not-just-x`, runs the upstream test suite, syncs the skill, runs this kit's tests, link checks, and visual checks. If everything passes and files changed, it opens a pull request and marks it for auto-merge. Enable "Allow auto-merge" in the GitHub repository settings once after publishing. If upstream tests fail, the workflow stops and the vendored copy stays put.
+
+Do not edit `skills/not-just-x/` by hand. Fixes belong upstream; then the sync brings them in. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the details.
+
+## Evaluation
+
+| Set | Purpose | Policy |
+|---|---|---|
+| [`evals/cases/practice`](evals/cases/practice) | 8 practice cases for tuning prompts and templates | Tune freely |
+| [`evals/cases/test`](evals/cases/test) | 13 held-out official cases covering all 12 formats and 11 channels | Frozen by SHA-256 in [`evals/test-lock.json`](evals/test-lock.json); never used for tuning |
+
+The deterministic grader checks format contracts, required facts, excluded fabricated claims, forbidden patterns, forbidden `not-just-x` rules, language, spelling, blockers, gaps, and changed facts for edit tasks. Model-free tests cover the grader on fixtures. The optional runner calls the default model configured in OpenCode, never Claude Code:
+
+```text
+node evals/run.mjs --split practice --dry-run
+node evals/run.mjs --split practice
+node evals/run.mjs --split test --official
+node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption-edit.good.md
+```
+
+Practice results tune the kit. Test results are reported, never tuned against. No model-backed score is claimed in this README. Read [`evals/README.md`](evals/README.md) and [`evals/rubric.md`](evals/rubric.md) before changing cases or prompts.
+
+## Limits
+
+| Limit | What it means |
+|---|---|
+| Phase 1 is the text core | Visual production, audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
+| Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
+| Platform limits change | Check current platform help before scheduling. |
+| High-stakes content needs a human expert | Legal, medical, financial, safety, and reputational material needs qualified review. |
+| No personal data in the public kit | Voice recordings, voice models, analytics, private context, and personal brand rules are not part of this repository. See [`docs/MIGRATION.md`](docs/MIGRATION.md). |
+
+## In this repository
+
+| Path | Contents |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Canonical instructions for any agent |
+| [`skills/content-agent-kit`](skills/content-agent-kit/SKILL.md) | Core workflow skill and references |
+| [`skills/not-just-x`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
+| [`agents/`](agents/content-director.md) | Seven role instructions |
+| [`workflows/`](workflows/full-pipeline.md) | Full pipeline, quick edit, QA only, repurpose pack, campaign plan |
+| [`prompts/`](prompts/01-brief.md) | Seven stage prompts |
+| [`templates/`](templates/en/brief.md) | English and Indonesian briefs and format templates |
+| [`config/`](config/formats.json) | Format contracts and channel profiles |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, spelling check, sync, links, visuals |
+| [`examples/`](examples/README.md) | Two validated fictional campaigns |
+| [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner |
+| [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |
+| [`docs/`](docs/ARCHITECTURE.md) | Architecture, formats, channels, roadmap, migration |
+
+## Contributing
+
+Run `npm test`, `node tools/links.mjs`, and `node tools/visuals.mjs --check` before opening a pull request. Do not edit the vendored `not-just-x` files by hand. Do not tune on the official test set. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Security reports follow [`SECURITY.md`](SECURITY.md).
+
+## License and credits
+
+Code, instructions, templates, examples, and evaluation cases are under the [MIT license](LICENSE). The vendored `not-just-x` skill keeps its MIT license and copyright at [`skills/not-just-x/LICENSE`](skills/not-just-x/LICENSE) and is credited to Farras Haykar in [`CREDITS.md`](CREDITS.md). Citation metadata is in [`CITATION.cff`](CITATION.cff), and changes are recorded in [`CHANGELOG.md`](CHANGELOG.md).

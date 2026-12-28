@@ -1,0 +1,18 @@
+{
+  "id": "test-id-proposal",
+  "split": "test",
+  "title": "Teacher computer maintenance proposal",
+  "task": "write",
+  "language": "id",
+  "format": "proposal",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Tulis proposal bahasa Indonesia 400 sampai 600 kata untuk pelatihan perawatan komputer bagi guru dari catatan berikut. Gunakan bagian Ringkasan, Kebutuhan, Lingkup, Jadwal, Anggaran, dan Langkah berikutnya. Kembalikan hanya proposalnya.",
+  "input": "Catatan fiktif. Yayasan Cendekia mengusulkan pelatihan perawatan komputer untuk 36 guru dari 12 sekolah. Pelatihan terdiri dari 4 sesi, setiap Sabtu, mulai 2 Mei 2026. Total anggaran Rp18.600.000, terdiri dari sewa 4 laptop Rp6.000.000, honor 2 fasilitator Rp8.000.000, konsumsi dan transport Rp3.600.000, serta modul Rp1.000.000. Evaluasi memakai pre-test dan post-test.",
+  "must_include": ["Yayasan Cendekia", "36 guru", "12 sekolah", "4 sesi", "Sabtu", "2 Mei 2026", "Rp18.600.000", "Rp6.000.000", "Rp8.000.000", "Rp3.600.000", "Rp1.000.000", "pre-test dan post-test"],
+  "must_exclude": ["dijamin berhasil", "gratis selamanya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause"],
+  "forbidden_patterns": ["\\b(?:dijamin|pasti) (?:berhasil|meningkatkan)\\b", "\\bgratis selamanya\\b"],
+  "check_spelling": true,
+  "notes": "Held-out Indonesian proposal: required sections, exact budget breakdown, and no guarantees of results."
+}

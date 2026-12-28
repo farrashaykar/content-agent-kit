@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Harbor Lane repair morning session log (fictional example)",
+      "publisher": "content-agent-kit example",
+      "url": "",
+      "published": "2026-03-07",
+      "accessed": "2026-03-07",
+      "kind": "primary",
+      "license": "CC0-1.0",
+      "status": "provided",
+      "privacy": "public"
+    }
+  ],
+  "claims": [
+    { "id": "c1", "text": "The session ran on Saturday 7 March 2026 from 9:00 a.m. to 1:00 p.m. at Harbor Lane Community Hall.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c2", "text": "6 volunteers ran the morning with screwdrivers, multimeters, and spare plugs.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c3", "text": "13 items were brought in and 9 were repaired.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c4", "text": "Repaired items were 3 desk lamps, 2 fans, 2 rice cookers, 1 toaster, and 1 sewing machine.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c5", "text": "Common faults were loose connections, worn plugs, and dusty switches.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c6", "text": "4 items were not repaired: a TV needed a part not in stock, a blender motor burned out, a bicycle needed welding, and a kettle was sealed with no serviceable parts.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c7", "text": "Owners were told what was wrong and what to check next time.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c8", "text": "The session was free: no one was charged. There are no drop-offs; owners stay while a volunteer looks at the item.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c9", "text": "A desk lamp kept in a cupboard for 3 years had a loose solder joint, was resoldered in about 15 minutes, and lit on the first try.", "type": "number", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c10", "text": "The next session is Saturday 4 April 2026, 9:00 a.m. to 1:00 p.m., at the same hall.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c11", "text": "Visitors should bring the item, its power cable if it comes off, and a short note about when it stopped working.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" },
+    { "id": "c12", "text": "The group needs volunteers who can test a fuse, solder a wire, or explain a fault in plain words.", "type": "fact", "source_ids": ["s1"], "status": "user-provided" }
+  ]
+}

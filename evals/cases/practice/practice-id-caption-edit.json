@@ -1,0 +1,18 @@
+{
+  "id": "practice-id-caption-edit",
+  "split": "practice",
+  "title": "Kopi Lereng cold brew caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "instagram",
+  "mode": "content",
+  "prompt": "Sunting caption di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong dan ajakan komentar generik. Kembalikan hanya caption jadi.",
+  "input": "✨ Kabar gembira! ✨ Kopi Lereng kini punya cold brew botol 250 ml! Bukan sekadar kopi, tapi teman setia hari-harimu. Biji kopinya dipetik dari petani di Kintamani, diseduh dingin selama 18 jam, dan tanpa gula tambahan, menunjukkan komitmen kami pada kualitas. Harganya cuma Rp28.000 per botol, atau Rp150.000 untuk paket 6 botol. Yuk, share ke temanmu dan tulis di kolom komentar! #kopi #coldbrew #Kintamani #ngopi #lokal",
+  "must_include": ["250 ml", "Kintamani", "18 jam", "tanpa gula tambahan", "Rp28.000", "Rp150.000", "6 botol"],
+  "must_exclude": ["teman setia", "komitmen kami pada kualitas", "di kolom komentar"],
+  "forbidden_rules": ["id-contrast-frame", "id-inflated-business", "id-generic-cta", "id-casual-cta", "id-importance-claim"],
+  "forbidden_patterns": ["yuk,?\\s*(?:share|ikuti|beli|order)", "di kolom komentar", "bukan sekadar"],
+  "check_spelling": true,
+  "notes": "Tests Indonesian product caption editing: keeps price, size, origin, brew time, and no-added-sugar fact; removes false contrast and comment bait."
+}

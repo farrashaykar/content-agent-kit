@@ -1,0 +1,18 @@
+{
+  "id": "test-id-article",
+  "split": "test",
+  "title": "Sekolah Lapang Kopi Sumberejo article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Sekolah Lapang Kopi Sumberejo dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Sekolah Lapang Kopi Sumberejo dimulai 11 Januari 2026 dengan 24 peserta dan 8 pertemuan. Pertemuan berlangsung setiap Sabtu pukul 09.00 sampai 12.00. Ada 3 pengajar. Setiap pertemuan memakai 2 jam untuk praktik di kebun. Panen percobaan pada 18 Februari 2026 menghasilkan 42 kilogram cherry. Panitia belum mengukur dampak ke pendapatan; peserta diminta mencatat biaya dan hasil sendiri.",
+  "must_include": ["Sekolah Lapang Kopi Sumberejo", "11 Januari 2026", "24 peserta", "8 pertemuan", "Sabtu", "09.00", "12.00", "3 pengajar", "2 jam", "18 Februari 2026", "42 kilogram", "pendapatan"],
+  "must_exclude": ["pendapatan petani pasti naik", "pupuk gratis"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-lebih"],
+  "forbidden_patterns": ["\\b(?:meningkatkan pendapatan petani secara signifikan|jaminan panen)\\b", "\\bpupuk gratis\\b"],
+  "check_spelling": true,
+  "notes": "Held-out Indonesian article: training schedule and harvest figure exact, income limits kept."
+}

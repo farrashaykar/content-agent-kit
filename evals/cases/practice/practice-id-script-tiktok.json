@@ -1,0 +1,18 @@
+{
+  "id": "practice-id-script-tiktok",
+  "split": "practice",
+  "title": "Bank Sampah Melati TikTok script",
+  "task": "write",
+  "language": "id",
+  "format": "script",
+  "channel": "tiktok",
+  "mode": "content",
+  "prompt": "Tulis naskah video TikTok 40 sampai 60 detik untuk Bank Sampah Melati dari catatan berikut. Gunakan bagian Pembuka, Isi, dan Penutup. Tulis catatan visual dalam tanda kurung siku. Kembalikan hanya naskahnya.",
+  "input": "Catatan fiktif. Bank Sampah Melati di RW 05 buka setiap Sabtu pukul 08.00. Warga bisa menyetor plastik bersih mulai 2 kilogram. Harga Rp3.500 per kilogram untuk plastik bersih. Barang ditimbang di pos, lalu hasilnya dicatat di buku tabungan. Tabungan bisa ditukar ke sembako atau ditarik tunai setiap akhir bulan.",
+  "must_include": ["Bank Sampah Melati", "RW 05", "Sabtu", "08.00", "2 kilogram", "Rp3.500", "buku tabungan", "akhir bulan"],
+  "must_exclude": ["jutaan rupiah", "paling murah di kota"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-generic-cta", "id-casual-cta", "id-importance-claim", "id-chat-wrapper"],
+  "forbidden_patterns": ["yuk,?\\s*(?:ikuti|follow|share)", "follow (?:saya|aku|gue)", "di kolom komentar"],
+  "check_spelling": true,
+  "notes": "Tests Indonesian short-video script with required sections and exact operational facts."
+}

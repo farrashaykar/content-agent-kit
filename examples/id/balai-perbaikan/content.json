@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "title": "Balai Perbaikan Harbor Lane",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "register": "neutral",
+  "targets": ["caption", "thread", "newsletter", "email", "script", "carousel"]
+}

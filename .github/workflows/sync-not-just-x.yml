@@ -1,0 +1,78 @@
+name: sync-not-just-x
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-not-just-x
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out content-agent-kit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check out upstream not-just-x
+        uses: actions/checkout@v7
+        with:
+          repository: farrashaykar/not-just-x
+          ref: main
+          path: .upstream/not-just-x
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Run upstream not-just-x tests
+        working-directory: .upstream/not-just-x
+        run: node --test tests/*.test.mjs
+
+      - name: Sync vendored not-just-x
+        run: node tools/sync-skill.mjs --from .upstream/not-just-x
+
+      - name: Run kit tests
+        run: node --test tests/*.test.mjs
+
+      - name: Check links and visuals
+        run: |
+          node tools/links.mjs
+          node tools/visuals.mjs --check
+
+      - name: Open update PR and request auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- skills/not-just-x tools/vendor-manifest.json; then
+            echo "Vendored not-just-x is already current."
+            exit 0
+          fi
+          UPSTREAM_SHA="$(git -C .upstream/not-just-x rev-parse HEAD)"
+          SHORT_SHA="${UPSTREAM_SHA:0:7}"
+          BRANCH="automation/sync-not-just-x"
+          MANIFEST_TREE="$(node -e "const m=JSON.parse(require('fs').readFileSync('tools/vendor-manifest.json','utf8'));console.log(m.treeSha256)")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add skills/not-just-x tools/vendor-manifest.json
+          git commit -m "Sync vendored not-just-x to ${SHORT_SHA}"
+          git push --force origin "$BRANCH"
+          BODY="$(printf 'Automated sync of the vendored `not-just-x` skill from upstream commit `%s`.\n\n- Upstream tests passed.\n- Kit tests, link checks, and visual checks passed.\n- Vendored tree SHA-256: `%s`.\n\nSee `tools/vendor-manifest.json` for the full manifest.' "$UPSTREAM_SHA" "$MANIFEST_TREE")"
+          if ! gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+            gh pr create --base main --head "$BRANCH" --title "Sync vendored not-just-x to ${SHORT_SHA}" --body "$BODY"
+          fi
+          if ! gh pr merge "$BRANCH" --auto --squash --delete-branch; then
+            echo "::warning::PR created, but auto-merge is not enabled. Enable 'Allow auto-merge' in repository settings or merge the PR manually."
+          fi

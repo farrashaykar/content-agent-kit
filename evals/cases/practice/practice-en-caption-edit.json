@@ -1,0 +1,18 @@
+{
+  "id": "practice-en-caption-edit",
+  "split": "practice",
+  "title": "Night bus route caption edit",
+  "task": "edit",
+  "language": "en",
+  "format": "caption",
+  "channel": "linkedin",
+  "mode": "content",
+  "prompt": "Edit the caption in the input. Keep every fact and number. Remove the hype and generic engagement question. Return only the finished caption.",
+  "input": "The new night bus route 14 is here! It's not just a bus route, it's a lifeline for our neighbourhood. Buses run every 20 minutes from 5:30 a.m. to 11:00 p.m., connecting Oak Station to Riverside Clinic. That's 54 trips a day, highlighting what public transport can do. Most people don't know that route 14 carried 1,800 passengers in its first week. What do you think? #transit #publictransport #mobility #community",
+  "must_include": ["route 14", "every 20 minutes", "5:30 a.m.", "11:00 p.m.", "Oak Station", "Riverside Clinic", "54 trips", "1,800 passengers"],
+  "must_exclude": ["lifeline", "Most people don't know"],
+  "forbidden_rules": ["en-contrast-frame", "en-participle-tail", "en-generic-cta", "en-negation-list", "en-post-most-people"],
+  "forbidden_patterns": ["\\bmost people\\b", "what do you think"],
+  "check_spelling": true,
+  "notes": "Tests factual caption editing: removes false contrast, filler crowd, participle tail, and generic CTA while keeping route facts."
+}

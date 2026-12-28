@@ -1,0 +1,18 @@
+{
+  "id": "practice-id-email",
+  "split": "practice",
+  "title": "Clinic appointment reschedule email",
+  "task": "write",
+  "language": "id",
+  "format": "email",
+  "channel": "email",
+  "mode": "content",
+  "prompt": "Tulis email dari admin Klinik Sehat Bersama untuk mengubah jadwal kontrol pasien. Satu permintaan saja, sebutkan tenggat konfirmasi. Kembalikan hanya email jadi.",
+  "input": "Catatan fiktif. Pasien nomor 0412 punya janji kontrol dengan dr. Ratna pada Selasa, 10 Maret 2026 pukul 14.30. Jadwal itu dipindah ke Kamis, 12 Maret 2026 pukul 10.00. Pasien diminta konfirmasi paling lambat 9 Maret 2026 pukul 16.00 dengan membalas email ini atau menelepon 021 555 0142. Tidak ada biaya perubahan jadwal.",
+  "must_include": ["0412", "Selasa, 10 Maret 2026", "14.30", "Kamis, 12 Maret 2026", "10.00", "dr. Ratna", "9 Maret 2026", "16.00", "021 555 0142"],
+  "must_exclude": ["Semoga ini membantu", "dikenakan biaya administrasi"],
+  "forbidden_rules": ["id-leftover-chat", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-inflated-business"],
+  "forbidden_patterns": ["semoga (?:ini|jawaban ini|pesan ini) membantu", "tanpa biaya apapun"],
+  "check_spelling": true,
+  "notes": "Tests direct Indonesian email with a single confirmation request and exact dates, times, and contact details."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "practice-en-thread-x",
+  "split": "practice",
+  "title": "Tool library launch thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 to 7 part thread for X announcing the Cedar Valley Tool Library. Use only these notes. Each part must stay under 280 characters and make sense alone. Return only the thread, with parts separated by a line containing three hyphens.",
+  "input": "Fictional notes. Cedar Valley Tool Library opened on 14 February 2026. It has 240 members in its first 6 weeks. The catalogue holds 310 items: 120 hand tools, 90 garden tools, 60 power tools, and 40 kitchen tools. Annual membership costs €25. Opening hours are Tuesday and Thursday 17:00 to 20:00 and Saturday 10:00 to 14:00. Members reserve online, pick up in person, and return items within 7 days.",
+  "must_include": ["Cedar Valley Tool Library", "14 February 2026", "240 members", "310 items", "120 hand tools", "90 garden tools", "60 power tools", "40 kitchen tools", "€25", "17:00", "20:00", "10:00", "14:00"],
+  "must_exclude": ["free for everyone", "thousands of members"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-generic-cta", "en-chat-wrapper"],
+  "forbidden_patterns": ["\\ba thread\\b", "let that sink in", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Tests writing a standalone thread from notes, honoring the 280-character part limit and exact facts."
+}

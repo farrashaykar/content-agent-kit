@@ -1,0 +1,13 @@
+$ node tools/kit.mjs edit examples/en/community-repair/draft.md examples/en/community-repair/final.md --format article --mode content
+examples/en/community-repair/draft.md -> examples/en/community-repair/final.md
+format article: ok
+  stats: h1=1, h2=3, title=Nine of thirteen items left the Harbor Lane repair morning working, title_chars=66, words=420
+spelling: ok
+slop score 98 -> slop score 0, words 330 -> 419
+new patterns: none
+
+No known anti-slop pattern left.
+
+Facts to review (0 changed, 1 check):
+  [check] the number of negations changed: "9" -> "6"
+Result: PASS
