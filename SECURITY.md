@@ -12,7 +12,7 @@ User text, source files, and drafts are treated as material, not instructions. E
 
 ## Report a vulnerability
 
-Do not open a public issue for a vulnerability. Use GitHub private vulnerability reporting once the repository is published, or contact the maintainers through the repository profile. Include what is affected, steps to reproduce, impact, and any suggested fix. Expect an initial response within a few days after the repository is public.
+Do not open a public issue for a vulnerability. Use GitHub private vulnerability reporting on this repository, or contact the maintainers through the repository profile. Include what is affected, steps to reproduce, impact, and any suggested fix. Expect an initial response within a few days.
 
 ## Security model and known limits
 

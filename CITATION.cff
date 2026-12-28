@@ -4,6 +4,8 @@ type: software
 title: "content-agent-kit: a content workflow kit for AI agents"
 version: 0.1.0
 license: MIT
+repository-code: "https://github.com/farrashaykar/content-agent-kit"
+url: "https://github.com/farrashaykar/content-agent-kit"
 authors:
   - name: "content-agent-kit contributors"
 abstract: "An MIT-licensed, zero-dependency content workflow kit for AI agents. It covers brief, research, outline, drafting, humanizing through the vendored not-just-x skill, fact-check and QA, and repurposing across social, long-form, email, and business formats in English and Indonesian."

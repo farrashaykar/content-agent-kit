@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
   <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-0f172a.svg" alt="versi 0.1.0"></a>
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inggris dan Indonesia">
-  <img src="https://img.shields.io/badge/tests-node%20--test-339933.svg" alt="Tes dijalankan dengan node --test">
+  <a href="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml/badge.svg" alt="tes"></a>
 </p>
 
 <p align="center">

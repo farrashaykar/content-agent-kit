@@ -5,6 +5,14 @@
   "type": "module",
   "description": "MIT-licensed content workflow kit for AI agents: brief, research, outline, drafting, humanizing, QA, and repurposing across channels.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farrashaykar/content-agent-kit.git"
+  },
+  "homepage": "https://github.com/farrashaykar/content-agent-kit#readme",
+  "bugs": {
+    "url": "https://github.com/farrashaykar/content-agent-kit/issues"
+  },
   "engines": {
     "node": ">=20"
   },
