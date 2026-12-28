@@ -7,7 +7,7 @@
 // Options: --dest <dir>, --manifest <file>, --json. The vendored logic is never edited here.
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -34,6 +34,14 @@ function listFiles(dir) {
 
 function hashes(dir) {
   return Object.fromEntries(listFiles(dir).map((file) => [file, sha256(readFileSync(join(dir, file)))]));
+}
+
+// The repository normalizes text to LF through .gitattributes. Normalize before hashing and copying so
+// the manifest matches every checkout on Windows, Linux, and macOS, even if upstream ships CRLF files.
+function normalizedBytes(file) {
+  const data = readFileSync(file);
+  if (data.includes(0)) return data;
+  return Buffer.from(data.toString("utf8").replace(/\r\n/g, "\n"), "utf8");
 }
 
 function treeSha(files) {
@@ -63,10 +71,10 @@ export function resolveSource(input) {
 export function buildManifest(source, { syncedAt = new Date().toISOString().slice(0, 10) } = {}) {
   const { repo, skill } = resolveSource(source);
   const files = {};
-  for (const file of listFiles(skill)) files[file] = sha256(readFileSync(join(skill, file)));
+  for (const file of listFiles(skill)) files[file] = sha256(normalizedBytes(join(skill, file)));
   const license = existsSync(join(skill, "LICENSE")) ? join(skill, "LICENSE") : repo ? join(repo, "LICENSE") : null;
   if (!license || !existsSync(license)) throw new Error("Upstream MIT LICENSE file was not found.");
-  files.LICENSE = sha256(readFileSync(license));
+  files.LICENSE = sha256(normalizedBytes(license));
   const commit = repo ? git(repo, ["rev-parse", "HEAD"]) : null;
   const branch = repo ? git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]) : null;
   const status = repo ? git(repo, ["status", "--porcelain", "--", "skills/not-just-x"]) : null;
@@ -153,7 +161,7 @@ export function syncSkill({ from, dest, manifestPath, check = false, syncedAt, c
     const sourceFile = file === "LICENSE" ? manifest._licenseSource : join(manifest._skillSource, file);
     const targetFile = join(destination, file);
     mkdirSync(dirname(targetFile), { recursive: true });
-    cpSync(sourceFile, targetFile);
+    writeFileSync(targetFile, normalizedBytes(sourceFile));
   }
   mkdirSync(dirname(recordPath), { recursive: true });
   writeFileSync(recordPath, `${JSON.stringify(publicManifest(manifest), null, 2)}\n`);
