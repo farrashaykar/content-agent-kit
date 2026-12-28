@@ -126,14 +126,14 @@ The repository keeps itself current, and users update clones or installed skill 
 
 | Action | Command or workflow |
 |---|---|
-| Repository updates its vendored `not-just-x` | GitHub Actions `sync-not-just-x`, daily at 02:23 UTC and manual dispatch; opens a PR and auto-merges when tests pass |
+| Repository updates its vendored `not-just-x` | GitHub Actions `sync-not-just-x`, daily at 02:23 UTC and manual dispatch; merges the tested snapshot through a PR automatically |
 | Update a clean clone | `node tools/kit.mjs update` |
 | Check a clone or an installed copy without changing it | `node tools/kit.mjs update --check` or `node tools/kit.mjs update --install <skills-dir> --check` |
 | Update a clone and refresh installed skills | `node tools/kit.mjs update --install .opencode/skills` |
 | Update installed skills without a clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
 | Maintainer refresh from a sibling upstream checkout | `npm run sync:skill` and `npm run sync:check` |
 
-`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact before opening and auto-merging the PR. Required repository settings are **Allow auto-merge** and **Allow GitHub Actions to create and approve pull requests**. Dependabot keeps pinned Actions current.
+`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests and kit checks in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact, opens a PR, and merges it. It requests GitHub auto-merge first; when branch protection rules are absent, it merges the tested PR directly with squash and deletes the branch. Repository setting **Allow GitHub Actions to create and approve pull requests** is required to open the PR. **Allow auto-merge** is optional because the write job merges directly when branch protection is absent. Dependabot keeps pinned Actions current.
 
 The installer writes a manifest with SHA-256 hashes and copies a standalone updater next to the skills. Local edits inside managed skill folders are not overwritten unless `--force` is passed. Do not edit `skills/not-just-x/` by hand in this repository; fixes belong upstream. Read [`docs/UPDATING.md`](docs/UPDATING.md) for scheduling, safety rules, and details.
 

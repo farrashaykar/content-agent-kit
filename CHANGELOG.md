@@ -31,6 +31,8 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 ### Changed
 
 - The `sync-not-just-x` workflow now uses two jobs: a read-only `prepare` job that runs upstream tests and kit checks, and a `open-pr` job with write access that copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact. Upstream code never runs with write permissions.
+- `sync-not-just-x` merges its tested PR automatically. It requests GitHub auto-merge first; when branch protection rules are absent, the write job merges the PR directly with squash and deletes the branch, pinned to the tested head commit. Previously GitHub rejected auto-merge without branch protection and left the PR open, so the vendored skill did not update itself.
+- Sync hashes and copies text as LF, so the SHA-256 manifest matches checkouts on Windows, Linux, and macOS even when upstream ships CRLF files.
 - All workflow Actions are pinned to full commit SHAs. `test.yml` also runs `tools/lint.mjs` and keeps Linux and Windows in the required matrix.
 - README, AGENTS.md, CONTRIBUTING.md, SECURITY.md, docs, and tests now describe the self-contained skill, update commands, and the two-language documentation layer.
 - Evaluation runner spawns OpenCode without `shell: true` and writes results incrementally after every case. Results include the vendor commit and per-case cost.

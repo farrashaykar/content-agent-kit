@@ -33,10 +33,10 @@ Do not edit files under `skills/not-just-x/` by hand. That folder is a byte-for-
 
 - Local refresh from a sibling checkout: `npm run sync:skill`
 - Verify the manifest and local copy: `npm run sync:check`
-- CI refresh: the `sync-not-just-x` workflow runs daily at 02:23 UTC and on manual dispatch. Its read-only `prepare` job runs upstream tests, syncs, tests the kit, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json`. Its `open-pr` job has write access, rejects symlinks and unexpected paths, commits those two paths, opens a PR, and requests auto-merge.
+- CI refresh: the `sync-not-just-x` workflow runs daily at 02:23 UTC and on manual dispatch. Its read-only `prepare` job runs upstream tests, syncs, tests the kit, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json`. Its `open-pr` job has write access, rejects symlinks and unexpected paths, commits those two paths, opens a PR, requests auto-merge, and merges the tested PR directly with squash when branch protection rules are absent.
 - If upstream content is unchanged, a sync keeps the previous date and creates no diff. If upstream tests fail, nothing merges.
 - Actions are pinned to full commit SHAs. Dependabot updates them weekly; do not replace pins with floating tags.
-- Required repository settings are **Allow auto-merge** and **Allow GitHub Actions to create and approve pull requests**. The default workflow token stays read-only; only the final job asks for write permissions.
+- Required repository settings are **Allow GitHub Actions to create and approve pull requests**. The default workflow token stays read-only; only the final job asks for write permissions. **Allow auto-merge** is optional because the direct merge fallback runs without branch protection.
 - Upstream changes that add rules, references, scripts, or license files are copied automatically. Local kit logic must call the upstream scripts and exports instead of reimplementing their rules.
 
 ## User updates

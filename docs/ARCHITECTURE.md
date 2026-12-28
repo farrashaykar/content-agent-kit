@@ -140,11 +140,11 @@ The workflow separates untrusted upstream work from write access:
 | Job | Token permissions | Work |
 |---|---|---|
 | `prepare` | `contents: read` | Check out kit and upstream, run upstream tests, sync, run kit tests, link and visual checks, detect changes, upload only `skills/not-just-x` and `tools/vendor-manifest.json` as an artifact |
-| `open-pr` | `contents: write`, `pull-requests: write` | Check out `main`, download the artifact, refuse symlinks and unexpected paths, copy only those two managed paths, commit to `automation/sync-not-just-x`, open a PR, and request auto-merge |
+| `open-pr` | `contents: write`, `pull-requests: write` | Check out `main`, download the artifact, refuse symlinks and unexpected paths, copy only those two managed paths, commit to `automation/sync-not-just-x`, open a PR, request auto-merge, and fall back to merging the tested PR directly with squash when branch protection rules are absent |
 
-No code from the upstream checkout or artifact runs in the write job. If upstream tests fail or any check fails, nothing is uploaded or merged. If files did not change, the write job is skipped. If auto-merge is unavailable, the PR stays open as a safe fallback.
+No code from the upstream checkout or artifact runs in the write job. If upstream tests fail or any check fails, nothing is uploaded or merged. If files did not change, the write job is skipped. The merge is pinned to the tested head commit. If auto-merge and direct merge both fail, the job fails and the PR stays open for review.
 
-All Actions in both workflows are pinned to full commit SHAs, and `.github/dependabot.yml` updates them weekly. Required repository settings are **Allow auto-merge** and **Allow GitHub Actions to create and approve pull requests**. The default workflow token permission can stay read-only.
+All Actions in both workflows are pinned to full commit SHAs, and `.github/dependabot.yml` updates them weekly. Required repository settings are **Allow GitHub Actions to create and approve pull requests**. **Allow auto-merge** is optional because the write job merges directly when branch protection rules are absent; with branch protection, auto-merge is requested and waits for the configured checks. The default workflow token permission can stay read-only.
 
 Why vendoring instead of a Git submodule: users can clone or download this kit without separately fetching upstream, CI has a byte-exact snapshot, and a manifest makes every change reviewable.
 

@@ -6,15 +6,17 @@
 
 | What | How | Who does it |
 |---|---|---|
-| Vendored `not-just-x` skill | GitHub Actions `sync-not-just-x` runs daily at 02:23 UTC and on manual dispatch. It tests upstream in a read-only job, syncs the skill, tests the kit, uploads only `skills/not-just-x` and `tools/vendor-manifest.json`, then opens a PR in a write-only job and asks for auto-merge | Repository automation |
-| Repository `main` | Auto-merge and squash merge are enabled. Every merged change runs the `tests` workflow on Linux and Windows | Repository automation |
+| Vendored `not-just-x` skill | GitHub Actions `sync-not-just-x` runs daily at 02:23 UTC and on manual dispatch. It tests upstream in a read-only job, syncs the skill, tests the kit, uploads only `skills/not-just-x` and `tools/vendor-manifest.json`, then opens a PR in a write-only job and merges the tested snapshot | Repository automation |
+| Repository `main` | Every manual push and pull request runs the `tests` workflow on Linux and Windows. Sync commits are validated by the full test, link, and visual checks in the read-only `prepare` job before the write job runs | Repository automation |
 | Your clone | `node tools/kit.mjs update` fetches `origin/main` and fast-forwards a clean checkout | You, your agent, or a scheduler |
 | Installed skill copies | `node tools/kit.mjs update --install <skills-dir>` updates the clone and the managed copies. The installed `.content-agent-kit-update.mjs` updates them directly from GitHub without a clone | You, your agent, or a scheduler |
 
-The required GitHub repository settings are:
+The GitHub repository settings are:
 
-- **Allow auto-merge** so the sync workflow can merge its tested pull request.
-- **Allow GitHub Actions to create and approve pull requests** so the workflow token can open the PR. The workflow keeps the default token read-only; only the final write job receives `contents: write` and `pull-requests: write`.
+- **Allow GitHub Actions to create and approve pull requests** so the workflow token can open the PR. This is required. The workflow keeps the default token read-only; only the final write job receives `contents: write` and `pull-requests: write`.
+- **Allow auto-merge** is optional. The workflow requests auto-merge first. GitHub requires branch protection rules for auto-merge; without them, the write job merges the tested pull request directly with squash and deletes the branch. If the direct merge also fails, the job fails and leaves the PR open for review.
+
+When the write job commits to `main` with `GITHUB_TOKEN`, GitHub does not start a second `tests` workflow for that push. The `prepare` job already ran the same lint, test, link, and visual commands on the exact snapshot that gets merged.
 
 ## Use a clone
 

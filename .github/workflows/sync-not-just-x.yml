@@ -102,7 +102,7 @@ jobs:
           name: vendored-not-just-x
           path: .sync
 
-      - name: Open update PR and request auto-merge
+      - name: Open update PR and merge the tested snapshot
         env:
           GH_TOKEN: ${{ github.token }}
           UPSTREAM_SHA: ${{ needs.prepare.outputs.upstream_sha }}
@@ -135,10 +135,29 @@ jobs:
           git add skills/not-just-x tools/vendor-manifest.json
           git commit -m "Sync vendored not-just-x to ${SHORT_SHA}"
           git push --force origin "$BRANCH"
-          BODY="$(printf 'Automated sync of the vendored `not-just-x` skill from upstream commit `%s`.\n\n- Upstream tests passed in a read-only job.\n- Kit tests, link checks, and visual checks passed before this artifact was created.\n- Vendored tree SHA-256: `%s`.\n\nSee `tools/vendor-manifest.json` for the full manifest.' "$UPSTREAM_SHA" "$MANIFEST_TREE")"
-          if ! gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-            gh pr create --base main --head "$BRANCH" --title "Sync vendored not-just-x to ${SHORT_SHA}" --body "$BODY"
+          HEAD_SHA="$(git rev-parse HEAD)"
+          BODY="$(printf 'Automated sync of the vendored `not-just-x` skill from upstream commit `%s`.\n\n- Upstream tests passed in a read-only job.\n- Kit tests, link checks, and visual checks passed before this artifact was created.\n- Vendored tree SHA-256: `%s`.\n\nThis PR is merged automatically when the tested prepare job succeeds. See `tools/vendor-manifest.json` for the full manifest.' "$UPSTREAM_SHA" "$MANIFEST_TREE")"
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$PR_NUMBER" ]; then
+            PR_URL="$(gh pr create --base main --head "$BRANCH" --title "Sync vendored not-just-x to ${SHORT_SHA}" --body "$BODY")"
+            PR_NUMBER="${PR_URL##*/}"
           fi
-          if ! gh pr merge "$BRANCH" --auto --squash --delete-branch; then
-            echo "::warning::PR created, but auto-merge is not enabled. Enable 'Allow auto-merge' in repository settings or merge the PR manually."
+          echo "Opened PR #$PR_NUMBER for $HEAD_SHA"
+          if gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$HEAD_SHA"; then
+            echo "Auto-merge enabled for PR #$PR_NUMBER."
+            exit 0
           fi
+          echo "GitHub auto-merge is unavailable without branch protection rules; merging the tested PR directly."
+          merged=false
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if gh pr merge "$PR_NUMBER" --squash --delete-branch --match-head-commit "$HEAD_SHA"; then
+              merged=true
+              break
+            fi
+            sleep 3
+          done
+          if [ "$merged" != "true" ]; then
+            echo "::error::PR #$PR_NUMBER could not be merged automatically. Merge it manually or enable branch protection with auto-merge."
+            exit 1
+          fi
+          echo "Merged PR #$PR_NUMBER into main."

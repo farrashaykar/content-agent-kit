@@ -28,10 +28,10 @@ Do not open a public issue for a vulnerability. Use [GitHub private vulnerabilit
 The `sync-not-just-x` workflow separates reads from writes:
 
 - The `prepare` job has `contents: read`. It checks out upstream, runs upstream tests, syncs, runs kit tests, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json` as an artifact.
-- The `open-pr` job has `contents: write` and `pull-requests: write`. It runs no upstream code. It downloads the artifact, rejects symlinks and unexpected paths, copies only the two managed paths, creates the pull request, and requests auto-merge.
+- The `open-pr` job has `contents: write` and `pull-requests: write`. It runs no upstream code. It downloads the artifact, rejects symlinks and unexpected paths, copies only the two managed paths, creates the pull request, and requests auto-merge. When GitHub refuses auto-merge because branch protection rules are not configured, the job merges the tested pull request directly with squash, pinned to the same head commit.
 - Workflow Actions are pinned to full commit SHAs. `.github/dependabot.yml` updates the pins weekly.
-- Repository settings required for automation are **Allow auto-merge** and **Allow GitHub Actions to create and approve pull requests**. The default token permission remains read-only; only the final job requests write access.
-- If upstream tests fail or artifact validation fails, nothing is merged. Auto-merge falls back to an open pull request for manual review.
+- Repository settings required for automation are **Allow GitHub Actions to create and approve pull requests**. **Allow auto-merge** is optional; with branch protection rules, auto-merge waits for the configured checks, and without them the write job merges directly. The default token permission remains read-only; only the final job requests write access.
+- If upstream tests fail or artifact validation fails, nothing is merged. If both auto-merge and the direct merge are rejected, the job fails and the pull request stays open for manual review.
 
 ## User-side updates
 

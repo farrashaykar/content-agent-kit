@@ -126,14 +126,14 @@ Repo ini memperbarui dirinya sendiri, dan pengguna memperbarui clone atau salina
 
 | Tindakan | Perintah atau workflow |
 |---|---|
-| Repo memperbarui `not-just-x` vendored | GitHub Actions `sync-not-just-x`, harian pukul 02:23 UTC dan dispatch manual; membuka PR dan auto-merge bila tes lulus |
+| Repo memperbarui `not-just-x` vendored | GitHub Actions `sync-not-just-x`, harian pukul 02:23 UTC dan dispatch manual; menggabungkan snapshot yang sudah diuji lewat PR secara otomatis |
 | Perbarui clone yang bersih | `node tools/kit.mjs update` |
 | Periksa clone atau salinan terpasang tanpa mengubah apa pun | `node tools/kit.mjs update --check` atau `node tools/kit.mjs update --install <skills-dir> --check` |
 | Perbarui clone sekaligus salinan skill | `node tools/kit.mjs update --install .opencode/skills` |
 | Perbarui salinan skill tanpa clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
 | Segarkan manual dari checkout upstream bersebelahan | `npm run sync:skill` dan `npm run sync:check` |
 
-`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak sebelum membuka dan meng-auto-merge PR. Pengaturan repo yang diperlukan: **Allow auto-merge** dan **Allow GitHub Actions to create and approve pull requests**. Dependabot menjaga Actions yang di-pin tetap mutakhir.
+`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream dan pemeriksaan kit di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak, membuka PR, dan menggabungkannya. Workflow meminta auto-merge GitHub lebih dulu; bila aturan proteksi branch tidak ada, PR yang sudah diuji digabung langsung dengan squash dan branch-nya dihapus. Pengaturan repo **Allow GitHub Actions to create and approve pull requests** wajib agar PR bisa dibuka. **Allow auto-merge** opsional karena job tulis menggabung langsung bila proteksi branch tidak ada. Dependabot menjaga Actions yang di-pin tetap mutakhir.
 
 Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di samping skill. Suntingan lokal di dalam folder skill terkelola tidak ditimpa tanpa `--force`. Jangan menyunting `skills/not-just-x/` di repo ini secara manual; perbaikan dikirim ke upstream. Jadwal, aturan keamanan, dan detailnya ada di [`docs/UPDATING.md`](docs/UPDATING.md).
 

@@ -17,7 +17,7 @@
 ## Phase 1: text core
 
 - [x] Core skill `skills/content-agent-kit` and English references.
-- [x] Vendored `skills/not-just-x` with MIT license, SHA-256 manifest, sync script, drift checks, and scheduled PR plus auto-merge workflow.
+- [x] Vendored `skills/not-just-x` with MIT license, SHA-256 manifest, sync script, drift checks, and a scheduled workflow that tests upstream, opens a PR, and merges the tested snapshot automatically.
 - [x] Seven agent roles, five workflows, seven stage prompts.
 - [x] Twelve format contracts and linters: caption, thread, newsletter, article, email, script, carousel, report, pitch deck, one-pager, proposal, policy brief.
 - [x] Eleven channel profiles: LinkedIn, X, Threads, Instagram, TikTok, YouTube Shorts, Facebook, blog/SEO, newsletter, email, business documents.
@@ -34,7 +34,7 @@
 - [x] Move agents, workflows, prompts, and config inside `skills/content-agent-kit/` so the core skill is self-contained. Root now has eight areas: `skills`, `templates`, `tools`, `evals`, `examples`, `tests`, `docs`, `.github`.
 - [x] Add `compareFacts` name-boundary normalization so connector-only merges and splits of the same names are not treated as changed facts, while real name changes still fail.
 - [x] Spawn the evaluation runner without `shell: true`; on Windows invoke `cmd.exe` explicitly. Remove Node DEP0190 and shell argument risk.
-- [x] Split `sync-not-just-x` into a read-only `prepare` job and a write-only `open-pr` job that copies only the skill folder and manifest from an artifact.
+- [x] Split `sync-not-just-x` into a read-only `prepare` job and a write-only `open-pr` job that copies only the skill folder and manifest from an artifact. The write job requests auto-merge and merges the tested PR directly with squash when branch protection rules are absent, so no manual click is needed.
 - [x] Pin GitHub Actions to full commit SHAs and add Dependabot for `github-actions`.
 - [x] Add managed skill installer, standalone `.content-agent-kit-update.mjs`, `kit update`, manifest hashes, and local-edit protection so users keep clones and installed copies current.
 - [x] Add `tools/lint.mjs`, `CODE_OF_CONDUCT.md`, issue templates, `CODEOWNERS`, private vulnerability reporting, GitHub topics/homepage, and `CITATION.cff` credit for Farras Haykar.

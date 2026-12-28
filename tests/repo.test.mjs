@@ -115,7 +115,7 @@ test("CI workflow runs lint, tests, links, and visuals on Linux and Windows with
   for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
 });
 
-test("not-just-x sync workflow separates read-only preparation from the write job and requests auto-merge", () => {
+test("not-just-x sync workflow separates read-only preparation from the write job and merges tested updates", () => {
   const yml = read(".github/workflows/sync-not-just-x.yml");
   assert.match(yml, /schedule:/);
   assert.match(yml, /workflow_dispatch:/);
@@ -132,7 +132,10 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   assert.match(yml, /find \.sync -type l/);
   assert.match(yml, /UNEXPECTED=/);
   assert.match(yml, /gh pr create/);
-  assert.match(yml, /gh pr merge "\$BRANCH" --auto --squash --delete-branch/);
+  assert.match(yml, /gh pr merge "\$PR_NUMBER" --auto --squash --match-head-commit "\$HEAD_SHA"/);
+  assert.match(yml, /GitHub auto-merge is unavailable without branch protection rules; merging the tested PR directly\./);
+  assert.match(yml, /gh pr merge "\$PR_NUMBER" --squash --delete-branch --match-head-commit "\$HEAD_SHA"/);
+  assert.match(yml, /if \[ "\$merged" != "true" \]; then/);
   const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
   for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
   const dependabot = read(".github/dependabot.yml");
