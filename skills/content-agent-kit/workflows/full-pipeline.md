@@ -5,7 +5,7 @@ Use when the user has an idea, notes, or a topic and wants a finished piece with
 ## Before starting
 
 - Choose language (`en` or `id`), primary format, primary channel, register, and repurpose targets. Ask only if the answer changes the work.
-- Read `AGENTS.md`, `skills/content-agent-kit/SKILL.md`, and `skills/not-just-x/SKILL.md`.
+- Read `AGENTS.md`, `SKILL.md`, and `../not-just-x/SKILL.md`.
 - Create a workspace:
 
 ```text

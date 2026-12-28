@@ -3,8 +3,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..", "..");
-const FORMAT_DATA = JSON.parse(readFileSync(join(ROOT, "config", "formats.json"), "utf8"));
-const CHANNEL_DATA = JSON.parse(readFileSync(join(ROOT, "config", "channels.json"), "utf8"));
+const SKILL_DIR = join(ROOT, "skills", "content-agent-kit");
+const FORMAT_DATA = JSON.parse(readFileSync(join(SKILL_DIR, "config", "formats.json"), "utf8"));
+const CHANNEL_DATA = JSON.parse(readFileSync(join(SKILL_DIR, "config", "channels.json"), "utf8"));
 
 export const FORMATS = FORMAT_DATA.formats;
 export const CHANNELS = CHANNEL_DATA.channels;

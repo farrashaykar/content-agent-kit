@@ -16,21 +16,27 @@ function allFiles(dir = ROOT, out = []) {
 }
 const files = allFiles();
 const relFiles = files.map((file) => relative(ROOT, file).split("\\").join("/"));
+const rootDirs = readdirSync(ROOT, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== ".git").map((entry) => entry.name).sort();
 
-test("required project files exist", () => {
+test("required project files exist and the root layout is self-contained", () => {
   for (const file of [
-    "AGENTS.md", "README.md", "README.id.md", "LICENSE", "CREDITS.md", "CITATION.cff", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "package.json",
-    "skills/content-agent-kit/SKILL.md", "skills/not-just-x/SKILL.md", "skills/not-just-x/LICENSE",
-    "docs/ARCHITECTURE.md", "docs/ROADMAP.md", "docs/FORMATS.md", "docs/CHANNELS.md", "docs/MIGRATION.md",
+    "AGENTS.md", "README.md", "README.id.md", "LICENSE", "CREDITS.md", "CITATION.cff", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "package.json",
+    "skills/content-agent-kit/SKILL.md", "skills/content-agent-kit/references/editorial.md", "skills/content-agent-kit/agents/content-director.md", "skills/content-agent-kit/workflows/full-pipeline.md", "skills/content-agent-kit/prompts/01-brief.md",
+    "skills/content-agent-kit/config/formats.json", "skills/content-agent-kit/config/channels.json",
+    "skills/not-just-x/SKILL.md", "skills/not-just-x/LICENSE",
+    "docs/README.md", "docs/id/README.md", "docs/ARCHITECTURE.md", "docs/ROADMAP.md", "docs/FORMATS.md", "docs/CHANNELS.md", "docs/MIGRATION.md", "docs/UPDATING.md",
     "docs/assets/banner.svg", "docs/assets/demo.svg", "docs/assets/demo.txt",
-    "evals/README.md", "evals/rubric.md", "evals/grade.mjs", "evals/run.mjs", "evals/score.mjs", "evals/freeze.mjs", "evals/test-lock.json",
+    "evals/README.md", "evals/rubric.md", "evals/grade.mjs", "evals/run.mjs", "evals/score.mjs", "evals/freeze.mjs", "evals/test-lock.json", "evals/RESULTS.md",
     "examples/README.md", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md",
-    "tools/kit.mjs", "tools/spelling.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json",
-    ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml",
+    "tools/kit.mjs", "tools/spelling.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs",
+    ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
+    ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/false_positive.yml", ".github/ISSUE_TEMPLATE/format_or_rule_proposal.yml",
   ]) assert.ok(existsSync(join(ROOT, file)), file);
+  assert.deepEqual(rootDirs, [".github", "docs", "evals", "examples", "skills", "templates", "tests", "tools"]);
+  for (const old of ["agents", "workflows", "prompts", "config"]) assert.ok(!existsSync(join(ROOT, old)), `old root folder should be moved into the skill: ${old}`);
 });
 
-test("package.json is private, zero-dependency, and Node 20+", () => {
+test("package.json is private, zero-dependency, Node 20+, and exposes the CLI and update scripts", () => {
   const pkg = JSON.parse(read("package.json"));
   assert.equal(pkg.name, "content-agent-kit");
   assert.equal(pkg.license, "MIT");
@@ -38,8 +44,10 @@ test("package.json is private, zero-dependency, and Node 20+", () => {
   assert.equal(pkg.engines.node, ">=20");
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
-  for (const script of ["test", "links", "visuals", "visuals:check", "kit", "spell", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
+  assert.equal(pkg.repository.url, "git+https://github.com/farrashaykar/content-agent-kit.git");
+  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
   assert.match(pkg.scripts.test, /node --test tests\/\*\.test\.mjs/);
+  assert.match(pkg.scripts.lint, /node tools\/lint\.mjs/);
 });
 
 test("READMEs keep the switcher, contain no em dash, and use no dash or asterisk bullets", () => {
@@ -57,6 +65,7 @@ test("READMEs keep the switcher, contain no em dash, and use no dash or asterisk
     }
     for (const format of ["caption", "thread", "newsletter", "article", "email", "script", "carousel", "report", "pitch deck", "one-pager", "proposal", "policy brief"]) assert.ok(text.toLowerCase().includes(format), `${readme} misses ${format}`);
     for (const channel of ["LinkedIn", "Threads", "Instagram", "TikTok", "YouTube Shorts", "Facebook", "Blog", "Newsletter", "Email"]) assert.ok(text.includes(channel), `${readme} misses ${channel}`);
+    assert.match(text, /update --install|Update a clone|Perbarui clone/i);
   }
 });
 
@@ -77,7 +86,7 @@ test("public files contain no personal archive folders, media, model weights, or
 });
 
 test("personal name appears only in credit, citation, migration, or README credit context", () => {
-  const allow = new Set(["CREDITS.md", "docs/MIGRATION.md", "README.md", "README.id.md", "skills/not-just-x/LICENSE"]);
+  const allow = new Set(["CREDITS.md", "CITATION.cff", "CHANGELOG.md", "docs/MIGRATION.md", "docs/ROADMAP.md", "README.md", "README.id.md", "skills/not-just-x/LICENSE"]);
   for (const file of files) {
     const rel = relative(ROOT, file).split("\\").join("/");
     if (rel.startsWith("tests/")) continue;
@@ -85,52 +94,91 @@ test("personal name appears only in credit, citation, migration, or README credi
     const text = readFileSync(file, "utf8");
     if (text.includes("Farras Haykar")) assert.ok(allow.has(rel), `personal name outside credit files: ${rel}`);
   }
-  for (const rel of ["templates/en/brief.md", "templates/id/brief.md", "templates/en/formats/caption.md", "templates/id/formats/caption.md", "config/channels.json", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md"]) assert.ok(!read(rel).includes("Farras"), rel);
+  for (const rel of ["templates/en/brief.md", "templates/id/brief.md", "templates/en/formats/caption.md", "templates/id/formats/caption.md", "skills/content-agent-kit/config/channels.json", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md", "docs/id/README.md"]) assert.ok(!read(rel).includes("Farras Haykar"), rel);
+  const citation = read("CITATION.cff");
+  assert.match(citation, /family-names: Haykar/);
+  assert.match(citation, /given-names: Farras/);
+  assert.match(citation, /repository-code: "https:\/\/github\.com\/farrashaykar\/content-agent-kit"/);
 });
 
-test("CI workflow runs tests, links, and visuals on Linux and Windows", () => {
+test("CI workflow runs lint, tests, links, and visuals on Linux and Windows with pinned actions", () => {
   const yml = read(".github/workflows/test.yml");
   assert.match(yml, /node: \[20, 22, 26\]/);
   assert.match(yml, /windows-latest/);
   assert.match(yml, /workflow_dispatch:/);
+  assert.match(yml, /node tools\/lint\.mjs/);
   assert.match(yml, /node --test tests\/\*\.test\.mjs/);
   assert.match(yml, /node tools\/links\.mjs/);
   assert.match(yml, /node tools\/visuals\.mjs --check/);
+  const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
+  assert.ok(uses.length >= 2);
+  for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
 });
 
-test("not-just-x sync workflow checks upstream, tests, opens a PR, and requests auto-merge", () => {
+test("not-just-x sync workflow separates read-only preparation from the write job and requests auto-merge", () => {
   const yml = read(".github/workflows/sync-not-just-x.yml");
   assert.match(yml, /schedule:/);
   assert.match(yml, /workflow_dispatch:/);
   assert.match(yml, /cron: "23 2 \* \* \*"/);
+  assert.match(yml, /^permissions:\n  contents: read/m);
+  assert.match(yml, /  prepare:\n[\s\S]*?    permissions:\n      contents: read/);
+  assert.match(yml, /  open-pr:\n    needs: prepare\n    if: needs\.prepare\.outputs\.changed == 'true'[\s\S]*?    permissions:\n      contents: write\n      pull-requests: write/);
   assert.match(yml, /repository: farrashaykar\/not-just-x/);
   assert.match(yml, /ref: main/);
   assert.match(yml, /working-directory: \.upstream\/not-just-x[\s\S]*node --test tests\/\*\.test\.mjs/);
   assert.match(yml, /node tools\/sync-skill\.mjs --from \.upstream\/not-just-x/);
-  assert.match(yml, /node tools\/links\.mjs/);
+  assert.match(yml, /actions\/upload-artifact@[0-9a-f]{40}/);
+  assert.match(yml, /actions\/download-artifact@[0-9a-f]{40}/);
+  assert.match(yml, /find \.sync -type l/);
+  assert.match(yml, /UNEXPECTED=/);
   assert.match(yml, /gh pr create/);
   assert.match(yml, /gh pr merge "\$BRANCH" --auto --squash --delete-branch/);
-  assert.match(yml, /contents: write/);
-  assert.match(yml, /pull-requests: write/);
+  const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
+  for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
+  const dependabot = read(".github/dependabot.yml");
+  assert.match(dependabot, /package-ecosystem: github-actions/);
 });
 
-test("link checker and visual asset checker pass", () => {
+test("community and OSS files are present and sensible", () => {
+  const conduct = read("CODE_OF_CONDUCT.md");
+  assert.match(conduct, /Contributor Covenant/);
+  assert.match(conduct, /Enforcement/);
+  assert.equal(read(".github/CODEOWNERS").trim(), "* @farrashaykar");
+  for (const template of ["bug_report.yml", "false_positive.yml", "format_or_rule_proposal.yml", "config.yml"]) assert.ok(read(`.github/ISSUE_TEMPLATE/${template}`).length > 80, template);
+  assert.match(read(".github/ISSUE_TEMPLATE/config.yml"), /security\/advisories\/new/);
+  assert.match(read("SECURITY.md"), /security\/advisories\/new/);
+  assert.match(read("SECURITY.md"), /prepare` job has `contents: read`/);
+});
+
+test("link checker, lint, and visual asset checker pass", () => {
   const links = spawnSync(process.execPath, [join(ROOT, "tools", "links.mjs")], { cwd: ROOT, encoding: "utf8" });
   assert.equal(links.status, 0, links.stdout + links.stderr);
   assert.match(links.stdout, /links, images, encoding, switchers, and README style ok/);
   const visuals = spawnSync(process.execPath, [join(ROOT, "tools", "visuals.mjs"), "--check"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(visuals.status, 0, visuals.stdout + visuals.stderr);
   assert.match(visuals.stdout, /visuals up to date/);
+  const lint = spawnSync(process.execPath, [join(ROOT, "tools", "lint.mjs")], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(lint.status, 0, lint.stdout + lint.stderr);
+  assert.match(lint.stdout, /lint ok:/);
 });
 
-test("docs list every format and channel and mention the phase boundary", () => {
-  const formats = read("docs/FORMATS.md"), channels = read("docs/CHANNELS.md"), architecture = read("docs/ARCHITECTURE.md"), roadmap = read("docs/ROADMAP.md"), migration = read("docs/MIGRATION.md");
-  for (const format of ["caption", "thread", "carousel", "script", "newsletter", "article", "email", "report", "pitch-deck", "one-pager", "proposal", "policy-brief"]) assert.ok(formats.includes(format), `FORMATS misses ${format}`);
+test("docs cover every format and channel and document the self-contained skill and update paths", () => {
+  const formats = read("docs/FORMATS.md"), channels = read("docs/CHANNELS.md"), architecture = read("docs/ARCHITECTURE.md"), roadmap = read("docs/ROADMAP.md"), migration = read("docs/MIGRATION.md"), updating = read("docs/UPDATING.md"), docsIndex = read("docs/README.md"), idGuide = read("docs/id/README.md");
+  for (const format of ["caption", "thread", "carousel", "script", "newsletter", "article", "email", "report", "pitch-deck", "one-pager", "proposal", "policy-brief"]) {
+    assert.ok(formats.includes(format), `FORMATS misses ${format}`);
+    assert.ok(idGuide.includes(format), `docs/id misses ${format}`);
+  }
   for (const channel of ["linkedin", "x", "threads", "instagram", "tiktok", "youtube-shorts", "facebook", "blog", "newsletter", "email", "documents"]) assert.ok(channels.includes(`\`${channel}\``), `CHANNELS misses ${channel}`);
-  assert.match(architecture, /Zero-dependency rule/);
-  assert.match(architecture, /sync-not-just-x/);
+  for (const channel of ["LinkedIn", "X", "Threads", "Instagram", "TikTok", "YouTube Shorts", "Facebook", "Blog dan SEO", "Newsletter", "Email", "Dokumen bisnis"]) assert.ok(idGuide.includes(channel), `docs/id misses channel ${channel}`);
+  assert.match(architecture, /self-contained/i);
+  assert.match(architecture, /Two-job sync workflow/);
+  assert.match(architecture, /Name-boundary normalization/);
   assert.match(roadmap, /Publishing and analytics adapters/);
   assert.match(migration, /stays private|stayed private/i);
+  assert.match(updating, /node tools\/kit\.mjs update/);
+  assert.match(updating, /\.content-agent-kit-update\.mjs/);
+  assert.match(docsIndex, /\(id\/README\.md\)/);
+  assert.match(idGuide, /\(\.\.\/README\.md\)/);
   assert.ok(!existsSync(join(ROOT, "docs", "assets", "demo.png")), "unexpected binary asset");
 });
 

@@ -12,9 +12,9 @@ Turn a vague content request into the smallest clear route, then hand each stage
 
 ## Load first
 
-- `AGENTS.md` and `skills/content-agent-kit/SKILL.md`
-- `skills/content-agent-kit/references/workflow.md` and `editorial.md`
-- `skills/content-agent-kit/references/channels.md` when choosing a channel
+- `AGENTS.md` and `SKILL.md`
+- `references/workflow.md` and `editorial.md`
+- `references/channels.md` when choosing a channel
 - `content.json`, `brief.md`, and `notes.md` in the workspace when present
 
 ## Process

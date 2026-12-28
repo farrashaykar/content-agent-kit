@@ -12,8 +12,8 @@ Make every factual claim checkable. The output is `sources.json` and `research.m
 
 ## Load first
 
-- `skills/content-agent-kit/references/research.md`
-- `skills/content-agent-kit/references/data-claims.md` when numbers are involved
+- `references/research.md`
+- `references/data-claims.md` when numbers are involved
 - `brief.md`, `notes.md`, and `sources.json` in the workspace
 
 ## Process

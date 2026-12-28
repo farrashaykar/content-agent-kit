@@ -14,7 +14,7 @@ Use when the user asks for content ideas, a channel mix, an editorial calendar, 
 1. Write the campaign goal in one sentence: who should do what, and by when.
 2. Choose two or three content pillars tied to real proof. For each pillar, list what the author has done, measured, or can cite.
 3. Create an idea bank table: idea as one-sentence claim, pillar, reader, evidence, format, channel, status. Reject ideas that any account could publish without experience or evidence.
-4. Map formats to channels using `config/channels.json` and `skills/content-agent-kit/references/channels.md`. Use one primary format per piece and list secondary formats as repurpose targets.
+4. Map formats to channels using `config/channels.json` and `references/channels.md`. Use one primary format per piece and list secondary formats as repurpose targets.
 5. Build a calendar with realistic cadence. Alternate heavy and light formats. Every item gets a brief link or owner, not just a title.
 6. Pick the next one or two ideas and run the full pipeline to `final.md`. Do not write twenty drafts before one ships.
 7. Define one measure and one change per experiment. Record results with source, date, and number of posts. Do not generalize from one or two posts.

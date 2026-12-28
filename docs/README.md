@@ -1,0 +1,22 @@
+# Documentation
+
+**English** &middot; [Bahasa Indonesia](id/README.md)
+
+Start with the root [README](../README.md) for installation and the quick start. These documents go deeper.
+
+| Document | What it covers |
+|---|---|
+| [Architecture](ARCHITECTURE.md) | Layers, self-contained skill layout, workspace contract, CLI, sync, evaluation, security boundaries |
+| [Formats](FORMATS.md) | All 12 format contracts, limits, required sections, aliases, linter behavior |
+| [Channels](CHANNELS.md) | All 11 channel profiles, choosing a channel, platform safety |
+| [Updating](UPDATING.md) | Automatic sync, clone updates, installed skill updates, scheduling, safety |
+| [Roadmap](ROADMAP.md) | Phase status and later production, audio/video, publishing, and ecosystem work |
+| [Migration](MIGRATION.md) | What moved from the private workspace, what stayed private, clean-history policy |
+| [Evaluation](../evals/README.md) | Practice and frozen test sets, grader, runner, result publication |
+| [Evaluation rubric](../evals/rubric.md) | Human review rubric for taste and structure |
+| [Contributing](../CONTRIBUTING.md) | Rules for pull requests, upstream changes, test-set policy, data privacy |
+| [Security](../SECURITY.md) | Threat model, reporting, workflow token boundaries |
+| [Code of Conduct](../CODE_OF_CONDUCT.md) | Community standards and enforcement |
+| [Changelog](../CHANGELOG.md) | Notable changes |
+
+Indonesian readers can start with the [Indonesian guide](id/README.md), which summarizes the workflow, formats, channels, tools, updates, and evaluation in one place.

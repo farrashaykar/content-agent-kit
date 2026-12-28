@@ -89,6 +89,14 @@ test("grader catches changed facts, missing required facts, format breaks, langu
   assert.equal(empty.score < 0.5, true);
 });
 
+test("required facts accept explicit accepted wordings separated by a pipe", () => {
+  const base = loadCases("practice", { filter: "practice-id-article" })[0];
+  const strict = gradeOutput({ ...base, must_include: ["380 pengunjung"] }, base.input);
+  const aliased = gradeOutput({ ...base, must_include: ["380 pengunjung|380 orang"] }, base.input);
+  assert.equal(strict.checks.find((check) => check.name === "required_facts").pass, false);
+  assert.equal(aliased.checks.find((check) => check.name === "required_facts").pass, true);
+});
+
 test("case definition validation reports schema errors", () => {
   const errors = validateCaseDefinition({ id: "bad-id", split: "practice", title: "x", task: "rewrite", language: "fr", format: "poem", channel: "nowhere", mode: "content", prompt: "x", input: "x", must_include: [], must_exclude: [], forbidden_rules: [], forbidden_patterns: ["("], check_spelling: "yes", notes: "x" });
   for (const pattern of [/id must start with/, /task must be/, /language must be/, /unknown format/, /unknown channel/, /must_include must contain/, /invalid forbidden pattern/, /check_spelling/]) assert.ok(errors.some((error) => pattern.test(error)), `${pattern}: ${errors.join(" | ")}`);

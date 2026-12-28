@@ -5,7 +5,7 @@ Use when the user wants an audit, fact-check, or readiness decision without sile
 ## Steps
 
 1. Identify the file to audit, its format, language, channel, and whether a source ledger exists. If format or channel is missing, ask or infer from the file name and say what you assumed.
-2. Read `skills/content-agent-kit/references/qa.md` and `data-claims.md`. Load `skills/not-just-x/SKILL.md` for reference on style findings.
+2. Read `references/qa.md` and `data-claims.md`. Load `../not-just-x/SKILL.md` for reference on style findings.
 3. Run the no-model checks:
 
 ```text

@@ -18,10 +18,13 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "lint": "node tools/lint.mjs",
     "links": "node tools/links.mjs",
     "visuals": "node tools/visuals.mjs",
     "visuals:check": "node tools/visuals.mjs --check",
     "kit": "node tools/kit.mjs",
+    "update": "node tools/kit.mjs update",
+    "install:skills": "node tools/install-skills.mjs",
     "spell": "node tools/spelling.mjs",
     "sync:skill": "node tools/sync-skill.mjs",
     "sync:check": "node tools/sync-skill.mjs --check",

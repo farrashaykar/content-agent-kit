@@ -1,0 +1,54 @@
+name: False positive or unfair check
+description: Report a not-just-x rule, format linter, spelling check, or grader check that flags valid writing.
+title: "false positive: "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Check or rule
+      description: Rule id, format key, or grader check name.
+      placeholder: "en-participle-tail, format caption, facts_unchanged"
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: Valid text that was flagged
+      description: Use fictional or public text. Remove personal data.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it fine?
+      description: Explain the context, language, register, or writer's voice that the check missed.
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - English
+        - Indonesian
+        - Mixed
+        - Other
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - not-just-x rule (report upstream)
+        - format linter
+        - spelling checker
+        - evaluation grader
+        - workflow or prompt guidance
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed personal data and secrets.
+          required: true

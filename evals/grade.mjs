@@ -5,10 +5,9 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CHANNEL_KEYS, FORMAT_KEYS, lintFormat } from "../tools/lib/formats.mjs";
-import { BLOCKER_RULE, GAP_PATTERN, ROOT } from "../tools/lib/workspace.mjs";
+import { BLOCKER_RULE, GAP_PATTERN, ROOT, compareFacts } from "../tools/lib/workspace.mjs";
 import { checkSpelling } from "../tools/spelling.mjs";
 import { MODES, inspect } from "../skills/not-just-x/scripts/slop.mjs";
-import { compare } from "../skills/not-just-x/scripts/facts.mjs";
 import { language } from "../skills/not-just-x/scripts/voice.mjs";
 
 export const SPLITS = ["practice", "test"];
@@ -85,7 +84,9 @@ export function gradeOutput(caseData, output) {
   }
   const detectedLanguage = text.trim() ? language(text) : "unknown";
   add("language", detectedLanguage === caseData.language, `expected ${caseData.language}, detected ${detectedLanguage}`);
-  const missing = caseData.must_include.filter((fact) => !normalized.includes(normalizeForMatch(fact)));
+  // A required fact may list accepted wordings separated by "|", for example "380 pengunjung|380 orang".
+  const factPresent = (fact) => String(fact).split("|").map((alternative) => normalizeForMatch(alternative)).filter(Boolean).some((alternative) => normalized.includes(alternative));
+  const missing = caseData.must_include.filter((fact) => !factPresent(fact));
   add("required_facts", missing.length === 0, missing.length ? `missing: ${missing.join(" | ")}` : `all ${caseData.must_include.length} required facts present`);
   const excluded = caseData.must_exclude.filter((claim) => normalized.includes(normalizeForMatch(claim)));
   add("excluded_claims", excluded.length === 0, excluded.length ? `found: ${excluded.join(" | ")}` : "no excluded claim present");
@@ -99,8 +100,10 @@ export function gradeOutput(caseData, output) {
   add("forbidden_rules", ruleHits.length === 0, ruleHits.length ? ruleHits.join(", ") : "none of the forbidden not-just-x rules fired");
   let facts = null;
   if (caseData.task === "edit") {
-    facts = compare(caseData.input, text);
-    const detail = facts.changed === 0 ? `0 changed facts, ${facts.check} to check` : facts.items.filter((item) => item.level === "changed").map((item) => item.message).join("; ");
+    facts = compareFacts(caseData.input, text);
+    const detail = facts.changed === 0
+      ? `0 changed facts, ${facts.check} to check${facts.ignoredNameBoundaries ? `, ${facts.ignoredNameBoundaries} name-boundary adjustment ignored` : ""}`
+      : facts.items.filter((item) => item.level === "changed").map((item) => item.message).join("; ");
     add("facts_unchanged", facts.changed === 0, detail);
   }
   if (!text.trim()) for (const check of checks) { check.pass = false; check.detail = "output is empty"; }
@@ -120,6 +123,7 @@ export function gradeOutput(caseData, output) {
       findingRules: [...new Set(inspected.findings.map((finding) => finding.rule))],
       factChanged: facts?.changed ?? null,
       factCheck: facts?.check ?? null,
+      ignoredNameBoundaries: facts?.ignoredNameBoundaries ?? 0,
     },
   };
 }

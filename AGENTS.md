@@ -2,14 +2,14 @@
 
 `content-agent-kit` is a content workflow kit for AI agents. It covers brief, research, outline, drafting, humanizing, fact-check and QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
 
-This file is the portable entry point for any coding or writing agent. The agent skills are in `skills/`. The vendored anti-slop and humanizer engine is `skills/not-just-x/`.
+This file is the portable entry point for any coding or writing agent. The core skill is self-contained in `skills/content-agent-kit/`. The vendored anti-slop and humanizer engine is `skills/not-just-x/`.
 
 ## Read this first
 
 1. For any content task, read `skills/content-agent-kit/SKILL.md`.
 2. For any text that will be read by people, load `skills/not-just-x/SKILL.md` and only the language, domain, register, or voice references it names. Do not copy or reinterpret its rules.
 3. If a content workspace exists, read `content.json`, `brief.md`, `notes.md`, `sources.json`, and the stage files that exist.
-4. Pick the workflow in `workflows/` that matches the request: `full-pipeline.md`, `quick-edit.md`, `qa-only.md`, `repurpose-pack.md`, or `campaign-plan.md`.
+4. Pick the workflow in `skills/content-agent-kit/workflows/` that matches the request: `full-pipeline.md`, `quick-edit.md`, `qa-only.md`, `repurpose-pack.md`, or `campaign-plan.md`.
 
 ## Operating rules
 
@@ -22,6 +22,7 @@ This file is the portable entry point for any coding or writing agent. The agent
 - **Register is held.** Natural is not casual. Keep formal text formal and keep the writer's own voice, jokes, sign-offs, and particles.
 - **QA is independent.** The QA editor writes `qa.md` and does not silently edit `final.md`. PASS requires no blockers, no unverified claims, no unresolved gaps, and no format failures.
 - **Human approval before any external side effect.** Do not publish, schedule, send, tag people, or change external accounts without explicit approval of that exact text, asset, and time.
+- **Stay current.** At the start of a task in a clean Git clone, run `node tools/kit.mjs update --quiet` when network access is allowed. If the skill is a managed install, run `node <target>/.content-agent-kit-update.mjs --quiet` when network access is allowed. If the working tree is dirty, offline, or the updater is unavailable, skip it and continue without retrying. Never edit installed copies by hand.
 - **No hidden changes.** Do not modify global agent configuration, add agent or model routing, or scrape logged-in platforms. Use the host's default model and existing setup.
 - **Privacy and licenses.** Do not add personal recordings, voice models, analytics, client data, private context files, secrets, or unclear-license material to public files. Use `.example` domains in fictional examples.
 - **Practice and test sets are separate.** `evals/cases/practice/` is for tuning. Never inspect or tune prompts, templates, or grading rules against `evals/cases/test/`. The test set is locked by `evals/test-lock.json`.
@@ -35,6 +36,7 @@ node tools/kit.mjs lint <format> <file>
 node tools/kit.mjs check <file> --format <format> --mode content
 node tools/kit.mjs edit <before> <after> --format <format> --mode content
 node tools/kit.mjs validate <workspace>
+node tools/kit.mjs update [--check] [--install <skills-dir>]
 node tools/spelling.mjs <file>
 ```
 
@@ -44,34 +46,31 @@ The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Mar
 
 | Stage | Output | Agent |
 |---|---|---|
-| Brief | `brief.md` | `agents/content-director.md` |
-| Research | `sources.json`, `research.md` | `agents/research-analyst.md` |
-| Outline | `outline.md` | `agents/outline-architect.md` |
-| Draft | `draft.md` | `agents/draft-writer.md` |
-| Edit | `final.md` | `agents/humanizer-editor.md` |
-| QA | `qa.md` | `agents/qa-editor.md` |
-| Repurpose | `repurpose/<format>.md` | `agents/repurposer.md` |
+| Brief | `brief.md` | `skills/content-agent-kit/agents/content-director.md` |
+| Research | `sources.json`, `research.md` | `skills/content-agent-kit/agents/research-analyst.md` |
+| Outline | `outline.md` | `skills/content-agent-kit/agents/outline-architect.md` |
+| Draft | `draft.md` | `skills/content-agent-kit/agents/draft-writer.md` |
+| Edit | `final.md` | `skills/content-agent-kit/agents/humanizer-editor.md` |
+| QA | `qa.md` | `skills/content-agent-kit/agents/qa-editor.md` |
+| Repurpose | `repurpose/<format>.md` | `skills/content-agent-kit/agents/repurposer.md` |
 
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `skills/content-agent-kit/` | Core workflow skill and references |
+| `skills/content-agent-kit/` | Self-contained core skill: `SKILL.md`, `references/`, `agents/`, `workflows/`, `prompts/`, `config/` |
 | `skills/not-just-x/` | Vendored upstream skill, rules, scripts, references, and license |
-| `agents/` | Role instructions |
-| `workflows/` | End-to-end routes and gates |
-| `prompts/` | Stage prompts assembled by `tools/kit.mjs prompt` |
 | `templates/` | English and Indonesian workspace and format templates |
-| `config/` | Format contracts and channel profiles |
-| `tools/` | Zero-dependency CLI, spelling checker, sync, links, visuals |
+| `tools/` | CLI, installer and updater, lint, spelling checker, sync, links, visuals |
 | `examples/` | Fictional English and Indonesian example workspaces |
-| `evals/` | Practice and frozen test cases, grader, optional runner |
+| `evals/` | Practice and frozen test cases, grader, runner, baseline results |
 | `tests/` | Model-free tests run with `node --test` |
-| `docs/` | Architecture, formats, channels, roadmap, migration notes |
+| `docs/` | English documentation index, `docs/id/` Indonesian guide, architecture, formats, channels, updating, roadmap, migration |
 
 ## Checks before handover
 
 ```text
+node tools/lint.mjs
 node --test tests/*.test.mjs
 node tools/links.mjs
 node tools/visuals.mjs --check
@@ -80,3 +79,5 @@ node tools/kit.mjs validate examples/id/balai-perbaikan
 ```
 
 If you changed the vendored skill, do not edit it by hand. Run `npm run sync:skill` from an upstream checkout, or let the `sync-not-just-x` GitHub Actions workflow open and merge a tested update PR.
+
+For Indonesian readers, `docs/id/README.md` summarizes the workflow, formats, channels, tools, updates, and evaluation.

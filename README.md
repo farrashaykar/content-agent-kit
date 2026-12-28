@@ -19,6 +19,8 @@
 
 A content workflow kit for AI agents. It carries one idea from brief and research to outline, draft, humanizing, fact-check, QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
 
+It is an English and Indonesian playbook with an executable quality layer: one self-contained skill folder, a zero-dependency CLI, evidence and QA gates, and an evaluation harness.
+
 The anti-slop, humanizer, voice, and fact-guard engine is the MIT-licensed [`not-just-x`](https://github.com/farrashaykar/not-just-x) skill, vendored without changes to its logic and kept current by an automated sync workflow. This kit adds the workflow, source ledger, format contracts, channel profiles, prompts, templates, examples, and evaluation harness around it.
 
 ## See it on a real edit
@@ -39,7 +41,7 @@ The output above is a real run on [`examples/en/community-repair`](examples/en/c
 | QA | `qa-editor` | `qa.md` | Independent decision: PASS, REVISE, or BLOCKED |
 | Repurpose | `repurposer` | `repurpose/<format>.md` | Each piece stands alone and passes its own format check |
 
-The kit also includes five workflow guides in [`workflows/`](workflows/full-pipeline.md), seven stage prompts in [`prompts/01-brief.md`](prompts/01-brief.md), seven agent roles in [`agents/content-director.md`](agents/content-director.md), and bilingual templates in [`templates/`](templates/en/brief.md).
+The kit also includes five workflow guides in [`skills/content-agent-kit/workflows/`](skills/content-agent-kit/workflows/full-pipeline.md), seven stage prompts in [`skills/content-agent-kit/prompts/01-brief.md`](skills/content-agent-kit/prompts/01-brief.md), seven agent roles in [`skills/content-agent-kit/agents/content-director.md`](skills/content-agent-kit/agents/content-director.md), and bilingual templates in [`templates/`](templates/en/brief.md).
 
 ## Formats
 
@@ -51,7 +53,7 @@ The kit also includes five workflow guides in [`workflows/`](workflows/full-pipe
 | Direct | email | Subject line, body word range, no Markdown headings |
 | Business | report, pitch deck, one-pager, proposal, policy brief | Answer-first sections, slide count and word cap, risk and source sections, word ranges |
 
-Every format has a machine-readable contract in [`config/formats.json`](config/formats.json), a guide in [`docs/FORMATS.md`](docs/FORMATS.md), and English and Indonesian templates. Hard checks live in [`tools/lib/formats.mjs`](tools/lib/formats.mjs) and are tested without a model.
+Every format has a machine-readable contract in [`skills/content-agent-kit/config/formats.json`](skills/content-agent-kit/config/formats.json), a guide in [`docs/FORMATS.md`](docs/FORMATS.md), and English and Indonesian templates. Hard checks live in [`tools/lib/formats.mjs`](tools/lib/formats.mjs) and are tested without a model.
 
 ## Channels
 
@@ -69,7 +71,7 @@ Every format has a machine-readable contract in [`config/formats.json`](config/f
 | Email | email | one-pager |
 | Business documents | report | pitch deck, one-pager, proposal, policy brief, article |
 
-Channel profiles live in [`config/channels.json`](config/channels.json) and [`docs/CHANNELS.md`](docs/CHANNELS.md). They carry limits, checklists, and traps such as first lines before "see more", standalone thread parts, alt text notes, and no engagement bait. Platform limits change, so verify them before publishing.
+Channel profiles live in [`skills/content-agent-kit/config/channels.json`](skills/content-agent-kit/config/channels.json) and [`docs/CHANNELS.md`](docs/CHANNELS.md). They carry limits, checklists, and traps such as first lines before "see more", standalone thread parts, alt text notes, and no engagement bait. Platform limits change, so verify them before publishing.
 
 ## Quick start
 
@@ -110,23 +112,30 @@ node tools/kit.mjs validate examples/id/balai-perbaikan
 
 ## Bring your own agent
 
-[`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, including OpenCode, Claude Code, Codex, and Cursor. The skills are plain folders under `skills/`: copy `skills/content-agent-kit` and `skills/not-just-x` into your agent's skills directory when your host expects one, or point the agent at `AGENTS.md` and `skills/`.
+[`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, such as OpenCode, Claude Code, Codex, and Cursor. The core skill is self-contained under `skills/content-agent-kit/`: references, agents, workflows, prompts, and format config travel together. Install both skills into a project skills directory with:
 
-The kit does not modify global agent configuration, does not add model or agent routing, and does not call Claude Code. Use the default model already configured in your host.
+```text
+node tools/install-skills.mjs install --target .opencode/skills
+```
 
-## `not-just-x` stays current
+Use `.claude/skills` or `.agents/skills` instead when your host expects that folder. You can also point the agent at `AGENTS.md` and `skills/` directly. The kit does not modify global agent configuration, does not add model or agent routing, and does not call Claude Code. Use the default model already configured in your host.
 
-`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file.
+## Stay current
+
+The repository keeps itself current, and users update clones or installed skill copies with one command.
 
 | Action | Command or workflow |
 |---|---|
-| Refresh from a sibling checkout | `npm run sync:skill` |
-| Verify manifest and local drift | `npm run sync:check` |
-| Automatic update after publishing | GitHub Actions `sync-not-just-x`, daily at 02:23 UTC and manual dispatch |
+| Repository updates its vendored `not-just-x` | GitHub Actions `sync-not-just-x`, daily at 02:23 UTC and manual dispatch; opens a PR and auto-merges when tests pass |
+| Update a clean clone | `node tools/kit.mjs update` |
+| Check a clone or an installed copy without changing it | `node tools/kit.mjs update --check` or `node tools/kit.mjs update --install <skills-dir> --check` |
+| Update a clone and refresh installed skills | `node tools/kit.mjs update --install .opencode/skills` |
+| Update installed skills without a clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
+| Maintainer refresh from a sibling upstream checkout | `npm run sync:skill` and `npm run sync:check` |
 
-The update workflow checks out upstream `farrashaykar/not-just-x`, runs the upstream test suite, syncs the skill, runs this kit's tests, link checks, and visual checks. If everything passes and files changed, it opens a pull request and marks it for auto-merge. Enable "Allow auto-merge" in the GitHub repository settings once after publishing. If upstream tests fail, the workflow stops and the vendored copy stays put.
+`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact before opening and auto-merging the PR. Required repository settings are **Allow auto-merge** and **Allow GitHub Actions to create and approve pull requests**. Dependabot keeps pinned Actions current.
 
-Do not edit `skills/not-just-x/` by hand. Fixes belong upstream; then the sync brings them in. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the details.
+The installer writes a manifest with SHA-256 hashes and copies a standalone updater next to the skills. Local edits inside managed skill folders are not overwritten unless `--force` is passed. Do not edit `skills/not-just-x/` by hand in this repository; fixes belong upstream. Read [`docs/UPDATING.md`](docs/UPDATING.md) for scheduling, safety rules, and details.
 
 ## Evaluation
 
@@ -162,22 +171,18 @@ Practice results tune the kit. Test results are reported, never tuned against. N
 | Path | Contents |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Canonical instructions for any agent |
-| [`skills/content-agent-kit`](skills/content-agent-kit/SKILL.md) | Core workflow skill and references |
-| [`skills/not-just-x`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
-| [`agents/`](agents/content-director.md) | Seven role instructions |
-| [`workflows/`](workflows/full-pipeline.md) | Full pipeline, quick edit, QA only, repurpose pack, campaign plan |
-| [`prompts/`](prompts/01-brief.md) | Seven stage prompts |
-| [`templates/`](templates/en/brief.md) | English and Indonesian briefs and format templates |
-| [`config/`](config/formats.json) | Format contracts and channel profiles |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, spelling check, sync, links, visuals |
+| [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
+| [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
+| [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
-| [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner |
+| [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |
-| [`docs/`](docs/ARCHITECTURE.md) | Architecture, formats, channels, roadmap, migration |
+| [`docs/`](docs/README.md) | English documentation index and the [Indonesian guide](docs/id/README.md) |
 
 ## Contributing
 
-Run `npm test`, `node tools/links.mjs`, and `node tools/visuals.mjs --check` before opening a pull request. Do not edit the vendored `not-just-x` files by hand. Do not tune on the official test set. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Security reports follow [`SECURITY.md`](SECURITY.md).
+Run `npm run lint`, `npm test`, `node tools/links.mjs`, and `node tools/visuals.mjs --check` before opening a pull request. Do not edit the vendored `not-just-x` files by hand. Do not tune on the official test set. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Security reports follow [`SECURITY.md`](SECURITY.md), and community standards follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## License and credits
 

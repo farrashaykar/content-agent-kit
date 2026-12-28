@@ -33,6 +33,7 @@
       "name": "Newsletter",
       "group": "longform",
       "linter": "sections",
+      "section_heading_level": 2,
       "description": "An email newsletter with a subject, preview line, and body.",
       "limits": {
         "min_words": 150,
@@ -49,6 +50,7 @@
       "name": "Article",
       "group": "longform",
       "linter": "document",
+      "section_heading_level": 2,
       "description": "A blog post, essay, or long-form article with one H1 and descriptive section headings.",
       "limits": {
         "require_h1": true,
@@ -64,6 +66,7 @@
       "name": "Email",
       "group": "direct",
       "linter": "email",
+      "first_line_style": "Plain Subject: ... or Subjek: ... line; never a Markdown heading or bold label. No Markdown headings anywhere in the email.",
       "description": "A direct email with a subject line, one clear request or update, and a deadline when one exists.",
       "limits": {
         "subject_prefixes": ["Subject", "Subjek"],
@@ -78,6 +81,7 @@
       "name": "Script",
       "group": "audio-video",
       "linter": "sections",
+      "section_heading_level": 2,
       "description": "Spoken script for a short video or audio piece, split into hook, body, and call to action.",
       "limits": {
         "min_words": 40,
@@ -110,6 +114,7 @@
       "name": "Report",
       "group": "business",
       "linter": "document",
+      "section_heading_level": 2,
       "description": "A findings-first report, research brief, or analytical memo.",
       "limits": {
         "require_h1": true,
@@ -145,6 +150,7 @@
       "name": "One-pager",
       "group": "business",
       "linter": "document",
+      "section_heading_level": 2,
       "description": "A single-page decision brief: problem, proposal, evidence, and next step.",
       "limits": {
         "require_h1": true,
@@ -165,6 +171,7 @@
       "name": "Proposal",
       "group": "business",
       "linter": "document",
+      "section_heading_level": 2,
       "description": "A scoped proposal with summary, need, scope, timeline, budget, and next step.",
       "limits": {
         "require_h1": true,
@@ -187,6 +194,7 @@
       "name": "Policy brief",
       "group": "business",
       "linter": "document",
+      "section_heading_level": 2,
       "description": "A short evidence brief with options, a recommendation, limits, and sources.",
       "limits": {
         "require_h1": true,

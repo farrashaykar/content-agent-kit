@@ -11,8 +11,8 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Seven agent roles: content director, research analyst, outline architect, draft writer, humanizer editor, QA editor, and repurposer.
 - Five workflows: full pipeline, quick edit, QA only, repurpose pack, and campaign planning.
 - Seven prompt stages: brief, research, outline, draft, edit, QA, and repurpose.
-- Twelve format contracts in `config/formats.json`: caption, thread, newsletter, article, email, script, carousel, report, pitch deck, one-pager, proposal, and policy brief.
-- Eleven channel profiles in `config/channels.json`: LinkedIn, X, Threads, Instagram, TikTok, YouTube Shorts, Facebook, blog/SEO, newsletter, email, and business documents.
+- Twelve format contracts in `skills/content-agent-kit/config/formats.json`: caption, thread, newsletter, article, email, script, carousel, report, pitch deck, one-pager, proposal, and policy brief.
+- Eleven channel profiles in `skills/content-agent-kit/config/channels.json`: LinkedIn, X, Threads, Instagram, TikTok, YouTube Shorts, Facebook, blog/SEO, newsletter, email, and business documents.
 - Zero-dependency CLI `tools/kit.mjs` for workspace scaffolding, format linting, combined checks, draft-to-final comparison, prompt assembly, channel lookup, and workspace validation.
 - Pattern-based English and Indonesian spelling checker in `tools/spelling.mjs`.
 - Bilingual templates and two full fictional example campaigns in English and Indonesian.
@@ -20,6 +20,27 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - CI across Linux (Node 20, 22, and 26) and Windows (Node 24), link and visual checks, README language switcher, banner, and a terminal demo rendered from real command output.
 - Project files: MIT license, CONTRIBUTING, SECURITY, CITATION, CREDITS, ARCHITECTURE, ROADMAP, FORMATS, CHANNELS, and MIGRATION.
 - Public repository at [farrashaykar/content-agent-kit](https://github.com/farrashaykar/content-agent-kit), with auto-merge enabled, workflow PR creation allowed, workflow badges, and sync runs that keep the previous date and produce no commit when upstream is unchanged.
+- Self-contained core skill layout: `agents/`, `workflows/`, `prompts/`, and `config/` now live inside `skills/content-agent-kit/`. Root has eight areas: `skills`, `templates`, `tools`, `evals`, `examples`, `tests`, `docs`, `.github`.
+- User update system: `tools/install-skills.mjs` installs both skills with a SHA-256 manifest and copies a standalone `.content-agent-kit-update.mjs`; `node tools/kit.mjs update [--check] [--install <skills-dir>]` fast-forwards a clean clone and refreshes managed installs. Local edits in managed folders need `--force`.
+- Zero-dependency `tools/lint.mjs` checks JavaScript syntax, JSON, UTF-8, CRLF, final newlines, and trailing whitespace. CI runs it on every job.
+- Documentation: `docs/README.md` index, `docs/UPDATING.md`, and `docs/id/README.md` as a complete Indonesian guide over the English canonical instructions.
+- Open-source hygiene: `CODE_OF_CONDUCT.md`, issue templates for bugs, false positives, and format or rule proposals, `CODEOWNERS`, `CITATION.cff` author credit for Farras Haykar, private vulnerability reporting, repository topics and homepage, wiki disabled, and Dependabot for GitHub Actions.
+- Published model-backed baseline in `evals/RESULTS.md` with raw runs under `evals/runs/`.
+
+### Changed
+
+- The `sync-not-just-x` workflow now uses two jobs: a read-only `prepare` job that runs upstream tests and kit checks, and a `open-pr` job with write access that copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact. Upstream code never runs with write permissions.
+- All workflow Actions are pinned to full commit SHAs. `test.yml` also runs `tools/lint.mjs` and keeps Linux and Windows in the required matrix.
+- README, AGENTS.md, CONTRIBUTING.md, SECURITY.md, docs, and tests now describe the self-contained skill, update commands, and the two-language documentation layer.
+- Evaluation runner spawns OpenCode without `shell: true` and writes results incrementally after every case. Results include the vendor commit and per-case cost.
+
+### Fixed
+
+- `compareFacts` in `tools/lib/workspace.mjs` and the evaluation grader no longer treat connector-only name boundary merges or splits as changed facts. For example, changing `Oak Station to Riverside Clinic` into `Oak Station and Riverside Clinic` passes, while adding or dropping a name token still fails.
+- Required evaluation facts may list accepted wordings separated by `|`. Practice case `practice-id-article` now accepts both `380 pengunjung` and `380 orang`, and checks both `720 pengunjung` and `720 orang`.
+- Format configs, stage prompts, format docs, and the evaluation prompt now state explicitly that required section headings must be level 2 Markdown (`## Subject`, `## Preview`, `## Body`, and so on). Practice case `practice-en-newsletter` failed when a run used `# Subject`; the clarified contract fixed it on practice rerun.
+- The same guidance now states the email exception explicitly: email starts with a plain `Subject:` or `Subjek:` line and contains no Markdown headings. Practice case `practice-id-email` failed when a run used `## Subject` and `## Body`; the clarified contract fixed it on practice rerun.
+- The evaluation runner no longer emits Node DEP0190 on Windows and kills timed-out process trees.
 
 ### Migrated and archived
 

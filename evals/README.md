@@ -24,7 +24,7 @@ node evals/run.mjs --list --split practice
 
 | Check | What fails |
 |---|---|
-| `format_contract` | Any hard lint error from `config/formats.json` |
+| `format_contract` | Any hard lint error from `skills/content-agent-kit/config/formats.json` |
 | `no_blockers` | Leftover chat wrapper or leftover placeholder rules from `not-just-x` |
 | `no_gaps` | Any `[fill in: ...]` or `[isi: ...]` |
 | `spelling` | Any pattern spelling finding for the language |
@@ -34,6 +34,8 @@ node evals/run.mjs --list --split practice
 | `forbidden_patterns` | Any case regex matches |
 | `forbidden_rules` | Any listed `not-just-x` rule fires |
 | `facts_unchanged` | Edit task changed a number, name, quote, link, citation, hedge, role, or negation |
+
+`facts_unchanged` uses `compareFacts` from `tools/lib/workspace.mjs`. It ignores connector-only name boundary merges or splits when every name token already existed and the flagged name spans at least two names, such as `Oak Station to Riverside Clinic` becoming `Oak Station and Riverside Clinic`. Any new, missing, or replaced name token still fails.
 
 An empty output scores zero. A broken model run is counted as unfinished, never as passed.
 
@@ -49,11 +51,13 @@ node evals/run.mjs --split test --official
 
 - `--split practice` is the default.
 - `--split test` requires `--official`; even listing or dry-running the test set requires it. This guard exists so tuning does not casually read the held-out set.
-- Results go to `evals/results/<split>-<timestamp>.json` and are ignored by Git.
+- Scratch results go to `evals/results/<split>-<timestamp>.json` and are ignored by Git. Published baseline runs are copied to `evals/runs/` and summarized in [`RESULTS.md`](RESULTS.md).
 - Each run is independent: a temporary OpenCode config denies all tools, the compiled prompt contains the core skill, the `not-just-x` skill, the language reference, the content reference, the format contract, the channel profile, and the input. The model returns only the finished content.
+- OpenCode is spawned without `shell: true`; on Windows the runner invokes `cmd.exe` explicitly to call the npm shim. This avoids Node DEP0190 and argument-injection risk through the shell.
 - The prompt asks for numbers, dates, times, and names to be kept exactly as written in the input. That makes the deterministic fact checks fair.
+- Costs from `step_finish` events are recorded per case when the provider reports them.
 
-A real model-backed run is not part of CI and no result is quoted in the README at this phase. If you run one, record the model selector, date, kit version, vendor commit (`tools/vendor-manifest.json`), and all failures, including broken runs. Do not tune on test results.
+Model-backed runs are not part of CI. The published baseline records the default OpenCode model, date, kit version, vendor commit (`tools/vendor-manifest.json`), costs, and every failure, including broken runs. Practice results are used for tuning. Official test results are reported once and never used for tuning.
 
 ## Practice and test are kept apart
 
@@ -76,7 +80,7 @@ A real model-backed run is not part of CI and no result is quoted in the README 
   "mode": "content",
   "prompt": "Task instruction for the model",
   "input": "Draft for edit, or notes for write",
-  "must_include": ["exact fact strings"],
+  "must_include": ["exact fact strings", "accepted wording one|accepted wording two"],
   "must_exclude": ["banned phrases or fabrications"],
   "forbidden_rules": ["en-contrast-frame"],
   "forbidden_patterns": ["regex source"],
@@ -85,7 +89,7 @@ A real model-backed run is not part of CI and no result is quoted in the README 
 }
 ```
 
-All fields are required. `task` is `edit` or `write`. `input` is the draft for edit and the notes for write. Use fictional `.example` domains and no personal data.
+All fields are required. `task` is `edit` or `write`. `input` is the draft for edit and the notes for write. An entry in `must_include` may list accepted wordings separated by `|`; the fact passes when any wording matches after normalization. Use aliases only for equivalent wording, never to weaken a fact. Use fictional `.example` domains and no personal data.
 
 ## Fixtures
 

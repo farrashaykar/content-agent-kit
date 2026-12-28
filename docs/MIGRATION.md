@@ -17,13 +17,13 @@
 
 | Old `konten` area | New location | Notes |
 |---|---|---|
-| Workflow model: brief, research, angle, script, production, review, record | `skills/content-agent-kit/references/workflow.md`, `workflows/`, `prompts/` | Production stages are placeholders until Phase 2 and 3 |
-| `riset-linkedin`, strategy notes | `references/research.md`, `workflows/campaign-plan.md`, `config/channels.json` | Generalized to any channel; LinkedIn-specific lessons became one profile |
-| `copywriting`, `content-writing`, `storytelling`, `linkedin-post` | `references/editorial.md`, `references/formats-*.md`, `references/channels.md` | Personal examples and performance numbers removed |
-| `review-konten`, `analisis-data` | `references/qa.md`, `references/data-claims.md`, `workflows/qa-only.md`, `evals/` | Data checks made deterministic where possible |
-| `ejaan` | `tools/spelling.mjs`, `references/indonesian-editorial.md` | Original pattern checker generalized; uncertain dictionary entries removed |
+| Workflow model: brief, research, angle, script, production, review, record | `skills/content-agent-kit/references/workflow.md`, `skills/content-agent-kit/workflows/`, `skills/content-agent-kit/prompts/` | Production stages are placeholders until Phase 2 and 3 |
+| `riset-linkedin`, strategy notes | `skills/content-agent-kit/references/research.md`, `skills/content-agent-kit/workflows/campaign-plan.md`, `skills/content-agent-kit/config/channels.json` | Generalized to any channel; LinkedIn-specific lessons became one profile |
+| `copywriting`, `content-writing`, `storytelling`, `linkedin-post` | `skills/content-agent-kit/references/editorial.md`, `references/formats-*.md`, `references/channels.md` | Personal examples and performance numbers removed |
+| `review-konten`, `analisis-data` | `skills/content-agent-kit/references/qa.md`, `references/data-claims.md`, `skills/content-agent-kit/workflows/qa-only.md`, `evals/` | Data checks made deterministic where possible |
+| `ejaan` | `tools/spelling.mjs`, `skills/content-agent-kit/references/indonesian-editorial.md` | Original pattern checker generalized; uncertain dictionary entries removed |
 | `humanize`, `cek-slop.mjs` | `skills/not-just-x/` | Single source of truth, vendored and auto-synced |
-| `carousel`, `report`, `pitch-deck`, `naskah-video` structure guidance | `references/formats-social.md`, `formats-business.md`, `formats-longform.md`, `config/formats.json`, templates | Text structure only; HTML/video templates not migrated |
+| `carousel`, `report`, `pitch-deck`, `naskah-video` structure guidance | `skills/content-agent-kit/references/formats-social.md`, `formats-business.md`, `formats-longform.md`, `skills/content-agent-kit/config/formats.json`, templates | Text structure only; HTML/video templates not migrated |
 | `desain`, `motion-graphic`, `suara-ekspresif`, `personal-branding`, `isi-konteks`, `analitik-linkedin`, `marketing/pustaka` | Not migrated in Phase 1 | Some become Phase 2 to 4 adapters; personal versions stay private |
 
 ## What stayed private

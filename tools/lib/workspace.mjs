@@ -5,7 +5,7 @@ import { basename, join, resolve } from "node:path";
 import { CHANNELS, CHANNEL_KEYS, FORMATS, FORMAT_KEYS, getChannel, getFormat, lintFormat, normalizeHeading, parseSections, countWords, stripComments } from "./formats.mjs";
 import { checkSpelling } from "../spelling.mjs";
 import { inspect } from "../../skills/not-just-x/scripts/slop.mjs";
-import { compare } from "../../skills/not-just-x/scripts/facts.mjs";
+import { compare, extract } from "../../skills/not-just-x/scripts/facts.mjs";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
 export const LANGUAGES = ["en", "id"];
@@ -171,10 +171,49 @@ export function checkText({ text, file = "", format, mode = "content", channel }
   };
 }
 
+const NAME_CONNECTORS = new Set(["and", "dan", "of", "de", "bin", "van", "von"]);
+
+function nameTokens(name) {
+  return String(name).toLowerCase().replace(/[’']s\b/g, "").split(/[^\p{L}\p{N}]+/u).filter((token) => token && !NAME_CONNECTORS.has(token));
+}
+
+// The upstream facts guard treats a connector merge or split of the same names as a changed name.
+// Example: "Oak Station to Riverside Clinic" becomes "Oak Station and Riverside Clinic".
+// Ignore only boundary-only changes where every name token already existed and the flagged name spans at least two names.
+// Any genuinely new or missing name token still counts as a changed fact.
+export function compareFacts(before, after) {
+  const raw = compare(before, after);
+  const flagged = raw.items.filter((item) => item.level === "changed" && item.kind === "name");
+  if (!flagged.length) return { ...raw, ignoredNameBoundaries: 0 };
+  const beforeNames = extract(before).name.map(nameTokens).filter((tokens) => tokens.length);
+  const afterNames = extract(after).name.map(nameTokens).filter((tokens) => tokens.length);
+  const beforeUnion = new Set(beforeNames.flat());
+  const afterUnion = new Set(afterNames.flat());
+  const ignored = new Set();
+  for (const item of flagged) {
+    if (item.to !== undefined && item.from === undefined) {
+      const tokens = nameTokens(item.to);
+      const covered = beforeNames.filter((name) => name.every((token) => tokens.includes(token)));
+      if (tokens.length && tokens.every((token) => beforeUnion.has(token)) && covered.length >= 2) ignored.add(item);
+    } else if (item.from !== undefined && item.to === undefined) {
+      const tokens = nameTokens(item.from);
+      const covered = afterNames.filter((name) => name.every((token) => tokens.includes(token)));
+      if (tokens.length && tokens.every((token) => afterUnion.has(token)) && covered.length >= 2) ignored.add(item);
+    }
+  }
+  const items = raw.items.filter((item) => !ignored.has(item));
+  return {
+    changed: items.filter((item) => item.level === "changed").length,
+    check: items.filter((item) => item.level === "check").length,
+    items,
+    ignoredNameBoundaries: ignored.size,
+  };
+}
+
 export function editText({ before, after, file = "", format, mode = "content" }) {
   const afterCheck = checkText({ text: after, file, format, mode });
   const beforeInspect = inspect(styleInput(before, format), { file: "", mode });
-  const facts = compare(before, after);
+  const facts = compareFacts(before, after);
   const afterRules = afterCheck.notJustX.findings.map((finding) => finding.rule);
   const beforeFeatures = inspect(styleInput(before, format), { file: "", mode }).features;
   const afterInspect = inspect(styleInput(after, format), { file, mode });

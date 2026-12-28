@@ -12,8 +12,8 @@ Give each target format a piece that stands alone and earns its place. A repurpo
 
 ## Load first
 
-- `skills/not-just-x/SKILL.md` and language/content references it names
-- `skills/content-agent-kit/references/repurposing.md`, `channels.md`, and the relevant format guides
+- `../not-just-x/SKILL.md` and language/content references it names
+- `references/repurposing.md`, `channels.md`, and the relevant format guides
 - `final.md`, `sources.json`, `brief.md`, `qa.md`, `content.json`
 - Target format contracts from `config/formats.json`
 

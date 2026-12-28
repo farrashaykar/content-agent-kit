@@ -5,7 +5,7 @@ Use when the user supplies a draft and wants a better version. No full workspace
 ## Steps
 
 1. Save the supplied draft as `before.md` in a scratch folder. Ask for the format, language, channel, and register only if they are unclear. If the user wants the same format and language, use those.
-2. Load `skills/not-just-x/SKILL.md` and the language/content references it names. Decide repair, retell, or leave alone.
+2. Load `../not-just-x/SKILL.md` and the language/content references it names. Decide repair, retell, or leave alone.
 3. Run a before check when a shell is available:
 
 ```text
@@ -25,7 +25,7 @@ node tools/kit.mjs edit before.md after.md --format <format> --mode content
 
 ## If there is no shell
 
-Apply the reference tables in `skills/not-just-x/` by eye and compare facts line by line. Say clearly that automated checks were not run.
+Apply the reference tables in `../not-just-x/` by eye and compare facts line by line. Say clearly that automated checks were not run.
 
 ## Handoff
 

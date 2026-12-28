@@ -10,7 +10,7 @@ Use when an approved piece should become several standalone formats, such as cap
 
 ## Steps
 
-1. Read `skills/content-agent-kit/references/repurposing.md`, `channels.md`, and the format guide for each target. Load `skills/not-just-x/SKILL.md` for writing and editing.
+1. Read `references/repurposing.md`, `channels.md`, and the format guide for each target. Load `../not-just-x/SKILL.md` for writing and editing.
 2. Build a selection matrix: target format, intended channel, the one finding or moment from `final.md`, evidence ids, and format limits.
 3. Update `content.json` targets or pass `--targets a,b,c` to `node tools/kit.mjs prompt repurpose --workspace <dir> --targets ...`.
 4. For each target not identical to the primary format, write `repurpose/<format>.md` using the matching template structure and language. Each piece stands alone and adds no facts.

@@ -1,13 +1,14 @@
 # Roadmap
 
-`content-agent-kit` is in Phase 1: the text core across all planned formats and channels, with `not-just-x` synced automatically. Later phases add production, audio/video, publishing, and ecosystem adapters without putting personal data in the public repository.
+`content-agent-kit` is an **agent playbook plus executable CLI quality layer** for bilingual English and Indonesian content work. Phase 1 covers the text core across all planned formats and channels, with self-contained skills, user updates, and `not-just-x` synced automatically. Later phases add production, audio/video, publishing, and ecosystem adapters without putting personal data in the public repository.
 
 ## Status at a glance
 
 | Phase | Focus | Status |
 |---|---|---|
 | 0 | Audit private `konten` workspace and design the public split | Done |
-| 1 | Text core: 12 formats, 11 channels, agents, workflows, prompts, templates, CLI, QA, evaluation, `not-just-x` auto-sync | Done; public repository and auto-merge enabled, release not yet tagged |
+| 1 | Text core: 12 formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, and model baseline; release not yet tagged |
+| 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files | In progress |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Planned |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Planned |
 | 4 | Publishing and analytics adapters with human approval gates | Planned |
@@ -27,6 +28,18 @@
 - [x] Practice set, frozen official test set covering all 12 formats, deterministic grader, optional OpenCode default-model runner.
 - [x] CI on Linux and Windows (hosted macOS runners were unavailable, so macOS is not in the required matrix); README switcher; link and visual checks; banner and real terminal demo.
 - [x] Publish public repository at `farrashaykar/content-agent-kit`, enable auto-merge, and allow GitHub Actions to create update pull requests. No release or tag has been created yet.
+
+### Phase 1.1 hardening
+
+- [x] Move agents, workflows, prompts, and config inside `skills/content-agent-kit/` so the core skill is self-contained. Root now has eight areas: `skills`, `templates`, `tools`, `evals`, `examples`, `tests`, `docs`, `.github`.
+- [x] Add `compareFacts` name-boundary normalization so connector-only merges and splits of the same names are not treated as changed facts, while real name changes still fail.
+- [x] Spawn the evaluation runner without `shell: true`; on Windows invoke `cmd.exe` explicitly. Remove Node DEP0190 and shell argument risk.
+- [x] Split `sync-not-just-x` into a read-only `prepare` job and a write-only `open-pr` job that copies only the skill folder and manifest from an artifact.
+- [x] Pin GitHub Actions to full commit SHAs and add Dependabot for `github-actions`.
+- [x] Add managed skill installer, standalone `.content-agent-kit-update.mjs`, `kit update`, manifest hashes, and local-edit protection so users keep clones and installed copies current.
+- [x] Add `tools/lint.mjs`, `CODE_OF_CONDUCT.md`, issue templates, `CODEOWNERS`, private vulnerability reporting, GitHub topics/homepage, and `CITATION.cff` credit for Farras Haykar.
+- [x] Add `docs/README.md` and `docs/id/README.md` as a complete Indonesian guide over the English canonical instructions.
+- [ ] Record model-backed practice and official baseline results in `evals/RESULTS.md` without tuning on the official test set.
 
 ## Phase 2: production adapters
 

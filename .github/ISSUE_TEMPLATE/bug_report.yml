@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a broken CLI command, format linter, template, workflow, or test.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, customer data, private drafts, or personal recordings. For security issues use private vulnerability reporting."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact command or prompt, and the actual output.
+      placeholder: "I ran ... and got ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Input text, file, or steps. Use fictional data only.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node version, operating system, and agent host if relevant.
+      placeholder: "Node 22, Windows 11, OpenCode"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I ran `npm test` and `node tools/link.mjs` or explained why I could not.
+          required: false
+        - label: I removed secrets and personal data from this report.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true

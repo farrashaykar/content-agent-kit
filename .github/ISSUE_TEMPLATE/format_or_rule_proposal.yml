@@ -1,0 +1,53 @@
+name: Format, channel, or workflow proposal
+description: Propose a new format, channel profile, workflow, template, or evaluation case.
+title: "proposal: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of proposal
+      options:
+        - New format
+        - New channel profile
+        - Change to an existing format or channel
+        - Workflow, agent, or prompt change
+        - New evaluation case
+        - Documentation or translation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: Name the reader, channel, language, or failure mode.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: Show a short valid example and, for style or linter proposals, a bad example too. Use fictional data only.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language scope
+      options:
+        - English and Indonesian
+        - English
+        - Indonesian
+        - Other or both
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Policy
+      options:
+        - label: This proposal does not rely on tuning against the official test set.
+          required: true
+        - label: Any example text is fictional, public domain, or clearly licensed, with no personal data.
+          required: true
+        - label: I understand sentence-level anti-slop rules belong upstream in farrashaykar/not-just-x.
+          required: true

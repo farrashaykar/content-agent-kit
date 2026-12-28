@@ -1,41 +1,48 @@
 # Architecture
 
-`content-agent-kit` is a zero-dependency content workflow kit for AI agents. It separates the reusable workflow and evidence layer from the vendored `not-just-x` engine and from any future production or publishing adapters.
+`content-agent-kit` is a zero-dependency content workflow kit for AI agents. It is an English and Indonesian playbook, a self-contained agent skill, and an executable quality layer. It separates the reusable workflow and evidence layer from the vendored `not-just-x` engine and from any future production or publishing adapters.
 
 ## Repository layout
 
 ```text
 content-agent-kit/
-├── AGENTS.md                      portable agent entry point
+├── AGENTS.md                         portable agent entry point
 ├── skills/
-│   ├── content-agent-kit/         workflow skill and references
-│   └── not-just-x/                vendored upstream skill and LICENSE
-├── agents/                        seven role instructions
-├── workflows/                     five routes and gates
-├── prompts/                       seven stage prompts
-├── templates/                     English and Indonesian workspace and format templates
-├── config/
-│   ├── formats.json               12 format contracts
-│   └── channels.json              11 channel profiles
+│   ├── content-agent-kit/            self-contained core skill
+│   │   ├── SKILL.md                  routes, workspace contract, gates, rules
+│   │   ├── references/               research, editorial, formats, channels, QA, data, repurposing, Indonesian notes
+│   │   ├── agents/                   seven role instructions
+│   │   ├── workflows/                five routes and gates
+│   │   ├── prompts/                  seven stage prompts
+│   │   └── config/
+│   │       ├── formats.json          12 format contracts
+│   │       └── channels.json         11 channel profiles
+│   └── not-just-x/                   vendored upstream skill and LICENSE
+├── templates/                        English and Indonesian workspace and format templates
 ├── tools/
-│   ├── kit.mjs                    CLI: init, validate, lint, check, edit, prompt, formats, channels
-│   ├── spelling.mjs               pattern-based English and Indonesian spelling check
-│   ├── sync-skill.mjs             vendored skill sync and drift check
-│   ├── links.mjs                  Markdown links, encoding, switcher, README style
-│   ├── visuals.mjs                banner.svg and demo.svg generator
-│   ├── vendor-manifest.json       upstream commit and SHA-256 manifest
-│   └── lib/                       format contracts and workspace validation
-├── examples/                      two complete fictional workspaces
-├── evals/                         practice and frozen test sets, grader, optional runner
-├── tests/                         model-free tests with node --test
-└── docs/                          architecture, formats, channels, roadmap, migration
+│   ├── kit.mjs                       CLI: init, validate, lint, check, edit, prompt, update, formats, channels
+│   ├── install-skills.mjs            managed skill installer and standalone updater
+│   ├── spelling.mjs                  pattern-based English and Indonesian spelling check
+│   ├── lint.mjs                      syntax, JSON, encoding, newline, whitespace lint
+│   ├── sync-skill.mjs                vendored skill sync and drift check
+│   ├── links.mjs                     Markdown links, encoding, switcher, README style
+│   ├── visuals.mjs                   banner.svg and demo.svg generator
+│   ├── vendor-manifest.json          upstream commit and SHA-256 manifest
+│   └── lib/                          format contracts, workspace validation, self-update
+├── examples/                         two complete fictional workspaces
+├── evals/                            practice and frozen test sets, grader, runner, results
+├── tests/                            model-free tests with node --test
+├── docs/                             English docs, Indonesian guide in docs/id, assets
+└── .github/                          workflows, Dependabot, issue templates, CODEOWNERS
 ```
+
+The core skill is self-contained. Copying `skills/content-agent-kit` and `skills/not-just-x` gives an agent the skill, references, agents, workflows, prompts, and format config without the rest of the repository. `templates/`, `tools/`, and `evals/` stay at the repository root because they are shared across workspaces and maintainers.
 
 ## Three layers
 
 | Layer | In this release | Later |
 |---|---|---|
-| Core Content OS | Skills, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling check, CLI, static QA, evaluation | Additional languages and formats |
+| Core Content OS | Self-contained skill, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling and lint checks, CLI, installer and updater, static QA, evaluation | Additional languages and formats |
 | Production adapters | Not migrated | Visual HTML export, Figma adapter, licensed asset search, audio/video and voice scripts |
 | Publishing and analytics adapters | Not migrated | Draft and approval flows for Buffer, CMS, newsletter tools, platforms |
 
@@ -95,24 +102,65 @@ workspace/
 | `check` | Format + `not-just-x` inspection + spelling + gaps + blockers |
 | `edit` | Before and after inspection, fact comparison, new patterns, final format check |
 | `validate` | Full workspace validation |
+| `update` | Fast-forward a clean clone and optionally refresh installed skill copies |
 | `formats`, `channels` | Inspect contracts and profiles |
 
 The CLI uses exit code 0 for success and 1 for failures. `check --json` and `edit --json` return structured data. `check` treats style findings as advisory unless `--strict` is passed; `edit` fails on changed facts or final format/spelling errors.
 
+### Name-boundary normalization
+
+The upstream `not-just-x` facts guard sometimes treats a connector merge or split of the same names as a changed name. For example, editing `Oak Station to Riverside Clinic` into `Oak Station and Riverside Clinic` produces one merged name in the output even though every name token is unchanged. `tools/lib/workspace.mjs` wraps the upstream `compare` function as `compareFacts`:
+
+- A name change is ignored only when every word of the flagged name already existed in a name on the other side and the flagged name covers at least two names from the other side.
+- Any new, missing, or replaced name token still counts as a changed fact.
+- The ignored boundary count is reported in `kit edit` output and in JSON so the change stays visible.
+
+This keeps edits moving without weakening the fact guard. The underlying false positive is also worth reporting upstream.
+
+## Self-contained skill layout
+
+`skills/content-agent-kit/` carries its own `agents/`, `workflows/`, `prompts/`, `references/`, and `config/`. Paths inside the skill are relative to the skill folder, so installed copies work on their own. The sibling `not-just-x` skill sits next to it as `../not-just-x/` in the repository and in managed installs.
+
+`tools/kit.mjs prompt` reads stage prompts from `skills/content-agent-kit/prompts/` and the format/channel config from `skills/content-agent-kit/config/`. When the skill is copied elsewhere, the CLI stays in the repository or the user runs the commands from a clone. Without the CLI, the Markdown references, agents, workflows, prompts, and templates remain usable by eye.
+
 ## `not-just-x` vendoring and auto-update
 
-The upstream skill lives at `farrashaykar/not-just-x` under `skills/not-just-x/` and the MIT license. This repository vendors it under `skills/not-just-x/` fastidiously:
+The upstream skill lives at `farrashaykar/not-just-x` under `skills/not-just-x/` and the MIT license. This repository vendors it under `skills/not-just-x/`:
 
 - The sync script copies every file under upstream `skills/not-just-x/` and adds the upstream root `LICENSE`.
 - `tools/vendor-manifest.json` records the upstream commit, branch, dirty flag, sync date, file count, tree SHA-256, and per-file SHA-256.
+- When upstream content is identical, a re-sync keeps the previous `syncedAt` date, so scheduled runs do not open no-op PRs every day.
 - `tools/sync-skill.mjs --check` verifies the vendored tree against the manifest and, when an upstream checkout is available, against the source tree.
-- `tests/vendor.test.mjs` verifies manifest hashes and drift from a sibling upstream checkout when present.
-- `.github/workflows/sync-not-just-x.yml` runs daily at 02:23 UTC and on manual dispatch. It checks out upstream, runs upstream tests, runs sync, runs kit tests, link checks, and visual checks. If files changed and all checks pass, it creates a pull request and requests auto-merge. If any step fails, nothing is merged and the existing copy stays.
-- Auto-merge needs the GitHub repository setting "Allow auto-merge" enabled once after publishing. Without it, the PR remains open for manual merge, which is a safe fallback.
+- `.github/workflows/sync-not-just-x.yml` runs daily at 02:23 UTC and on manual dispatch.
 
-Why vendoring instead of a Git submodule: users can clone or download this kit without separately fetching upstream, CI has a byte-exact snapshot, and a manifest makes every change reviewable. The cost is a sync workflow, which is automated and tested.
+### Two-job sync workflow
 
-Do not edit `skills/not-just-x/` locally. Anti-slop, humanizer, voice, and fact-guard fixes go upstream. Local kit code must call its scripts and exports or reference its Markdown rules.
+The workflow separates untrusted upstream work from write access:
+
+| Job | Token permissions | Work |
+|---|---|---|
+| `prepare` | `contents: read` | Check out kit and upstream, run upstream tests, sync, run kit tests, link and visual checks, detect changes, upload only `skills/not-just-x` and `tools/vendor-manifest.json` as an artifact |
+| `open-pr` | `contents: write`, `pull-requests: write` | Check out `main`, download the artifact, refuse symlinks and unexpected paths, copy only those two managed paths, commit to `automation/sync-not-just-x`, open a PR, and request auto-merge |
+
+No code from the upstream checkout or artifact runs in the write job. If upstream tests fail or any check fails, nothing is uploaded or merged. If files did not change, the write job is skipped. If auto-merge is unavailable, the PR stays open as a safe fallback.
+
+All Actions in both workflows are pinned to full commit SHAs, and `.github/dependabot.yml` updates them weekly. Required repository settings are **Allow auto-merge** and **Allow GitHub Actions to create and approve pull requests**. The default workflow token permission can stay read-only.
+
+Why vendoring instead of a Git submodule: users can clone or download this kit without separately fetching upstream, CI has a byte-exact snapshot, and a manifest makes every change reviewable.
+
+Do not edit `skills/not-just-x/` locally. Anti-slop, humanizer, voice, and fact-guard fixes go upstream. Local kit code calls its scripts and exports or references its Markdown rules.
+
+## User updates
+
+Repository automation keeps `main` current. Users keep clones and installed skill copies current through `tools/install-skills.mjs` and `tools/kit.mjs update`:
+
+- `node tools/install-skills.mjs install --target <skills-dir>` copies `content-agent-kit/` and `not-just-x/` to an agent skills directory, copies a standalone `.content-agent-kit-update.mjs`, and writes `.content-agent-kit-manifest.json` with source commit and per-file SHA-256.
+- `node tools/kit.mjs update` fetches `origin/main` and fast-forwards a clean clone. `--install <skills-dir>` also refreshes a managed install from the updated clone. `--check` changes nothing and exits 1 when updates exist.
+- `node <skills-dir>/.content-agent-kit-update.mjs` clones the latest `main` into a temporary directory and updates the managed files without needing a local clone.
+- Existing managed files that were edited locally are not overwritten unless `--force` is passed. Unrelated skills in the same directory are never touched.
+- `AGENTS.md` and the core skill tell agents to run the update once at the start of a task in a clean clone when network access is allowed, and to skip it when offline or dirty.
+
+`docs/UPDATING.md` documents scheduling with cron, Windows Task Scheduler, and the safety rules.
 
 ## Single anti-slop engine
 
@@ -139,22 +187,24 @@ evals/cases/test/*.json     ──► official held-out set, locked by SHA-256 i
              ├── evals/grade.mjs ── deterministic checks using kit linters, spelling, not-just-x
              ├── evals/score.mjs ── grade one output file, no model
              ├── evals/run.mjs   ── optional OpenCode default-model runner, --dry-run without a model
-             └── evals/freeze.mjs ── write or verify test-lock.json
+             ├── evals/freeze.mjs ── write or verify test-lock.json
+             └── evals/RESULTS.md ── published practice and official baseline summary
 ```
 
 - Test cases require `--official` for listing or running; practice is the default.
-- `tests/evals.test.mjs` verifies schema, split isolation, format coverage, disjointness, lock hashes, and grader behavior on fixtures.
-- Model calls are never made in tests or CI. The optional runner reads the default model from OpenCode config and does not use Claude Code.
-- Practice results tune prompts. Official test results are reported, never tuned against.
+- `tests/evals.test.mjs` verifies schema, split isolation, format and channel coverage, disjointness, lock hashes, and grader behavior on fixtures.
+- The grader uses `compareFacts` for edit tasks, so connector-only name boundary changes do not count as changed facts while real name changes do.
+- Model calls are never made in tests or CI. The optional runner reads the default model from OpenCode config, spawns OpenCode without `shell: true`, and does not use Claude Code.
+- Practice results tune prompts. Official test results are reported, never tuned against. Baseline runs are saved under `evals/runs/` and summarized in `evals/RESULTS.md`.
 
 ## Zero-dependency rule
 
-Runtime tools import only Node built-ins. `tools/kit.mjs` also imports the vendored skill modules, which themselves use only Node built-ins. No package installation is required. CI runs `node --test`, link checks, and visual checks on Linux (Node 20, 22, and 26) and Windows (Node 24). The code uses cross-platform Node APIs, but hosted macOS runners were unavailable when the repository was published, so macOS is not in the required matrix yet.
+Runtime tools import only Node built-ins. `tools/kit.mjs` also imports the vendored skill modules, which themselves use only Node built-ins. No package installation is required. CI runs `node tools/lint.mjs`, `node --test`, link checks, and visual checks on Linux (Node 20, 22, and 26) and Windows (Node 24). Hosted macOS runners were unavailable when the repository was published, so macOS is not in the required matrix yet.
 
 ## Security and privacy boundaries
 
 - Scripts run locally with user permissions.
-- No network calls in the CLI, tests, or normal validation.
-- Optional network paths are explicit: `not-just-x` `paper.mjs --lookup`, the GitHub sync workflow, and the optional OpenCode evaluation runner.
-- The public repo contains no personal recordings, voice weights, private analytics, client content, or tokens. Tests and link checks enforce major parts of this boundary.
+- No network calls in the CLI validation, tests, or normal checks. Network paths are explicit: `kit update`, the installed updater, `install-skills.mjs` without `--from`, the sync workflow, the optional evaluation runner, and `not-just-x` `paper.mjs --lookup`.
+- The public repo contains no personal recordings, voice weights, private analytics, client content, or tokens. Tests, lint, and link checks enforce major parts of this boundary.
 - Human approval gates apply to any future publishing or scheduling adapter.
+- The sync workflow isolates write access from upstream code, pins Actions to commit SHAs, and uses Dependabot for action updates.

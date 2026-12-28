@@ -16,7 +16,7 @@ Good content tells one true thing to a specific reader. This skill runs that wor
 |---|---|---|
 | A full piece from an idea or notes | Full pipeline | `references/workflow.md` |
 | One stage only: brief, research, outline, draft, edit, QA, or repurpose | Stage route | `prompts/` and the matching reference |
-| A quick rewrite of supplied text | Quick edit | `workflows/quick-edit.md` and `skills/not-just-x/SKILL.md` |
+| A quick rewrite of supplied text | Quick edit | `workflows/quick-edit.md` and `../not-just-x/SKILL.md` |
 | An audit without edits | QA only | `workflows/qa-only.md` and `references/qa.md` |
 | One approved asset turned into several formats | Repurpose pack | `workflows/repurpose-pack.md` and `references/repurposing.md` |
 | A multi-channel plan, idea bank, or calendar | Campaign plan | `workflows/campaign-plan.md` |
@@ -25,10 +25,11 @@ Load only the references the request needs. Do not read every file first.
 
 ## Before writing
 
-1. Read `AGENTS.md` and `content.json` when a workspace exists.
-2. Read the brief, notes, research pack, and `sources.json` that exist. Missing facts stay missing.
-3. Load `skills/not-just-x/SKILL.md` and only the language, domain, register, or voice references it names for the edit or writing task.
-4. If a workspace has no `content.json`, create or ask for the minimum parameters: language (English or Indonesian), primary format, channel, register, title, and repurpose targets.
+1. Keep the kit current before starting, if network access is allowed. In a clean Git clone of `content-agent-kit`, run `node tools/kit.mjs update --quiet` once. In a managed install (when `../.content-agent-kit-update.mjs` and `../.content-agent-kit-manifest.json` exist next to this skill), run `node ../.content-agent-kit-update.mjs --quiet` once. If the working tree is dirty, the updater is unavailable, or the agent is offline, skip it, continue, and do not retry in a loop. Never pull over local changes.
+2. Read `AGENTS.md` at the repository root when present, and `content.json` when a workspace exists.
+3. Read the brief, notes, research pack, and `sources.json` that exist. Missing facts stay missing.
+4. Load `../not-just-x/SKILL.md` and only the language, domain, register, or voice references it names for the edit or writing task.
+5. If a workspace has no `content.json`, create or ask for the minimum parameters: language (English or Indonesian), primary format, channel, register, title, and repurpose targets.
 
 ## Workspace contract
 
@@ -73,7 +74,8 @@ A human approves scope, high-stakes claims, and every publish, schedule, send, o
 - **Language is chosen, not guessed.** If the user has not chosen English or Indonesian, ask before drafting. Two language versions are rewritten for each audience, with the same facts and numbers, not translated sentence by sentence.
 - **Register is held.** Natural does not mean casual. Keep formal letters formal, professional posts professional, and a writer's own particles, sign-offs, and jokes intact.
 - **No silent changes in QA.** The QA editor reports; the author or editor changes the content.
-- **No hidden automation.** Do not change global agent configuration, add role or model routing, scrape logged-in platforms, or use engagement bait.
+- **No hidden automation.** Do not change global agent configuration, add role or model routing, scrape logged-in platforms, or use engagement bait. The explicit update command in "Before writing" is the only automatic network step, and it is skipped when offline or when the clone is dirty.
+- **Stay current.** Use the updater described in `../../docs/UPDATING.md` when available. Installed skill copies update through their bundled `.content-agent-kit-update.mjs`; do not edit managed copies by hand.
 - **Privacy and licenses.** Do not move personal recordings, voice models, private analytics, client data, or unclear-license assets into public files. Record asset and source licenses where required.
 
 ## Tools
@@ -86,6 +88,8 @@ A human approves scope, high-stakes claims, and every publish, schedule, send, o
 | `node tools/kit.mjs check <file> --format <format>` | Format lint, `not-just-x` inspection, spelling, blockers, and gaps. |
 | `node tools/kit.mjs edit <before> <after> --format <format>` | Compare draft and final: anti-slop score, new patterns, changed facts. |
 | `node tools/kit.mjs validate <workspace>` | Validate brief, source ledger, QA decision, primary output, and repurposed files. |
+| `node tools/kit.mjs update [--check] [--install <skills-dir>]` | Fast-forward a clean clone and refresh managed skill installs. |
+| `node tools/install-skills.mjs install --target <skills-dir>` | Install both skills with a manifest and standalone updater. |
 | `node tools/spelling.mjs <file>` | Pattern-based English and Indonesian spelling and mechanics check. |
 
 Without a shell or Node, apply the reference tables, format guides, and `not-just-x` references by eye, and say that the automated checks were not run.

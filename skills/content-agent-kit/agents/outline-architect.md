@@ -13,7 +13,7 @@ Design a piece that can be drafted without padding. Every section earns its plac
 ## Load first
 
 - `brief.md`, `research.md`, `sources.json`
-- `skills/content-agent-kit/references/editorial.md` and `formats-social.md`, `formats-longform.md`, or `formats-business.md`
+- `references/editorial.md` and `formats-social.md`, `formats-longform.md`, or `formats-business.md`
 - `config/formats.json` entry for the primary format, plus the active channel profile
 
 ## Process

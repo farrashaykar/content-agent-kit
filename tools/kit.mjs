@@ -13,6 +13,7 @@ import { join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CHANNELS, CHANNEL_KEYS, FORMATS, FORMAT_KEYS, channelGuide, formatGuide, getChannel, getFormat, lintFormat } from "./lib/formats.mjs";
 import { DEFAULT_TARGETS, LANGUAGES, REGISTERS, ROOT, checkText, editText, readContentConfig, scaffoldWorkspace, validateWorkspace } from "./lib/workspace.mjs";
+import { updateKit } from "./lib/self-update.mjs";
 import { report as reportSlop } from "../skills/not-just-x/scripts/slop.mjs";
 
 const STAGE_FILES = {
@@ -24,8 +25,8 @@ const STAGE_FILES = {
   qa: "06-qa.md",
   repurpose: "07-repurpose.md",
 };
-const BOOLEAN_FLAGS = new Set(["json", "strict", "force", "help", "list"]);
-const VALUE_FLAGS = new Set(["lang", "format", "channel", "title", "register", "targets", "mode", "workspace", "input", "split", "case", "runs", "out", "from", "dest", "manifest"]);
+const BOOLEAN_FLAGS = new Set(["json", "strict", "force", "help", "list", "check", "quiet"]);
+const VALUE_FLAGS = new Set(["lang", "format", "channel", "title", "register", "targets", "mode", "workspace", "input", "split", "case", "runs", "out", "from", "dest", "manifest", "install"]);
 
 function parseArgs(argv) {
   const positional = [];
@@ -151,6 +152,7 @@ function cmdEdit({ positional, flags }) {
     else console.log("\nNo known anti-slop pattern left.");
     console.log(result.facts.items.length ? `\nFacts to review (${result.facts.changed} changed, ${result.facts.check} check):` : "\nFacts: nothing changed.");
     for (const item of result.facts.items) console.log(`  [${item.level}] ${item.message}: ${[item.from, item.to].filter((value) => value !== undefined).map((value) => JSON.stringify(value.length > 90 ? `${value.slice(0, 87)}...` : value)).join(" -> ")}`);
+    if (result.facts.ignoredNameBoundaries) console.log(`  Ignored name-boundary adjustment${result.facts.ignoredNameBoundaries === 1 ? "" : "s"}: ${result.facts.ignoredNameBoundaries} (same name tokens joined or split by a connector)`);
     if (result.after.gaps.length) console.log(`\nGaps: ${result.after.gaps.join(", ")}`);
     if (strictFailure) console.log("strict: remaining style or spelling findings");
     console.log(passed ? "Result: PASS" : `Result: FAIL${result.ok ? " (strict)" : ""}`);
@@ -173,7 +175,7 @@ export function buildPrompt({ stage, workspace, format, channel, lang, register,
   if (!LANGUAGES.includes(chosenLang)) throw new Error(`Unknown language: ${chosenLang}`);
   if (!REGISTERS.includes(chosenRegister)) throw new Error(`Unknown register: ${chosenRegister}`);
   for (const target of chosenTargets) getFormat(target);
-  let prompt = readFileOrThrow(join(ROOT, "prompts", STAGE_FILES[stage]), "prompt template");
+  let prompt = readFileOrThrow(join(ROOT, "skills", "content-agent-kit", "prompts", STAGE_FILES[stage]), "prompt template");
   const fileCache = new Map();
   const readWorkspaceFile = (relative) => {
     const safe = String(relative).trim().replace(/\\/g, "/");
@@ -210,7 +212,7 @@ export function buildPrompt({ stage, workspace, format, channel, lang, register,
   return {
     stage,
     workspace: dir,
-    file: `prompts/${STAGE_FILES[stage]}`,
+    file: `skills/content-agent-kit/prompts/${STAGE_FILES[stage]}`,
     parameters: { language: chosenLang, format: chosenFormat, channel: chosenChannel, register: chosenRegister, targets: chosenTargets },
     prompt,
   };
@@ -249,6 +251,34 @@ function cmdChannels({ positional, flags }) {
   else for (const [key, entry] of Object.entries(CHANNELS)) console.log(`${key.padEnd(16)} default=${entry.default_format.padEnd(11)} supports=${entry.supports.join(",")}`);
 }
 
+function cmdUpdate({ flags }) {
+  const result = updateKit({ repo: ROOT, installTarget: flags.install, check: Boolean(flags.check), force: Boolean(flags.force) });
+  const git = result.git;
+  const install = result.install;
+  const gitProblem = Boolean(git.isGit && (git.error || !git.upToDate));
+  const installProblem = Boolean(install && flags.check && !install.ok);
+  const problem = gitProblem || installProblem;
+  if (flags.json) console.log(JSON.stringify({ ok: !problem, ...result }, null, 2));
+  else {
+    if (git.isGit) {
+      if (git.error) console.log(`git: ${git.error}`);
+      else if (flags.check) console.log(git.upToDate ? `git: up to date (${git.head.slice(0, 7)})` : `git: ${git.behind} commit(s) behind ${git.remote}/${git.branch}${git.dirty ? " (working tree has local changes)" : ""}`);
+      else console.log(git.updated ? `git: updated ${git.prevHead.slice(0, 7)} -> ${git.head.slice(0, 7)}` : `git: up to date (${git.head.slice(0, 7)})`);
+    } else if (!flags.quiet) console.log(git.message);
+    if (install) {
+      if (flags.check) {
+        if (install.ok) console.log(`skills: up to date (${install.target})`);
+        else {
+          console.log(`skills: update needed (${install.target})`);
+          for (const difference of install.differences ?? []) console.log(`  ${difference}`);
+        }
+      } else console.log(`skills: ${install.changed ? "updated" : "already current"} (${install.target})`);
+    }
+    console.log(problem ? "Result: UPDATE AVAILABLE" : "Result: UP TO DATE");
+  }
+  if ((flags.check && problem) || (!flags.check && gitProblem)) process.exitCode = 1;
+}
+
 function usage() {
   return `content-agent-kit CLI (zero dependencies, Node 20+)
 
@@ -259,6 +289,7 @@ Usage:
   node tools/kit.mjs check <file> --format <format> [--mode content] [--channel <channel>] [--json] [--strict]
   node tools/kit.mjs edit <before> <after> --format <format> [--mode content] [--json] [--strict]
   node tools/kit.mjs prompt <brief|research|outline|draft|edit|qa|repurpose> --workspace <dir> [--format] [--channel] [--lang] [--register] [--targets a,b] [--input file] [--json]
+  node tools/kit.mjs update [--check] [--install <skills-dir>] [--force] [--quiet] [--json]
   node tools/kit.mjs formats [--json]
   node tools/kit.mjs channels [name] [--json]
 
@@ -278,6 +309,7 @@ export function main(argv = process.argv.slice(2)) {
     check: cmdCheck,
     edit: cmdEdit,
     prompt: cmdPrompt,
+    update: cmdUpdate,
     formats: cmdFormats,
     channels: cmdChannels,
   };

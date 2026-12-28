@@ -1,6 +1,6 @@
 # Formats
 
-`config/formats.json` is the source of truth. `tools/lib/formats.mjs` enforces these checks, and `tests/formats.test.mjs` verifies valid and invalid samples. Limits are conservative baselines, not platform rules.
+`skills/content-agent-kit/config/formats.json` is the source of truth. `tools/lib/formats.mjs` enforces these checks, and `tests/formats.test.mjs` verifies valid and invalid samples. Limits are conservative baselines, not platform rules.
 
 | Format | Group | Typical channels | Hard checks |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | proposal | business | Business documents, email | One H1, 250 to 2500 words, at least 6 H2 sections, title 140 characters or fewer |
 | policy-brief | business | Business documents, blog | One H1, 400 to 1800 words, at least 6 H2 sections, title 140 characters or fewer |
 
-All formats ignore HTML comments for content checks, except that empty or placeholder-only content fails. Character counts are code points. Word counts use Unicode letters and numbers. Section aliases are case-insensitive.
+All formats ignore HTML comments for content checks, except that empty or placeholder-only content fails. Character counts are code points. Word counts use Unicode letters and numbers. Section aliases are case-insensitive. Required section headings must be level 2 Markdown (`## Subject`, not `# Subject`, a bold label, or a plain line). Email is the exception: it starts with a plain `Subject:` or `Subjek:` line and contains no Markdown headings at all.
 
 ## Required sections and aliases
 
@@ -30,7 +30,7 @@ All formats ignore HTML comments for content checks, except that empty or placeh
 | proposal | Summary, Need, Scope, Timeline, Budget, Next step | Ringkasan, Kebutuhan, Lingkup, Jadwal, Anggaran, Langkah berikutnya |
 | policy-brief | Summary, Problem, Evidence, Options, Recommendation, Sources | Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, Sumber, Referensi |
 
-Section minimum and maximum word or character counts are listed in `config/formats.json`. For example, a report executive summary must be 20 to 350 words, findings 80 to 3200 words, risks and limits 25 to 800 words, and sources at least 3 words.
+Section minimum and maximum word or character counts are listed in `skills/content-agent-kit/config/formats.json`. For example, a report executive summary must be 20 to 350 words, findings 80 to 3200 words, risks and limits 25 to 800 words, and sources at least 3 words.
 
 ## Template headings
 
@@ -61,7 +61,7 @@ Sentence-level style belongs to `skills/not-just-x/references/`. Do not duplicat
 
 ## Adding or changing a format
 
-1. Update `config/formats.json`.
+1. Update `skills/content-agent-kit/config/formats.json`.
 2. Implement or adjust the linter in `tools/lib/formats.mjs`.
 3. Add both templates and update the guide.
 4. Add a valid and an invalid test in `tests/formats.test.mjs`.

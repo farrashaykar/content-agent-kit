@@ -6,24 +6,30 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: sync-not-just-x
   cancel-in-progress: false
 
 jobs:
-  sync:
+  prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      upstream_sha: ${{ steps.diff.outputs.upstream_sha }}
+      short_sha: ${{ steps.diff.outputs.short_sha }}
+      manifest_tree: ${{ steps.diff.outputs.manifest_tree }}
     steps:
       - name: Check out content-agent-kit
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Check out upstream not-just-x
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: farrashaykar/not-just-x
           ref: main
@@ -31,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 20
 
@@ -39,7 +45,7 @@ jobs:
         working-directory: .upstream/not-just-x
         run: node --test tests/*.test.mjs
 
-      - name: Sync vendored not-just-x
+      - name: Sync vendored not-just-x into the read-only workspace
         run: node tools/sync-skill.mjs --from .upstream/not-just-x
 
       - name: Run kit tests
@@ -50,26 +56,86 @@ jobs:
           node tools/links.mjs
           node tools/visuals.mjs --check
 
+      - name: Detect vendored changes
+        id: diff
+        run: |
+          set -euo pipefail
+          UPSTREAM_SHA="$(git -C .upstream/not-just-x rev-parse HEAD)"
+          echo "upstream_sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${UPSTREAM_SHA:0:7}" >> "$GITHUB_OUTPUT"
+          echo "manifest_tree=$(node -e "const m=JSON.parse(require('fs').readFileSync('tools/vendor-manifest.json','utf8'));console.log(m.treeSha256)")" >> "$GITHUB_OUTPUT"
+          if git status --porcelain -- skills/not-just-x tools/vendor-manifest.json | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Vendored not-just-x is already current."
+          fi
+
+      - name: Upload vendored snapshot (skill and manifest only)
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: vendored-not-just-x
+          path: |
+            skills/not-just-x
+            tools/vendor-manifest.json
+          if-no-files-found: error
+          retention-days: 1
+
+  open-pr:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out content-agent-kit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Download vendored snapshot
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: vendored-not-just-x
+          path: .sync
+
       - name: Open update PR and request auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHA: ${{ needs.prepare.outputs.upstream_sha }}
+          SHORT_SHA: ${{ needs.prepare.outputs.short_sha }}
+          MANIFEST_TREE: ${{ needs.prepare.outputs.manifest_tree }}
         run: |
           set -euo pipefail
+          if find .sync -type l | grep -q .; then
+            echo "Refusing to copy an artifact that contains a symlink."
+            exit 1
+          fi
+          rm -rf skills/not-just-x
+          cp -R .sync/skills/not-just-x skills/not-just-x
+          cp .sync/tools/vendor-manifest.json tools/vendor-manifest.json
+          rm -rf .sync
+          UNEXPECTED="$(git status --porcelain | awk '{print $2}' | grep -vE '^(skills/not-just-x/|tools/vendor-manifest\.json$)' || true)"
+          if [ -n "$UNEXPECTED" ]; then
+            echo "Unexpected paths changed by the sync artifact:"
+            echo "$UNEXPECTED"
+            exit 1
+          fi
           if git diff --quiet -- skills/not-just-x tools/vendor-manifest.json; then
-            echo "Vendored not-just-x is already current."
+            echo "No effective diff after copying the snapshot."
             exit 0
           fi
-          UPSTREAM_SHA="$(git -C .upstream/not-just-x rev-parse HEAD)"
-          SHORT_SHA="${UPSTREAM_SHA:0:7}"
           BRANCH="automation/sync-not-just-x"
-          MANIFEST_TREE="$(node -e "const m=JSON.parse(require('fs').readFileSync('tools/vendor-manifest.json','utf8'));console.log(m.treeSha256)")"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add skills/not-just-x tools/vendor-manifest.json
           git commit -m "Sync vendored not-just-x to ${SHORT_SHA}"
           git push --force origin "$BRANCH"
-          BODY="$(printf 'Automated sync of the vendored `not-just-x` skill from upstream commit `%s`.\n\n- Upstream tests passed.\n- Kit tests, link checks, and visual checks passed.\n- Vendored tree SHA-256: `%s`.\n\nSee `tools/vendor-manifest.json` for the full manifest.' "$UPSTREAM_SHA" "$MANIFEST_TREE")"
+          BODY="$(printf 'Automated sync of the vendored `not-just-x` skill from upstream commit `%s`.\n\n- Upstream tests passed in a read-only job.\n- Kit tests, link checks, and visual checks passed before this artifact was created.\n- Vendored tree SHA-256: `%s`.\n\nSee `tools/vendor-manifest.json` for the full manifest.' "$UPSTREAM_SHA" "$MANIFEST_TREE")"
           if ! gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
             gh pr create --base main --head "$BRANCH" --title "Sync vendored not-just-x to ${SHORT_SHA}" --body "$BODY"
           fi

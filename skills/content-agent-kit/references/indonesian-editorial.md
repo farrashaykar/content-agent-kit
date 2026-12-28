@@ -1,6 +1,6 @@
 # Indonesian editorial reference
 
-The sentence-level anti-slop rules for Indonesian belong to `skills/not-just-x/references/indonesian.md` and `register.md`. Read them there. This file covers mechanics, structure, bilingual adaptation, and channel notes specific to the kit.
+The sentence-level anti-slop rules for Indonesian belong to `../not-just-x/references/indonesian.md` and `register.md`. Read them there. This file covers mechanics, structure, bilingual adaptation, and channel notes specific to the kit.
 
 ## Write Indonesian directly
 

@@ -19,7 +19,9 @@
 
 Kit alur kerja konten untuk agen AI. Kit ini membawa satu gagasan dari brief dan riset ke outline, draf, humanize, fact-check, QA, dan repurpose ke format sosial, long-form, email, serta dokumen bisnis dalam bahasa Inggris dan Indonesia.
 
-Mesin anti-slop, humanizer, voice, dan penjaga fakta adalah skill [`not-just-x`](https://github.com/farrashaykar/not-just-x) berlisensi MIT, disalin apa adanya tanpa mengubah logikanya dan diperbarui otomatis oleh workflow sinkronisasi. Kit ini menambahkan alur kerja, ledger sumber, kontrak format, profil kanal, prompt, template, contoh, dan harness evaluasi di sekelilingnya.
+Ini playbook dua bahasa dengan lapisan kualitas yang bisa dijalankan: satu folder skill mandiri, CLI tanpa dependensi, gerbang bukti dan QA, serta harness evaluasi.
+
+Mesin anti-slop, humanizer, voice, dan penjaga fakta adalah skill [`not-just-x`](https://github.com/farrashaykar/not-just-x) berlisensi MIT, disalin apa adanya tanpa mengubah logikanya dan diperbarui otomatis oleh workflow sinkronisasi. Kit ini menambahkan alur kerja, ledger sumber, kontrak format, profil kanal, prompt, template, contoh, dan harness evaluasi di sekelilingnya. Panduan lengkap berbahasa Indonesia ada di [`docs/id/README.md`](docs/id/README.md).
 
 ## Lihat pada suntingan nyata
 
@@ -39,7 +41,7 @@ Keluaran di atas adalah hasil nyata dari [`examples/en/community-repair`](exampl
 | QA | `qa-editor` | `qa.md` | Keputusan independen: PASS, REVISE, atau BLOCKED |
 | Repurpose | `repurposer` | `repurpose/<format>.md` | Tiap karya berdiri sendiri dan lulus pemeriksaan formatnya |
 
-Kit juga menyertakan lima panduan workflow di [`workflows/`](workflows/full-pipeline.md), tujuh prompt tahap di [`prompts/01-brief.md`](prompts/01-brief.md), tujuh peran agen di [`agents/content-director.md`](agents/content-director.md), dan template dua bahasa di [`templates/`](templates/en/brief.md).
+Kit juga menyertakan lima panduan workflow di [`skills/content-agent-kit/workflows/`](skills/content-agent-kit/workflows/full-pipeline.md), tujuh prompt tahap di [`skills/content-agent-kit/prompts/01-brief.md`](skills/content-agent-kit/prompts/01-brief.md), tujuh peran agen di [`skills/content-agent-kit/agents/content-director.md`](skills/content-agent-kit/agents/content-director.md), dan template dua bahasa di [`templates/`](templates/en/brief.md).
 
 ## Format
 
@@ -51,7 +53,7 @@ Kit juga menyertakan lima panduan workflow di [`workflows/`](workflows/full-pipe
 | Langsung | email | Baris subjek, rentang kata isi, tanpa judul Markdown |
 | Bisnis | report, pitch deck, one-pager, proposal, policy brief | Bagian yang menjawab di depan, jumlah dan batas kata slide, bagian risiko dan sumber, rentang kata |
 
-Setiap format punya kontrak yang bisa dibaca mesin di [`config/formats.json`](config/formats.json), panduan di [`docs/FORMATS.md`](docs/FORMATS.md), serta template Inggris dan Indonesia. Pemeriksaan keras ada di [`tools/lib/formats.mjs`](tools/lib/formats.mjs) dan diuji tanpa model.
+Setiap format punya kontrak yang bisa dibaca mesin di [`skills/content-agent-kit/config/formats.json`](skills/content-agent-kit/config/formats.json), panduan di [`docs/FORMATS.md`](docs/FORMATS.md), serta template Inggris dan Indonesia. Pemeriksaan keras ada di [`tools/lib/formats.mjs`](tools/lib/formats.mjs) dan diuji tanpa model.
 
 ## Kanal
 
@@ -69,7 +71,7 @@ Setiap format punya kontrak yang bisa dibaca mesin di [`config/formats.json`](co
 | Email | email | one-pager |
 | Dokumen bisnis | report | pitch deck, one-pager, proposal, policy brief, article |
 
-Profil kanal ada di [`config/channels.json`](config/channels.json) dan [`docs/CHANNELS.md`](docs/CHANNELS.md). Isinya batas, checklist, dan jebakan seperti dua baris pertama sebelum "see more", bagian thread yang berdiri sendiri, catatan alt text, dan larangan engagement bait. Batas platform bisa berubah, jadi periksa bantuan platform sebelum menerbitkan.
+Profil kanal ada di [`skills/content-agent-kit/config/channels.json`](skills/content-agent-kit/config/channels.json) dan [`docs/CHANNELS.md`](docs/CHANNELS.md). Isinya batas, checklist, dan jebakan seperti dua baris pertama sebelum "see more", bagian thread yang berdiri sendiri, catatan alt text, dan larangan engagement bait. Batas platform bisa berubah, jadi periksa bantuan platform sebelum menerbitkan.
 
 ## Mulai cepat
 
@@ -110,23 +112,30 @@ node tools/kit.mjs validate examples/id/balai-perbaikan
 
 ## Pakai agen apa pun
 
-[`AGENTS.md`](AGENTS.md) adalah pintu masuk portabel. File ini bisa dibaca agen yang memahami instruksi repositori, termasuk OpenCode, Claude Code, Codex, dan Cursor. Skill berupa folder biasa di `skills/`: salin `skills/content-agent-kit` dan `skills/not-just-x` ke folder skill agen Anda bila host memerlukannya, atau arahkan agen ke `AGENTS.md` dan `skills/`.
+[`AGENTS.md`](AGENTS.md) adalah pintu masuk portabel. File ini bisa dibaca agen yang memahami instruksi repositori, seperti OpenCode, Claude Code, Codex, dan Cursor. Skill inti bersifat mandiri di `skills/content-agent-kit/`: referensi, agen, workflow, prompt, dan konfigurasi format ikut di dalamnya. Pasang kedua skill ke folder skill proyek dengan:
 
-Kit ini tidak mengubah konfigurasi global agen, tidak menambah routing model atau agen, dan tidak memanggil Claude Code. Gunakan model default yang sudah dikonfigurasi di host Anda.
+```text
+node tools/install-skills.mjs install --target .opencode/skills
+```
 
-## `not-just-x` tetap mutakhir
+Gunakan `.claude/skills` atau `.agents/skills` bila host Anda memerlukan folder itu. Anda juga bisa mengarahkan agen langsung ke `AGENTS.md` dan `skills/`. Kit ini tidak mengubah konfigurasi global agen, tidak menambah routing model atau agen, dan tidak memanggil Claude Code. Gunakan model default yang sudah dikonfigurasi di host Anda.
 
-`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file.
+## Selalu mutakhir
+
+Repo ini memperbarui dirinya sendiri, dan pengguna memperbarui clone atau salinan skill dengan satu perintah.
 
 | Tindakan | Perintah atau workflow |
 |---|---|
-| Segarkan dari checkout bersebelahan | `npm run sync:skill` |
-| Verifikasi manifest dan drift lokal | `npm run sync:check` |
-| Update otomatis setelah repo dipublikasikan | GitHub Actions `sync-not-just-x`, harian pukul 02:23 UTC dan dispatch manual |
+| Repo memperbarui `not-just-x` vendored | GitHub Actions `sync-not-just-x`, harian pukul 02:23 UTC dan dispatch manual; membuka PR dan auto-merge bila tes lulus |
+| Perbarui clone yang bersih | `node tools/kit.mjs update` |
+| Periksa clone atau salinan terpasang tanpa mengubah apa pun | `node tools/kit.mjs update --check` atau `node tools/kit.mjs update --install <skills-dir> --check` |
+| Perbarui clone sekaligus salinan skill | `node tools/kit.mjs update --install .opencode/skills` |
+| Perbarui salinan skill tanpa clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
+| Segarkan manual dari checkout upstream bersebelahan | `npm run sync:skill` dan `npm run sync:check` |
 
-Workflow update mengambil upstream `farrashaykar/not-just-x`, menjalankan tes upstream, menyinkronkan skill, lalu menjalankan tes kit, pemeriksaan tautan, dan pemeriksaan visual. Jika semua lulus dan ada file berubah, workflow membuat pull request dan menandainya untuk auto-merge. Aktifkan "Allow auto-merge" di pengaturan repositori GitHub sekali setelah publikasi. Jika tes upstream gagal, workflow berhenti dan salinan vendored tidak berubah.
+`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak sebelum membuka dan meng-auto-merge PR. Pengaturan repo yang diperlukan: **Allow auto-merge** dan **Allow GitHub Actions to create and approve pull requests**. Dependabot menjaga Actions yang di-pin tetap mutakhir.
 
-Jangan menyunting `skills/not-just-x/` secara manual. Perbaikan dikirim ke upstream, lalu dibawa masuk oleh sync. Detailnya ada di [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di samping skill. Suntingan lokal di dalam folder skill terkelola tidak ditimpa tanpa `--force`. Jangan menyunting `skills/not-just-x/` di repo ini secara manual; perbaikan dikirim ke upstream. Jadwal, aturan keamanan, dan detailnya ada di [`docs/UPDATING.md`](docs/UPDATING.md).
 
 ## Evaluasi
 
@@ -162,22 +171,18 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | Path | Isi |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Instruksi kanonik untuk agen apa pun |
-| [`skills/content-agent-kit`](skills/content-agent-kit/SKILL.md) | Skill alur kerja inti dan referensinya |
-| [`skills/not-just-x`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
-| [`agents/`](agents/content-director.md) | Tujuh instruksi peran |
-| [`workflows/`](workflows/full-pipeline.md) | Pipeline penuh, quick edit, QA saja, repurpose pack, rencana kampanye |
-| [`prompts/`](prompts/01-brief.md) | Tujuh prompt tahap |
-| [`templates/`](templates/en/brief.md) | Brief dan template format Inggris dan Indonesia |
-| [`config/`](config/formats.json) | Kontrak format dan profil kanal |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, cek ejaan, sync, links, visuals |
+| [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
+| [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
+| [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
-| [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner |
+| [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |
-| [`docs/`](docs/ARCHITECTURE.md) | Arsitektur, format, kanal, roadmap, migrasi |
+| [`docs/`](docs/README.md) | Indeks dokumentasi Inggris dan [panduan Indonesia](docs/id/README.md) |
 
 ## Berkontribusi
 
-Jalankan `npm test`, `node tools/links.mjs`, dan `node tools/visuals.mjs --check` sebelum membuka pull request. Jangan menyunting file `not-just-x` vendored secara manual. Jangan melakukan tuning pada test set resmi. Baca [`CONTRIBUTING.md`](CONTRIBUTING.md) dulu. Laporan keamanan mengikuti [`SECURITY.md`](SECURITY.md).
+Jalankan `npm run lint`, `npm test`, `node tools/links.mjs`, dan `node tools/visuals.mjs --check` sebelum membuka pull request. Jangan menyunting file `not-just-x` vendored secara manual. Jangan melakukan tuning pada test set resmi. Baca [`CONTRIBUTING.md`](CONTRIBUTING.md) dulu. Laporan keamanan mengikuti [`SECURITY.md`](SECURITY.md), dan standar komunitas mengikuti [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## Lisensi dan kredit
 

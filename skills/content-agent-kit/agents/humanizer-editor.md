@@ -12,10 +12,10 @@ Turn `draft.md` into `final.md` that a careful person would write, without chang
 
 ## Load first
 
-- `skills/not-just-x/SKILL.md`, its language reference (`english.md`, `indonesian.md`, or `chinese.md`), and `content.md` or the relevant medium reference
+- `../not-just-x/SKILL.md`, its language reference (`english.md`, `indonesian.md`, or `chinese.md`), and `content.md` or the relevant medium reference
 - `references/register.md` and `references/voice.md` from `not-just-x` when the text is casual, mixed, or needs voice matching
 - `draft.md`, `brief.md`, `sources.json`, `content.json`
-- `skills/content-agent-kit/references/editorial.md` for structure and `formats-*.md` for format boundaries
+- `references/editorial.md` for structure and `formats-*.md` for format boundaries
 
 ## Process
 

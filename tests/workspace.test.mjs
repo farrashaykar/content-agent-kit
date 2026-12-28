@@ -4,7 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkText, validateBrief, validateSourcesLedger, validateWorkspace } from "../tools/lib/workspace.mjs";
+import { checkText, compareFacts, validateBrief, validateSourcesLedger, validateWorkspace } from "../tools/lib/workspace.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const CLI = join(ROOT, "tools", "kit.mjs");
@@ -129,6 +129,33 @@ test("source ledger validation catches schema, license, url, status, and referen
   const warning = validateSourcesLedger(abstractOnly);
   assert.deepEqual(warning.errors, []);
   assert.ok(warning.warnings.some((entry) => /abstract only/.test(entry)));
+});
+
+test("compareFacts ignores connector-only name boundary merges and splits but keeps real name changes", () => {
+  const merged = compareFacts(
+    "Buses connect Oak Station to Riverside Clinic every 20 minutes; they carry 1,800 passengers.",
+    "Buses connect Oak Station and Riverside Clinic every 20 minutes; they carry 1,800 passengers.",
+  );
+  assert.equal(merged.changed, 0);
+  assert.equal(merged.ignoredNameBoundaries, 1);
+  const split = compareFacts(
+    "The route links Oak Station and Riverside Clinic every day.",
+    "The route links Oak Station to Riverside Clinic every day.",
+  );
+  assert.equal(split.changed, 0);
+  assert.equal(split.ignoredNameBoundaries, 1);
+  const newName = compareFacts(
+    "Buses connect Oak Station to Riverside Clinic every 20 minutes.",
+    "Buses connect Oak Station, Riverside Clinic, and Harbor Hospital every 20 minutes.",
+  );
+  assert.ok(newName.changed >= 1);
+  const missingName = compareFacts(
+    "Buses connect Oak Station and Riverside Clinic every 20 minutes.",
+    "Buses connect Oak Station every 20 minutes.",
+  );
+  assert.ok(missingName.changed >= 1);
+  const changedNumber = compareFacts("We sold 40 loaves on Monday.", "We sold 50 loaves on Monday.");
+  assert.ok(changedNumber.changed >= 1);
 });
 
 test("script style inspection ignores bracketed stage directions", () => {

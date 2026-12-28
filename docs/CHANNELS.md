@@ -1,6 +1,6 @@
 # Channels
 
-`config/channels.json` is the source of truth. `skills/content-agent-kit/references/channels.md` holds the editorial explanation. Channel profiles are injected into `kit prompt` output. They are editorial baselines, not API contracts; verify current platform limits before scheduling.
+`skills/content-agent-kit/config/channels.json` is the source of truth. `skills/content-agent-kit/references/channels.md` holds the editorial explanation. Channel profiles are injected into `kit prompt` output. They are editorial baselines, not API contracts; verify current platform limits before scheduling.
 
 | Channel | Key | Default format | Supported formats | Main checks and notes |
 |---|---|---|---|---|

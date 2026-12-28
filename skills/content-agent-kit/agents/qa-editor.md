@@ -12,7 +12,7 @@ Catch what the writer and editor missed. QA is adversarial but fair: it protects
 
 ## Load first
 
-- `skills/content-agent-kit/references/qa.md`, `data-claims.md`, and the relevant format guide
+- `references/qa.md`, `data-claims.md`, and the relevant format guide
 - `brief.md`, `sources.json`, `research.md`, `draft.md`, `final.md`, `content.json`
 - `config/formats.json` and `config/channels.json`
 

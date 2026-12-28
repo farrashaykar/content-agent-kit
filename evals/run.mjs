@@ -6,7 +6,7 @@
 //   node evals/run.mjs --list [--split practice]         list cases without a model
 // The runner reads the default model from OpenCode's config, never modifies global config, never routes to another model,
 // and never uses Claude Code. Results go to evals/results/<split>-<timestamp>.json.
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
@@ -61,7 +61,7 @@ export function buildEvalPrompt(caseData) {
   const task = caseData.task === "edit" ? "Edit the supplied draft into a finished piece." : "Write a finished piece from the supplied notes.";
   return `You are completing one evaluation task for content-agent-kit. ${task}
 
-Return only the finished content, ready to use. No commentary, no change list, no surrounding code fence. Follow the format contract exactly, including required headings and language. If a format uses Indonesian headings (Subjek, Pratinjau, Isi, Pembuka, Penutup), use them. Keep every number, date, time, and name exactly as written in the input. Do not invent facts, quotes, sources, customers, or measurements. Do not use tools.
+Return only the finished content, ready to use. No commentary, no change list, no surrounding code fence. Follow the format contract exactly, including required headings and language. Required section headings must be level 2 Markdown (## Subject, ## Preview, ## Body; ## Hook, ## Body, ## CTA; ## Executive summary, ## Findings, ## Risks and limits, ## Sources; and the other sections in the format guide). Never write a required section as # Subject, a bold label, or a plain line. If a format uses Indonesian headings (Subjek, Pratinjau, Isi, Pembuka, Penutup), use them with ##. Exception: the email format has no Markdown headings at all. Its first line must be a plain "Subject: ..." or "Subjek: ..." line, followed by plain paragraphs. Keep every number, date, time, and name exactly as written in the input. Do not invent facts, quotes, sources, customers, or measurements. Do not use tools.
 
 ## Task
 
@@ -106,7 +106,25 @@ ${readText("skills/not-just-x/references/content.md")}
 }
 
 function killProcess(child) {
+  if (process.platform === "win32" && child.pid) {
+    try { spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" }); } catch { /* already gone */ }
+    return;
+  }
   try { child.kill(); } catch { /* already gone */ }
+}
+
+function quoteCmdArg(value) {
+  const text = String(value);
+  return /[\s"&|<>^]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+// Spawn OpenCode without shell:true. On Windows, npm installs opencode as a .cmd shim, so invoke cmd.exe explicitly.
+function spawnOpenCode(args, options) {
+  if (process.platform === "win32") {
+    const line = ["opencode", ...args].map(quoteCmdArg).join(" ");
+    return spawn(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", line], { ...options, shell: false });
+  }
+  return spawn("opencode", args, { ...options, shell: false });
 }
 
 export function callOpenCode(prompt, { model, timeoutMinutes = 10 } = {}) {
@@ -116,7 +134,7 @@ export function callOpenCode(prompt, { model, timeoutMinutes = 10 } = {}) {
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^OPENCODE_(SESSION_ID|TERMINAL|ROOT)/.test(key)));
   const started = Date.now();
   return new Promise((done) => {
-    const child = spawn("opencode", ["run", "-m", model, "--format", "json", "--auto", "--archived"], { cwd, env, shell: true, stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawnOpenCode(["run", "-m", model, "--format", "json", "--auto", "--archived"], { cwd, env, stdio: ["pipe", "pipe", "pipe"] });
     let out = "";
     let err = "";
     let late = false;
@@ -138,7 +156,6 @@ export function callOpenCode(prompt, { model, timeoutMinutes = 10 } = {}) {
         if (event.type === "step_finish") {
           steps++;
           cost += event.part?.cost ?? 0;
-          if (event.part?.tokens) cost += 0;
         } else if (event.type === "text" && event.part?.text) {
           const message = event.part.messageID ?? "0";
           if (!texts.has(message)) texts.set(message, new Map());
@@ -203,8 +220,13 @@ async function main() {
   const timeoutMinutes = flags.timeout === undefined ? 10 : Number(flags.timeout);
   if (!Number.isFinite(timeoutMinutes) || timeoutMinutes <= 0) throw new Error("--timeout must be a positive number of minutes");
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const meta = { schema: 1, split, official: split === "test", model, runner: "opencode", timestamp, kitVersion: JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version };
+  const outputPath = flags.out ? join(process.cwd(), flags.out) : join(ROOT, "evals", "results", `${split}-${timestamp}.json`);
+  mkdirSync(join(outputPath, ".."), { recursive: true });
+  const manifest = JSON.parse(readFileSync(join(ROOT, "tools", "vendor-manifest.json"), "utf8"));
+  const meta = { schema: 1, split, official: split === "test", model, runner: "opencode", timestamp, kitVersion: JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version, notJustXCommit: manifest.commit };
   const results = [];
+  const save = () => writeFileSync(outputPath, `${JSON.stringify({ ...meta, results }, null, 2)}\n`);
+  save();
   for (const item of cases) {
     const prompt = buildEvalPrompt(item);
     for (let run = 1; run <= runs; run++) {
@@ -212,12 +234,10 @@ async function main() {
       const grade = response.broken ? null : gradeOutput(item, response.text);
       const record = { id: item.id, run, broken: response.broken, output: response.text, grade, stats: { cost: response.cost, steps: response.steps, durationMs: response.durationMs } };
       results.push(record);
+      save();
       if (!flags.json) console.log(`${response.broken ? "BROKEN" : grade.pass ? "PASS" : "FAIL"} ${item.id} run ${run}`);
     }
   }
-  const outputPath = flags.out ? join(process.cwd(), flags.out) : join(ROOT, "evals", "results", `${split}-${timestamp}.json`);
-  mkdirSync(join(outputPath, ".."), { recursive: true });
-  writeFileSync(outputPath, `${JSON.stringify({ ...meta, results }, null, 2)}\n`);
   if (flags.json) console.log(JSON.stringify({ ...meta, passed: results.filter((item) => !item.broken && item.grade?.pass).length, total: results.length, resultsFile: outputPath }, null, 2));
   else { printHumanSummary(results, meta); console.log(`results: ${outputPath}`); }
   if (results.some((item) => item.broken || !item.grade?.pass)) process.exitCode = 1;

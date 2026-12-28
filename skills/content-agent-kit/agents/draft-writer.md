@@ -12,8 +12,8 @@ Write a complete first draft that uses only supplied evidence, follows the forma
 
 ## Load first
 
-- `skills/not-just-x/SKILL.md`, then the language reference and content reference it names
-- `skills/content-agent-kit/references/editorial.md`
+- `../not-just-x/SKILL.md`, then the language reference and content reference it names
+- `references/editorial.md`
 - The relevant format guide: `formats-social.md`, `formats-longform.md`, or `formats-business.md`
 - `brief.md`, `research.md`, `outline.md`, `sources.json`, `notes.md`
 - `config/formats.json` entry for the format and the channel profile
