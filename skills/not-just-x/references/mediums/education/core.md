@@ -17,10 +17,10 @@ Feedback on student work, rubrics, lesson plans, explanations, quiz items and me
 ## Feedback and messages
 
 - **Specific evidence first.** Quote or point to the work: "Your introduction states the question, but paragraph 2 describes the study design before the research question is clear."
-- **One or two improvements, not ten.** Say the criterion it affects and one concrete next step: "Add a topic sentence to paragraph 3 and link it back to the research question."
+- **One or two improvements, not ten.** Say the criterion it affects and one concrete next step: "Add a topic sentence to paragraph 3 and link it back to the research question." When the draft gives no passage to quote, give an action the student can take without it ("label each paragraph's main point, then merge any two that repeat"); "improve the structure" and a bare `[fill in: ...]` are not next steps.
 - **Honest warmth.** "This draft is late for the March 4 deadline" not "You have been struggling with time management". No labels such as lazy, weak or careless.
 - **Parent and student messages.** What happened, what the student should do and by when, what the teacher or family can do, and how to ask a question. Keep names, dates and grades exact; no jargon without a plain explanation.
-- **Feedback on a good draft.** Say what works and why it works, plus one thing that would make it stronger. Avoid "Great job!" with no reason.
+- **Feedback on a good draft.** Say what works and why it works, plus one thing that would make it stronger. Generic praise ("Great job!", "very insightful", "kreatif") is filler, not warmth: without evidence from the work, cut it. Do not keep it with a placeholder reason or a synonym.
 
 ## Rubrics and lesson plans
 
@@ -45,6 +45,6 @@ Feedback on student work, rubrics, lesson plans, explanations, quiz items and me
 ## Second pass for this medium
 
 - Are grades, dates, criteria, names and numbers unchanged?
-- Does the feedback quote or point to real evidence from the draft rather than general praise or personality labels?
+- Does the feedback quote or point to real evidence from the draft rather than general praise or personality labels, and give one concrete next step?
 - Does a rubric or quiz item have one observable criterion and one clear answer?
 - Is the objective observable, and is the activity tied to it?

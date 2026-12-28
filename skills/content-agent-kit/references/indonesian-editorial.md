@@ -1,6 +1,6 @@
 # Indonesian editorial reference
 
-The sentence-level anti-slop rules for Indonesian belong to `../not-just-x/references/indonesian.md` and `register.md`. Read them there. This file covers mechanics, structure, bilingual adaptation, and channel notes specific to the kit.
+The sentence-level anti-slop rules for Indonesian belong to the `not-just-x` skill. Load `../not-just-x/SKILL.md`; it names the current Indonesian language reference and register file (the upstream layout may use `references/language/indonesian.md` and `references/language/register.md`, or the older flat files). Read them there. This file covers mechanics, structure, bilingual adaptation, and channel notes specific to the kit.
 
 ## Write Indonesian directly
 
@@ -55,7 +55,7 @@ When the user asks for English and Indonesian versions:
 - **Instagram/TikTok Indonesia:** captions can mix casual Indonesian and English work terms if the author does. Subtitles follow reading-speed limits; do not split a number from its unit.
 - **Newsletter/email Indonesia:** subject states the content, first sentence carries the request or news. Use the correct greeting for the relationship; keep a warm sign-off if the draft has one.
 - **Blog/SEO Indonesia:** use the search phrase readers actually type, once where natural. Write a meta description of 155 characters or fewer in the publish notes. Do not stuff keywords.
-- **Dokumen bisnis:** formal Indonesian keeps standard terms, complete sentences, and `Bapak/Ibu/Anda/saya` consistently. Keep the official frame of surat resmi when relevant; cut empty middle padding, not the required greeting or closing. See `not-just-x/references/formal.md` for the style boundary.
+- **Dokumen bisnis:** formal Indonesian keeps standard terms, complete sentences, and `Bapak/Ibu/Anda/saya` consistently. Keep the official frame of surat resmi when relevant; cut empty middle padding, not the required greeting or closing. See the formal writing reference named by `../not-just-x/SKILL.md` for the style boundary.
 
 ## Second pass
 

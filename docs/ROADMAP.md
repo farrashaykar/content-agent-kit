@@ -8,7 +8,7 @@
 |---|---|---|
 | 0 | Audit private `konten` workspace and design the public split | Done |
 | 1 | Text core: 12 formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, and model baseline; release not yet tagged |
-| 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files | In progress |
+| 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files, model baseline | Done |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Planned |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Planned |
 | 4 | Publishing and analytics adapters with human approval gates | Planned |
@@ -39,7 +39,9 @@
 - [x] Add managed skill installer, standalone `.content-agent-kit-update.mjs`, `kit update`, manifest hashes, and local-edit protection so users keep clones and installed copies current.
 - [x] Add `tools/lint.mjs`, `CODE_OF_CONDUCT.md`, issue templates, `CODEOWNERS`, private vulnerability reporting, GitHub topics/homepage, and `CITATION.cff` credit for Farras Haykar.
 - [x] Add `docs/README.md` and `docs/id/README.md` as a complete Indonesian guide over the English canonical instructions.
-- [ ] Record model-backed practice and official baseline results in `evals/RESULTS.md` without tuning on the official test set.
+- [x] Record model-backed practice and official baseline results in `evals/RESULTS.md` without tuning on the official test set. Practice: 8/8. Official grader: 11/13, with one genuine one-pager length miss and one confirmed grader false positive on a negated sentence (12/13 after manual review). Raw runs are in `evals/runs/`.
+- [x] Make the evaluation runner read both the flat `not-just-x` reference layout and the 0.4.0 `core`/`language`/`mediums` layout; sync to upstream 0.4.0 (`365241f`) passes all model-free tests.
+- [ ] Next evaluation cycle: move the exposed `test-en-one-pager` and `test-en-report` cases to practice, write replacements, make excluded-phrase checks negation-aware, re-freeze the test lock, and run a fresh baseline.
 
 ## Phase 2: production adapters
 

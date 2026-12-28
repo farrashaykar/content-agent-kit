@@ -52,7 +52,8 @@ node evals/run.mjs --split test --official
 - `--split practice` is the default.
 - `--split test` requires `--official`; even listing or dry-running the test set requires it. This guard exists so tuning does not casually read the held-out set.
 - Scratch results go to `evals/results/<split>-<timestamp>.json` and are ignored by Git. Published baseline runs are copied to `evals/runs/` and summarized in [`RESULTS.md`](RESULTS.md).
-- Each run is independent: a temporary OpenCode config denies all tools, the compiled prompt contains the core skill, the `not-just-x` skill, the language reference, the content reference, the format contract, the channel profile, and the input. The model returns only the finished content.
+- Each run is independent: a temporary OpenCode config denies all tools, the compiled prompt contains the core skill, the `not-just-x` skill, the language reference, the core and content references, the format contract, the channel profile, and the input. The model returns only the finished content.
+- The runner reads whichever `not-just-x` reference layout is vendored: flat files or the newer `references/core.md`, `references/language/`, and `references/mediums/content/` layout, so a future upstream sync does not break evaluation.
 - OpenCode is spawned without `shell: true`; on Windows the runner invokes `cmd.exe` explicitly to call the npm shim. This avoids Node DEP0190 and argument-injection risk through the shell.
 - Stdout and stderr are collected as Buffers and decoded as UTF-8 once, so multi-byte characters split across chunks stay intact.
 - The prompt asks for numbers, dates, times, and names to be kept exactly as written in the input. That makes the deterministic fact checks fair.

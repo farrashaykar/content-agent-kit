@@ -25,7 +25,8 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Zero-dependency `tools/lint.mjs` checks JavaScript syntax, JSON, UTF-8, CRLF, final newlines, and trailing whitespace. CI runs it on every job.
 - Documentation: `docs/README.md` index, `docs/UPDATING.md`, and `docs/id/README.md` as a complete Indonesian guide over the English canonical instructions.
 - Open-source hygiene: `CODE_OF_CONDUCT.md`, issue templates for bugs, false positives, and format or rule proposals, `CODEOWNERS`, `CITATION.cff` author credit for Farras Haykar, private vulnerability reporting, repository topics and homepage, wiki disabled, and Dependabot for GitHub Actions.
-- Published model-backed baseline in `evals/RESULTS.md` with raw runs under `evals/runs/`.
+- Published model-backed baseline in `evals/RESULTS.md` with raw runs under `evals/runs/`: default OpenCode model `vercel/deepseek/deepseek-v4.1-flash-1214`, practice 8/8 passed, official grader 11/13 passed. One official failure was a genuine one-pager length miss (143 words against a 150-word minimum); one was a confirmed grader false positive on a negated sentence, so 12/13 official outputs met requirements on manual review.
+- Synced vendored `not-just-x` to upstream 0.4.0 (`365241f`, 68 files, `core`/`language`/`mediums` reference layout). All 80 model-free tests pass with the new layout. The model baseline was measured on the pre-0.4.0 flat-layout vendor (`f355b8a`, skill tree `e60b064`) and was not rerun afterward.
 
 ### Changed
 
@@ -33,6 +34,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - All workflow Actions are pinned to full commit SHAs. `test.yml` also runs `tools/lint.mjs` and keeps Linux and Windows in the required matrix.
 - README, AGENTS.md, CONTRIBUTING.md, SECURITY.md, docs, and tests now describe the self-contained skill, update commands, and the two-language documentation layer.
 - Evaluation runner spawns OpenCode without `shell: true` and writes results incrementally after every case. Results include the vendor commit and per-case cost.
+- Evaluation runner reads both upstream reference layouts: flat files (`references/english.md`, `references/content.md`) and the 0.4.0 layout (`references/core.md`, `references/language/`, `references/mediums/content/`). Kit editorial notes and prompts point to `not-just-x/SKILL.md` instead of hard-coding old reference paths, so the scheduled sync does not break when upstream reorganizes references.
 
 ### Fixed
 
@@ -41,7 +43,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Format configs, stage prompts, format docs, and the evaluation prompt now state explicitly that required section headings must be level 2 Markdown (`## Subject`, `## Preview`, `## Body`, and so on). Practice case `practice-en-newsletter` failed when a run used `# Subject`; the clarified contract fixed it on practice rerun.
 - The same guidance now states the email exception explicitly: email starts with a plain `Subject:` or `Subjek:` line and contains no Markdown headings. Practice case `practice-id-email` failed when a run used `## Subject` and `## Body`; the clarified contract fixed it on practice rerun.
 - The evaluation runner no longer emits Node DEP0190 on Windows and kills timed-out process trees.
-- The evaluation runner collects stdout and stderr as Buffers and decodes UTF-8 once at the end, so multi-byte characters such as `€` and `×` split across chunks no longer turn into replacement characters.
+- The evaluation runner collects stdout and stderr as Buffers and decodes UTF-8 once at the end, so multi-byte characters such as `€` and `×` stay intact even when a stream chunk splits them. The local vendor drift test now skips a sibling upstream checkout that has uncommitted edits or is ahead of the recorded manifest, because the GitHub sync workflow only merges clean upstream `main` after tests.
 - The grader compares number words and digits by value (`4 nurses` accepts `Four nurses`) and accepts simple plural or word-order variants when every token of a required fact appears in one short output window. Missing or changed numbers still fail.
 
 ### Migrated and archived

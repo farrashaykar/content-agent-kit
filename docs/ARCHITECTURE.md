@@ -196,6 +196,7 @@ evals/cases/test/*.json     ──► official held-out set, locked by SHA-256 i
 - The grader uses `compareFacts` for edit tasks, so connector-only name boundary changes do not count as changed facts while real name changes do.
 - Model calls are never made in tests or CI. The optional runner reads the default model from OpenCode config, spawns OpenCode without `shell: true`, and does not use Claude Code.
 - Practice results tune prompts. Official test results are reported, never tuned against. Baseline runs are saved under `evals/runs/` and summarized in `evals/RESULTS.md`.
+- The runner resolves both `not-just-x` reference layouts: flat files and the 0.4.0 `references/core.md`, `references/language/`, and `references/mediums/` layout. The synced 0.4.0 skill passes all model-free tests; the published model baseline was measured on the earlier flat layout and was not rerun.
 
 ## Zero-dependency rule
 

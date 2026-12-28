@@ -1,0 +1,1014 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-28T16-21-24-016Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "f355b8af7ccabda7960b0b7557949bd70d0fab88",
+  "results": [
+    {
+      "id": "test-en-caption-edit",
+      "run": 1,
+      "broken": null,
+      "output": "Our spring book drive collected 612 books in 3 weeks, with 148 households donating.\n\nEvery book goes to the Riverbend school library, which serves 420 students. Drop-off is open until 18 April 2026 at the Cedar Room, weekdays 15:00 to 18:00.\n\n#books",
+      "grade": {
+        "id": "test-en-caption-edit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 44,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0045772799999999995,
+        "steps": 1,
+        "durationMs": 15144
+      }
+    },
+    {
+      "id": "test-en-caption-threads",
+      "run": 1,
+      "broken": null,
+      "output": "Cedar Street Seed Swap is Sunday, 12 April 2026, 10:00 to 13:00 at Cedar Street Garden. Bring up to 10 labelled seeds or seedlings. No money changes hands, and 4 volunteers will run a potting table. If it rains, the swap moves to 19 April 2026, same time.\n\nWhat are you bringing, seeds or seedlings?",
+      "grade": {
+        "id": "test-en-caption-threads",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 57,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.003914030000000001,
+        "steps": 1,
+        "durationMs": 10805
+      }
+    },
+    {
+      "id": "test-en-newsletter",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\nAlder Library reopening celebration: Saturday 21 March\n\n## Preview\nYou're invited on Saturday 21 March 2026, from 10:00 to 14:00. No registration needed.\n\n## Body\nThe Alder Library renovation is finished. We completed the work on 9 March 2026. We added a new roof and 2 study rooms, and now that it's complete, we're ready to welcome you back.\n\nOur opening celebration is on Saturday 21 March 2026, from 10:00 to 14:00. You're invited to join us at the library. Story time starts at 11:00, and there is a book repair table. There is no registration needed for the celebration, so you can simply come along on the day.\n\nIf you can't make it to the celebration on 21 March, you can still visit us during our regular opening hours. The library is open Monday to Saturday, 09:00 to 18:00. Whether you come to see the new study rooms or simply to visit the library, you are welcome.\n\nWe look forward to seeing you at the celebration on 21 March and to welcoming you back to the Alder Library.",
+      "grade": {
+        "id": "test-en-newsletter",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 10 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 182,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01023614,
+        "steps": 1,
+        "durationMs": 46559
+      }
+    },
+    {
+      "id": "test-en-one-pager",
+      "run": 1,
+      "broken": null,
+      "output": "# Fund €1,150 for Oakfield Community Fridge Equipment by 30 April 2026\n\n## Problem\n\nOakfield Community Fridge serves 45 households each week. It needs a new compressor costing €1,850 and shelving costing €400, for a total of €2,250.\n\n## Proposal\n\nThe group asks the city council for €1,150 by 30 April 2026, toward the €2,250 total. The landlord has approved the space and electricity. If funded, installation will be finished by 15 June 2026.\n\n## Evidence\n\nThe fridge serves 45 households per week, and 3 volunteers are trained in food safety. The equipment costs are €1,850 for the compressor and €400 for shelving. This evidence covers current use, readiness, and stated costs. It does not include independent supplier quotes, running costs, or demand beyond the 45 households served each week.\n\n## Next step\n\nThe city council is asked to approve €1,150 by 30 April 2026. If the request is funded, installation will be finished by 15 June 2026.",
+      "grade": {
+        "id": "test-en-one-pager",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": false,
+            "detail": "Body word count is 143; minimum is 150."
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 10 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 143,
+          "notJustXScore": 37,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.005238,
+        "steps": 1,
+        "durationMs": 27575
+      }
+    },
+    {
+      "id": "test-en-pitch-deck",
+      "run": 1,
+      "broken": null,
+      "output": "## ToolShed seeks £250,000 to reach 40 libraries in 18 months\n\nToolShed is a booking app for community tool libraries. A 3-library pilot reached 620 members and 1,900 loans in 6 months. The raise funds an 18-month plan to grow from 3 libraries to 40. 7 libraries have signed letters of intent.\n\n---\n\n## ToolShed is a booking app for community tool libraries\n\nToolShed is a booking app for community tool libraries. Three libraries used it in the pilot. The plan takes it to 40 libraries in 18 months.\n\n---\n\n## The pilot produced 1,900 loans in 6 months\n\nAcross 3 community tool libraries, ToolShed reached 620 members and 1,900 loans in 6 months. That is a concrete base for the plan. The next target is 40 libraries in 18 months.\n\n---\n\n## Each library pays £79 per month\n\nEach library pays £79 per month. The cost to serve one library is £31 per month. That leaves £48 per library per month before other costs, calculated from those two figures. These are pilot figures, not a guarantee at 40 libraries.\n\n---\n\n## The plan assumes break-even at 28 libraries\n\nToolShed's plan assumes break-even at 28 libraries. The pilot has 3 libraries. Reaching 28 would require 25 more paying libraries than the pilot base. This is an assumption, not a result the pilot has shown.\n\n---\n\n## Seven signed letters of intent support the pipeline\n\n7 libraries have signed letters of intent. The target is 40 libraries in 18 months. The notes do not give a conversion rate or a timetable for those letters.\n\n---\n\n## The plan adds 37 libraries to the 3-library pilot\n\nToolShed's 18-month plan targets 40 libraries. The pilot has 3, so the plan adds 37 libraries. The £250,000 request is sized to that target. The notes do not break the raise into budget lines.\n\n---\n\n## The team today is 2 staff and 4 advisors\n\nToolShed has 2 staff and 4 advisors. The pilot covered 3 libraries and reached 620 members and 1,900 loans in 6 months. The plan moves to 40 libraries in 18 months. The notes do not say how staffing changes over that period.\n\n---\n\n## Turning 7 letters of intent into paying libraries is unproven\n\n7 libraries have signed letters of intent. The plan needs 33 more libraries beyond those 7 to reach 40. The notes do not say how many will become paying libraries or at what cost.\n\n---\n\n## The pilot shows loans, not whether libraries stay\n\nThe pilot reached 620 members and 1,900 loans in 6 months across 3 libraries. The notes give no renewal, churn or member-retention figures. The plan to reach 40 libraries assumes the model repeats. That repeatability is not yet evidenced in the notes.\n\n---\n\n## Fund ToolShed's plan to reach 40 libraries in 18 months\n\nToolShed asks for £250,000. The pilot base is 3 libraries, 620 members and 1,900 loans in 6 months. 7 libraries have signed letters of intent. The plan targets 40 libraries in 18 months and assumes break-even at 28 libraries. Next step: fund the plan.",
+      "grade": {
+        "id": "test-en-pitch-deck",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 407,
+          "notJustXScore": 31,
+          "findingRules": [
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.011253889999999999,
+        "steps": 1,
+        "durationMs": 58422
+      }
+    },
+    {
+      "id": "test-en-report",
+      "run": 1,
+      "broken": null,
+      "output": "# Pinewood after-hours line answered 612 calls for €9,800; board decides on 14 May 2026\n\n## Executive summary\n\nThe pilot produced evidence that the line was used and that most surveyed callers would use it again, but no evidence that it improved health outcomes, reduced emergency visits or cost less than voicemail. From 5 January to 29 March 2026, 4 nurses covered the line from 18:00 to 22:00 on weekdays; it answered 612 calls at a cost of €9,800, and 162 of 210 surveyed callers said they would use it again. Before the pilot, all after-hours calls went to voicemail.\n\nOn 14 May 2026, the board can treat continuation as a service decision supported by access and caller preference. It should not yet claim that the line reduced emergency attendance, improved outcomes or saved money. If the clinic continues, it should collect those measures before making a longer commitment.\n\n## Findings\n\n### Four nurses answered 612 calls in the weekday evening window\n\nThe clinic ran the after-hours line from 5 January to 29 March 2026. Four nurses covered 18:00 to 22:00 on weekdays, and the line answered 612 calls during that period. Before the pilot, all after-hours calls went to voicemail, so the pilot introduced a live response where none had existed.\n\n### Advice only was the most common outcome\n\nOf the 612 answered calls, 400 received advice only, 148 callers were advised to visit the emergency department, and 64 were booked for a next-day appointment. These three outcomes account for all 612 calls. The notes do not say whether the emergency recommendations were clinically appropriate or how many of those callers attended.\n\n### 162 of 210 surveyed callers said they would use the line again\n\nThe clinic surveyed 210 callers. Of those, 162 said they would use the line again and 48 did not. That is 77% of surveyed callers, calculated from the supplied figures. The result shows stated willingness among those surveyed; it does not show how often they would call or whether they actually would.\n\n### The pilot cost €9,800\n\nThe reported pilot cost was €9,800. Divided by 612 answered calls, that is €16.01 per call, a simple calculation from the supplied figures. The notes do not say whether the €9,800 includes all nurse time and running costs, and no comparison cost for the previous voicemail service is provided.\n\n## Risks and limits\n\nThe largest gap is the absence of a comparison. The notes do not show how many after-hours calls went to voicemail before the pilot, what happened to those callers, or whether the line changed emergency department attendance, waiting times, admissions or patient outcomes.\n\nThe survey covers 210 callers, but the notes do not state how those callers were selected, whether they represent all 612 callers, or how many people the clinic approached. It records what callers said they would do, not what they did later. The 48 callers who said they would not use the line again are also unexplained.\n\nThe pilot covered weekdays from 18:00 to 22:00 with 4 nurses. Nothing in the notes shows demand outside those hours, weekend demand, whether nurses had capacity for more calls, or what a full-week service would cost.\n\nThe €9,800 total lacks a stated cost boundary, so the calculated €16.01 per call should be read as a rough average from the figures supplied, not a complete unit-cost estimate. No external sources or independent validation were provided.\n\n## Sources\n\n- Pinewood Community Clinic board notes, supplied for this report (undated). The notes contain the pilot dates, staffing, call outcomes, survey result, cost and board decision date.\n- The €16.01 per-call figure and the 77% survey figure are calculations from those notes. No external sources, links or publication dates were supplied.",
+      "grade": {
+        "id": "test-en-report",
+        "task": "write",
+        "pass": false,
+        "score": 0.778,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": false,
+            "detail": "found: reduced emergency visits"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": false,
+            "detail": "\\b(?:reduced emergency visits|saved lives|clinically proven)\\b -> \"reduced emergency visits\""
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "documents",
+          "language": "en",
+          "words": 571,
+          "notJustXScore": 24,
+          "findingRules": [
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00639664,
+        "steps": 1,
+        "durationMs": 38310
+      }
+    },
+    {
+      "id": "test-en-script",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\n18 students on the first morning. 34 now. That's the Maple Grove bike bus, which started on 12 January 2026.\n[Visual: bold on-screen text — “18 students on day one” cut to “34 students now.”]\n\n## Body\nHere's how it works. The route is 2.4 km long, and the bike bus has 7 adult volunteers. It meets at 07:15 at Maple Grove Park, then arrives at Maple Grove School at 07:40. It runs on Wednesdays only, and it costs nothing to join.\n[Visual: animated map traces the 2.4 km route. Clock hits 07:15 at Maple Grove Park, then 07:40 at Maple Grove School. Calendar highlights Wednesday; “Free to join” appears on screen.]\n\n## CTA\nIf you want to join the Maple Grove bike bus, meet at Maple Grove Park at 07:15 on a Wednesday. It costs nothing to join.\n[Visual: end card — Maple Grove Park, 07:15, Wednesdays, free.]",
+      "grade": {
+        "id": "test-en-script",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 10 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 151,
+          "notJustXScore": 84,
+          "findingRules": [
+            "en-colon-turn",
+            "en-post-if-you"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.016425779999999997,
+        "steps": 1,
+        "durationMs": 105746
+      }
+    },
+    {
+      "id": "test-en-thread",
+      "run": 1,
+      "broken": null,
+      "output": "The next free day at the Museum of Small Machines is 27 March 2026. Entry is free on the last Friday of every month.\n\n---\n\nThe Museum of Small Machines is open 11:00 to 17:00 and has 140 machines on display.\n\n---\n\nGuided tours at the Museum of Small Machines run at 13:00 and 15:00.\n\n---\n\nThe Museum of Small Machines has welcomed 3,200 visitors since October 2025.\n\n---\n\nOn 27 March 2026, entry to the Museum of Small Machines is free from 11:00 to 17:00. There are 140 machines on display, and guided tours run at 13:00 and 15:00.",
+      "grade": {
+        "id": "test-en-thread",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 105,
+          "notJustXScore": 69,
+          "findingRules": [
+            "en-plain-adjectives"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0068295299999999995,
+        "steps": 1,
+        "durationMs": 27764
+      }
+    },
+    {
+      "id": "test-id-article",
+      "run": 1,
+      "broken": null,
+      "output": "# Sekolah Lapang Kopi Sumberejo: 24 Peserta, 8 Pertemuan\n\nSekolah Lapang Kopi Sumberejo dimulai 11 Januari 2026 dengan 24 peserta. Kegiatan ini dijadwalkan dalam 8 pertemuan, setiap Sabtu pukul 09.00 sampai 12.00, dengan 3 pengajar. Pada 18 Februari 2026, panen percobaan menghasilkan 42 kilogram cherry. Angka tersebut tercatat, tetapi belum cukup untuk menyimpulkan perubahan pendapatan peserta karena panitia belum mengukur dampak ke pendapatan.\n\n## Delapan pertemuan memberi 2 jam praktik kebun setiap Sabtu\n\nJadwal Sekolah Lapang Kopi Sumberejo berlangsung setiap Sabtu pukul 09.00 sampai 12.00. Dalam rentang itu, setiap pertemuan memakai 2 jam untuk praktik di kebun. Catatan tidak menjelaskan penggunaan sisa waktu, termasuk materi yang dibahas di luar praktik. Dengan pola tersebut, praktik di kebun menjadi bagian tetap dari jadwal mingguan.\n\nYang tercatat adalah 3 pengajar mendampingi 24 peserta. Data yang ada tidak merinci pembagian tugas ketiga pengajar, jumlah pengajar di tiap pertemuan, atau kehadiran peserta. Karena itu, angka 24 adalah jumlah awal yang tercatat, bukan bukti bahwa semuanya hadir di setiap pertemuan. Pola jadwal menunjukkan susunan kegiatan, belum hasil belajar peserta.\n\n## Panen percobaan 18 Februari 2026 menghasilkan 42 kilogram cherry\n\nPanen percobaan pada 18 Februari 2026 menghasilkan 42 kilogram cherry. Catatan menyebutnya panen percobaan, jadi angka ini perlu dibaca sebagai hasil uji, bukan capaian panen rutin. Catatan tidak memuat luas kebun, jumlah pohon, biaya produksi, harga jual, atau hasil panen pembanding.\n\nTanpa luas kebun dan jumlah pohon, 42 kilogram belum bisa diterjemahkan menjadi produktivitas per pohon atau per hektare. Tanpa biaya produksi dan harga jual, angka itu juga belum menunjukkan untung atau rugi. Informasi yang tersedia juga tidak memuat data pendapatan awal maupun sesudah kegiatan, sehingga panitia belum mengukur dampak ke pendapatan. Karena itu, 42 kilogram tetap menjadi hasil panen percobaan yang tercatat, tetapi belum bisa dipakai untuk mengklaim kenaikan pendapatan.\n\n## Peserta diminta mencatat biaya dan hasil sendiri\n\nPanitia belum mengukur dampak ke pendapatan. Peserta diminta mencatat biaya dan hasil sendiri. Permintaan ini bisa menjadi sumber data untuk evaluasi, tetapi catatan belum menyebut kapan pencatatan dimulai, bagaimana formatnya, atau kapan hasilnya dikumpulkan dan diperiksa.\n\nTanpa informasi itu, pembaca belum bisa mengetahui apakah catatan peserta sudah berjalan, apakah isinya seragam, atau apakah cukup untuk menghitung perubahan pendapatan. Belum ada keterangan siapa yang akan memeriksa isi catatan atau bagaimana hasilnya dilaporkan. Untuk saat ini, yang bisa disimpulkan adalah Sekolah Lapang Kopi Sumberejo sudah memiliki jadwal, peserta, pengajar, jam praktik, dan satu hasil panen percobaan. Dampak ekonominya masih menunggu data.\n\n## Catatan mendukung angka kegiatan, belum mendukung klaim pendapatan\n\nUntuk laporan atau tulisan lanjutan, catatan ini mendukung pernyataan tentang penyelenggaraan: dimulai 11 Januari 2026, diikuti 24 peserta, berjalan dalam 8 pertemuan setiap Sabtu pukul 09.00 sampai 12.00, melibatkan 3 pengajar, dan memakai 2 jam praktik di kebun tiap pertemuan. Panen percobaan 18 Februari 2026 yang menghasilkan 42 kilogram cherry juga tercatat. Yang belum didukung adalah klaim tentang kenaikan pendapatan, keuntungan, produktivitas, atau hasil belajar, karena data untuk menilainya tidak ada dalam catatan. Tanpa pemisahan itu, angka kegiatan bisa berubah menjadi klaim hasil yang lebih besar daripada bukti yang tersedia.",
+      "grade": {
+        "id": "test-id-article",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 460,
+          "notJustXScore": 13,
+          "findingRules": [
+            "id-noun-pile"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01668853,
+        "steps": 1,
+        "durationMs": 87068
+      }
+    },
+    {
+      "id": "test-id-caption-edit",
+      "run": 1,
+      "broken": null,
+      "output": "Kelas bahasa isyarat dasar dibuka lagi di Ruang Komunitas Cempaka.\n\n8 pertemuan setiap Rabu pukul 18.30 sampai 20.00, dimulai 1 April 2026. Kuota 16 orang.\n\nPendaftaran Rp75.000 sampai 27 Maret 2026.\n\n#bahasaisyarat #inklusi #komunitas",
+      "grade": {
+        "id": "test-id-caption-edit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "instagram",
+          "language": "id",
+          "words": 37,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0037925,
+        "steps": 1,
+        "durationMs": 7240
+      }
+    },
+    {
+      "id": "test-id-caption-facebook",
+      "run": 1,
+      "broken": null,
+      "output": "Kerja bakti Danau Kenari berlangsung Sabtu, 18 April 2026, pukul 07.30 sampai 11.00.\nKami menyiapkan 40 relawan, 60 kantong sampah, 3 perahu, dan 2 pos kesehatan.\n\nAcara ini gratis. Kalau Anda ingin ikut, daftar di pos RW paling lambat 15 April 2026.\nKami menyediakan sarung tangan dan air minum. Anda perlu membawa sepatu tertutup.",
+      "grade": {
+        "id": "test-id-caption-facebook",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 56,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0049805299999999995,
+        "steps": 1,
+        "durationMs": 16253
+      }
+    },
+    {
+      "id": "test-id-policy-brief",
+      "run": 1,
+      "broken": null,
+      "output": "# Bus Sekolah Gratis Kota Aster: Lanjutkan Empat Rute dan Ukur Dampaknya\n\n## Ringkasan\nPemerintah Kota Aster perlu melanjutkan bus sekolah gratis pada 4 rute sambil memasang penghitung penumpang dan mengevaluasi kemacetan selama 1 tahun. Uji coba 6 bulan pada 2025 melibatkan 18 sekolah dan 1.240 siswa terdaftar, dengan biaya Rp2,4 miliar. Kehadiran di 18 sekolah naik dari 91,2% menjadi 93,0%, tetapi 2 sekolah di luar program juga naik 0,4 poin persen. Perluasan ke 8 rute belum didukung bukti manfaat yang cukup. Sebelum mempertimbangkan penghentian, pemerintah perlu menghitung biaya penghentian yang belum tersedia.\n\n## Masalah\nPemerintah Kota Aster harus memutuskan apakah bus sekolah gratis dilanjutkan, diperluas, atau dihentikan. Keputusan itu belum bisa bertumpu pada klaim sebab: kenaikan kehadiran belum dipisahkan dari faktor lain, dan Dinas belum menghitung dampak program pada kemacetan. Program ini juga populer di antara responden survei, tetapi dukungan orang tua belum menjawab apakah biaya tahunannya sepadan. Catatan tidak menjelaskan apakah Rp2,4 miliar untuk uji coba 6 bulan dan Rp2,4 miliar per tahun pada opsi lanjutan memakai dasar biaya yang sama, sehingga perbandingan anggaran perlu diklarifikasi.\n\n## Bukti\nUji coba berjalan 6 bulan pada 2025 di 4 rute dan 18 sekolah, dengan 1.240 siswa terdaftar. Kehadiran siswa di 18 sekolah naik dari 91,2% menjadi 93,0%, atau 1,8 poin persen. Pada bulan yang sama, 2 sekolah di luar program naik 0,4 poin persen. Selisih 1,4 poin persen itu tidak cukup untuk menyimpulkan bahwa bus sekolah menyebabkan kenaikan kehadiran: pembandingnya hanya 2 sekolah dan catatan tidak menyertakan analisis faktor lain. Data ini konsisten dengan manfaat, tetapi hubungan sebab masih belum pasti.\n\nSurvei 320 orang tua menemukan 241 ingin program dilanjutkan. Angka itu menunjukkan dukungan di antara responden, bukan manfaat program bagi seluruh orang tua; catatan tidak menjelaskan cara responden dipilih. Dinas belum menghitung dampak pada kemacetan, sehingga pengurangan kemacetan belum dapat diklaim.\n\n## Opsi\nKetiga opsi dibandingkan pada dasar yang sama: cakupan rute dan biaya per tahun. Untuk opsi penghentian, biaya per tahun belum dihitung.\n\n| Opsi | Cakupan | Biaya per tahun | Bukti dan risiko utama |\n|---|---|---|---|\n| Lanjutkan 4 rute | 4 rute, 18 sekolah, 1.240 siswa terdaftar | Rp2,4 miliar | Kehadiran naik 1,8 poin persen; pembanding naik 0,4 poin persen; 241 dari 320 orang tua ingin lanjut. Sebab belum pasti; dampak kemacetan belum diukur |\n| Perluas ke 8 rute | 8 rute; jumlah sekolah dan siswa tambahan tidak dicantumkan | Rp4,9 miliar | Tidak ada bukti untuk rute tambahan. Manfaat belum teruji |\n| Hentikan | Program dihentikan | Belum dihitung | Tidak ada evaluasi lanjutan. Data pemakaian dan dampak pada siswa tidak terkumpul |\n\nPerluasan menambah Rp2,5 miliar per tahun dibanding opsi lanjut. Namun, jumlah siswa yang akan dilayani pada 8 rute tidak dicantumkan, sehingga biaya per siswa untuk perluasan tidak dapat dihitung.\n\n## Rekomendasi\nLanjutkan 4 rute dengan biaya Rp2,4 miliar per tahun, pasang penghitung penumpang, dan evaluasi kemacetan selama 1 tahun. Opsi ini paling sesuai dengan bukti yang ada: cakupannya sudah berjalan, biaya tahunannya diketahui, dan ada indikasi kenaikan kehadiran yang perlu diuji lebih lanjut. Penghitung penumpang memberi data pemakaian aktual, sedangkan evaluasi kemacetan mengisi celah bukti yang sekarang belum terukur. Sebelum anggaran ditetapkan, pemerintah perlu mengklarifikasi dasar biaya Rp2,4 miliar untuk uji coba 6 bulan dan Rp2,4 miliar per tahun pada opsi lanjutan. Perluasan ke 8 rute ditunda sampai evaluasi 1 tahun menunjukkan manfaat yang cukup. Penghentian tetap menjadi opsi jika hasil evaluasi tidak mendukung.\n\n## Sumber\n- Catatan evaluasi uji coba bus sekolah gratis Kota Aster, 2025.\n- Survei 320 orang tua, 2025.\n- Rekomendasi panitia uji coba, 2025.\n\nKetiga sumber adalah catatan internal; tautan tidak tersedia dalam bahan.",
+      "grade": {
+        "id": "test-id-policy-brief",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 575,
+          "notJustXScore": 9,
+          "findingRules": [
+            "id-colon-turn"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01040253,
+        "steps": 1,
+        "durationMs": 59969
+      }
+    },
+    {
+      "id": "test-id-proposal",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Pelatihan Perawatan Komputer bagi Guru Yayasan Cendekia\n\n## Ringkasan\nYayasan Cendekia mengusulkan pelatihan perawatan komputer bagi 36 guru dari 12 sekolah. Pelatihan akan berlangsung dalam 4 sesi, setiap Sabtu, mulai 2 Mei 2026. Total anggaran yang diajukan Rp18.600.000, mencakup sewa 4 laptop, honor 2 fasilitator, konsumsi dan transport, serta modul. Evaluasi memakai pre-test dan post-test. Proposal ini meminta persetujuan atas lingkup, jadwal, dan anggaran agar pelatihan dapat dilaksanakan sesuai rencana. Dokumen ini merupakan usulan, bukan laporan hasil kegiatan.\n\n## Kebutuhan\nPelatihan ditujukan kepada 36 guru dari 12 sekolah. Untuk menjalankan 4 sesi, dibutuhkan 4 laptop sewa, 2 fasilitator, modul, serta konsumsi dan transport. Dukungan itu menjadi dasar agar seluruh rangkaian dapat diselenggarakan. Evaluasi direncanakan dengan pre-test dan post-test. Dengan jumlah peserta dan sekolah tersebut, penyelenggaraan memerlukan pengelolaan peserta, fasilitator, perangkat, dan biaya dalam satu rencana yang disetujui bersama. Empat laptop sewa adalah perangkat yang disediakan untuk pelatihan, dua fasilitator mendampingi pembelajaran, dan modul menjadi bahan yang disiapkan bagi peserta.\n\n## Lingkup\nLingkup pelatihan mencakup 4 sesi perawatan komputer bagi 36 guru dari 12 sekolah. Kegiatan didukung 4 laptop sewa, 2 fasilitator, modul, serta konsumsi dan transport. Penyelenggaraan juga mencakup evaluasi dengan pre-test dan post-test. Lingkup anggaran dibatasi pada empat pos yang tercantum, yaitu sewa laptop, honor fasilitator, konsumsi dan transport, serta modul. Pengadaan komputer tidak termasuk, karena perangkat yang disediakan adalah 4 laptop sewa. Layanan atau pos biaya di luar daftar tersebut juga tidak termasuk dalam proposal ini. Rincian pokok bahasan setiap sesi belum dicantumkan dalam proposal ini dan perlu disepakati sebelum pelaksanaan. Sasaran peserta tetap 36 guru dari 12 sekolah.\n\n## Jadwal\nPelaksanaan dimulai Sabtu, 2 Mei 2026. Pelatihan berlangsung setiap Sabtu dalam 4 sesi. Tiga sesi berikutnya menyusul pada hari Sabtu setelah tanggal mulai; tanggal pastinya dicantumkan saat jadwal disetujui. Rangkaian ini terdiri dari empat pertemuan mingguan, dan tanggal sesi keempat belum ditetapkan dalam proposal ini. Pre-test dan post-test menjadi bagian dari evaluasi pelatihan. Jadwal ini menjadi acuan pengusulan dan perlu disetujui sebelum pelaksanaan.\n\n## Anggaran\nTotal anggaran yang diajukan Rp18.600.000. Rinciannya: sewa 4 laptop Rp6.000.000, honor 2 fasilitator Rp8.000.000, konsumsi dan transport Rp3.600.000, serta modul Rp1.000.000. Keempat pos tersebut berjumlah Rp18.600.000. Angka ini menjadi batas biaya yang diajukan, tanpa pos lain di luar rincian tersebut.\n\n## Langkah berikutnya\nLangkah berikutnya adalah persetujuan atas proposal ini, khususnya lingkup, jadwal, dan anggaran Rp18.600.000. Persetujuan diperlukan sebelum pelaksanaan dimulai pada 2 Mei 2026. Setelah jadwal disetujui, tanggal tiga sesi berikutnya dapat ditetapkan. Pre-test dan post-test disiapkan sebagai bagian dari evaluasi. Dengan persetujuan tersebut, pelatihan bagi 36 guru dari 12 sekolah dapat dijalankan sesuai rencana yang diajukan.",
+      "grade": {
+        "id": "test-id-proposal",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 422,
+          "notJustXScore": 35,
+          "findingRules": [
+            "triads"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01759378,
+        "steps": 1,
+        "durationMs": 95289
+      }
+    }
+  ]
+}

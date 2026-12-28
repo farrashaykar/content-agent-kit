@@ -56,8 +56,18 @@ function readText(relative) {
   return readFileSync(join(ROOT, relative), "utf8").trim();
 }
 
+function readFirst(relatives) {
+  for (const rel of relatives) if (existsSync(join(ROOT, rel))) return readText(rel);
+  throw new Error(`Missing required reference file; tried ${relatives.join(", ")}`);
+}
+
 export function buildEvalPrompt(caseData) {
-  const languageRef = caseData.language === "id" ? "skills/not-just-x/references/indonesian.md" : "skills/not-just-x/references/english.md";
+  const languageName = caseData.language === "id" ? "indonesian" : "english";
+  const languageRef = readFirst([`skills/not-just-x/references/language/${languageName}.md`, `skills/not-just-x/references/${languageName}.md`]);
+  // not-just-x upstream supports both the flat reference layout and the core/mediums layout. Read whichever is vendored.
+  const coreRefPath = "skills/not-just-x/references/core.md";
+  const coreSection = existsSync(join(ROOT, coreRefPath)) ? `\n## Core anti-slop reference\n\n${readText(coreRefPath)}\n` : "";
+  const contentRef = readFirst(["skills/not-just-x/references/mediums/content/core.md", "skills/not-just-x/references/content.md"]);
   const task = caseData.task === "edit" ? "Edit the supplied draft into a finished piece." : "Write a finished piece from the supplied notes.";
   return `You are completing one evaluation task for content-agent-kit. ${task}
 
@@ -94,14 +104,14 @@ ${readText("skills/content-agent-kit/SKILL.md")}
 ## Anti-slop and humanizer skill
 
 ${readText("skills/not-just-x/SKILL.md")}
-
+${coreSection}
 ## Language reference
 
-${readText(languageRef)}
+${languageRef}
 
 ## Content medium reference
 
-${readText("skills/not-just-x/references/content.md")}
+${contentRef}
 `;
 }
 

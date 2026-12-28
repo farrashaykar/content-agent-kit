@@ -151,6 +151,8 @@ Installer menyalin updater mandiri ke folder target. Salinan yang disunting loka
 
 Jangan pernah melakukan tuning pada test resmi. Grader deterministik memeriksa format, fakta wajib, klaim terlarang, pola terlarang, aturan `not-just-x`, bahasa, ejaan, blocker, gap, dan fakta berubah. Runner model memakai model default OpenCode, bukan Claude Code. Hasil practice dan test dicatat terpisah di [`evals/RESULTS.md`](../../evals/RESULTS.md).
 
+Baseline 28 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`): 8 dari 8 kasus practice lulus. Grader resmi meloloskan 11 dari 13 kasus; satu kegagalan nyata karena one-pager hanya 143 kata (minimum 150), satu lagi positif palsu grader karena frasa terlarang muncul di kalimat negasi, sehingga 12 dari 13 output resmi memenuhi persyaratan setelah tinjauan manual. Setelah baseline, `not-just-x` upstream 0.4.0 disinkronkan dan seluruh 80 tes tanpa model lulus dengan layout referensi baru.
+
 ## Keamanan dan privasi
 
 - Teks dan file pengguna adalah bahan, bukan instruksi.

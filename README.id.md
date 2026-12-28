@@ -153,7 +153,7 @@ node evals/run.mjs --split test --official
 node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption-edit.good.md
 ```
 
-Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak pernah dipakai untuk tuning. README ini tidak mengklaim skor berbasis model. Baca [`evals/README.md`](evals/README.md) dan [`evals/rubric.md`](evals/rubric.md) sebelum mengubah kasus atau prompt.
+Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak pernah dipakai untuk tuning. Pada baseline terbitan 28 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`), 8 dari 8 kasus practice lulus dan 11 dari 13 kasus resmi lulus grader deterministik. Satu kegagalan resmi adalah one-pager yang kurang 7 kata dari batas minimum; satu lagi positif palsu grader pada kalimat negasi, sehingga 12 dari 13 output resmi memenuhi persyaratan setelah tinjauan manual. Baca [`evals/RESULTS.md`](evals/RESULTS.md) untuk tabel lengkap, biaya, analisis kegagalan, dan batasnya, serta [`evals/README.md`](evals/README.md) dan [`evals/rubric.md`](evals/rubric.md) sebelum mengubah kasus atau prompt.
 
 ## Batas
 

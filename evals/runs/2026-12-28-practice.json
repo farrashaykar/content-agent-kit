@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "split": "practice",
+  "official": false,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-28T16-01-03-711Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "3783956b6111332fc62f0c7428254696e04a6fdd",
+  "results": [
+    {
+      "id": "practice-en-caption-edit",
+      "run": 1,
+      "broken": null,
+      "output": "The new night bus route 14 is running.\n\nBuses run every 20 minutes from 5:30 a.m. to 11:00 p.m., connecting Oak Station to Riverside Clinic. That's 54 trips a day.\n\nRoute 14 carried 1,800 passengers in its first week.\n\n#transit #publictransport #community",
+      "grade": {
+        "id": "practice-en-caption-edit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 2 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 47,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 2,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0036387800000000003,
+        "steps": 1,
+        "durationMs": 12449
+      }
+    },
+    {
+      "id": "practice-en-newsletter",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\n\nNext distribution: Saturday 4 April 2026 at Maple Street Hall\n\n## Preview\n\nIn March 2026, we supported 82 households. Our next distribution is Saturday 4 April, 09:00 to 12:00.\n\n## Body\n\nOur next distribution is on Saturday 4 April 2026, from 09:00 to 12:00, at Maple Street Hall. If you need food, please come to the hall during those hours and bring reusable bags with you. We do not offer a delivery service, so you will need to collect your food in person.\n\nIn March 2026, we supported 82 households. During that month, 24 volunteers packed and distributed 1,140 kilograms of food. Thank you to the 24 volunteers who gave their time to pack and distribute the food, and to everyone who came to the March distribution.\n\nIf you would like to donate, we accept rice, cooking oil, and canned fish on weekdays from 10:00 to 15:00. Please bring donations during that weekday window.\n\nYour next step is to come to Maple Street Hall on Saturday 4 April 2026, between 09:00 and 12:00, and to bring reusable bags. We look forward to seeing you there.",
+      "grade": {
+        "id": "practice-en-newsletter",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 190,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.011249780000000001,
+        "steps": 1,
+        "durationMs": 65030
+      }
+    },
+    {
+      "id": "practice-en-thread-x",
+      "run": 1,
+      "broken": null,
+      "output": "Cedar Valley Tool Library opened on 14 February 2026 and has 240 members in its first 6 weeks.\n\n---\n\nAnnual membership at Cedar Valley Tool Library costs €25.\n\n---\n\nThe Cedar Valley Tool Library catalogue holds 310 items: 120 hand tools, 90 garden tools, 60 power tools, and 40 kitchen tools.\n\n---\n\nThe Cedar Valley Tool Library is open Tuesday and Thursday 17:00 to 20:00 and Saturday 10:00 to 14:00.\n\n---\n\nMembers of Cedar Valley Tool Library reserve online, pick up in person, and return items within 7 days.",
+      "grade": {
+        "id": "practice-en-thread-x",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 89,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0043925299999999995,
+        "steps": 1,
+        "durationMs": 14814
+      }
+    },
+    {
+      "id": "practice-id-article",
+      "run": 1,
+      "broken": null,
+      "output": "# Pasar Pagi Cibodas di Lapangan Cibodas: 64 Pedagang dan Rata-rata 720 Pengunjung per Minggu\n\nSejak Minggu, 1 Februari 2026, Pasar Pagi Cibodas pindah ke Lapangan Cibodas. Dalam tiga minggu pertama di lokasi baru, ada 64 pedagang dan rata-rata 720 pengunjung per Minggu. Di lokasi lama, ada 41 pedagang dan rata-rata 380 pengunjung. Panitia mencatat data tiga minggu pertama itu belum mewakili musim hujan.\n\n## Pedagang bertambah dari 41 menjadi 64 orang\n\nJumlah pedagang di Pasar Pagi Cibodas naik dari 41 orang di lokasi lama menjadi 64 orang di Lapangan Cibodas. Artinya, ada 23 pedagang lebih banyak setelah pasar pindah. Catatan yang tersedia tidak merinci jenis dagangan, asal pedagang, atau alasan pertambahan tersebut, jadi angka 64 orang itu baru menunjukkan besaran, bukan komposisinya.\n\nPasar buka pukul 05.30 sampai 10.00. Sewa lapak Rp15.000 per minggu. Tarif itu tercatat per minggu, bukan per hari. Catatan tidak menyebut apakah jam buka dan tarif sewa itu sama dengan di lokasi lama.\n\n## Rata-rata pengunjung naik dari 380 menjadi 720 orang per Minggu\n\nDalam tiga minggu pertama di Lapangan Cibodas, rata-rata pengunjung pasar mencapai 720 orang per Minggu. Sebelum pindah, rata-rata pengunjung di lokasi lama 380 orang. Angka 720 orang adalah rata-rata, bukan jumlah yang pasti sama pada setiap Minggu.\n\nCatatan hanya mencantumkan rata-rata untuk tiga minggu pertama, tanpa angka rinci tiap Minggu atau jumlah pengunjung harian. Karena itu, belum terlihat apakah kenaikan terjadi merata atau hanya pada Minggu tertentu. Kenaikan pengunjung dan penambahan pedagang juga terjadi pada periode yang sama, tetapi catatan tidak menjelaskan hubungan sebab-akibat di antara keduanya. Kedua angka sebaiknya dibaca sebagai gambaran awal lokasi baru, bukan bukti bahwa satu faktor menyebabkan faktor lain.\n\n## Fasilitas lapangan mencakup 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan\n\nMenurut catatan, di lapangan ada 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan. Catatan tidak menyebut jumlah lapak, kondisi fasilitas, atau apakah semua pedagang memakai meja dan tenda tersebut. Tidak ada keterangan apakah 12 meja lipat dan 4 tenda cukup untuk 64 pedagang. Data itu juga tidak memuat kapasitas pengunjung yang bisa ditampung lapangan.\n\n## Data tiga minggu pertama belum mewakili musim hujan\n\nData ini punya batas yang jelas. Panitia mencatat data tiga minggu pertama itu belum mewakili musim hujan. Karena itu, rata-rata 720 pengunjung per Minggu dan jumlah 64 pedagang belum bisa dipakai untuk menggambarkan kondisi pasar sepanjang tahun, terutama saat musim hujan.\n\nCatatan juga tidak menyediakan data pembanding untuk musim hujan, jadi belum diketahui apakah jumlah pengunjung atau pedagang akan berubah pada periode itu. Angka 380 pengunjung berasal dari lokasi lama, bukan dari musim hujan di Lapangan Cibodas, sehingga selisihnya tidak bisa dipakai untuk memperkirakan kondisi saat musim hujan. Untuk menilai apakah pasar di Lapangan Cibodas stabil, diperlukan pencatatan yang lebih panjang dan mencakup musim hujan. Sampai itu tersedia, kondisi yang tercatat adalah tiga minggu pertama: pasar buka pukul 05.30 sampai 10.00, sewa lapak Rp15.000 per minggu, dengan 64 pedagang, rata-rata 720 pengunjung per Minggu, 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan.",
+      "grade": {
+        "id": "practice-id-article",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 444,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01712103,
+        "steps": 1,
+        "durationMs": 101754
+      }
+    },
+    {
+      "id": "practice-id-caption-edit",
+      "run": 1,
+      "broken": null,
+      "output": "Kopi Lereng kini punya cold brew botol 250 ml. Biji kopinya dipetik dari petani di Kintamani, diseduh dingin selama 18 jam, tanpa gula tambahan.\n\nRp28.000 per botol, atau Rp150.000 untuk paket 6 botol.\n\n#kopi #coldbrew #Kintamani",
+      "grade": {
+        "id": "practice-id-caption-edit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 7 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "instagram",
+          "language": "id",
+          "words": 38,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00365428,
+        "steps": 1,
+        "durationMs": 10814
+      }
+    },
+    {
+      "id": "practice-id-carousel",
+      "run": 1,
+      "broken": null,
+      "output": "30 hari membaca, mulai 1 April 2026. Perpustakaan Ceria membuka Tantangan Baca 30 Hari.\n\n---\n\nPeserta membaca 20 menit sehari.\n\n---\n\nSetiap selesai membaca, catat di kartu bacaan.\n\n---\n\nAda 5 judul rekomendasi bacaan dari Perpustakaan Ceria.\n\n---\n\nPendaftaran gratis untuk anak usia 8 tahun ke atas.\n\n---\n\nTantangan ditutup dengan diskusi buku pada Sabtu, 2 Mei 2026 pukul 10.00.",
+      "grade": {
+        "id": "practice-id-carousel",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format carousel passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "carousel",
+          "channel": "instagram",
+          "language": "id",
+          "words": 56,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00708839,
+        "steps": 1,
+        "durationMs": 39169
+      }
+    },
+    {
+      "id": "practice-id-email",
+      "run": 1,
+      "broken": null,
+      "output": "Subjek: Perubahan jadwal kontrol pasien 0412 dengan dr. Ratna\n\nYth. Pasien nomor 0412,\n\nJadwal kontrol Anda dengan dr. Ratna pada Selasa, 10 Maret 2026 pukul 14.30 dipindahkan ke Kamis, 12 Maret 2026 pukul 10.00. Tidak ada biaya perubahan jadwal.\n\nMohon konfirmasi kehadiran Anda untuk jadwal baru ini paling lambat 9 Maret 2026 pukul 16.00 dengan membalas email ini atau menelepon 021 555 0142.\n\nTerima kasih.\n\nAdmin\nKlinik Sehat Bersama",
+      "grade": {
+        "id": "practice-id-email",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "id",
+          "words": 72,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0037697800000000004,
+        "steps": 1,
+        "durationMs": 14863
+      }
+    },
+    {
+      "id": "practice-id-script-tiktok",
+      "run": 1,
+      "broken": null,
+      "output": "## Pembuka\n[Visual: tangan mengangkat plastik bersih, lalu pos Bank Sampah Melati.]\nPlastik bersih di rumah bisa jadi tabungan. Bank Sampah Melati di RW 05 buka setiap Sabtu pukul 08.00. Catat tempat dan waktunya, ya.\n[Visual: teks di layar: RW 05, Sabtu pukul 08.00.]\n\n## Isi\nWarga bisa menyetor plastik bersih mulai 2 kilogram.\n[Visual: plastik bersih ditata di meja pos.]\nUntuk plastik bersih, harganya Rp3.500 per kilogram.\n[Visual: teks di layar: Rp3.500 per kilogram.]\nBarang ditimbang di pos, lalu hasilnya dicatat di buku tabungan.\n[Visual: plastik di atas timbangan, lalu tulisan di buku tabungan.]\nSetiap akhir bulan, tabungan bisa ditukar ke sembako atau ditarik tunai. Jadi, tinggal pilih: sembako atau uang tunai.\n[Visual: buku tabungan, paket sembako, dan uang tunai.]\n\n## Penutup\nJangan lupa, plastiknya harus bersih, ya.\n[Visual: warga membawa plastik bersih ke pos.]\nSimpan video ini, lalu siapkan plastik bersih mulai 2 kilogram. Datang ke Bank Sampah Melati di RW 05 setiap Sabtu pukul 08.00.\n[Visual: Sabtu, pukul 08.00.]\nSampai jumpa di pos!",
+      "grade": {
+        "id": "practice-id-script-tiktok",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "tiktok",
+          "language": "id",
+          "words": 166,
+          "notJustXScore": 80,
+          "findingRules": [
+            "even-rhythm",
+            "id-colon-turn"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.013562389999999999,
+        "steps": 1,
+        "durationMs": 84546
+      }
+    }
+  ]
+}

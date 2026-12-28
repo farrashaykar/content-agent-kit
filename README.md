@@ -153,7 +153,7 @@ node evals/run.mjs --split test --official
 node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption-edit.good.md
 ```
 
-Practice results tune the kit. Test results are reported, never tuned against. No model-backed score is claimed in this README. Read [`evals/README.md`](evals/README.md) and [`evals/rubric.md`](evals/rubric.md) before changing cases or prompts.
+Practice results tune the kit. Test results are reported, never tuned against. In the published baseline from 28 December 2026 with the default OpenCode model (`vercel/deepseek/deepseek-v4.1-flash-1214`), 8 of 8 practice cases passed and 11 of 13 official cases passed the deterministic grader. One official failure was a genuine one-pager length miss; one was a confirmed grader false positive on a negated sentence, so 12 of 13 official outputs met their requirements on manual review. Read [`evals/RESULTS.md`](evals/RESULTS.md) for the full tables, costs, failure analysis, and limits, and [`evals/README.md`](evals/README.md) and [`evals/rubric.md`](evals/rubric.md) before changing cases or prompts.
 
 ## Limits
 

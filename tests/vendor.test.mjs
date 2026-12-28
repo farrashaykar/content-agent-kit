@@ -44,13 +44,21 @@ test("manifest self-check passes", () => {
   assert.equal(result.comparedSource, false);
 });
 
-test("vendored copy matches the sibling upstream checkout when one exists", (t) => {
+test("vendored copy matches the sibling upstream checkout when one exists at the recorded commit", (t) => {
   const upstream = join(ROOT, "..", "not-just-x");
   if (!existsSync(upstream)) { t.skip("sibling not-just-x checkout is not available in this environment"); return; }
+  const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
+  const head = require_commit(upstream);
+  const status = spawnSync("git", ["-C", upstream, "status", "--porcelain", "--", "skills/not-just-x"], { encoding: "utf8" });
+  if (status.status !== 0) { t.skip("sibling not-just-x is not a readable Git checkout"); return; }
+  if (status.stdout.trim() || head !== manifest.commit) {
+    t.skip(`sibling upstream is being edited or is at ${head.slice(0, 7)} while the manifest records ${String(manifest.commit).slice(0, 7)}; the GitHub sync workflow only merges clean upstream main after tests`);
+    return;
+  }
   const result = syncSkill({ from: upstream, check: true });
   assert.equal(result.comparedSource, true);
   assert.equal(result.ok, true, `run npm run sync:skill: ${result.problems.join("; ")}`);
-  assert.equal(JSON.parse(readFileSync(MANIFEST, "utf8")).commit, require_commit(upstream));
+  assert.equal(manifest.commit, head);
 });
 
 function require_commit(repo) {
