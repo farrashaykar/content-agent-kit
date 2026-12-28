@@ -88,11 +88,11 @@ test("personal name appears only in credit, citation, migration, or README credi
   for (const rel of ["templates/en/brief.md", "templates/id/brief.md", "templates/en/formats/caption.md", "templates/id/formats/caption.md", "config/channels.json", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md"]) assert.ok(!read(rel).includes("Farras"), rel);
 });
 
-test("CI workflow runs tests, links, and visuals on Linux, Windows, and macOS", () => {
+test("CI workflow runs tests, links, and visuals on Linux and Windows", () => {
   const yml = read(".github/workflows/test.yml");
   assert.match(yml, /node: \[20, 22, 26\]/);
   assert.match(yml, /windows-latest/);
-  assert.match(yml, /macos-(?:latest|15)/);
+  assert.match(yml, /workflow_dispatch:/);
   assert.match(yml, /node --test tests\/\*\.test\.mjs/);
   assert.match(yml, /node tools\/links\.mjs/);
   assert.match(yml, /node tools\/visuals\.mjs --check/);

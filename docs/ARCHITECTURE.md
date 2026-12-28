@@ -149,7 +149,7 @@ evals/cases/test/*.json     ──► official held-out set, locked by SHA-256 i
 
 ## Zero-dependency rule
 
-Runtime tools import only Node built-ins. `tools/kit.mjs` also imports the vendored skill modules, which themselves use only Node built-ins. No package installation is required. CI runs `node --test`, link checks, and visual checks on Linux, Windows, and macOS with Node 20 and newer.
+Runtime tools import only Node built-ins. `tools/kit.mjs` also imports the vendored skill modules, which themselves use only Node built-ins. No package installation is required. CI runs `node --test`, link checks, and visual checks on Linux (Node 20, 22, and 26) and Windows (Node 24). The code uses cross-platform Node APIs, but hosted macOS runners were unavailable when the repository was published, so macOS is not in the required matrix yet.
 
 ## Security and privacy boundaries
 

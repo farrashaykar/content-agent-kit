@@ -25,7 +25,7 @@
 - [x] CLI with init, prompt, lint, check, edit, validate, formats, and channels.
 - [x] Pattern-based English and Indonesian spelling checker.
 - [x] Practice set, frozen official test set covering all 12 formats, deterministic grader, optional OpenCode default-model runner.
-- [x] CI on Linux, Windows, and macOS; README switcher; link and visual checks; banner and real terminal demo.
+- [x] CI on Linux and Windows (hosted macOS runners were unavailable, so macOS is not in the required matrix); README switcher; link and visual checks; banner and real terminal demo.
 - [ ] Publish repository and enable auto-merge. Requires explicit owner approval and was not done in Phase 1.
 
 ## Phase 2: production adapters

@@ -17,5 +17,5 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Pattern-based English and Indonesian spelling checker in `tools/spelling.mjs`.
 - Bilingual templates and two full fictional example campaigns in English and Indonesian.
 - Practice and held-out test evaluation sets, deterministic grader, optional OpenCode default-model runner, and a SHA-256 lock for the official test set.
-- CI across Linux, Windows, and macOS, link and visual checks, README language switcher, banner, and a terminal demo rendered from real command output.
+- CI across Linux (Node 20, 22, and 26) and Windows (Node 24), link and visual checks, README language switcher, banner, and a terminal demo rendered from real command output.
 - Project files: MIT license, CONTRIBUTING, SECURITY, CITATION, CREDITS, ARCHITECTURE, ROADMAP, FORMATS, CHANNELS, and MIGRATION.
