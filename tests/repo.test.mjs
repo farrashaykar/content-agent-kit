@@ -16,7 +16,7 @@ function allFiles(dir = ROOT, out = []) {
 }
 const files = allFiles();
 const relFiles = files.map((file) => relative(ROOT, file).split("\\").join("/"));
-const rootDirs = readdirSync(ROOT, { withFileTypes: true }).filter((entry) => entry.isDirectory() && entry.name !== ".git").map((entry) => entry.name).sort();
+const rootDirs = readdirSync(ROOT, { withFileTypes: true }).filter((entry) => entry.isDirectory() && ![".git", ".upstream", "node_modules"].includes(entry.name)).map((entry) => entry.name).sort();
 
 test("required project files exist and the root layout is self-contained", () => {
   for (const file of [
