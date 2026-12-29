@@ -1,0 +1,56 @@
+name: content-agent-kit content check
+description: Check changed Markdown content files in a pull request with format contracts, spelling, blockers, gaps, and not-just-x style rules.
+author: content-agent-kit contributors
+branding:
+  icon: check-circle
+  color: teal
+inputs:
+  format:
+    description: Format key from skills/content-agent-kit/config/formats.json, such as article, caption, landing-page, or support-reply.
+    required: true
+  files:
+    description: Optional comma or newline separated files. When empty, the action checks changed Markdown files between base and head.
+    required: false
+    default: ""
+  channel:
+    description: Optional channel key from skills/content-agent-kit/config/channels.json, such as blog, linkedin, or email.
+    required: false
+    default: ""
+  mode:
+    description: not-just-x mode, usually content.
+    required: false
+    default: content
+  strict:
+    description: Fail on any not-just-x finding or spelling finding.
+    required: false
+    default: "false"
+  paths:
+    description: Optional comma separated path prefixes used to filter changed Markdown files, such as content/,posts/.
+    required: false
+    default: ""
+  base-sha:
+    description: Base commit for changed-file detection. Defaults to the pull request base SHA.
+    required: false
+    default: ""
+  head-sha:
+    description: Head commit for changed-file detection. Defaults to the pull request head SHA or current commit.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Check content files
+      shell: bash
+      env:
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_CHANNEL: ${{ inputs.channel }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_BASE_SHA: ${{ inputs.base-sha }}
+        INPUT_HEAD_SHA: ${{ inputs.head-sha }}
+        GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        GITHUB_SHA: ${{ github.sha }}
+      run: node "${{ github.action_path }}/tools/action.mjs"

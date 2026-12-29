@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Zero-dependency CLI for content-agent-kit.
-//   node tools/kit.mjs init <dir> [--lang en|id] [--format article] [--channel blog] [--title "..."] [--register neutral]
+//   node tools/kit.mjs init <dir> [--lang en|id|zh] [--format article] [--channel blog] [--title "..."] [--register neutral]
 //   node tools/kit.mjs validate <workspace> [--json]
 //   node tools/kit.mjs lint <format> <file> [--channel <name>] [--json]
 //   node tools/kit.mjs check <file> --format <format> [--mode content] [--json] [--strict]
@@ -64,7 +64,7 @@ function printLint(result) {
 }
 
 function cmdInit({ positional, flags }) {
-  if (!positional[0]) throw new Error("Usage: node tools/kit.mjs init <dir> [--lang en|id] [--format <format>] [--channel <channel>] [--title <title>]");
+  if (!positional[0]) throw new Error("Usage: node tools/kit.mjs init <dir> [--lang en|id|zh] [--format <format>] [--channel <channel>] [--title <title>]");
   const targets = flags.targets ? flags.targets.split(",").map((item) => item.trim()).filter(Boolean) : DEFAULT_TARGETS;
   const result = scaffoldWorkspace({
     dir: positional[0],
@@ -185,8 +185,9 @@ export function buildPrompt({ stage, workspace, format, channel, lang, register,
     if (!fileCache.has(safe)) fileCache.set(safe, existsSync(absolute) ? readFileSync(absolute, "utf8").trim() : null);
     return fileCache.get(safe);
   };
+  const languageLabels = { en: "English (en)", id: "Bahasa Indonesia (id)", zh: "简体中文 (zh)" };
   const replacements = {
-    LANGUAGE: chosenLang === "id" ? "Bahasa Indonesia (id)" : "English (en)",
+    LANGUAGE: languageLabels[chosenLang],
     FORMAT: chosenFormat,
     CHANNEL: chosenChannel,
     REGISTER: chosenRegister,
@@ -283,7 +284,7 @@ function usage() {
   return `content-agent-kit CLI (zero dependencies, Node 20+)
 
 Usage:
-  node tools/kit.mjs init <dir> [--lang en|id] [--format <format>] [--channel <channel>] [--title "..."] [--register neutral] [--targets a,b] [--force]
+  node tools/kit.mjs init <dir> [--lang en|id|zh] [--format <format>] [--channel <channel>] [--title "..."] [--register neutral] [--targets a,b] [--force]
   node tools/kit.mjs validate <workspace> [--json]
   node tools/kit.mjs lint <format> <file> [--channel <channel>] [--json]
   node tools/kit.mjs check <file> --format <format> [--mode content] [--channel <channel>] [--json] [--strict]

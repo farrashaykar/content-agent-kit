@@ -212,6 +212,85 @@
         { "key": "sources", "aliases": ["sources", "sumber", "referensi"], "unit": "words", "min": 3, "max": 500 }
       ],
       "template": "policy-brief.md"
+    },
+    "landing-page": {
+      "name": "Landing page",
+      "group": "product",
+      "linter": "document",
+      "section_heading_level": 2,
+      "description": "A conversion-focused page: problem, offer, proof, objections, and next step.",
+      "limits": {
+        "require_h1": true,
+        "min_words": 180,
+        "max_words": 2500,
+        "min_h2": 5,
+        "max_title_chars": 120
+      },
+      "sections": [
+        { "key": "problem", "aliases": ["problem", "masalah", "问题"], "unit": "words", "min": 30, "max": 400 },
+        { "key": "offer", "aliases": ["offer", "proposal", "solusi", "方案"], "unit": "words", "min": 40, "max": 500 },
+        { "key": "proof", "aliases": ["proof", "evidence", "bukti", "证据"], "unit": "words", "min": 30, "max": 500 },
+        { "key": "objections", "aliases": ["objections", "objection handling", "keberatan", "异议"], "unit": "words", "min": 20, "max": 400 },
+        { "key": "next", "aliases": ["next step", "next steps", "langkah berikutnya", "下一步"], "unit": "words", "min": 10, "max": 150 }
+      ],
+      "template": "landing-page.md"
+    },
+    "product-page": {
+      "name": "Product page",
+      "group": "product",
+      "linter": "document",
+      "section_heading_level": 2,
+      "description": "A product description with overview, features, proof, pricing, and next step.",
+      "limits": {
+        "require_h1": true,
+        "min_words": 160,
+        "max_words": 2500,
+        "min_h2": 5,
+        "max_title_chars": 120
+      },
+      "sections": [
+        { "key": "overview", "aliases": ["overview", "ringkasan", "概览"], "unit": "words", "min": 25, "max": 400 },
+        { "key": "features", "aliases": ["features", "fitur", "功能"], "unit": "words", "min": 40, "max": 600 },
+        { "key": "proof", "aliases": ["proof", "evidence", "bukti", "证据"], "unit": "words", "min": 25, "max": 500 },
+        { "key": "pricing", "aliases": ["pricing", "price", "harga", "价格"], "unit": "words", "min": 15, "max": 300 },
+        { "key": "next", "aliases": ["next step", "next steps", "langkah berikutnya", "下一步"], "unit": "words", "min": 10, "max": 150 }
+      ],
+      "template": "product-page.md"
+    },
+    "docs": {
+      "name": "Documentation",
+      "group": "product",
+      "linter": "document",
+      "section_heading_level": 2,
+      "description": "A practical documentation page with overview, steps, troubleshooting, and limits.",
+      "limits": {
+        "require_h1": true,
+        "min_words": 140,
+        "max_words": 3000,
+        "min_h2": 4,
+        "max_title_chars": 140
+      },
+      "sections": [
+        { "key": "overview", "aliases": ["overview", "ringkasan", "概览"], "unit": "words", "min": 20, "max": 500 },
+        { "key": "steps", "aliases": ["steps", "how to", "langkah", "步骤"], "unit": "words", "min": 40, "max": 1000 },
+        { "key": "troubleshooting", "aliases": ["troubleshooting", "masalah umum", "故障排查"], "unit": "words", "min": 20, "max": 800 },
+        { "key": "limits", "aliases": ["limits", "limitations", "batasan", "batas", "限制"], "unit": "words", "min": 15, "max": 500 }
+      ],
+      "template": "docs.md"
+    },
+    "support-reply": {
+      "name": "Support reply",
+      "group": "support",
+      "linter": "sections",
+      "section_heading_level": 2,
+      "description": "A short help-desk reply with answer, reason, and next step.",
+      "limits": {},
+      "sections": [
+        { "key": "answer", "aliases": ["answer", "jawaban", "回答"], "unit": "words", "min": 15, "max": 250 },
+        { "key": "reason", "aliases": ["reason", "why", "alasan", "原因"], "unit": "words", "min": 10, "max": 250 },
+        { "key": "next", "aliases": ["next step", "next steps", "langkah berikutnya", "下一步"], "unit": "words", "min": 5, "max": 150 }
+      ],
+      "template": "support-reply.md"
     }
   }
 }

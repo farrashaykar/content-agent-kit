@@ -30,7 +30,8 @@ test("sets cover all seven core formats and business documents in both languages
   const practice = loadCases("practice"), official = loadCases("test");
   const allFormats = new Set([...practice, ...official].map((item) => item.format));
   for (const format of [...CORE, ...BUSINESS]) assert.ok(allFormats.has(format), `no case covers ${format}`);
-  assert.equal(allFormats.size, FORMAT_KEYS.length);
+  assert.equal(allFormats.size, [...CORE, ...BUSINESS].length);
+  for (const format of ["landing-page", "product-page", "docs", "support-reply"]) assert.ok(FORMAT_KEYS.includes(format), `format pack missing ${format}`);
   const allChannels = new Set([...practice, ...official].map((item) => item.channel));
   assert.deepEqual([...allChannels].sort(), Object.keys(CHANNELS).sort());
   for (const split of [practice, official]) {

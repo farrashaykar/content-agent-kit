@@ -111,6 +111,12 @@ node tools/kit.mjs validate examples/en/community-repair
 node tools/kit.mjs validate examples/id/balai-perbaikan
 ```
 
+## Paket bahasa dan format
+
+Paket bahasa `zh` menambahkan template workspace, heading brief, dan label prompt berbahasa Mandarin Sederhana: `node tools/kit.mjs init ./kampanye --lang zh --format article --channel blog --title "社区维修日"`. Empat format tambahan memperluas linter, kanal, dan template yang sama: landing page, product page, documentation (`docs`), dan support reply. Template format Inggris dan Indonesia tersedia. Baca [`docs/LANGUAGE_PACKS.md`](docs/LANGUAGE_PACKS.md) dan [`docs/FORMAT_PACKS.md`](docs/FORMAT_PACKS.md).
+
+Untuk pull request, [`action.yml`](action.yml) di root adalah GitHub Action composite yang memeriksa file konten Markdown yang berubah atau file eksplisit dengan pemeriksaan format dan gaya yang sama. Tidak butuh izin tulis. Baca [`docs/ACTION.md`](docs/ACTION.md).
+
 ## Ekspor visual dan design lint
 
 Saat kampanye butuh PDF atau gambar sosial, `tools/render.mjs` mengekspor HTML dengan Chrome, Chromium, Edge, atau Brave yang terpasang di komputer dalam mode headless. Proses yang sama memeriksa halaman dari overflow horizontal atau vertikal, teks terpotong, kontras rendah, dan target sentuh di bawah 44 piksel. `tools/design-lint.mjs` adalah design lint statis yang terpisah dari `not-just-x`; ia menandai gradien, font bawaan, grid kartu default, dekorasi berlebihan, pasangan warna berkontras rendah, dan kontrol kecil.
@@ -233,7 +239,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 menambahkan tag voiceover, pemeriksaan subtitle, antarmuka teleprompter dan manifest pelatihan, rencana video dan kredit, serta template timeline video HTML. Fase 4 menambahkan payload draf publish dengan gate persetujuan, impor analitik data bersih, tinjauan post sejenis, template tinjauan performa, dan checklist kebijakan kanal. Pustaka referensi marketing dan pekerjaan ekosistem Fase 5 masih ada di roadmap. |
+| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 menambahkan tag voiceover, pemeriksaan subtitle, antarmuka teleprompter dan manifest pelatihan, rencana video dan kredit, serta template timeline video HTML. Fase 4 menambahkan payload draf publish dengan gate persetujuan, impor analitik data bersih, tinjauan post sejenis, template tinjauan performa, dan checklist kebijakan kanal. Fase 5 menambahkan paket bahasa Mandarin, empat paket format, dan GitHub Action composite. Pustaka referensi marketing, wrapper MCP opsional, dan situs dokumentasi statis masih ada di roadmap. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |
@@ -248,7 +254,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
 | [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, rekaman, kredit video, draf publishing, analytics, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, rekaman, kredit video, draf publishing, analytics, helper action, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |

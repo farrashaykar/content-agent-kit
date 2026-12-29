@@ -139,8 +139,10 @@ Batas platform dapat berubah. Periksa bantuan platform terbaru sebelum menerbitk
 | `node tools/publish.mjs approve <plan.json> --post <id> --by <name> --confirm` | Catat persetujuan manusia per post untuk jadwal |
 | `node tools/analytics.mjs import <export.csv>` | Impor ekspor analitik agregat dengan aturan data bersih |
 | `node tools/analytics.mjs review <normalized.json>` | Tinjauan post sejenis; sampel kecil ditandai sebagai petunjuk |
+| `node tools/kit.mjs init <dir> --lang zh` | Workspace bahasa Mandarin dengan template dan heading brief Tionghoa |
+| `node tools/action.mjs --format <format> --files <file.md>` | Pemeriksaan konten untuk GitHub Action pull request |
 
-Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md), rekaman di [`docs/RECORDING.md`](../RECORDING.md), video dan kredit di [`docs/VIDEO.md`](../VIDEO.md), publishing di [`docs/PUBLISHING.md`](../PUBLISHING.md), analytics di [`docs/ANALYTICS.md`](../ANALYTICS.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
+Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md), rekaman di [`docs/RECORDING.md`](../RECORDING.md), video dan kredit di [`docs/VIDEO.md`](../VIDEO.md), publishing di [`docs/PUBLISHING.md`](../PUBLISHING.md), analytics di [`docs/ANALYTICS.md`](../ANALYTICS.md), paket bahasa di [`docs/LANGUAGE_PACKS.md`](../LANGUAGE_PACKS.md), paket format di [`docs/FORMAT_PACKS.md`](../FORMAT_PACKS.md), GitHub Action di [`docs/ACTION.md`](../ACTION.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
 
 ## Selalu mutakhir
 

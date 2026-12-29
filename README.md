@@ -111,6 +111,12 @@ node tools/kit.mjs validate examples/en/community-repair
 node tools/kit.mjs validate examples/id/balai-perbaikan
 ```
 
+## Language and format packs
+
+The `zh` language pack adds Simplified Chinese workspace templates, brief headings, and a prompt label: `node tools/kit.mjs init ./kampanye --lang zh --format article --channel blog --title "社区维修日"`. Four extra formats extend the same linter, channels, and templates: landing page, product page, documentation (`docs`), and support reply. English and Indonesian format templates are included. Read [`docs/LANGUAGE_PACKS.md`](docs/LANGUAGE_PACKS.md) and [`docs/FORMAT_PACKS.md`](docs/FORMAT_PACKS.md).
+
+For pull requests, root [`action.yml`](action.yml) is a composite GitHub Action that checks changed Markdown content files or explicit files with the same format and style checks. It needs no write permissions. Read [`docs/ACTION.md`](docs/ACTION.md).
+
 ## Visual export and design lint
 
 When a campaign needs a PDF or a social image, `tools/render.mjs` exports HTML with a locally installed Chrome, Chromium, Edge, or Brave in headless mode. The same run checks the page for horizontal or vertical overflow, clipped text, low contrast, and touch targets under 44 pixels. `tools/design-lint.mjs` is a static design lint separate from `not-just-x`; it flags gradients, default font stacks, default card grids, oversized decoration, low contrast pairs, and small controls.
@@ -233,7 +239,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. Phase 4 adds draft-only publishing payloads with an approval gate, clear-data analytics import, similar-post review, performance review templates, and channel policy checklists. The marketing reference library and Phase 5 ecosystem work remain on the roadmap. |
+| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. Phase 4 adds draft-only publishing payloads with an approval gate, clear-data analytics import, similar-post review, performance review templates, and channel policy checklists. Phase 5 adds a Chinese language pack, four format packs, and a composite GitHub Action. The marketing reference library, optional MCP wrapper, and static documentation site remain on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -248,7 +254,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, action helper, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |

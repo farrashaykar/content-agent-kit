@@ -5,7 +5,7 @@
     "linkedin": {
       "name": "LinkedIn",
       "default_format": "caption",
-      "supports": ["caption", "thread", "carousel", "article", "report", "pitch-deck", "script"],
+      "supports": ["caption", "thread", "carousel", "article", "report", "pitch-deck", "script", "landing-page", "product-page"],
       "limits": { "caption_max_chars": 3000, "first_lines_visible": "about 140 to 210 characters before see more" },
       "notes": [
         "The first two lines must stand alone and name a concrete event, number, or admission.",
@@ -102,7 +102,7 @@
     "blog": {
       "name": "Blog / SEO",
       "default_format": "article",
-      "supports": ["article", "report", "one-pager", "policy-brief"],
+      "supports": ["article", "report", "one-pager", "policy-brief", "landing-page", "product-page", "docs", "support-reply"],
       "limits": { "title_recommended_chars": 60, "meta_description_max_chars": 155, "h1_count": 1, "min_h2": 2 },
       "notes": [
         "Answer the search question in the first screen, then earn the rest with evidence.",
@@ -131,7 +131,7 @@
     "email": {
       "name": "Email",
       "default_format": "email",
-      "supports": ["email", "one-pager"],
+      "supports": ["email", "one-pager", "support-reply"],
       "limits": { "subject_max_chars": 80, "body_words_recommended": "50 to 200" },
       "notes": [
         "Put the request or news in the first sentence. Subject says what the email is about.",
@@ -145,7 +145,7 @@
     "documents": {
       "name": "Business documents",
       "default_format": "report",
-      "supports": ["report", "pitch-deck", "one-pager", "proposal", "policy-brief", "article"],
+      "supports": ["report", "pitch-deck", "one-pager", "proposal", "policy-brief", "article", "landing-page", "product-page", "docs", "support-reply"],
       "limits": { "one_slide_or_page_rule": "one dominant idea per page or slide" },
       "notes": [
         "Lead with the decision, finding, or request. Put the answer on page one.",

@@ -8,22 +8,22 @@ import { inspect } from "../../skills/not-just-x/scripts/slop.mjs";
 import { compare, extract } from "../../skills/not-just-x/scripts/facts.mjs";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
-export const LANGUAGES = ["en", "id"];
+export const LANGUAGES = ["en", "id", "zh"];
 export const REGISTERS = ["formal", "neutral", "relaxed", "casual"];
 export const DEFAULT_TARGETS = ["caption", "thread", "newsletter", "email", "script", "carousel"];
 export const BLOCKER_RULE = /leftover|chat-wrapper/;
-export const GAP_PATTERN = /\[(?:fill in|isi):[^\]\n]+\]/gi;
+export const GAP_PATTERN = /\[(?:fill in|isi|待补)[:：][^\]\n]+\]/gi;
 
 const BRIEF_SECTIONS = [
-  ["objective", ["objective", "goal", "tujuan"]],
-  ["audience", ["audience", "audiens"]],
-  ["format", ["format and channel", "format & channel", "format dan kanal"]],
-  ["language", ["language and register", "bahasa dan register"]],
-  ["message", ["core message", "gagasan utama"]],
-  ["evidence", ["evidence and sources", "bukti dan sumber"]],
-  ["cta", ["call to action", "ajakan"]],
-  ["constraints", ["constraints", "batasan"]],
-  ["success", ["success signal", "ukuran keberhasilan"]],
+  ["objective", ["objective", "goal", "tujuan", "目标"]],
+  ["audience", ["audience", "audiens", "受众"]],
+  ["format", ["format and channel", "format & channel", "format dan kanal", "格式与渠道"]],
+  ["language", ["language and register", "bahasa dan register", "语言与语域"]],
+  ["message", ["core message", "gagasan utama", "核心信息"]],
+  ["evidence", ["evidence and sources", "bukti dan sumber", "证据与来源"]],
+  ["cta", ["call to action", "ajakan", "行动号召"]],
+  ["constraints", ["constraints", "batasan", "限制条件"]],
+  ["success", ["success signal", "ukuran keberhasilan", "成功指标"]],
 ];
 
 export function defaultChannelForFormat(format) {
@@ -68,7 +68,7 @@ export function validateBrief(text) {
   for (const [key, aliases] of BRIEF_SECTIONS) {
     const matches = sections.filter((section) => aliases.map(normalizeHeading).includes(section.normalized));
     if (!matches.length) {
-      errors.push(`brief.md: missing required section "## ${aliases[0]}" (or its Indonesian equivalent)`);
+      errors.push(`brief.md: missing required section "## ${aliases[0]}" (or its Indonesian or Chinese equivalent)`);
       continue;
     }
     if (matches.length > 1) warnings.push(`brief.md: section "${aliases[0]}" appears ${matches.length} times; the first is checked`);
@@ -333,7 +333,7 @@ export function scaffoldWorkspace({ dir: inputDir, lang = "en", format = "articl
   mkdirSync(join(dir, "repurpose"), { recursive: true });
   const templateDir = join(ROOT, "templates", lang);
   const copyTemplate = (from, to) => {
-    const text = readFileSync(join(templateDir, from), "utf8").replace(/\[(?:title|judul)\]/g, () => title);
+    const text = readFileSync(join(templateDir, from), "utf8").replace(/\[(?:title|judul|标题)\]/g, () => title);
     writeFileSync(join(dir, to), text);
   };
   copyTemplate("brief.md", "brief.md");

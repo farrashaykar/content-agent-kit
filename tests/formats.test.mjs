@@ -21,6 +21,10 @@ const VALID = {
   "one-pager": `# Fund the new compressor this quarter\n\n${sections([["Problem", words(40)], ["Proposal", words(60)], ["Evidence", words(40)], ["Next step", words(20)]])}`,
   proposal: `# Install a second packing bench by June\n\n${sections([["Summary", words(30)], ["Need", words(30)], ["Scope", words(140)], ["Timeline", words(25)], ["Budget", words(25)], ["Next step", words(15)]])}`,
   "policy-brief": `# Extend the library pilot for one year\n\n${sections([["Summary", words(30)], ["Problem", words(45)], ["Evidence", words(260)], ["Options", words(50)], ["Recommendation", words(35)], ["Sources", "s1, pilot report, 2026."]])}`,
+  "landing-page": `# Book a repair bench this Saturday\n\n${sections([["Problem", words(45)], ["Offer", words(55)], ["Proof", words(45)], ["Objections", words(30)], ["Next step", words(20)]])}`,
+  "product-page": `# Repair kit for community halls\n\n${sections([["Overview", words(35)], ["Features", words(55)], ["Proof", words(35)], ["Pricing", words(25)], ["Next step", words(20)]])}`,
+  docs: `# Replace a repair stand clamp\n\n${sections([["Overview", words(30)], ["Steps", words(60)], ["Troubleshooting", words(30)], ["Limits", words(25)]])}`,
+  "support-reply": `${sections([["Answer", words(20)], ["Reason", words(15)], ["Next step", words(10)]])}`,
 };
 
 const ID_VALID = {
@@ -30,10 +34,14 @@ const ID_VALID = {
   "one-pager": `# Setujui pengadaan kompresor kuartal ini\n\n${sections([["Masalah", words(40)], ["Usulan", words(60)], ["Bukti", words(40)], ["Langkah berikutnya", words(20)]])}`,
   proposal: `# Pasang meja pengemasan kedua sebelum Juni\n\n${sections([["Ringkasan", words(30)], ["Kebutuhan", words(30)], ["Lingkup", words(140)], ["Jadwal", words(25)], ["Anggaran", words(25)], ["Langkah berikutnya", words(15)]])}`,
   "policy-brief": `# Perpanjang uji coba perpustakaan selama satu tahun\n\n${sections([["Ringkasan", words(30)], ["Masalah", words(45)], ["Bukti", words(260)], ["Opsi", words(50)], ["Rekomendasi", words(35)], ["Sumber", "s1, laporan uji coba, 2026."]])}`,
+  "landing-page": `# Pesan meja perbaikan Sabtu ini\n\n${sections([["Masalah", words(45)], ["Solusi", words(55)], ["Bukti", words(45)], ["Keberatan", words(30)], ["Langkah berikutnya", words(20)]])}`,
+  "product-page": `# Kit perbaikan untuk balai warga\n\n${sections([["Ringkasan", words(35)], ["Fitur", words(55)], ["Bukti", words(35)], ["Harga", words(25)], ["Langkah berikutnya", words(20)]])}`,
+  docs: `# Ganti penjepit meja perbaikan\n\n${sections([["Ringkasan", words(30)], ["Langkah", words(60)], ["Masalah umum", words(30)], ["Batasan", words(25)]])}`,
+  "support-reply": `${sections([["Jawaban", words(20)], ["Alasan", words(15)], ["Langkah berikutnya", words(10)]])}`,
 };
 
 test("format and channel contracts load with unique keys", () => {
-  assert.equal(FORMAT_KEYS.length, 12);
+  assert.equal(FORMAT_KEYS.length, 16);
   assert.equal(CHANNEL_KEYS.length, 11);
   assert.equal(new Set(FORMAT_KEYS).size, FORMAT_KEYS.length);
   assert.equal(new Set(CHANNEL_KEYS).size, CHANNEL_KEYS.length);

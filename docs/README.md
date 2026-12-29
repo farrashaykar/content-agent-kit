@@ -7,7 +7,10 @@ Start with the root [README](../README.md) for installation and the quick start.
 | Document | What it covers |
 |---|---|
 | [Architecture](ARCHITECTURE.md) | Layers, self-contained skill layout, workspace contract, CLI, sync, evaluation, security boundaries |
-| [Formats](FORMATS.md) | All 12 format contracts, limits, required sections, aliases, linter behavior |
+| [Formats](FORMATS.md) | Core 12 format contracts plus four format-pack formats, limits, required sections, aliases, linter behavior |
+| [Format packs](FORMAT_PACKS.md) | Landing page, product page, documentation, and support reply contracts, templates, channels |
+| [Language packs](LANGUAGE_PACKS.md) | Chinese workspace pack, templates, aliases, limits, adding another language |
+| [GitHub Action](ACTION.md) | Composite pull-request content check, inputs, changed-file detection, local CLI |
 | [Channels](CHANNELS.md) | All 11 channel profiles, choosing a channel, platform safety |
 | [HTML export and design lint](DESIGN.md) | PDF/PNG export with a local browser, layout, overflow, contrast and touch-target checks, static design rules |
 | [Licensed assets](ASSETS.md) | Openverse search, conservative license allowlist, manifest recording and verification |

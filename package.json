@@ -36,6 +36,7 @@
     "video": "node tools/video.mjs",
     "publish": "node tools/publish.mjs",
     "analytics": "node tools/analytics.mjs",
+    "action": "node tools/action.mjs",
     "sync:skill": "node tools/sync-skill.mjs",
     "sync:check": "node tools/sync-skill.mjs --check",
     "eval:practice": "node evals/run.mjs --split practice",
