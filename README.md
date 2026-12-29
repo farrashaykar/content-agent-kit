@@ -3,12 +3,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="package.json"><img src="https://img.shields.io/github/package-json/v/farrashaykar/content-agent-kit?label=version&color=0f172a" alt="package.json version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 or newer"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
-  <a href="package.json"><img src="https://img.shields.io/github/package-json/v/farrashaykar/content-agent-kit?label=version&color=0f172a" alt="package.json version"></a>
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="English and Indonesian">
-  <a href="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+</p>
+
+<p align="center">
   <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://unyly.org/skill/content-agent-kit"><img src="https://unyly.org/badge/skill/content-agent-kit.svg" alt="content-agent-kit on Unyly"></a>
 </p>
