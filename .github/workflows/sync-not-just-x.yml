@@ -144,11 +144,6 @@ jobs:
             PR_NUMBER="${PR_URL##*/}"
           fi
           echo "Opened PR #$PR_NUMBER for $HEAD_SHA"
-          echo "Dispatching tests workflow on $BRANCH so required checks report for the pull request."
-          if ! gh workflow run test.yml --ref "$BRANCH"; then
-            echo "::error::Could not dispatch tests workflow on $BRANCH."
-            exit 1
-          fi
           echo "Waiting for pull request checks to appear."
           checks_seen=false
           for attempt in $(seq 1 20); do
@@ -156,6 +151,11 @@ jobs:
             if [ "$CHECK_COUNT" -gt 0 ]; then
               checks_seen=true
               break
+            fi
+            PR_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=10" --jq '.workflow_runs[] | select(.conclusion == "action_required") | .id' | head -n 1 || true)"
+            if [ -n "$PR_RUN_ID" ]; then
+              echo "Approving workflow run $PR_RUN_ID for the automation pull request."
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$PR_RUN_ID/approve" >/dev/null || echo "::warning::Could not approve workflow run $PR_RUN_ID."
             fi
             sleep 15
           done

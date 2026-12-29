@@ -162,7 +162,7 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   assert.match(yml, /find \.sync -type l/);
   assert.match(yml, /UNEXPECTED=/);
   assert.match(yml, /gh pr create/);
-  assert.match(yml, /gh workflow run test\.yml --ref "\$BRANCH"/);
+  assert.match(yml, /actions\/runs\/\$PR_RUN_ID\/approve/);
   assert.match(yml, /gh pr checks "\$PR_NUMBER" --watch --fail-fast --interval 15/);
   assert.match(yml, /gh pr merge "\$PR_NUMBER" --squash --delete-branch --match-head-commit "\$HEAD_SHA"/);
   assert.match(yml, /if \[ "\$merged" != "true" \]; then/);
