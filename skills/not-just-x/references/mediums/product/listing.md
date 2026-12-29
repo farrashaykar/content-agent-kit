@@ -7,7 +7,7 @@ Use when: marketplace and shop listings, product descriptions, seller titles, va
 - Keep the seller's groups — colours, price, care, shipping — each labelled, one line per colour; bullets stay bullets. Remove emoji or bold labels that are only layout, not the seller's voice.
 - Do not add Markdown bold labels ("**Detail:**", "**Perawatan:**") to a marketplace description; the asterisks show literally.
 - Keep the seller's promises ("bersih, rapi, terjaga kualitasnya", "durable rubber strap", "we take full responsibility") and modal words ("siap", "kami jamin", "kami ganti"). Reword plainer, never delete.
-- Keep the seller's voice (Kak, Bunda, "ready", a few emoji if used), a warm closer and an explicit call to action ("checkout sekarang"). Never turn casual notes into brochure Indonesian or Anda copy into chatty kamu.
+- Keep the seller's voice (Kak, Bunda, "ready", a few emoji if used), a warm closer and an explicit call to action ("checkout sekarang"). The closing action is one short line; do not restate a price, distance, discount or promise the body already gives. Never turn casual notes into brochure Indonesian or Anda copy into chatty kamu.
 - One moment of use drawn from the facts: a rust guarantee means it can stay on the balcony; "dilipat seukuran buku" means it fits a school bag. Serving ideas, storage tips and "cocok untuk" lines not in the notes are inventions.
 - Keep drawbacks (colour differs from the photo, size runs small) and limits such as "tidak bisa masuk microwave", with what to do about them.
 - Prices, sizes, weights, variant names, model numbers, BPOM/halal/SNI numbers, warranty and return terms stay exact.

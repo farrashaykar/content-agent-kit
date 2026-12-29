@@ -49,6 +49,12 @@ Edits do their damage in known places:
 | Results | interpretation slipping in, percentages without their counts, lost intervals |
 | Discussion | "caused" after an observational study, "no effect" for a result that is only non-significant |
 
+Keep the topic sentence and the quantifier: "rata-rata", "sekitar", "hampir separuh", "may", "tends to" and the opening claim cannot be cut to
+save words. In formal English avoid sentence-initial "But" or "So" (use "However" or "At the same time") and generic closing sentences
+("behaviour change is multifaceted", "further research is needed") unless the draft concludes that. A method or design detail is not a finding:
+do not turn "Year 12 students led the sessions" into a claim about student leadership unless the draft says so. In formal Indonesian academic prose,
+keep the formal verb ("memperoleh" rather than "mendapat") and keep "rata-rata" before a mean.
+
 If the reporting guideline for the design (CONSORT, PRISMA, STROBE, others at equator-network.org) asks for something the text lacks, or you
 see a limitation, put it to the author as a question. Do not write it into the text.
 
@@ -157,5 +163,5 @@ Ask the two or three questions that matter most, and offer the disclosure.
 
 - Sentence by sentence: did the claim, certainty, sample, date or cause change?
 - Is every citation still on the claim it supports, with no citation moved to the end of a list?
-- Are all numbers, p-values, percentages, decimal marks and units unchanged?
-- Does the conclusion stay within the data and sample, and is the AI-use note kept if it was there?
+- Are all numbers, p-values, percentages, decimal marks and units unchanged, with the topic sentence and quantifiers still in place?
+- Does the conclusion stay within the data and sample, with no generic closing tail added, and is the AI-use note kept if it was there?
