@@ -15,6 +15,7 @@ Use when: READMEs, quickstarts, API references, CLI and SDK docs, configuration 
 - "Tidemark is a powerful, seamless and robust CLI that empowers developers to effortlessly manage database migrations."
 - "production-ready", "blazing fast", "simply", "just", "easily"; a feature wall; a file tree nobody needs; sections for things that do not exist.
 - "Overview", "Introduction" and other headings that name nothing.
+- Template closers ("Happy coding!", "Semoga artikel ini bermanfaat", "Gimana menurut kalian?") that add no next step.
 
 ## Example
 Before: "Tidemark is a powerful, seamless and robust CLI that empowers developers to effortlessly manage database migrations."

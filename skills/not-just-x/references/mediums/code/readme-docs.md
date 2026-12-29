@@ -16,6 +16,7 @@ Use when: repository READMEs, API reference, CLI help, test names, changelogs, m
 - "production-ready", "blazing fast", "powerful, seamless and robust CLI that empowers developers to effortlessly manage..." without a number or test.
 - The feature list with a bold label on every line, a file tree nobody needs, sections for things that do not exist.
 - "Now uses the new API" history, "simply", "just", "easily".
+- Template closers such as "Happy coding!", "Semoga alat ini membantu", "Gimana menurut kalian?" and "Let me know what you think" in a developer README; end at limits, licence or the next concrete step.
 
 ## Example
 Before: "Tidemark is a powerful, seamless and robust CLI that empowers developers to effortlessly manage database migrations."

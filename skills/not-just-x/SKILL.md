@@ -38,7 +38,7 @@ Then read the files that fit, and only those:
   as it is.
 - Domain: `references/core.md` first, then `references/mediums/<domain>/core.md` and the one matching sub file
   `references/mediums/<domain>/<sub>.md` (the core alone if none fits). Domains and subs:
-  - `content` (posts, captions, threads, newsletters, email, articles, ads): `caption` (social posts, captions, threads), `email` (updates, replies, difficult emails), `long-form` (articles, newsletters, essays), `ads` (ad copy, campaign lines, promos)
+  - `content` (posts, captions, threads, newsletters, email, articles, ads, video and podcast scripts): `caption` (social posts, captions, threads), `email` (updates, replies, difficult emails), `long-form` (articles, newsletters, essays), `ads` (ad copy, campaign lines, promos), `script` (short-form video, YouTube, podcast intros, voiceovers)
   - `product` (landing pages, product descriptions, shop listings, pricing, support, release notes): `landing` (landing pages, sales pages, hero and CTA copy), `listing` (marketplace and shop listings, product descriptions), `pricing-support` (pricing, FAQ, support replies, release notes)
   - `career` (CV, letters, profiles, reviews): `cv` (CVs, resumes, ATS bullets), `cover-letter` (cover letters, surat lamaran, application emails), `profile` (LinkedIn and About sections, profile summaries), `reviews` (performance reviews, recommendation letters, interview prep)
   - `academic` (papers, theses, research): `abstract` (abstracts, titles, keywords, lay summaries), `paper` (papers, theses, literature reviews, reviewer replies), `citations-stats` (citations, p-values, numbers, AI-use disclosure)
@@ -53,6 +53,8 @@ Then read the files that fit, and only those:
 
 Ask a question only if the answer changes the result and nobody but the user can give it. Otherwise choose, and say what you chose.
 
+If the medium is unclear and Node is available, `node "${CLAUDE_SKILL_DIR}/scripts/route.mjs" "<the request or draft>"` ranks the likely domain core and sub file from `references/manifest.json`. Treat it as a suggestion, not a gate, and read the chosen files before editing.
+
 ## 2. Protect before you polish
 
 - **Facts stay.** Numbers, units, dates, names, prices, quotes, links, code and citations stay exactly as they are. If one looks wrong or out of
@@ -61,7 +63,7 @@ Ask a question only if the answer changes the result and nobody but the user can
 - **Every word that narrows a fact stays.** "Liquefied natural gas" is not "natural gas", "diverse learners" are not "learners", "limited data"
   is not "data". Keep modifiers, compound names and ranges. A shorter sentence is not worth a lost qualifier.
 - **Certainty stays.** "May help" does not become "helps", "about 300" does not become "300", a plan does not become a result, and
-  "linked to" does not become "causes".
+  "linked to" does not become "causes". Time stays too: a decision to withdraw is not a completed withdrawal, and "will" does not become "has".
 - **Roles stay.** "Helped answer emails" does not become "answered emails", and a team's work does not become one person's. Do not make a role smaller either.
 - **Duties stay.** Requests, deadlines, conditions, warnings and exceptions are the reason the text exists. Do not cut them for rhythm.
 - **Never invent.** No experience, feeling, customer, figure, quote or source that the user did not give you. Vague text is often vague
@@ -72,7 +74,7 @@ Ask a question only if the answer changes the result and nobody but the user can
   untouched. If the text is already fine, say so and change nothing.
 - **Warmth and promises stay.** A friendly sign-off, a wish, a mild joke, a direct question to the reader, the seller's promise ("bersih, rapi, terjaga
   kualitasnya", "durable rubber strap") and a caveat ("not a trivial one") are content, not clutter. Keep them or reword them in the writer's voice. A
-  neutral, tidier text that lost its warmth is a worse edit, not a safer one. Stock praise ("Great job!", "luar biasa") is not warmth; it can go.
+  neutral, tidier text that lost its warmth is a worse edit, not a safer one. Stock praise ("Great job!", "luar biasa") is not warmth; it can go. Stock closers and template CTAs ("Order yours today", "skills and passion could contribute to your success", "Semoga artikel ini bermanfaat", "Gimana menurut kalian? Yuk bagikan postingan ini!", "Happy coding!") go too; a real sign-off that names something specific stays.
 
 ## 3. Edit
 
@@ -80,7 +82,7 @@ First decide how deep to go.
 
 | The draft | Do |
 |---|---|
-| is fine, and the user only asked whether it is | say so and change nothing |
+| is fine, and the user only asked whether it is, or says it is ready | say so and change nothing; fix a clear error only, do not retell or reorder |
 | is a person's own text with a few weak places | **repair** those places and leave the rest alone |
 | was written by a model, or the user calls it stiff, generic or AI | **retell** the sentences that carry a machine skeleton, also when each sentence looks acceptable. Keep the lines that already sound like this writer: a joke, a punchline, an admission, a preference, a direct address |
 

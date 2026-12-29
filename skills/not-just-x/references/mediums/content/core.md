@@ -1,6 +1,6 @@
 # Content
 
-Posts, captions, threads, newsletters, email, articles, ads. The platform sets length and layout. What makes the text worth reading is the same
+Posts, captions, threads, newsletters, email, articles, ads, video and podcast scripts. The platform sets length and layout. What makes the text worth reading is the same
 everywhere. It tells one thing the reader did not know, from someone who was there or who checked.
 
 ## Before writing
@@ -39,7 +39,7 @@ A question opens well only if the reader is already asking it. Do not promise mo
 
 ## Ending
 
-Stop after the last real point. If a reply would help the writer, ask one thing that only someone with experience could answer: "Yang pernah pegang sif
+Cut corporate empathy and marketing template lines ("We know change can be hard", "we are committed to", "friendly team") unless they name something real; keep the concrete fact or action. Stop after the last real point. If a reply would help the writer, ask one thing that only someone with experience could answer: "Yang pernah pegang sif
 malam: serah terima tiket yang belum selesai biasanya lewat apa?" *Agree?*, *Thoughts?*, *Bagaimana menurutmu?*, *Setuju?* and template
 questions such as "Omzet ikut naik nggak? Jujur, ..." ask nothing. A short personal sign-off the writer would really say ("Wish me luck. 🤞",
 "Doain gue, guys", "Semoga betah lama ya, amin") is not a template CTA: keep it. Only a stock sales line or a wish that repeats a moral goes.
@@ -56,6 +56,7 @@ Hashtags in a new text: none to three, spelled right, about the topic. In an edi
 | Difficult email | Say what happened, what you do now, and what the other person can expect. One apology, no excuses. Do not promise what the notes do not promise |
 | Newsletter, article | A heading tells the finding, not the topic. Cut the introduction until it hurts. Sources next to the claims, linked. A club, shop or team that writes to its own people says "we" and "you" from the first line and thanks people directly. Rewrite press-release passives ("It was installed", "paid for in full by a grant") as what we did and who paid. Keep a real question the reader asks ("Jahit rok sendiri, mulai dari nol...?") as the opening; cut a staged question the next line answers |
 | Ad | One claim that can be proven, in the words a buyer would use. No urgency that is not real |
+| Video or podcast script | Write for the mouth and ear. Read it aloud, keep visual cues in their own brackets, and leave the writer's contractions and particles alone. See `script.md` |
 
 ## Example, English post
 
