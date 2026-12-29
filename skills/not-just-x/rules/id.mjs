@@ -1,11 +1,18 @@
 // Rules for Indonesian. The shape is described in shared.mjs.
 // They are written from Indonesian text, not translated from the English rules. Passive verbs with "di-", "tidak hanya ... tetapi juga"
 // and formal letter phrases are normal Indonesian, so they are not flagged by themselves.
-import { at, colons, dense } from "./shared.mjs";
+import { after, at, colons, dense } from "./shared.mjs";
 
 const REPORT = /(?<!\p{L})(?:penting(?:nya)?|meningkatkan|peningkatan|efektif|efektivitas|efisien(?:si)?|optimal|kualitas|berkualitas|dukungan|mendukung|berkelanjutan|keberlanjutan|menciptakan|mendorong|memperkuat|strategis|strategi|inovasi|inovatif|solusi|tantangan|peluang|potensi|kolaborasi|kontribusi|berkontribusi|signifikan|positif|komitmen|berkomitmen|upaya|memastikan|relevan|menyeluruh|komprehensif|terintegrasi|transformasi|pengembangan|pemberdayaan|memberdayakan|membangun|kesadaran|memberikan|menghadirkan|mewujudkan|menunjukkan|mencerminkan|kesejahteraan|beragam|dinamika|fokus|peran|berperan|dampak|berdampak|manfaat|bermanfaat|konsisten|menjaga|nilai-nilai|mampu)(?!\p{L})/giu;
 const NOUNS = /(?<!\p{L})(?!kemudian|kebanyakan|perempuan|kendaraan)(?:pe[nm]|per|ke)\p{Ll}{4,}an(?!\p{L})/giu, PAIRS = /(?<![\p{L}-])[\p{Ll}]{5,} dan [\p{Ll}]{5,}(?![\p{L}-])/gu;
 const casual = (doc) => new Set((doc.text.toLowerCase().match(/(?<!\p{L})(?:nggak|enggak|gak|banget|sih|gue|gw|udah|aja|kok|dong)(?!\p{L})/gu) ?? [])).size >= 3;
+const LESSON_START = /(?:\n|[.!?]\s+)/gu, LESSON = /[ \t*#]*(?:pelajaran(?:nya| (?:yang (?:gue|gw|aku|saya) (?:dapet|dapat|ambil|petik)|hari ini|dari [^:.\n]{3,40}))|moral (?:cerita|of the story)(?:nya)?|kesimpulan(?:nya)?|intinya)[*\s]*:/iuy;
+const lessons = (doc) => {
+  const hits = [], starts = [0];
+  for (const b of doc.body.matchAll(LESSON_START)) starts.push(b.index + b[0].length);
+  for (const start of starts) { LESSON.lastIndex = start; const m = LESSON.exec(doc.body); if (m) hits.push({ index: m.index, quote: m[0] }); }
+  return hits;
+};
 const rules = [
   {
     id: "id-leftover-chat", strength: 3,
@@ -217,21 +224,21 @@ const rules = [
   {
     id: "id-jujur-opener", strength: 2, onlyIn: ["general", "content", "product"],
     why: "\"Jujur,\" as a run-up promises a confession that does not come.", fix: "Delete it and start with what follows.",
-    find: /(?<=^|[.!?]["”)*]*\s+|\n[\s*"“]*)jujur(?:ly)?(?: (?:aja|ya|sih|nih|deh))*,(?= )/giu,
+    measure: (doc) => after(doc, /jujur(?:ly)?(?: (?:aja|ya|sih|nih|deh))*,(?= )/giu, /(?:^|[.!?]["”)*]*\s+|\n[\s*"“]*)$/),
     examples: [["Jujur ya, awalnya gue cuma niat hemat.", "Awalnya gue cuma niat hemat."], ["Dua bulan jalan. Jujur aja, gue nyesel.", "Dua bulan jalan, dan gue nyesel."]],
     fine: ["Orangnya jujur, makanya gue percaya.", "Jujur itu susah."],
   },
   {
     id: "id-casual-lesson", strength: 2, onlyIn: ["general", "content"],
     why: "A story ends in a labelled lesson.", fix: "Let the story make the point, or say the one thing you do differently now.",
-    find: /(?<=^|\n|[.!?]\s+)[*#\s]*(?:pelajaran(?:nya| (?:yang (?:gue|gw|aku|saya) (?:dapet|dapat|ambil|petik)|hari ini|dari [^:.\n]{3,40}))|moral (?:cerita|of the story)(?:nya)?|kesimpulan(?:nya)?|intinya)[*\s]*:/giu,
+    measure: lessons,
     examples: [["Pelajaran yang gue dapet:\n- Cek kamar siang dan malam", "Kosan berikutnya gue datengin dulu malem-malem."]],
     fine: ["Intinya gue males.", "Pelajaran matematika hari ini kosong."],
   },
   {
     id: "id-quick-question", strength: 1,
     why: "A two-word question gets a two-word answer, for rhythm.", fix: "Say it in one sentence: \"Malu dikit.\"",
-    find: /(?<=[.!?]["”)*]*\s+|\n)\p{Lu}[\p{L}'-]+(?: [\p{L}'-]+){0,3}\? \p{Lu}[\p{L}'-]*(?:,? [\p{L}'-]+){0,2}[.!](?=\s|$)/gu,
+    measure: (doc) => after(doc, /\p{Lu}[\p{L}'-]+(?: [\p{L}'-]+){0,3}\? \p{Lu}[\p{L}'-]*(?:,? [\p{L}'-]+){0,2}[.!](?=\s|$)/gu, /(?:[.!?]["”)*]*\s+|\n)$/),
     examples: [["Akhirnya gue stop langganan. Malu? Dikit. Tapi lega.", "Akhirnya gue stop langganan, agak malu tapi lega."]],
     fine: ["Kok bisa? Sampe sekarang gue juga nggak tau kenapa listriknya mati tiap malem.", "Jadi ikut nggak? Kabarin ya sebelum Jumat."],
   },

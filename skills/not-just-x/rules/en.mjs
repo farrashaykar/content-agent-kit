@@ -1,5 +1,5 @@
 // Rules for English. The shape is described in shared.mjs.
-import { colons, dense, echoes } from "./shared.mjs";
+import { after, colons, dense, echoes } from "./shared.mjs";
 
 const REPORT = /\b(?:approach(?:es)?|toward|remains?|requires?|significant(?:ly)?|critical(?:ly)?|complex(?:ity)?|essential|practices|solutions?|challenges?|frameworks?|sustainab(?:le|ility)|commitments?|outcomes?|efficien(?:t|cy|tly)|ensur(?:e|es|ing)|landscape|diverse|broader|distinct|fundamental(?:ly)?|prioriti[sz](?:e|es|ing)|address(?:es|ing)?|contribut(?:e|es|ing)|collaborati(?:on|ve)|engagement|initiatives?|increasingly|dynamics?|evolution|resilien(?:t|ce)|transition|traditional|comprehensive|robust|key|consistent(?:ly)?|align(?:s|ed|ment)?|insights?|strateg(?:y|ies|ic)|innovati(?:on|ve)|enhanc(?:e|es|ed|ing)|structured?|clarity|impact(?:s|ful)?|integrat(?:e|es|ed|ion|ing)|focus(?:es|ed)?|foster(?:s|ing)?|potential|reliab(?:le|ility)|practical|meaningful)\b/gi;
 const NOUNS = /\b\w{3,}(?:[ts]ion|ment)s?\b/gi, PLAIN = /\b(?:real|small|single|simple|clear|quiet(?:ly)?|honest(?:ly)?|actual(?:ly)?|genuine(?:ly)?|thoughtful(?:ly)?|dependable|meaningful(?:ly)?|deliberate(?:ly)?|intentional(?:ly)?|steady)\b/gi;
@@ -21,7 +21,7 @@ const rules = [
   {
     id: "en-self-answer", strength: 3,
     why: "It asks a question only to answer it in the next breath.", fix: "Give the answer as a statement.",
-    find: /(?<=^|[.!?\n]\s*)(?:and )?(?:the (?:result|best part|catch|lesson|takeaway|truth|problem|solution|kicker|twist|good news|bottom line|outcome|answer|reason)|why does this matter|so what|sound familiar|the secret)\s?\?/gi,
+    measure: (doc) => after(doc, /(?:and )?(?:the (?:result|best part|catch|lesson|takeaway|truth|problem|solution|kicker|twist|good news|bottom line|outcome|answer|reason)|why does this matter|so what|sound familiar|the secret)\s?\?/gi, /(?:^|[.!?\n]\s*)$/),
     examples: [["We cut the form to three fields. The result? More signups.", "We cut the form to three fields and signups rose from 40 to 65 a day."]],
     fine: ["Is the result final?", "Why does the pump stop at night? We still don't know."],
   },
@@ -249,7 +249,7 @@ const rules = [
   {
     id: "en-held-back", strength: 2, notIn: ["code"],
     why: "The sentence holds its point back behind \"What ... is\".", fix: "Say it straight: \"I don't know if this will last.\"",
-    find: /(?<=^|[.!?]["”)]*\s+|\n)What (?:I|we|surprised|struck|stood|stays?|matters?|changed|worked|helped)\b[^.?!\n]{0,60}\b(?:is|was)\b/g,
+    measure: (doc) => after(doc, /What (?:I|we|surprised|struck|stood|stays?|matters?|changed|worked|helped)\b[^.?!\n]{0,60}\b(?:is|was)\b/g, /(?:^|[.!?]["”)]*\s+|\n)$/),
     examples: [["What I don't know yet is whether this will hold in December.", "I don't know yet whether this will hold in December."], ["What surprised me most was the silence.", "The silence surprised me most."]],
     fine: ["What is the opening time?", "She asked what we wanted."],
   },
@@ -289,7 +289,7 @@ const rules = [
   {
     id: "en-quick-question", strength: 1,
     why: "The writer asks a question only to answer it in one word.", fix: "Join them: \"I'd go back, but not on a lunch break.\"",
-    find: /(?<=[.!?]["”)*]*\s+|\n)[A-Z][\w'’-]+(?: [\w'’-]+){0,5}\? (?:Yes|No|Nope|Yep|Yeah|Absolutely|Definitely|Probably|Not|Maybe|Sure|Pretty|Kinda|Always|Never|Worth)\b(?:,? [\w'’-]+){0,4}[.!](?=\s|$)/g,
+    measure: (doc) => after(doc, /[A-Z][\w'’-]+(?: [\w'’-]+){0,5}\? (?:Yes|No|Nope|Yep|Yeah|Absolutely|Definitely|Probably|Not|Maybe|Sure|Pretty|Kinda|Always|Never|Worth)\b(?:,? [\w'’-]+){0,4}[.!](?=\s|$)/g, /(?:[.!?]["”)*]*\s+|\n)$/),
     examples: [["It was slow. Would I go back? Absolutely. Just not on a lunch break.", "It was slow. I'd go back, just not on a lunch break."]],
     fine: ["Did it work? No idea yet, the plumber comes on Tuesday and until then we are washing up in the bath."],
   },

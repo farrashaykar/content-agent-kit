@@ -9,7 +9,8 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
+import { isMain } from "./cli.mjs";
 
 export const REPO = "farrashaykar/not-just-x";
 export const SKILL_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -125,6 +126,6 @@ async function main() {
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   try { await main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }

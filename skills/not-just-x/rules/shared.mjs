@@ -8,6 +8,9 @@
 //   examples   [before, after]: the rule must fire on the first and stay silent on the second
 //   fine       human sentences that look similar and must stay silent
 export const at = (doc, regex) => [...doc.source.matchAll(regex)].map((m) => ({ index: m.index, quote: m[0] }));
+// For patterns that need a sentence or line boundary, check the text before a candidate match instead of
+// putting an unbounded lookbehind in the regex. Long runs of whitespace make those lookbehinds quadratic.
+export const after = (doc, find, boundary) => [...doc.body.matchAll(find)].filter((m) => boundary.test(doc.body.slice(0, m.index))).map((m) => ({ index: m.index, quote: m[0] }));
 const spread = (list) => { const m = list.reduce((a, b) => a + b, 0) / list.length; return Math.sqrt(list.reduce((a, b) => a + (b - m) ** 2, 0) / list.length) / m; };
 
 export default [

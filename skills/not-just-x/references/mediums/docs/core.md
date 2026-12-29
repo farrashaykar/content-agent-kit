@@ -1,6 +1,6 @@
 # Docs and developer writing
 
-Technical documentation: READMEs, quickstarts, API references, ADRs, runbooks, postmortems, changelogs, release notes and migration
+Technical documentation: READMEs, quickstarts, how-to guides and tutorials, API references, ADRs, runbooks, postmortems, changelogs, release notes and migration
 guides. For code comments, commits, pull requests and issue text, see `../code/core.md`. The reader has a task and little time. Every claim
 must match the code, the version or the incident.
 
@@ -25,6 +25,7 @@ must match the code, the version or the incident.
 |---|---|---|---|
 | README | What it is, who for, install, smallest example that runs | Requirements, limits, licence | Feature wall, bold label bullets, file tree nobody needs, "production-ready" |
 | Quickstart | The one path that works | Exact commands, expected output | Background history before the first command |
+| How-to guide / tutorial | The task, who it is for, what to prepare first | Numbered steps, expected result, troubleshooting | Feature tour, "simply", "just", "easy", "comprehensive guide" |
 | API reference | What the call does, arguments, return, errors | Types, defaults, side effects, one example | Narration of internals, adjectives such as "powerful" |
 | ADR | Title, status, context, decision, consequences | Alternatives considered, trade-offs | "Best practice" without a reason |
 | Runbook | Trigger and symptoms, then exact diagnosis and fix commands | Verification, rollback, escalation | "Investigate the issue", missing thresholds |
