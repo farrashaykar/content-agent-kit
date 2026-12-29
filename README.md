@@ -19,7 +19,7 @@
 
 # content-agent-kit
 
-Content Agent Kit EN/ID is a content workflow kit for AI agents. It carries one idea from brief and research to outline, draft, humanizing, fact-check, QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
+Content Agent Kit EN/ID is a content workflow kit for AI agents. It carries one idea from brief and research to outline, draft, humanizing, fact-check, QA, and repurposing across social, long-form, email, and business formats in English and Indonesian, with a Simplified Chinese workspace language pack.
 
 It is an English and Indonesian playbook with an executable quality layer: one self-contained skill folder, a zero-dependency CLI, evidence and QA gates, and an evaluation harness.
 
@@ -54,6 +54,7 @@ The kit also includes five workflow guides in [`skills/content-agent-kit/workflo
 | Long-form | article, newsletter | H1 and section structure, word range, subject and preview limits, required headings |
 | Direct | email | Subject line, body word range, no Markdown headings |
 | Business | report, pitch deck, one-pager, proposal, policy brief | Answer-first sections, slide count and word cap, risk and source sections, word ranges |
+| Product and support | landing page, product page, documentation, support reply | Conversion sections, product and pricing sections, docs steps and limits, support answer and next step |
 
 Every format has a machine-readable contract in [`skills/content-agent-kit/config/formats.json`](skills/content-agent-kit/config/formats.json), a guide in [`docs/FORMATS.md`](docs/FORMATS.md), and English and Indonesian templates. Hard checks live in [`tools/lib/formats.mjs`](tools/lib/formats.mjs) and are tested without a model.
 
@@ -61,17 +62,17 @@ Every format has a machine-readable contract in [`skills/content-agent-kit/confi
 
 | Channel | Default format | Also supports |
 |---|---|---|
-| LinkedIn | caption | thread, carousel, article, report, pitch deck, script |
+| LinkedIn | caption | thread, carousel, article, report, pitch deck, script, landing page, product page |
 | X | thread | caption |
 | Threads | caption | thread |
 | Instagram | caption | carousel, script |
 | TikTok | script | caption |
 | YouTube Shorts | script | caption |
 | Facebook | caption | carousel, script |
-| Blog and SEO | article | report, one-pager, policy brief |
+| Blog and SEO | article | report, one-pager, policy brief, landing page, product page, docs, support reply |
 | Newsletter | newsletter | article |
-| Email | email | one-pager |
-| Business documents | report | pitch deck, one-pager, proposal, policy brief, article |
+| Email | email | one-pager, support reply |
+| Business documents | report | pitch deck, one-pager, proposal, policy brief, article, landing page, product page, docs, support reply |
 
 Channel profiles live in [`skills/content-agent-kit/config/channels.json`](skills/content-agent-kit/config/channels.json) and [`docs/CHANNELS.md`](docs/CHANNELS.md). They carry limits, checklists, and traps such as first lines before "see more", standalone thread parts, alt text notes, and no engagement bait. Platform limits change, so verify them before publishing.
 
@@ -225,7 +226,7 @@ The installer writes a manifest with SHA-256 hashes and copies a standalone upda
 | Set | Purpose | Policy |
 |---|---|---|
 | [`evals/cases/practice`](evals/cases/practice) | 10 practice cases for tuning prompts and templates | Tune freely |
-| [`evals/cases/test`](evals/cases/test) | 13 held-out official cases covering all 12 formats and 11 channels | Frozen by SHA-256 in [`evals/test-lock.json`](evals/test-lock.json); never used for tuning |
+| [`evals/cases/test`](evals/cases/test) | 13 held-out official cases covering all 12 core formats and 11 channels | Frozen by SHA-256 in [`evals/test-lock.json`](evals/test-lock.json); never used for tuning |
 
 The deterministic grader checks format contracts, required facts, excluded fabricated claims, forbidden patterns, forbidden `not-just-x` rules, language, spelling, blockers, gaps, and changed facts for edit tasks. Model-free tests cover the grader on fixtures. The optional runner calls the default model configured in OpenCode, never Claude Code:
 
@@ -256,7 +257,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`AGENTS.md`](AGENTS.md) | Canonical instructions for any agent |
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
-| [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
+| [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 16 format templates, Chinese workspace templates, plus HTML, Figma, voiceover, video, and publishing templates |
 | [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, action helper, MCP server, docs site generator, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |

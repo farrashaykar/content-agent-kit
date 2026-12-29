@@ -53,7 +53,7 @@ Seluruh bahan inti satu skill berada di dalam `skills/content-agent-kit/`:
 | `agents/` | Tujuh peran: direktur konten, analis riset, arsitek outline, penulis draf, penyunting humanizer, QA, repurposer |
 | `workflows/` | Pipeline penuh, quick edit, QA saja, repurpose pack, rencana kampanye |
 | `prompts/` | Tujuh prompt tahap yang dirakit oleh CLI |
-| `config/` | 12 kontrak format dan 11 profil kanal |
+| `config/` | 16 kontrak format (12 inti dan 4 paket format) dan 11 profil kanal |
 
 Di luar skill, repo menyediakan `templates/` dua bahasa, `tools/` untuk CLI dan pemeriksaan, `examples/`, `evals/`, `tests/`, dan `docs/`. Skill `skills/not-just-x/` adalah salinan vendored dari upstream dan tidak boleh disunting manual.
 

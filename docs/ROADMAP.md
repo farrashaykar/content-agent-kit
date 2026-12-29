@@ -1,13 +1,13 @@
 # Roadmap
 
-`content-agent-kit` is an **agent playbook plus executable CLI quality layer** for bilingual English and Indonesian content work. Phase 1 covers the text core across all planned formats and channels, with self-contained skills, user updates, and `not-just-x` synced automatically. Later phases add production, audio/video, publishing, and ecosystem adapters without putting personal data in the public repository.
+`content-agent-kit` is an **agent playbook plus executable CLI quality layer** for English and Indonesian content work with a Simplified Chinese workspace language pack. Phase 1 covered the text core across the 12 core formats and 11 channels, with self-contained skills, user updates, and `not-just-x` synced automatically. Phases 2 to 5 added production, audio/video, publishing, and ecosystem adapters without putting personal data in the public repository.
 
 ## Status at a glance
 
 | Phase | Focus | Status |
 |---|---|---|
 | 0 | Audit private `konten` workspace and design the public split | Done |
-| 1 | Text core: 12 formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, and model baseline; release not yet tagged |
+| 1 | Text core: 12 core formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, model baseline, tag and release v0.1.0 |
 | 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files, model baseline | Done |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Done: export, browser checks, design lint, assets, shared templates, Figma handoff |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Done: voiceover, subtitles, teleprompter/training manifest, HTML timeline, video credits |
@@ -19,15 +19,15 @@
 - [x] Core skill `skills/content-agent-kit` and English references.
 - [x] Vendored `skills/not-just-x` with MIT license, SHA-256 manifest, sync script, drift checks, and a scheduled workflow that tests upstream, opens a PR, and merges the tested snapshot automatically.
 - [x] Seven agent roles, five workflows, seven stage prompts.
-- [x] Twelve format contracts and linters: caption, thread, newsletter, article, email, script, carousel, report, pitch deck, one-pager, proposal, policy brief.
+- [x] Twelve core format contracts and linters: caption, thread, newsletter, article, email, script, carousel, report, pitch deck, one-pager, proposal, policy brief. Four format-pack formats were added in Phase 5.
 - [x] Eleven channel profiles: LinkedIn, X, Threads, Instagram, TikTok, YouTube Shorts, Facebook, blog/SEO, newsletter, email, business documents.
 - [x] English and Indonesian templates for every format and stage.
 - [x] Two full fictional example workspaces validated end to end.
 - [x] CLI with init, prompt, lint, check, edit, validate, formats, and channels.
 - [x] Pattern-based English and Indonesian spelling checker.
-- [x] Practice set, frozen official test set covering all 12 formats, deterministic grader, optional OpenCode default-model runner.
+- [x] Practice set, frozen official test set covering all 12 core formats, deterministic grader, optional OpenCode default-model runner.
 - [x] CI on Linux and Windows (hosted macOS runners were unavailable, so macOS is not in the required matrix); README switcher; link and visual checks; banner and real terminal demo.
-- [x] Publish public repository at `farrashaykar/content-agent-kit`, enable auto-merge, and allow GitHub Actions to create update pull requests. No release or tag has been created yet.
+- [x] Publish public repository at `farrashaykar/content-agent-kit`, enable auto-merge, and allow GitHub Actions to create update pull requests. Tag and GitHub release `v0.1.0` were published by the maintainer.
 
 ### Phase 1.1 hardening
 

@@ -19,7 +19,7 @@
 
 # content-agent-kit
 
-Content Agent Kit EN/ID adalah kit alur kerja konten untuk agen AI. Kit ini membawa satu gagasan dari brief dan riset ke outline, draf, humanize, fact-check, QA, dan repurpose ke format sosial, long-form, email, serta dokumen bisnis dalam bahasa Inggris dan Indonesia.
+Content Agent Kit EN/ID adalah kit alur kerja konten untuk agen AI. Kit ini membawa satu gagasan dari brief dan riset ke outline, draf, humanize, fact-check, QA, dan repurpose ke format sosial, long-form, email, serta dokumen bisnis dalam bahasa Inggris dan Indonesia, dengan paket bahasa workspace Mandarin Sederhana.
 
 Ini playbook dua bahasa dengan lapisan kualitas yang bisa dijalankan: satu folder skill mandiri, CLI tanpa dependensi, gerbang bukti dan QA, serta harness evaluasi.
 
@@ -54,6 +54,7 @@ Kit juga menyertakan lima panduan workflow di [`skills/content-agent-kit/workflo
 | Long-form | article, newsletter | Struktur H1 dan bagian, rentang kata, batas subjek dan pratinjau, judul wajib |
 | Langsung | email | Baris subjek, rentang kata isi, tanpa judul Markdown |
 | Bisnis | report, pitch deck, one-pager, proposal, policy brief | Bagian yang menjawab di depan, jumlah dan batas kata slide, bagian risiko dan sumber, rentang kata |
+| Produk dan dukungan | landing page, product page, documentation, support reply | Bagian konversi, bagian produk dan harga, langkah dan batas dokumentasi, jawaban dan langkah dukungan |
 
 Setiap format punya kontrak yang bisa dibaca mesin di [`skills/content-agent-kit/config/formats.json`](skills/content-agent-kit/config/formats.json), panduan di [`docs/FORMATS.md`](docs/FORMATS.md), serta template Inggris dan Indonesia. Pemeriksaan keras ada di [`tools/lib/formats.mjs`](tools/lib/formats.mjs) dan diuji tanpa model.
 
@@ -61,17 +62,17 @@ Setiap format punya kontrak yang bisa dibaca mesin di [`skills/content-agent-kit
 
 | Kanal | Format bawaan | Juga mendukung |
 |---|---|---|
-| LinkedIn | caption | thread, carousel, article, report, pitch deck, script |
+| LinkedIn | caption | thread, carousel, article, report, pitch deck, script, landing page, product page |
 | X | thread | caption |
 | Threads | caption | thread |
 | Instagram | caption | carousel, script |
 | TikTok | script | caption |
 | YouTube Shorts | script | caption |
 | Facebook | caption | carousel, script |
-| Blog dan SEO | article | report, one-pager, policy brief |
+| Blog dan SEO | article | report, one-pager, policy brief, landing page, product page, docs, support reply |
 | Newsletter | newsletter | article |
-| Email | email | one-pager |
-| Dokumen bisnis | report | pitch deck, one-pager, proposal, policy brief, article |
+| Email | email | one-pager, support reply |
+| Dokumen bisnis | report | pitch deck, one-pager, proposal, policy brief, article, landing page, product page, docs, support reply |
 
 Profil kanal ada di [`skills/content-agent-kit/config/channels.json`](skills/content-agent-kit/config/channels.json) dan [`docs/CHANNELS.md`](docs/CHANNELS.md). Isinya batas, checklist, dan jebakan seperti dua baris pertama sebelum "see more", bagian thread yang berdiri sendiri, catatan alt text, dan larangan engagement bait. Batas platform bisa berubah, jadi periksa bantuan platform sebelum menerbitkan.
 
@@ -225,7 +226,7 @@ Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di sampin
 | Set | Fungsi | Kebijakan |
 |---|---|---|
 | [`evals/cases/practice`](evals/cases/practice) | 10 kasus latihan untuk menyetel prompt dan template | Bebas dipakai untuk tuning |
-| [`evals/cases/test`](evals/cases/test) | 13 kasus resmi held-out yang mencakup 12 format dan 11 kanal | Dikunci dengan SHA-256 di [`evals/test-lock.json`](evals/test-lock.json); tidak pernah dipakai untuk tuning |
+| [`evals/cases/test`](evals/cases/test) | 13 kasus resmi held-out yang mencakup 12 format inti dan 11 kanal | Dikunci dengan SHA-256 di [`evals/test-lock.json`](evals/test-lock.json); tidak pernah dipakai untuk tuning |
 
 Grader deterministik memeriksa kontrak format, fakta wajib, klaim karangan yang dilarang, pola terlarang, aturan `not-just-x` terlarang, bahasa, ejaan, blocker, gap, dan fakta yang berubah pada tugas edit. Tes tanpa model menguji grader dengan fixture. Runner opsional memanggil model default yang dikonfigurasi di OpenCode, bukan Claude Code:
 
@@ -256,7 +257,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`AGENTS.md`](AGENTS.md) | Instruksi kanonik untuk agen apa pun |
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
-| [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
+| [`templates/`](templates/en/brief.md) | Brief dan 16 template format Inggris serta Indonesia, template workspace Mandarin, plus template HTML, Figma, voiceover, video, dan publishing |
 | [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, rekaman, kredit video, draf publishing, analytics, helper action, server MCP, generator situs docs, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |

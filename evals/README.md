@@ -7,7 +7,7 @@ The evaluation checks whether an agent can follow the kit's workflow under facts
 | Practice | `evals/cases/practice/` | 10 | Prompt and template tuning |
 | Official test | `evals/cases/test/` | 13 | Held-out reporting only |
 
-Together the cases cover all 12 formats and all 11 channel profiles, both languages, and edit and write tasks. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
+Together the cases cover all 12 core formats and all 11 channel profiles, both languages, and edit and write tasks. The four format-pack formats are outside the evaluation sets. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
 
 After the 28 December 2026 baseline, the exposed official cases `test-en-one-pager` and `test-en-report` moved to practice as `practice-en-one-pager` and `practice-en-report`. Their official slots are filled by fresh cases `test-en-one-pager-workshop` and `test-en-report-compost`.
 

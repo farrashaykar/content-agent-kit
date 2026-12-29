@@ -1,7 +1,7 @@
 ---
 name: content-agent-kit
 description: >-
-  End-to-end content workflow for AI agents across social, long-form, email, and business formats in English and Indonesian. Use for a content brief, research and source ledger, outline, drafting, humanizing and anti-slop editing through not-just-x, fact-check and QA, repurposing into captions, threads, newsletters, articles, emails, video scripts, carousels, reports, pitch decks, one-pagers, proposals, or policy briefs, and planning multi-channel campaigns. It guards facts, sources, register, format limits, and approval gates.
+  End-to-end content workflow for AI agents across social, long-form, email, business, product, and support formats in English and Indonesian, with a Simplified Chinese workspace language pack. Use for a content brief, research and source ledger, outline, drafting, humanizing and anti-slop editing through not-just-x, fact-check and QA, repurposing into captions, threads, newsletters, articles, emails, video scripts, carousels, reports, pitch decks, one-pagers, proposals, policy briefs, landing pages, product pages, documentation, or support replies, and planning multi-channel campaigns. It guards facts, sources, register, format limits, and approval gates.
 license: MIT
 compatibility: Works in any agent that reads AGENTS.md, skills, or plain Markdown. Scripts need Node 20+ and no packages; without Node, use the reference files and templates by eye.
 ---

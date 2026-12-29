@@ -7,7 +7,7 @@
 | Area | Finding | Decision |
 |---|---|---|
 | Anti-slop | `cek-slop.mjs` and the `humanize` skill duplicated part of `not-just-x` with different rules | Replaced with vendored `not-just-x` and a sync workflow |
-| Channel focus | 12 of 21 skill files mentioned LinkedIn; three skills were named for LinkedIn; templates and brand rules were personal | Generalized into 11 channel profiles and 12 format contracts |
+| Channel focus | 12 of 21 skill files mentioned LinkedIn; three skills were named for LinkedIn; templates and brand rules were personal | Generalized into 11 channel profiles and 16 format contracts (12 core plus 4 format-pack formats) |
 | Private data | The private workspace tracked voice archives, LoRA voice weights, recordings, analytics rules, personal context, and personal content | Not migrated; stays private |
 | Production tools | Asset search, HTML export, Figma, Colab, recording, voice training, video render, and 32 marketing guides | Not migrated in Phase 1; listed as later adapters or kept private |
 | Engineering | No `package.json`, no `node --test`, no CI, Windows-only PowerShell health check, no open-source docs | Rebuilt with Node 20+, zero dependencies, model-free tests, CI, and project docs |

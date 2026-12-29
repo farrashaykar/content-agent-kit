@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`content-agent-kit` is a content workflow kit for AI agents. It covers brief, research, outline, drafting, humanizing, fact-check and QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
+`content-agent-kit` is a content workflow kit for AI agents. It covers brief, research, outline, drafting, humanizing, fact-check and QA, and repurposing across social, long-form, email, business, product, and support formats in English and Indonesian, with a Simplified Chinese workspace language pack.
 
 This file is the portable entry point for any coding or writing agent. The core skill is self-contained in `skills/content-agent-kit/`. The vendored anti-slop and humanizer engine is `skills/not-just-x/`.
 
@@ -82,7 +82,7 @@ The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Mar
 |---|---|
 | `skills/content-agent-kit/` | Self-contained core skill: `SKILL.md`, `references/`, `agents/`, `workflows/`, `prompts/`, `config/` |
 | `skills/not-just-x/` | Vendored upstream skill, rules, scripts, references, and license |
-| `templates/` | English and Indonesian workspace and format templates |
+| `templates/` | English and Indonesian workspace and 16 format templates, Chinese workspace pack, visual, Figma, voiceover, video, and publishing templates |
 | `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, action helper, sync, links, visuals |
 | `examples/` | Fictional English and Indonesian example workspaces |
 | `evals/` | Practice and frozen test cases, grader, runner, baseline results |

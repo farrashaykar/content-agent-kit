@@ -28,7 +28,7 @@ function banner() {
   <rect x="64" y="54" width="44" height="5" rx="2.5" fill="#f59e0b"/>
   <text x="64" y="142" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:72px;letter-spacing:-2.5px;fill:#ffffff">content-agent-kit</text>
   <text x="67" y="190" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:25px;fill:#99f6e4">From brief to every channel, without the slop.</text>
-  <text x="67" y="224" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#94a3b8">12 formats &middot; 11 channel profiles &middot; English + Indonesian &middot; MIT &middot; zero dependencies</text>
+  <text x="67" y="224" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#94a3b8">16 formats &middot; 11 channels &middot; EN + ID + ZH pack &middot; MIT &middot; zero dependencies</text>
   <g style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;fill:#e2e8f0">
     <rect x="67" y="252" width="64" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.4"/><text x="99" y="272" text-anchor="middle">Brief</text>
     <rect x="141" y="252" width="92" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.4"/><text x="187" y="272" text-anchor="middle">Research</text>

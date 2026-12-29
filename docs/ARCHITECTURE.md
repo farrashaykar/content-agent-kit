@@ -1,6 +1,6 @@
 # Architecture
 
-`content-agent-kit` is a zero-dependency content workflow kit for AI agents. It is an English and Indonesian playbook, a self-contained agent skill, and an executable quality layer. It separates the reusable workflow and evidence layer from the vendored `not-just-x` engine and from any future production or publishing adapters.
+`content-agent-kit` is a zero-dependency content workflow kit for AI agents. It is an English and Indonesian playbook with a Simplified Chinese workspace language pack, a self-contained agent skill, and an executable quality layer. It separates the reusable workflow and evidence layer from the vendored `not-just-x` engine and from the optional production, audio/video, publishing, and ecosystem adapters.
 
 ## Repository layout
 
@@ -15,10 +15,10 @@ content-agent-kit/
 │   │   ├── workflows/                five routes and gates
 │   │   ├── prompts/                  seven stage prompts
 │   │   └── config/
-│   │       ├── formats.json          12 format contracts
+│   │       ├── formats.json          16 format contracts (12 core + 4 format-pack formats)
 │   │       └── channels.json         11 channel profiles
 │   └── not-just-x/                   vendored upstream skill and LICENSE
-├── templates/                        English and Indonesian workspace and format templates
+├── templates/                        English/Indonesian workspaces and 16 formats, Chinese workspace pack, visual, Figma, voiceover, video, publishing templates
 ├── tools/
 │   ├── kit.mjs                       CLI: init, validate, lint, check, edit, prompt, update, formats, channels
 │   ├── install-skills.mjs            managed skill installer and standalone updater

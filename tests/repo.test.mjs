@@ -183,6 +183,7 @@ test("docs cover every format and channel and document the self-contained skill 
     assert.ok(formats.includes(format), `FORMATS misses ${format}`);
     assert.ok(idGuide.includes(format), `docs/id misses ${format}`);
   }
+  for (const format of ["landing-page", "product-page", "docs", "support-reply"]) assert.ok(formats.includes(format), `FORMATS misses pack format ${format}`);
   for (const channel of ["linkedin", "x", "threads", "instagram", "tiktok", "youtube-shorts", "facebook", "blog", "newsletter", "email", "documents"]) assert.ok(channels.includes(`\`${channel}\``), `CHANNELS misses ${channel}`);
   for (const channel of ["LinkedIn", "X", "Threads", "Instagram", "TikTok", "YouTube Shorts", "Facebook", "Blog dan SEO", "Newsletter", "Email", "Dokumen bisnis"]) assert.ok(idGuide.includes(channel), `docs/id misses channel ${channel}`);
   assert.match(architecture, /self-contained/i);

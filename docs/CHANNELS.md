@@ -4,17 +4,17 @@
 
 | Channel | Key | Default format | Supported formats | Main checks and notes |
 |---|---|---|---|---|
-| LinkedIn | `linkedin` | caption | caption, thread, carousel, article, report, pitch-deck, script | Caption up to 3000 characters editorially while the kit caption contract stays at 2200; first two lines before "see more"; 0 or 1 specific hashtag; tag only quoted or involved people; draft or schedule only after approval |
+| LinkedIn | `linkedin` | caption | caption, thread, carousel, article, report, pitch-deck, script, landing-page, product-page | Caption up to 3000 characters editorially while the kit caption contract stays at 2200; first two lines before "see more"; 0 or 1 specific hashtag; tag only quoted or involved people; draft or schedule only after approval |
 | X | `x` | thread | caption, thread | 280 characters per post; 15 parts maximum by kit contract; each part stands alone; alt text and video captions; 0 to 2 hashtags |
 | Threads | `threads` | caption | caption, thread | 500 characters per post; 10 parts recommended while the kit thread contract caps at 15; conversational; no "share dong" style reply bait; no automation |
 | Instagram | `instagram` | caption | caption, carousel, script | Caption up to 2200 characters; first ~125 characters visible; caption adds what the asset cannot show; 0 to 3 hashtags; 3 to 10 carousel slides recommended; alt text |
 | TikTok | `tiktok` | script | script, caption | Hook in the first 1 to 3 seconds; 21 to 90 seconds recommended; burned captions; short caption under ~150 characters; no fake urgency |
 | YouTube Shorts | `youtube-shorts` | script | script, caption | Title up to 100 characters; payoff in the first 1 to 2 seconds; 15 to 60 seconds recommended; sources in description; no intro animation |
 | Facebook | `facebook` | caption | caption, carousel, script | News in the first two lines; plain "we" and "you"; 0 to 2 hashtags; alt text |
-| Blog and SEO | `blog` | article | article, report, one-pager, policy-brief | One H1; title around 60 characters and meta description up to 155 characters as publish notes; descriptive H2s; sources next to claims; no keyword stuffing |
+| Blog and SEO | `blog` | article | article, report, one-pager, policy-brief, landing-page, product-page, docs, support-reply | One H1; title around 60 characters and meta description up to 155 characters as publish notes; descriptive H2s; sources next to claims; no keyword stuffing |
 | Newsletter | `newsletter` | newsletter | newsletter, article | Subject up to 70 characters; preview up to 140; body 400 to 800 words recommended; one main idea and one primary link; plain "we" and "you" |
-| Email | `email` | email | email, one-pager | Subject up to 80 characters; request or news in the first sentence; one request per email; date and condition next to the ask |
-| Business documents | `documents` | report | report, pitch-deck, one-pager, proposal, policy-brief, article | Answer on page one; every heading matches its evidence; fact, calculation, assumption, opinion separated; risks and sources visible |
+| Email | `email` | email | email, one-pager, support-reply | Subject up to 80 characters; request or news in the first sentence; one request per email; date and condition next to the ask |
+| Business documents | `documents` | report | report, pitch-deck, one-pager, proposal, policy-brief, article, landing-page, product-page, docs, support-reply | Answer on page one; every heading matches its evidence; fact, calculation, assumption, opinion separated; risks and sources visible |
 
 ## Channel choosing guide
 

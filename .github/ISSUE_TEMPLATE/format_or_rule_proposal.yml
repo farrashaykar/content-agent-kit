@@ -39,6 +39,7 @@ body:
         - English and Indonesian
         - English
         - Indonesian
+        - Chinese (zh language pack)
         - Other or both
   - type: checkboxes
     id: checks
