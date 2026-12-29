@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Overflow audit fixture</title>
+  <style>
+    body { margin: 0; font-family: "Fraunces", Georgia, serif; background: #ffffff; color: #111111; }
+    .wide { width: 760px; height: 420px; padding: 16px; background: #f5f5f4; }
+    .clipped { width: 120px; height: 24px; overflow: hidden; white-space: nowrap; background: #ffffff; }
+    .low { color: #b3b3b3; background: #ffffff; padding: 8px; }
+    button { height: 28px; min-height: 28px; width: 64px; }
+  </style>
+</head>
+<body>
+  <div class="wide">This block is wider than the 600px audit viewport.</div>
+  <p class="clipped">This sentence is longer than the clipping box and gets cut off.</p>
+  <p class="low">Low contrast text on white.</p>
+  <p>This standing paragraph inherits the document font and stays inside the viewport.</p>
+  <button type="button">Go</button>
+</body>
+</html>

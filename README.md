@@ -112,6 +112,19 @@ node tools/kit.mjs validate examples/en/community-repair
 node tools/kit.mjs validate examples/id/balai-perbaikan
 ```
 
+## Visual export and design lint
+
+When a campaign needs a PDF or a social image, `tools/render.mjs` exports HTML with a locally installed Chrome, Chromium, Edge, or Brave in headless mode. The same run checks the page for horizontal or vertical overflow, clipped text, low contrast, and touch targets under 44 pixels. `tools/design-lint.mjs` is a static design lint separate from `not-just-x`; it flags gradients, default font stacks, default card grids, oversized decoration, low contrast pairs, and small controls.
+
+```text
+node tools/render.mjs card.html --out card.png --width 1080 --height 1350
+node tools/render.mjs page.html --out page.pdf
+node tools/render.mjs card.html --check --json
+node tools/design-lint.mjs page.html --strict
+```
+
+Both tools use no npm packages. Browser-backed tests skip when no browser is installed. Read [`docs/DESIGN.md`](docs/DESIGN.md) for checks, thresholds, options, and limits.
+
 ## Bring your own agent
 
 [`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, such as OpenCode, Claude Code, Codex, and Cursor. The core skill is self-contained under `skills/content-agent-kit/`: references, agents, workflows, prompts, and format config travel together. Install both skills into a project skills directory with:
@@ -161,7 +174,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | Visual production, audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Phase 1 is the text core | HTML export and static design lint have started in Phase 2. Figma, licensed asset search, shared visual templates, audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -176,7 +189,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |

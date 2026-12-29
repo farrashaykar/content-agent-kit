@@ -112,6 +112,19 @@ node tools/kit.mjs validate examples/en/community-repair
 node tools/kit.mjs validate examples/id/balai-perbaikan
 ```
 
+## Ekspor visual dan design lint
+
+Saat kampanye butuh PDF atau gambar sosial, `tools/render.mjs` mengekspor HTML dengan Chrome, Chromium, Edge, atau Brave yang terpasang di komputer dalam mode headless. Proses yang sama memeriksa halaman dari overflow horizontal atau vertikal, teks terpotong, kontras rendah, dan target sentuh di bawah 44 piksel. `tools/design-lint.mjs` adalah design lint statis yang terpisah dari `not-just-x`; ia menandai gradien, font bawaan, grid kartu default, dekorasi berlebihan, pasangan warna berkontras rendah, dan kontrol kecil.
+
+```text
+node tools/render.mjs card.html --out card.png --width 1080 --height 1350
+node tools/render.mjs page.html --out page.pdf
+node tools/render.mjs card.html --check --json
+node tools/design-lint.mjs page.html --strict
+```
+
+Kedua tools tidak memakai paket npm. Tes berbasis browser dilewati bila browser tidak terpasang. Baca [`docs/DESIGN.md`](docs/DESIGN.md) untuk pemeriksaan, ambang, opsi, dan batasnya.
+
 ## Pakai agen apa pun
 
 [`AGENTS.md`](AGENTS.md) adalah pintu masuk portabel. File ini bisa dibaca agen yang memahami instruksi repositori, seperti OpenCode, Claude Code, Codex, dan Cursor. Skill inti bersifat mandiri di `skills/content-agent-kit/`: referensi, agen, workflow, prompt, dan konfigurasi format ikut di dalamnya. Pasang kedua skill ke folder skill proyek dengan:
@@ -161,7 +174,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Produksi visual, pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
+| Fase 1 adalah inti teks | Ekspor HTML dan design lint statis sudah dimulai di Fase 2. Figma, pencarian aset berlisensi, template visual bersama, pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |
@@ -176,7 +189,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
 | [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |

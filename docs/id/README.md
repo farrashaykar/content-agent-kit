@@ -122,8 +122,10 @@ Batas platform dapat berubah. Periksa bantuan platform terbaru sebelum menerbitk
 | `node tools/kit.mjs validate <workspace>` | Validasi brief, sumber, keputusan QA, output utama, dan turunan |
 | `node tools/kit.mjs update [--check]` | Memperbarui clone dan instalasi skill terkelola |
 | `node tools/spelling.mjs <file>` | Pemeriksaan ejaan dan mekanika berbasis pola |
+| `node tools/render.mjs <file.html> --out <file>` | Ekspor HTML ke PDF/PNG dengan browser lokal dan audit overflow, teks terpotong, kontras, target sentuh |
+| `node tools/design-lint.mjs <file.html> [--strict]` | Design lint statis terpisah dari `not-just-x`: gradien, font bawaan, grid kartu, dekorasi, kontras, target sentuh |
 
-Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda.
+Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md); tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
 
 ## Selalu mutakhir
 

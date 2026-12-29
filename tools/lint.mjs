@@ -9,7 +9,7 @@ import { extname, join, relative } from "node:path";
 const ROOT = join(import.meta.dirname, "..");
 const SKIP_DIRS = new Set([".git", "node_modules", ".upstream", "tmp"]);
 const SKIP_PATHS = new Set(["skills/not-just-x", "evals/results"]);
-const TEXT_EXT = new Set([".md", ".json", ".mjs", ".js", ".yml", ".yaml", ".cff", ".txt", ".svg"]);
+const TEXT_EXT = new Set([".md", ".json", ".mjs", ".js", ".yml", ".yaml", ".cff", ".txt", ".svg", ".html", ".css"]);
 const problems = [];
 
 function walk(dir, out = []) {
