@@ -143,7 +143,7 @@ The installer writes a manifest with SHA-256 hashes and copies a standalone upda
 
 | Set | Purpose | Policy |
 |---|---|---|
-| [`evals/cases/practice`](evals/cases/practice) | 8 practice cases for tuning prompts and templates | Tune freely |
+| [`evals/cases/practice`](evals/cases/practice) | 10 practice cases for tuning prompts and templates | Tune freely |
 | [`evals/cases/test`](evals/cases/test) | 13 held-out official cases covering all 12 formats and 11 channels | Frozen by SHA-256 in [`evals/test-lock.json`](evals/test-lock.json); never used for tuning |
 
 The deterministic grader checks format contracts, required facts, excluded fabricated claims, forbidden patterns, forbidden `not-just-x` rules, language, spelling, blockers, gaps, and changed facts for edit tasks. Model-free tests cover the grader on fixtures. The optional runner calls the default model configured in OpenCode, never Claude Code:
@@ -155,7 +155,7 @@ node evals/run.mjs --split test --official
 node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption-edit.good.md
 ```
 
-Practice results tune the kit. Test results are reported, never tuned against. In the published baseline from 28 December 2026 with the default OpenCode model (`vercel/deepseek/deepseek-v4.1-flash-1214`), 8 of 8 practice cases passed and 11 of 13 official cases passed the deterministic grader. One official failure was a genuine one-pager length miss; one was a confirmed grader false positive on a negated sentence, so 12 of 13 official outputs met their requirements on manual review. Read [`evals/RESULTS.md`](evals/RESULTS.md) for the full tables, costs, failure analysis, and limits, and [`evals/README.md`](evals/README.md) and [`evals/rubric.md`](evals/rubric.md) before changing cases or prompts.
+Practice results tune the kit. Test results are reported, never tuned against. In the current baseline from 29 December 2026 with the default OpenCode model (`vercel/deepseek/deepseek-v4.1-flash-1214`) and vendored `not-just-x` 0.4.0, 10 of 10 practice cases and 13 of 13 official cases passed the deterministic grader. Four official outputs still had advisory `not-just-x` findings outside their case rules. The earlier 28 December baseline (8 of 8 practice, 11 of 13 official, one genuine length miss and one negation false positive) and the fresh test cases plus negation-aware grader changes are documented in [`evals/RESULTS.md`](evals/RESULTS.md). Read it for full tables, costs, failure analysis, and limits, and read [`evals/README.md`](evals/README.md) and [`evals/rubric.md`](evals/rubric.md) before changing cases or prompts.
 
 ## Limits
 

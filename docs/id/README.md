@@ -146,12 +146,12 @@ Installer menyalin updater mandiri ke folder target. Salinan yang disunting loka
 
 | Set | Lokasi | Jumlah | Fungsi |
 |---|---|---|---|
-| Practice | `evals/cases/practice/` | 8 | Tuning prompt dan template |
+| Practice | `evals/cases/practice/` | 10 | Tuning prompt dan template |
 | Test resmi | `evals/cases/test/` | 13 | Hanya untuk pelaporan held-out; dikunci SHA-256 |
 
-Jangan pernah melakukan tuning pada test resmi. Grader deterministik memeriksa format, fakta wajib, klaim terlarang, pola terlarang, aturan `not-just-x`, bahasa, ejaan, blocker, gap, dan fakta berubah. Runner model memakai model default OpenCode, bukan Claude Code. Hasil practice dan test dicatat terpisah di [`evals/RESULTS.md`](../../evals/RESULTS.md).
+Jangan pernah melakukan tuning pada test resmi. Grader deterministik memeriksa format, fakta wajib, klaim terlarang, pola terlarang, aturan `not-just-x`, bahasa, ejaan, blocker, gap, dan fakta berubah. Pemeriksaan klaim dan pola terlarang kini mengabaikan frasa yang muncul di klausa bernegasi, misalnya "tidak ada bukti bahwa ... mengurangi kunjungan darurat". Runner model memakai model default OpenCode, bukan Claude Code. Hasil practice dan test dicatat terpisah di [`evals/RESULTS.md`](../../evals/RESULTS.md).
 
-Baseline 28 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`): 8 dari 8 kasus practice lulus. Grader resmi meloloskan 11 dari 13 kasus; satu kegagalan nyata karena one-pager hanya 143 kata (minimum 150), satu lagi positif palsu grader karena frasa terlarang muncul di kalimat negasi, sehingga 12 dari 13 output resmi memenuhi persyaratan setelah tinjauan manual. Setelah baseline, `not-just-x` upstream 0.4.0 disinkronkan dan seluruh 80 tes tanpa model lulus dengan layout referensi baru.
+Baseline 29 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`) dan `not-just-x` 0.4.0: 10 dari 10 kasus practice lulus dan 13 dari 13 kasus resmi lulus grader deterministik. Empat output resmi masih memiliki temuan nasihat `not-just-x` di luar aturan kasusnya. Kasus `test-en-one-pager` dan `test-en-report` dari baseline 28 Desember dipindahkan ke practice dan diganti dua kasus resmi baru (`test-en-one-pager-workshop`, `test-en-report-compost`). Baseline 28 Desember (8 dari 8 practice, 11 dari 13 resmi, satu kegagalan panjang one-pager, satu positif palsu negasi) tetap diarsipkan di [`evals/RESULTS.md`](../../evals/RESULTS.md).
 
 ## Keamanan dan privasi
 
@@ -159,7 +159,7 @@ Baseline 28 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepse
 - Jangan menaruh rekaman suara, model suara, analitik, data klien, konteks pribadi, atau rahasia di repo publik.
 - Jangan menerbitkan atau menjadwalkan konten tanpa persetujuan eksplisit per konten.
 - Laporkan kerentanan lewat private vulnerability reporting di GitHub, bukan issue publik.
-- Workflow sinkronisasi memisahkan hak baca untuk menjalankan tes upstream dari hak tulis untuk membuka PR.
+- Workflow sinkronisasi memisahkan hak baca untuk menjalankan tes upstream dari hak tulis untuk membuka dan menggabungkan PR setelah snapshot lolos tes.
 
 ## Migrasi dan arsip privat
 

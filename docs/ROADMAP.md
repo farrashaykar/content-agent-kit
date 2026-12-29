@@ -41,7 +41,7 @@
 - [x] Add `docs/README.md` and `docs/id/README.md` as a complete Indonesian guide over the English canonical instructions.
 - [x] Record model-backed practice and official baseline results in `evals/RESULTS.md` without tuning on the official test set. Practice: 8/8. Official grader: 11/13, with one genuine one-pager length miss and one confirmed grader false positive on a negated sentence (12/13 after manual review). Raw runs are in `evals/runs/`.
 - [x] Make the evaluation runner read both the flat `not-just-x` reference layout and the 0.4.0 `core`/`language`/`mediums` layout; sync to upstream 0.4.0 (`365241f`) passes all model-free tests.
-- [ ] Next evaluation cycle: move the exposed `test-en-one-pager` and `test-en-report` cases to practice, write replacements, make excluded-phrase checks negation-aware, re-freeze the test lock, and run a fresh baseline.
+- [x] Cycle 2 evaluation: moved `test-en-one-pager` and `test-en-report` to practice, added `test-en-one-pager-workshop` and `test-en-report-compost` to the official set, made excluded-claim and forbidden-pattern checks negation-aware in the same clause, re-froze the 13-case lock, and ran a fresh baseline on `not-just-x` 0.4.0. Practice: 10/10. Official: 13/13 grader passes, with 4 advisory `not-just-x` findings outside case rules. Raw runs are in `evals/runs/` and the full record is in `evals/RESULTS.md`.
 
 ## Phase 2: production adapters
 

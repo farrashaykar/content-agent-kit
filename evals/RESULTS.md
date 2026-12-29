@@ -1,19 +1,19 @@
 # Evaluation results
 
-This is the published baseline for `content-agent-kit` Phase 1, run on **2026-12-28** with the default OpenCode model.
+This page records two published baselines for `content-agent-kit` Phase 1 with the default OpenCode model, one per evaluation cycle. Cycle 2 is current; Cycle 1 is kept for history.
 
-| Item | Value |
-|---|---|
-| Model | `vercel/deepseek/deepseek-v4.1-flash-1214` (OpenCode default at run time) |
-| Harness | OpenCode v2.6.7, `evals/run.mjs`, tools denied in a temporary project, 1 run per case |
-| Kit version | 0.1.0 |
-| Practice set | 8 cases, 8 passed by the grader |
-| Official held-out set | 13 cases, 11 passed by the grader, 2 failed |
-| Official failures | 1 genuine format failure (`test-en-one-pager`, 143 words against a 150-word minimum) and 1 confirmed grader false positive (`test-en-report`, banned phrase used in a negated sentence) |
-| Adjudicated official outcome | 12 of 13 outputs satisfy the content, fact, style, and format requirements on manual review; `test-en-one-pager` does not |
-| Raw runs | [`runs/2026-12-28-practice.json`](runs/2026-12-28-practice.json), [`runs/2026-12-28-test.json`](runs/2026-12-28-test.json), [`runs/2026-12-28-test-first-attempt.json`](runs/2026-12-28-test-first-attempt.json) |
+| Item | Cycle 1: 2026-12-28 | Cycle 2: 2026-12-29 |
+|---|---|---|
+| Model | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
+| Harness | OpenCode v2.6.7, `evals/run.mjs`, tools denied in a temporary project, 1 run per case | Same |
+| Kit version | 0.1.0 | 0.1.0 |
+| Vendored `not-just-x` | `f355b8a` during official runs (flat layout) | `365241f` release 0.4.0 (`core`/`language`/`mediums` layout) |
+| Practice set | 8 cases, 8 passed by the grader | 10 cases, 10 passed by the grader |
+| Official held-out set | 13 cases, 11 passed by the grader, 2 failed | 13 cases, 13 passed by the grader |
+| Official notes | 1 genuine one-pager length miss; 1 confirmed grader false positive on a negated sentence. 12 of 13 met requirements on manual review | Fresh replacements for the two exposed cases; grader is negation-aware |
+| Raw runs | [`runs/2026-12-28-practice.json`](runs/2026-12-28-practice.json), [`runs/2026-12-28-test.json`](runs/2026-12-28-test.json), [`runs/2026-12-28-test-first-attempt.json`](runs/2026-12-28-test-first-attempt.json) | [`runs/2026-12-29-practice.json`](runs/2026-12-29-practice.json), [`runs/2026-12-29-test.json`](runs/2026-12-29-test.json) |
 
-## Practice baseline
+## Cycle 1: practice baseline (2026-12-28)
 
 Tuning is allowed on this set. The clean run below happened after the practice iterations described in the changelog (heading-level guidance for `newsletter`, email exception, accepted wording aliases, and the `compareFacts` boundary fix).
 
@@ -42,7 +42,7 @@ Practice iterations that led to this run (all on practice data only):
 
 Provider HTTP 500 errors occurred intermittently during practice runs. Broken runs were counted as unfinished and the affected cases were rerun; the clean run above has no broken cases.
 
-## Official held-out test
+## Cycle 1: official held-out test (2026-12-28)
 
 This set is frozen in [`test-lock.json`](test-lock.json). No prompt, skill, template, format config, or test case was changed after seeing official outputs. The run below used the evaluator after the fixes described in the next section.
 
@@ -95,14 +95,79 @@ After the official runs, upstream `not-just-x` released 0.4.0 (`365241f`) with a
 - No detector score, human preference, or cross-model comparison is claimed.
 - Costs are provider-reported from `step_finish` events and exclude the ad-hoc smoke tests and practice reruns.
 
-## Policy for the next cycle
+## Cycle 2: fresh set and negation-aware grader (2026-12-29)
 
-The official test cases `test-en-one-pager` and `test-en-report` are now exposed. Before any future official run:
+Before this cycle started, the two exposed official cases were handled as planned:
 
-1. Move both cases to `evals/cases/practice/`.
-2. Write fresh replacement cases for the official set.
-3. Make excluded-phrase checks negation-aware or rewrite the report case so the ban cannot fire on "no evidence that ...".
-4. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
-5. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
+- `test-en-one-pager` became `practice-en-one-pager` and `test-en-report` became `practice-en-report`.
+- Two fresh official cases replaced them: `test-en-one-pager-workshop` (Harborview bike workshop) and `test-en-report-compost` (Ellery Street garden compost trial).
+- `evals/grade.mjs` now ignores a banned phrase or excluded claim when it appears in the same clause as a negation cue such as `no`, `not`, `without`, `tidak`, or `belum`. Clause scope ends at sentence punctuation, a colon or semicolon, a newline, or a contrast word such as `but`, `however`, `yet`, or `whereas`. Idioms such as `not only` and `no doubt` are not treated as negation. Unit tests cover English and Indonesian, clause boundaries, contrasts, and idioms.
+- Re-grading the exposed Cycle 1 report output against `practice-en-report` now passes every check, confirming the false positive is fixed. The Cycle 1 one-pager output still fails the 150-word minimum.
+- The official set was re-frozen with `node evals/freeze.mjs` on 2026-12-29 and kept at 13 cases.
 
-Until then, the official set stays frozen at 13 cases and the 11/13 grader result above stands as published.
+No prompt, skill, template, format config, or test case was changed after seeing Cycle 2 official outputs. Practice ran first and passed 10 of 10 with no tuning after that run; the official set then ran once.
+
+### Cycle 2 practice (2026-12-29)
+
+- Timestamp: `2026-12-29T00:49:27.016Z`
+- Vendor `not-just-x`: commit `365241f` (0.4.0 layout, tree `daca65447ee5...`)
+- Total reported model cost: **$0.08350**
+
+| Case | Task | Format / channel | Result | Score | Cost (USD) | Time |
+|---|---|---|---|---|---|---:|---:|
+| `practice-en-caption-edit` | edit | caption / linkedin | PASS | 1.000 | 0.00459 | 10.4s |
+| `practice-en-newsletter` | write | newsletter / newsletter | PASS | 1.000 | 0.01367 | 61.6s |
+| `practice-en-one-pager` | write | one-pager / documents | PASS | 1.000 | 0.01282 | 62.0s |
+| `practice-en-report` | write | report / documents | PASS | 1.000 | 0.00770 | 30.2s |
+| `practice-en-thread-x` | write | thread / x | PASS | 1.000 | 0.00647 | 19.5s |
+| `practice-id-article` | write | article / blog | PASS | 1.000 | 0.01181 | 39.1s |
+| `practice-id-caption-edit` | edit | caption / instagram | PASS | 1.000 | 0.00455 | 7.3s |
+| `practice-id-carousel` | write | carousel / instagram | PASS | 1.000 | 0.01048 | 37.3s |
+| `practice-id-email` | write | email / email | PASS | 1.000 | 0.00495 | 9.4s |
+| `practice-id-script-tiktok` | write | script / tiktok | PASS | 1.000 | 0.00647 | 17.6s |
+
+The moved one-pager produced 156 words against the 150-word minimum. The moved report did not use any banned phrase in this run, so the negation-aware path is verified by unit tests and by re-grading the Cycle 1 output rather than by this sample.
+
+### Cycle 2 official held-out test (2026-12-29)
+
+- Timestamp: `2026-12-29T00:55:30.357Z`
+- Vendor `not-just-x`: commit `365241f` (0.4.0 layout, tree `daca65447ee5...`)
+- Total reported model cost: **$0.15079**
+
+| Case | Task | Format / channel | Grader | Score | Cost (USD) | Time | Words |
+|---|---|---|---|---|---|---:|---:|---:|
+| `test-en-caption-edit` | edit | caption / linkedin | PASS | 1.000 | 0.00516 | 28.0s | 44 |
+| `test-en-caption-threads` | write | caption / threads | PASS | 1.000 | 0.00468 | 10.7s | 49 |
+| `test-en-newsletter` | write | newsletter / newsletter | PASS | 1.000 | 0.01057 | 34.9s | 190 |
+| `test-en-one-pager-workshop` | write | one-pager / documents | PASS | 1.000 | 0.00807 | 27.3s | 154 |
+| `test-en-pitch-deck` | write | pitch-deck / documents | PASS | 1.000 | 0.01028 | 38.1s | 516 |
+| `test-en-report-compost` | write | report / documents | PASS | 1.000 | 0.00860 | 31.0s | 788 |
+| `test-en-script` | write | script / youtube-shorts | PASS | 1.000 | 0.00963 | 44.1s | 129 |
+| `test-en-thread` | write | thread / x | PASS | 1.000 | 0.00421 | 7.8s | 77 |
+| `test-id-article` | write | article / blog | PASS | 1.000 | 0.02719 | 126.5s | 466 |
+| `test-id-caption-edit` | edit | caption / instagram | PASS | 1.000 | 0.00463 | 10.7s | 37 |
+| `test-id-caption-facebook` | write | caption / facebook | PASS | 1.000 | 0.00555 | 17.7s | 53 |
+| `test-id-policy-brief` | write | policy-brief / documents | PASS | 1.000 | 0.02224 | 96.7s | 672 |
+| `test-id-proposal` | write | proposal / documents | PASS | 1.000 | 0.02996 | 142.1s | 448 |
+
+Every deterministic check passed in all 13 outputs. The raw stats still record advisory `not-just-x` findings outside each case's forbidden rule list in 4 outputs: `en-contrast-tail` on the pitch deck, `triads` on the report and proposal, and `en-plain-adjectives` on the thread. Those rules are not part of the case contract, so they do not fail the grader, but they are visible in `runs/2026-12-29-test.json`.
+
+## What Cycle 2 does and does not show
+
+- One run per case, one model, one day. A 13/13 result is a snapshot of that run, not evidence that future runs always pass. The Cycle 1 one-pager passed in the first attempt, failed the length limit in the second, and passed again in Cycle 2 practice at 156 words.
+- The new one-pager passed at 154 words, only 4 words above the minimum, so the length requirement remains sensitive for concise tasks.
+- The negation-aware check is a deterministic clause heuristic, not a language model. It handles the tested English and Indonesian cues and clause boundaries, but unusual phrasing can still cause a false positive or false negative. Unit tests document the accepted cases.
+- Three of the four outputs with advisory `not-just-x` findings did not trigger a forbidden rule for those findings. Clean `not-just-x` style remains a separate quality goal, tracked by the rubric, not by the pass score.
+- No detector score, human preference, or cross-model comparison is claimed.
+- Costs are provider-reported from `step_finish` events. Cycle 2 totals are $0.08350 for practice and $0.15079 for official runs.
+
+## Policy for future cycles
+
+The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.json). If an official case becomes exposed, or a requirement or grader rule changes:
+
+1. Move the exposed case to `evals/cases/practice/` and keep it for tuning only.
+2. Write a fresh replacement for the official set and check schema and coverage with tests.
+3. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
+4. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
+
+The 13/13 grader result in Cycle 2 stands as published until the next frozen cycle.

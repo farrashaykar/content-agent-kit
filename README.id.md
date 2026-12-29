@@ -143,7 +143,7 @@ Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di sampin
 
 | Set | Fungsi | Kebijakan |
 |---|---|---|
-| [`evals/cases/practice`](evals/cases/practice) | 8 kasus latihan untuk menyetel prompt dan template | Bebas dipakai untuk tuning |
+| [`evals/cases/practice`](evals/cases/practice) | 10 kasus latihan untuk menyetel prompt dan template | Bebas dipakai untuk tuning |
 | [`evals/cases/test`](evals/cases/test) | 13 kasus resmi held-out yang mencakup 12 format dan 11 kanal | Dikunci dengan SHA-256 di [`evals/test-lock.json`](evals/test-lock.json); tidak pernah dipakai untuk tuning |
 
 Grader deterministik memeriksa kontrak format, fakta wajib, klaim karangan yang dilarang, pola terlarang, aturan `not-just-x` terlarang, bahasa, ejaan, blocker, gap, dan fakta yang berubah pada tugas edit. Tes tanpa model menguji grader dengan fixture. Runner opsional memanggil model default yang dikonfigurasi di OpenCode, bukan Claude Code:
@@ -155,7 +155,7 @@ node evals/run.mjs --split test --official
 node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption-edit.good.md
 ```
 
-Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak pernah dipakai untuk tuning. Pada baseline terbitan 28 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`), 8 dari 8 kasus practice lulus dan 11 dari 13 kasus resmi lulus grader deterministik. Satu kegagalan resmi adalah one-pager yang kurang 7 kata dari batas minimum; satu lagi positif palsu grader pada kalimat negasi, sehingga 12 dari 13 output resmi memenuhi persyaratan setelah tinjauan manual. Baca [`evals/RESULTS.md`](evals/RESULTS.md) untuk tabel lengkap, biaya, analisis kegagalan, dan batasnya, serta [`evals/README.md`](evals/README.md) dan [`evals/rubric.md`](evals/rubric.md) sebelum mengubah kasus atau prompt.
+Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak pernah dipakai untuk tuning. Pada baseline terbaru 29 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`) dan `not-just-x` 0.4.0 vendored, 10 dari 10 kasus practice dan 13 dari 13 kasus resmi lulus grader deterministik. Empat output resmi masih memiliki temuan `not-just-x` yang bersifat nasihat di luar aturan kasusnya. Baseline sebelumnya, 28 Desember 2026 (8 dari 8 practice, 11 dari 13 resmi, satu kegagalan panjang one-pager dan satu positif palsu negasi), serta kasus resmi baru dan grader yang memahami negasi dicatat di [`evals/RESULTS.md`](evals/RESULTS.md). Baca file itu untuk tabel lengkap, biaya, analisis kegagalan, dan batasnya, serta [`evals/README.md`](evals/README.md) dan [`evals/rubric.md`](evals/rubric.md) sebelum mengubah kasus atau prompt.
 
 ## Batas
 
