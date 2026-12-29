@@ -1,13 +1,13 @@
 # Repository audit and proposals
 
-Audit date: 29 December 2026. Scope: public repository structure, documentation accuracy, evaluation evidence, automation, security boundaries, and market position. This is a self-audit, not an independent security assessment.
+Audit date: 29 December 2026. Updated 30 December 2026 with P0/P1 execution and Cycle 4 results. Scope: public repository structure, documentation accuracy, evaluation evidence, automation, security boundaries, and market position. This is a self-audit, not an independent security assessment.
 
 ## Snapshot
 
 - Latest verified CI run at audit time: `tests` success on Linux (Node 20, 22, 26) and Windows (Node 24).
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
-- Evaluation surface: 41 practice cases (including all four format-pack formats, one Chinese article, and the rotated Cycle 2 and Cycle 3 official cases), 13 fresh Cycle 4 frozen official cases with lock, deterministic grader, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 3 baseline passed practice 23/23 and official 11/13 (12/13 after manual review); the expanded practice check and Cycle 4 results are recorded after their runs.
+- Evaluation surface: 41 practice cases (including all four format-pack formats, one Chinese article, and the rotated Cycle 2 and Cycle 3 official cases), 13 fresh Cycle 4 frozen official cases with lock, deterministic grader, four published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 4 first pass: practice 40/41 (41/41 after one practice wording alias), official 11/13 (13/13 after manual review of two exact-phrase grader false negatives).
 - Vendored upstream `not-just-x`: manifest commit `513e978`; upstream main was `9bfe59a` at audit time and sync runs every 6 hours when GitHub delivers the schedule.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
@@ -24,19 +24,18 @@ Audit date: 29 December 2026. Scope: public repository structure, documentation 
 
 ### 1. Evaluation evidence is honest but narrow (medium risk)
 
-- Official baseline: one model (`vercel/deepseek/deepseek-v4.1-flash-1214`), one run per case, one day. A 13/13 result is a snapshot, not a stable guarantee.
+- Official baseline: one model (`vercel/deepseek/deepseek-v4.1-flash-1214`), one run per case, one day. Cycle 4 scored 11/13 by grader and 13/13 on manual review; both misses were exact-phrase false negatives. A single-cycle score is a snapshot, not a stable guarantee.
 - Practice comparison: 4 cases, one run per condition. The kit changed a deterministic outcome only on the newsletter format case (bare failed required `##` sections); the other three cases passed without the kit. With-kit cost roughly 3x to 14x more because the prompt is larger.
-- The four format-pack formats and Chinese output were not covered by evaluation cases. Practice now has one case for each format-pack format and `practice-zh-article`; official coverage still excludes them.
-- Cycle 3 addressed earlier exposure: all 13 Cycle 2 official cases moved to practice and 13 fresh official cases were written, re-frozen, and run once (practice 23/23, official 11/13; 12/13 after manual review). Two findings remain for the next cycle: a genuine missing organization name in `test-en-caption-threads-soup`, and an exact-phrase grader false negative in `test-en-report-ferry` (`24 lockers` did not match required `24 secure bike lockers`). Cycle 3 outputs are now exposed too, so Cycle 4 must rotate the set again.
-- Required-fact normalization now expands common English contractions and normalizes hyphens and ampersands, with unit tests. The case authoring test also requires every required-fact alternative to appear in its input. Dropped qualifiers such as `24 lockers` versus `24 secure bike lockers` still need explicit accepted wording aliases or a smarter matcher; do not patch official cases after seeing outputs.
+- The four format-pack formats and Chinese output are now covered in practice: all four format-pack cases and `practice-zh-article` passed the Cycle 4 practice run. Official coverage still excludes them.
+- Cycle 3 addressed earlier exposure (practice 23/23, official 11/13 grader, 12/13 manual review). Cycle 4 addressed it again: all 13 Cycle 3 official cases moved to practice, 13 fresh official cases were re-frozen and run once (practice 40/41 first pass, 41/41 after a practice alias; official 11/13 grader, 13/13 manual review). The two Cycle 4 official misses were `test-id-caption-facebook-bazar` ("Tiket masuk gratis" versus required `tidak membayar tiket`) and `test-id-policy-brief-museum` ("belum dihitung" versus required `belum menghitung`). Cycle 4 outputs are now exposed, so Cycle 5 must rotate the set again.
+- Required-fact normalization now expands common English contractions, normalizes hyphens and ampersands, and ignores whitespace adjacent to Han characters, with unit tests. The case authoring test requires every required fact to have at least one wording present in its input. Exact phrase matching still misses legitimate paraphrases such as the two Cycle 4 official failures; do not patch locked official cases after seeing outputs.
 
 Proposals:
 
-1. Start Cycle 4 before the next official claim: move the 13 exposed Cycle 3 official cases to practice and write fresh replacements.
-2. Add explicit accepted-wording aliases or generic phrase matching for qualifiers where equivalent wording is legitimate, and keep contractions/hyphen normalization covered by tests.
-3. Run a practice baseline that includes the five new format-pack and Chinese practice cases before adding them to any official set.
-4. Run a small multi-run practice comparison (for example 3 runs, 2-3 models) when resources allow; publish cost, variance, and negative results.
-5. Include one harder bare-vs-kit case where the format contract is not restated in the case prompt, so the comparison is less dependent on prompt wording.
+1. Start Cycle 5 before the next official claim: move the 13 exposed Cycle 4 official cases to practice and write fresh replacements.
+2. Replace or augment exact required-fact matching with a general equivalence mechanism for value/unit/negation paraphrases, or prepare explicit accepted-wording aliases before freezing each official case; keep contractions, hyphen, and Han spacing normalization covered by tests.
+3. Run a small multi-run practice comparison (for example 3 runs, 2-3 models) when resources allow; publish cost, variance, and negative results.
+4. Include one harder bare-vs-kit case where the format contract is not restated in the case prompt, so the comparison is less dependent on prompt wording.
 
 ### 2. Public repository metadata was stale (resolved during this audit)
 
@@ -53,8 +52,8 @@ Proposals:
 
 - Workflows are pinned and least-privilege, but `main` previously had no branch protection or ruleset. Human pull requests could merge without green CI.
 - Created the active `main-protection` ruleset on `refs/heads/main`: it blocks deletion and non-fast-forward updates, requires the four `tests` matrix checks `test (ubuntu-latest, 20)`, `test (ubuntu-latest, 22)`, `test (ubuntu-latest, 26)`, and `test (windows-latest, 24)` with `integration_id` 15368, and keeps an always bypass for the repository admin role so maintainers can still push directly.
-- GitHub rejects the built-in GitHub Actions integration as a ruleset bypass actor on a personal repository (`HTTP 422: Actor GitHub Actions integration must be part of the ruleset source or owner organization`). The sync workflow was therefore changed: `test.yml` runs on every pull request including `automation/sync-not-just-x`, and `open-pr` opens the PR, waits for the required checks, squash-merges pinned to the tested head commit, deletes the branch, and dispatches `tests` on merged `main`.
-- First end-to-end sync run after enabling the ruleset is pending; record its run ID here when verified.
+- GitHub rejects the built-in GitHub Actions integration as a ruleset bypass actor on a personal repository (`HTTP 422: Actor GitHub Actions integration must be part of the ruleset source or owner organization`). The sync workflow was therefore changed: `test.yml` runs on every pull request including `automation/sync-not-just-x`, and `open-pr` opens the PR, approves the `action_required` `tests` run for the tested head commit, waits for the required checks, squash-merges pinned to the tested head commit, deletes the branch, and dispatches `tests` on merged `main`.
+- Verified end to end with sync run `52589108710`: the preparation job passed, PR #5 was opened, its `action_required` test run was approved, all four matrix checks passed, PR #5 merged vendored `not-just-x` at `9c96772`, and `tests` was dispatched on the merged commit. Automatic approval from the workflow token is implemented and will be confirmed on the next upstream change; the first sync attempt (`52588103323`) correctly refused to merge when one upstream performance test failed on a rerun-flaky threshold.
 
 ### 5. Docs site was generated locally but not deployed (resolved during this audit)
 
@@ -84,14 +83,15 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 
 | Priority | Proposal | Why | Effort |
 |---|---|---|---|
-| P0 | Start Cycle 4 with unexposed replacement cases before any new official claim | Cycle 3 official outputs are now published, so that set is no longer held out | Medium |
+| P0 | Start Cycle 4 with unexposed replacement cases before any new official claim | Completed: practice 40/41 first pass (41/41 after alias), official 11/13 (13/13 manual review) | Done |
+| P0 | Start Cycle 5 with unexposed replacement cases before any new official claim | Cycle 4 official outputs are now published, so that set is no longer held out | Medium |
 | P0 | Update GitHub description/topics to 16 formats and current adapter list | Completed during this audit | Done |
 | P1 | Add `npx skills`-style install documentation or packaging | Skills CLI route verified and documented; skill-only scope is explicit | Done |
-| P1 | Add branch/ruleset protection with automation bypass | Ruleset active; sync workflow updated to pass required checks because GitHub Actions cannot bypass on personal repos; end-to-end sync verification pending | In progress |
+| P1 | Add branch/ruleset protection with automation pass-through | Ruleset active; sync PR #5 merged at `9c96772` after required checks; automatic approval of `action_required` automation PR runs implemented and pending confirmation on the next upstream change | In progress |
 | P1 | Deploy `docs/_site` with a pinned Pages workflow | Live at farrashaykar.github.io/content-agent-kit; run `52583923599` succeeded | Done |
-| P2 | Add format-pack and Chinese practice cases, then evaluate | Coverage aligns with shipped features | Medium |
-| P2 | Run multi-run, multi-model practice comparisons | Turns one-run examples into evidence | Medium |
-| P2 | Add a release checklist reminder to refresh peer metrics and sync upstream | Keeps comparison and vendored engine current | Small |
+| P2 | Add format-pack and Chinese practice cases, then evaluate | Five practice cases added; all five passed in the Cycle 4 practice run after a wording alias fix | Done |
+| P2 | Run multi-run, multi-model practice comparisons | Turns one-run examples into evidence | Open |
+| P2 | Add a release checklist reminder to refresh peer metrics and sync upstream | Added to `CONTRIBUTING.md` and `docs/UPDATING.md` | Done |
 
 ## Done during this audit
 
@@ -102,3 +102,6 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 - Ran Cycle 3: moved all 13 exposed Cycle 2 official cases to practice, wrote 13 fresh official cases, re-froze the lock, passed practice 23/23, and ran the official set once (grader 11/13; 12/13 after manual review of the exact-phrase false negative).
 - Updated GitHub repository description and topics to the current 16-format scope.
 - Added README/README.id FAQ and recorded the with-kit/without-kit practice comparison.
+- Expanded practice coverage to 28 cases, ran the expanded check (26/28 first pass, two grader equivalences fixed, 28/28 regraded), and added contraction, hyphen, ampersand, and Han-spacing normalization with tests.
+- Verified and documented the Skills CLI install route; added and deployed the pinned Pages workflow; enabled the `main-protection` ruleset; updated the sync workflow to approve its automation PR test run, wait for required checks, merge, and dispatch `tests` on `main`; merged sync PR #5 to vendored `not-just-x` `9c96772`.
+- Ran Cycle 4: rotated all 13 exposed Cycle 3 official cases to practice (41 practice cases total), wrote and froze 13 fresh official cases, ran practice first (40/41 first pass; 41/41 after a practice wording alias), and ran official once (11/13 grader; 13/13 manual review, both misses exact-phrase false negatives).

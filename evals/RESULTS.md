@@ -1,17 +1,17 @@
 # Evaluation results
 
-This page records three published baselines for `content-agent-kit` Phase 1 with the default OpenCode model, one per evaluation cycle. Cycle 3 is current; Cycles 1 and 2 are kept for history.
+This page records four published baselines for `content-agent-kit` Phase 1 with the default OpenCode model, one per evaluation cycle. Cycle 4 is current; Cycles 1 to 3 are kept for history.
 
-| Item | Cycle 1: 2026-12-28 | Cycle 2: 2026-12-29 | Cycle 3: 2026-12-29/30 |
-|---|---|---|---|
-| Model | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
-| Harness | OpenCode v2.6.7, `evals/run.mjs`, tools denied in a temporary project, 1 run per case | Same | Same |
-| Kit version | 0.1.0 | 0.1.0 | 0.1.0 |
-| Vendored `not-just-x` | `f355b8a` during official runs (flat layout) | `365241f` release 0.4.0 (`core`/`language`/`mediums` layout) | `513e978` (70-file layout) |
-| Practice set | 8 cases, 8 passed by the grader | 10 cases, 10 passed by the grader | 23 cases, 23 passed by the grader |
-| Official held-out set | 13 cases, 11 passed by the grader, 2 failed | 13 cases, 13 passed by the grader | 13 fresh cases, 11 passed by the grader, 2 failed |
-| Official notes | 1 genuine one-pager length miss; 1 confirmed grader false positive on a negated sentence. 12 of 13 met requirements on manual review | Fresh replacements for the two exposed cases; grader is negation-aware | 1 genuine missing organization name; 1 grader exact-phrase false negative (`24 lockers` vs `24 secure bike lockers`). 12 of 13 met requirements on manual review |
-| Raw runs | [`runs/2026-12-28-practice.json`](runs/2026-12-28-practice.json), [`runs/2026-12-28-test.json`](runs/2026-12-28-test.json), [`runs/2026-12-28-test-first-attempt.json`](runs/2026-12-28-test-first-attempt.json) | [`runs/2026-12-29-practice.json`](runs/2026-12-29-practice.json), [`runs/2026-12-29-test.json`](runs/2026-12-29-test.json) | [`runs/2026-12-29-practice-cycle3.json`](runs/2026-12-29-practice-cycle3.json), [`runs/2026-12-29-test-cycle3.json`](runs/2026-12-29-test-cycle3.json) |
+| Item | Cycle 1: 2026-12-28 | Cycle 2: 2026-12-29 | Cycle 3: 2026-12-29/30 | Cycle 4: 2026-12-29/30 |
+|---|---|---|---|---|
+| Model | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
+| Harness | OpenCode v2.6.7, `evals/run.mjs`, tools denied in a temporary project, 1 run per case | Same | Same | Same |
+| Kit version | 0.1.0 | 0.1.0 | 0.1.0 | 0.1.0 |
+| Vendored `not-just-x` | `f355b8a` during official runs (flat layout) | `365241f` release 0.4.0 (`core`/`language`/`mediums` layout) | `513e978` (70-file layout) | `9c96772` (77-file layout) |
+| Practice set | 8 cases, 8 passed by the grader | 10 cases, 10 passed by the grader | 23 cases, 23 passed by the grader | 41 cases, 40 passed first pass; 41 of 41 after a practice wording alias fix |
+| Official held-out set | 13 cases, 11 passed by the grader, 2 failed | 13 cases, 13 passed by the grader | 13 fresh cases, 11 passed by the grader, 2 failed | 13 fresh cases, 11 passed by the grader, 2 failed |
+| Official notes | 1 genuine one-pager length miss; 1 confirmed grader false positive on a negated sentence. 12 of 13 met requirements on manual review | Fresh replacements for the two exposed cases; grader is negation-aware | 1 genuine missing organization name; 1 grader exact-phrase false negative (`24 lockers` vs `24 secure bike lockers`). 12 of 13 met requirements on manual review | 2 grader exact-phrase false negatives (`tiket masuk gratis` vs `tidak membayar tiket`; `belum dihitung` vs `belum menghitung`). 13 of 13 met requirements on manual review |
+| Raw runs | [`runs/2026-12-28-practice.json`](runs/2026-12-28-practice.json), [`runs/2026-12-28-test.json`](runs/2026-12-28-test.json), [`runs/2026-12-28-test-first-attempt.json`](runs/2026-12-28-test-first-attempt.json) | [`runs/2026-12-29-practice.json`](runs/2026-12-29-practice.json), [`runs/2026-12-29-test.json`](runs/2026-12-29-test.json) | [`runs/2026-12-29-practice-cycle3.json`](runs/2026-12-29-practice-cycle3.json), [`runs/2026-12-29-test-cycle3.json`](runs/2026-12-29-test-cycle3.json) | [`runs/2026-12-30-practice-cycle4.json`](runs/2026-12-30-practice-cycle4.json), [`runs/2026-12-30-test-cycle4.json`](runs/2026-12-30-test-cycle4.json) |
 
 ## Cycle 1: practice baseline (2026-12-28)
 
@@ -267,6 +267,56 @@ Two failures were grader equivalence false negatives, both fixed on practice cas
 
 Regrading the published outputs with the updated grader and practice alias gives 28 of 28 passing. The raw run above remains the honest first-pass record. The five new cases had also passed individually in a separate smoke run before the full set: `practice-en-landing-page`, `practice-en-product-page`, `practice-en-docs`, `practice-en-support-reply`, and `practice-zh-article`.
 
+## Cycle 4: fresh held-out set (2026-12-29/30)
+
+Cycle 3 published raw outputs for all 13 official cases, exposing every case. Before Cycle 4, all 13 moved to practice as `practice-cycle3-*` cases, bringing practice to 41 cases. Thirteen fresh official cases were written with new ids, scenarios, prompts, and inputs while preserving coverage of all 12 core formats, all 9 official channels used in the set, both languages, and edit/write tasks. The lock was re-frozen and practice ran before the single official run. No prompt, skill, template, format config, or test case changed after seeing Cycle 4 official outputs.
+
+### Cycle 4 practice (2026-12-29T18:54:05.062Z)
+
+- Vendor `not-just-x`: commit `9c96772` (77 files)
+- Total reported model cost: **$0.56325**
+- First pass: **40 of 41 passed** the deterministic grader
+- One local harness restart interrupted the run after 17 cases; the remaining 24 were appended with the same model, vendor manifest, and timeout. No case was rerun.
+
+The only failure was `practice-en-landing-page`: the output wrote "Savings are not guaranteed." while the case required the adjacent phrase "does not guarantee savings". The practice case now also accepts `savings are not guaranteed`; regrading the same output passes. After that practice alias, all 41 published outputs pass the deterministic grader. Every other practice case passed first pass, including all four format-pack cases and the Chinese article. The complete per-case costs and times are in [`runs/2026-12-30-practice-cycle4.json`](runs/2026-12-30-practice-cycle4.json).
+
+### Cycle 4 official held-out test (2026-12-29T19:43:53.362Z)
+
+- Vendor `not-just-x`: commit `9c96772` (77 files)
+- Total reported model cost: **$0.18575**
+- Grader result: **11 of 13 passed**; **13 of 13 met requirements on manual review**
+
+| Case | Grader | Score | Cost (USD) | Time | Words | Note |
+|---|---|---:|---:|---:|---:|---|
+| `test-en-caption-edit-mural` | PASS | 1.000 | 0.00622 | 13.6s | 62 | |
+| `test-en-caption-threads-market` | PASS | 1.000 | 0.00486 | 7.0s | 70 | |
+| `test-en-newsletter-orchard` | PASS | 1.000 | 0.01494 | 60.0s | 186 | |
+| `test-en-one-pager-clinic` | PASS | 1.000 | 0.00787 | 26.4s | 165 | |
+| `test-en-pitch-deck-lantern` | PASS | 1.000 | 0.01880 | 100.6s | 178 | |
+| `test-en-report-library` | PASS | 1.000 | 0.01996 | 116.8s | 683 | |
+| `test-en-script-tools` | PASS | 1.000 | 0.01031 | 41.0s | 152 | |
+| `test-en-thread-ferry` | PASS | 1.000 | 0.00558 | 13.6s | 97 | |
+| `test-id-article-sampah` | PASS | 1.000 | 0.02379 | 141.1s | 467 | |
+| `test-id-caption-edit-tari` | PASS | 1.000 | 0.00582 | 12.6s | 50 | |
+| `test-id-caption-facebook-bazar` | **FAIL** | 0.889 | 0.01161 | 55.5s | 100 | missing: `tidak membayar tiket` |
+| `test-id-policy-brief-museum` | **FAIL** | 0.889 | 0.01745 | 78.0s | 661 | missing: `belum menghitung` |
+| `test-id-proposal-kebun` | PASS | 1.000 | 0.03855 | 196.7s | 386 | |
+
+### Cycle 4 failure analysis
+
+**`test-id-caption-facebook-bazar` (confirmed grader false negative).** The output said "Tiket masuk gratis" and "Semua pembayaran di lapak memakai uang tunai karena tidak ada mesin pembayaran nontunai", while the case required the exact adjacent phrase `tidak membayar tiket`. Free admission is the same fact as not paying for a ticket. All other checks passed, including facts, format contract, language, spelling, and `not-just-x` rules. On manual review the caption satisfies the case.
+
+**`test-id-policy-brief-museum` (confirmed grader false negative).** The output said "biaya perawatan koleksi belum dihitung", "belum memasukkan dampak pada anggaran perawatan koleksi", and "belum diketahui", while the case required the exact phrase `belum menghitung`. The limit is present in equivalent Indonesian wording, and all other checks passed. On manual review the policy brief satisfies the case.
+
+Two passing outputs had advisory `not-just-x` findings outside their forbidden rule lists: `test-en-pitch-deck-lantern` (`even-rhythm`, `en-contrast-tail`, score 82) and `test-en-thread-ferry` (`even-rhythm`, score 40). They remain in the raw stats and do not fail the case contract.
+
+### Cycle 4 limits
+
+- One run per case, one model, one day. The grader score is a deterministic snapshot, not a guarantee that every future run passes.
+- Exact-phrase required facts remain too rigid for natural equivalent wording. Both Cycle 4 official failures were wording equivalences, not missing facts. The right fix is a general matcher or explicit accepted-wording aliases prepared before a cycle, not post-hoc edits to locked official cases.
+- The four format-pack formats and Chinese output are still practice-only, not in the official set.
+- The Cycle 4 official cases are exposed by the published raw run. Before any Cycle 5 official run, move them to practice and write fresh replacements.
+
 ## Policy for future cycles
 
 The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.json). If an official case becomes exposed, or a requirement or grader rule changes:
@@ -276,4 +326,4 @@ The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.j
 3. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
 4. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
 
-The Cycle 3 11/13 grader result (12/13 after manual review) stands as published. Because every Cycle 3 official case is now exposed by the published raw run, the next frozen official cycle must rotate all 13 cases to practice and write fresh replacements before publishing a new official score.
+The Cycle 4 11/13 grader result (13/13 after manual review) stands as published. Because every Cycle 4 official case is now exposed by the published raw run, the next frozen official cycle must rotate all 13 cases to practice and write fresh replacements before publishing a new official score.

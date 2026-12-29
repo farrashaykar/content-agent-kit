@@ -82,6 +82,14 @@ test("READMEs keep the switcher, contain no em dash, and use no dash or asterisk
   }
 });
 
+test("skill entry points declare matching frontmatter names for Skills CLI discovery", () => {
+  for (const name of ["content-agent-kit", "not-just-x"]) {
+    const skill = read(`skills/${name}/SKILL.md`);
+    assert.match(skill, new RegExp(`^---\\nname: ${name}\\n`), `${name} frontmatter name must match its folder`);
+    assert.match(skill, /^description:/m, `${name} needs a description`);
+  }
+});
+
 test("public files contain no personal archive folders, media, model weights, or secrets", () => {
   const forbiddenDirs = ["rekaman", "konteks", "rencana", "analitik", "konten", "template", ".claude"];
   for (const dir of forbiddenDirs) assert.ok(!existsSync(join(ROOT, dir)), `private archive folder present: ${dir}`);

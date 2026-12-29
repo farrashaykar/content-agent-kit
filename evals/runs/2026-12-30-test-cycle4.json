@@ -1,0 +1,1002 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-29T19-43-53-362Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "9c96772c7a3ef379929551bd8080f222b278d11b",
+  "results": [
+    {
+      "id": "test-en-caption-edit-mural",
+      "run": 1,
+      "broken": null,
+      "output": "Over 3 weekends, 24 volunteers painted 18 panels on the west wall of Westgate Library for the Westgate Community Mural. The mural was designed by 6 students from Westgate Secondary School.\n\nThe unveiling is Saturday, 15 May 2027, 14:00 to 16:00 at Westgate Library, 8 Mill Road. Light refreshments will be served, and no tickets are needed.\n\n#mural #community #westgate",
+      "grade": {
+        "id": "test-en-caption-edit-mural",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 11 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 2 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 62,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 2,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00622139,
+        "steps": 1,
+        "durationMs": 13594
+      }
+    },
+    {
+      "id": "test-en-caption-threads-market",
+      "run": 1,
+      "broken": null,
+      "output": "Larkspur Night Market is on Friday, 21 May 2027, 17:30 to 21:00 at Larkspur Wharf. There'll be 28 food stalls and 12 craft stalls, entry is free, and dogs on leads are welcome. First 100 visitors get a reusable cup. If heavy rain is forecast by 12:00, it moves to Larkspur Community Hall, same time.\n\nAre you going for the food stalls or the craft stalls first?",
+      "grade": {
+        "id": "test-en-caption-threads-market",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 70,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0048607799999999994,
+        "steps": 1,
+        "durationMs": 6974
+      }
+    },
+    {
+      "id": "test-en-newsletter-orchard",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\n\nJuniper Orchard pruning day: Saturday, 6 March 2027\n\n## Preview\n\nWe need help with 5 apple trees and 3 pear trees. Registration closes 3 March 2027.\n\n## Body\n\nWe need your help at the Friends of Juniper Orchard pruning day on Saturday, 6 March 2027. We have 5 apple trees and 3 pear trees that need pruning, and we will be at Juniper Orchard, 14 Ridge Lane, from 09:00 to 12:30.\n\nYou do not need any experience to take part, so you can join us even if you have never pruned a tree before. A demonstration starts at 09:15, and you can watch it to see how the work is done.\n\nPlease bring your pruning shears and gloves with you. The orchard lends 6 pruning saws, so you can borrow a saw for the pruning day if you need one.\n\nWe will serve tea at 10:30.\n\nThe orchard has not yet counted how many trees were pruned last year, so we cannot compare turnout or results with 2026.\n\nIf you would like to join us, register at juniperorchard.example/prune. Registration closes on 3 March 2027.",
+      "grade": {
+        "id": "test-en-newsletter-orchard",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 186,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01493828,
+        "steps": 1,
+        "durationMs": 60009
+      }
+    },
+    {
+      "id": "test-en-one-pager-clinic",
+      "run": 1,
+      "broken": null,
+      "output": "# Fund Saturday hours at Eastside Community Clinic\n\n## Problem\n\nPatients have no weekend option at Eastside Community Clinic. The clinic opened in 2019, serves 4,100 registered patients, and opens Monday to Friday, 08:00 to 17:00.\n\n## Proposal\n\nThe clinic asks the Eastside Health Board for $48,000 for a 12-month Saturday pilot, 09:00 to 13:00. The pilot would need 1 nurse and 1 doctor per Saturday. The clinic has 5 nurses and 2 part-time doctors.\n\n## Evidence\n\nIn 2026, 312 patients asked for weekend appointments, and 87 of them said they could not take weekday time off work. In a patient survey of 120 people, 78 said they would use Saturday hours. The clinic has not tested weekend demand and cannot promise attendance. The survey shows what 120 people said they would do. It does not show how many patients would attend on a given Saturday.\n\n## Next step\n\nThe Eastside Health Board meets on 14 April 2027. The clinic asks the board to approve the $48,000 for the 12-month Saturday pilot at that meeting.",
+      "grade": {
+        "id": "test-en-one-pager-clinic",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 21 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 165,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00786753,
+        "steps": 1,
+        "durationMs": 26363
+      }
+    },
+    {
+      "id": "test-en-pitch-deck-lantern",
+      "run": 1,
+      "broken": null,
+      "output": "## Lantern Grid is asking for $400,000 to reach 60 buildings in 24 months.\n\nThe pilot covers 4 apartment buildings. The plan assumes break-even at 38 buildings.\n\n---\n\n## Lantern Grid handles booking and metering for shared rooftop solar.\n\nThe app is for apartment buildings with shared rooftop solar.\n\n---\n\n## The pilot is in 4 apartment buildings with 860 residents and 41 rooftop solar panels.\n\nThose are the current pilot figures. The 4 buildings are the base for the 24-month plan.\n\n---\n\n## Each building pays $140 a month and costs $62 a month to serve.\n\nRevenue is $140 per building per month. The cost to serve one building is $62 per month. The difference is $78 per building per month.\n\n---\n\n## The plan assumes break-even at 38 buildings.\n\nBreak-even is an assumption in the plan, not a result. The stated unit figures are $140 in monthly revenue and $62 in cost to serve per building.\n\n---\n\n## 9 buildings have signed letters of intent, not contracts.\n\nThe 9 buildings have signed letters of intent only. Lantern Grid has not signed contracts with them yet.\n\n---\n\n## Lantern Grid has 3 staff and 5 advisors.\n\nThe team is 3 staff and 5 advisors.\n\n---\n\n## The 24-month plan grows from 4 pilot buildings to 60 buildings.\n\nThe $400,000 ask is tied to that target. It means adding 56 buildings to the 4-building pilot.\n\n---\n\n## Two risks sit beside the plan: unsigned contracts and break-even.\n\nThe 9 letters of intent are not yet contracts. Break-even at 38 buildings is an assumption, not a result.\n\n---\n\n## The $400,000 raise is for a plan, with 9 letters of intent still to convert.\n\nThe plan reaches 60 buildings in 24 months and assumes break-even at 38 buildings. The 9 buildings have signed letters of intent, not contracts.",
+      "grade": {
+        "id": "test-en-pitch-deck-lantern",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 178,
+          "notJustXScore": 82,
+          "findingRules": [
+            "even-rhythm",
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01879914,
+        "steps": 1,
+        "durationMs": 100594
+      }
+    },
+    {
+      "id": "test-en-report-library",
+      "run": 1,
+      "broken": null,
+      "output": "# Riverton Library pilot: 64 of 86 registered residents received at least 2 deliveries; 49 of 54 surveyed wanted deliveries to continue\n\n## Executive summary\n\nDuring Riverton Library's home delivery pilot for older residents, 64 of the 86 residents who registered received at least 2 deliveries, and 49 of 54 survey participants wanted deliveries to continue. The pilot ran from 2 February to 24 May 2027 and delivered 1,140 items. It cost $8,400, including $2,100 for fuel and $1,300 for insulated bags. The Riverton Library Board meets on 19 June 2027 to decide whether to continue.\n\nThe results show reach among registered residents and support among survey participants. They do not show whether residents who did not register wanted the service, whether delivered items were read, or how home delivery compared with the front-desk pickup option that existed before the pilot.\n\n## Findings\n\n### 64 of 86 registered residents received at least 2 deliveries\n\nFrom 2 February to 24 May 2027, 3 staff and 9 volunteers made 12 delivery routes on Wednesdays. Of the 86 residents who registered, 64 received at least 2 deliveries. The notes do not say how many of the other registered residents received one delivery or none, or why they did not reach that level.\n\n### Drivers delivered 1,140 items, including 720 books and 420 large-print books\n\nThe 1,140 items delivered under the pilot included 720 books and 420 large-print books. These figures record what drivers delivered. The notes do not describe how items were selected, and the library did not track whether borrowed items were read.\n\n### 49 of 54 survey participants wanted deliveries to continue\n\nA survey of 54 participants found that 49 wanted deliveries to continue. This result shows support among those who responded. The notes do not report any other responses, the survey dates, the question wording or how participants were selected. Residents who did not register were not surveyed, so the result does not measure demand among them.\n\n### The pilot cost $8,400, including fuel and insulated bags\n\nThe pilot cost $8,400. Fuel accounted for $2,100 and insulated bags for $1,300. The notes do not itemize the rest of the cost. They also provide no cost per delivery, cost per resident or estimate for continuing the service.\n\n### Front-desk pickup was available before the pilot\n\nBefore the pilot, residents could request items for pickup at the front desk. The notes do not say whether that option continued unchanged during the pilot, how many residents used it, or how home delivery affected pickup requests. The pilot figures therefore cover home deliveries only and do not show total requests for library items during the period.\n\n## Risks and limits\n\nNo residents who did not register were surveyed, so the survey provides no evidence from them about why they did not register or whether they would use home delivery. The 49 of 54 result describes participants, not all older residents or all registered residents.\n\nThe library did not track whether borrowed items were read. Delivery counts show what was sent out, not whether residents used the items.\n\nThe notes leave the survey method unclear. They do not say how the 54 participants were selected, when the survey ran, what question was asked, or what the remaining participants said. The level of support in this group may not hold among all 86 registered residents or among residents who received fewer than 2 deliveries.\n\nCosts are only partly specified. The notes identify $2,100 for fuel and $1,300 for insulated bags but do not show what the rest of the $8,400 covered, whether staff and volunteer time are included, or what continuation would cost. The pilot ran from 2 February to 24 May 2027, so its costs and use may not represent a full year.\n\nThe notes also do not compare home delivery with front-desk pickup or show how many residents used pickup during the pilot. Without that comparison, the library cannot tell what difference home delivery made compared with the existing option.\n\nThe risk for the board is overreading the figures. The pilot reached 64 registered residents with at least 2 deliveries, and 49 of 54 survey participants wanted it to continue, but unmet demand, reading outcomes and the full cost of continuation remain unmeasured.\n\n## Sources\n\nRiverton Library pilot notes, supplied for this report. The notes cover 2 February to 24 May 2027 and contain the staffing, delivery, registration, cost and survey figures used above. No publication date, external link or underlying survey documentation was supplied. No other sources were used.",
+      "grade": {
+        "id": "test-en-report-library",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 20 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "documents",
+          "language": "en",
+          "words": 683,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01996089,
+        "steps": 1,
+        "durationMs": 116822
+      }
+    },
+    {
+      "id": "test-en-script-tools",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\nA former fire station in Milltown now lends out 310 tools. [Open on the former fire station, then cut to a drill and a ladder.]\n\n## Body\nMilltown Tool Library opened there on 7 October 2026, and it lends 310 tools, from drills to ladders. A one-year membership costs $35, and students and seniors pay $20. [Show the prices on screen.] It's open Tuesday and Thursday, 16:00 to 19:00, and Saturday, 09:00 to 13:00. [Show the library interior.] In its first 6 months, 214 members borrowed 1,870 tools. The most borrowed item was a tile cutter, with 47 loans. [Show the tile cutter.] It has 2 repair volunteers, and it runs a fix-it Saturday on the first weekend of each month. [Show a repair volunteer with a tool.]\n\n## CTA\nSo if you need a tile cutter, a ladder, or a drill, visit Milltown Tool Library. [End on the library entrance.]",
+      "grade": {
+        "id": "test-en-script-tools",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 152,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01030528,
+        "steps": 1,
+        "durationMs": 41026
+      }
+    },
+    {
+      "id": "test-en-thread-ferry",
+      "run": 1,
+      "broken": null,
+      "output": "The Crosstown Ferry switches to its winter schedule on 1 November 2027. From then, weekday crossings leave every 40 minutes, from 06:20 to 20:00.\n\n---\n\nThe last Saturday Crosstown Ferry crossing of the day leaves at 18:40 under the winter schedule.\n\n---\n\nA one-way Crosstown Ferry ticket costs $4.50, and a 10-trip card costs $38.\n\n---\n\nBicycles travel free on all Crosstown Ferry crossings except the 07:40 weekday departure. The ferry has a 12-bike rack.\n\n---\n\nEach Crosstown Ferry crossing carries 98 passengers.\n\n---\n\nThe Crosstown Ferry operator added 2 later weekday crossings on 15 October 2027.",
+      "grade": {
+        "id": "test-en-thread-ferry",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 97,
+          "notJustXScore": 40,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00557689,
+        "steps": 1,
+        "durationMs": 13622
+      }
+    },
+    {
+      "id": "test-id-article-sampah",
+      "run": 1,
+      "broken": null,
+      "output": "# Bank Sampah Sekar Wangi: 96 dari 148 Rumah Sudah Menyetor\n\nBank Sampah Sekar Wangi dibuka pada 5 Februari 2027 di Balai RW 08, Jalan Melati 3. Dalam 6 minggu pertama, 96 dari 148 rumah terdaftar tercatat menyetor sampah minimal sekali. Catatan pengurus belum menunjukkan total sampah yang berhasil dijual maupun pendapatan bersih anggota, jadi kedua angka itu belum bisa dilaporkan.\n\n## 52 rumah belum tercatat menyetor pada 6 minggu pertama\n\nDari 148 rumah yang terdaftar, 96 rumah sudah menyetor sampah minimal sekali. Sisanya, 52 rumah, belum muncul dalam catatan setoran selama 6 minggu pertama. Angka 52 rumah berasal dari 148 rumah terdaftar dikurangi 96 rumah yang tercatat menyetor. Rumah terdaftar berarti masuk pendataan, sedangkan rumah yang menyetor sudah menyerahkan sampah untuk ditimbang.\n\nAngka 96 rumah menunjukkan jangkauan pendaftaran, bukan kebiasaan menyetor. Catatan itu tidak memisahkan rumah yang datang sekali dari rumah yang datang berulang. Catatan juga tidak memuat alasan 52 rumah itu belum tercatat menyetor. Karena itu, laporan ini belum bisa menilai kepuasan atau kedisiplinan warga.\n\nYang tercatat, sebagian rumah sudah menyerahkan sampah untuk ditimbang. Pencatatan itulah yang menjadi dasar pertama untuk mengetahui siapa yang ikut serta. Data yang ada hanya menyebut bahwa 96 rumah pernah menyetor, tanpa frekuensi atau berat setoran. Tanpa rincian setoran per rumah, angka 96 rumah belum bisa dipakai untuk memperkirakan berapa setoran yang masuk setiap pekan.\n\n## Dua belas jenis sampah ditimbang, harga tiga jenis sudah ditetapkan\n\nPengurus menimbang 12 jenis sampah, termasuk kertas, botol plastik, dan kaleng. Untuk tiga jenis itu, harga belinya sudah ditetapkan: kertas Rp3.000 per kilogram, botol plastik Rp4.500 per kilogram, dan kaleng Rp5.000 per kilogram. Harga tersebut berlaku sampai 30 Juni 2027.\n\nCatatan tidak menyebut harga untuk 9 jenis sampah lainnya, sehingga nilai setoran jenis-jenis itu belum bisa dihitung dari catatan ini. Berat tiap jenis sampah yang terjual juga belum diketahui karena pengurus belum menimbang total sampah yang berhasil dijual.\n\nBank sampah buka Rabu dan Sabtu pukul 08.00 sampai 11.00 di Balai RW 08, Jalan Melati 3. Catatan hanya menyebut dua hari buka tersebut. Warga yang berencana menyetor perlu memperhatikan jam buka itu dan masa berlaku harga sampai 30 Juni 2027.\n\n## Total sampah terjual dan pendapatan bersih belum dihitung\n\nPengurus belum menimbang total sampah yang berhasil dijual. Akibatnya, belum ada angka total kilogram atau ton yang bisa dipakai untuk menggambarkan hasil penjualan. Pengurus juga belum menghitung pendapatan bersih anggota, sehingga belum ada dasar untuk menyebut rata-rata penghasilan per rumah.\n\nDua angka yang belum ada itu membatasi kesimpulan tentang hasil akhir bank sampah. Jumlah 96 rumah yang menyetor dan tiga harga beli di atas belum menunjukkan hasil akhir bank sampah. Kedua informasi itu belum bisa dipakai untuk menghitung total nilai setoran seluruh anggota karena berat tiap jenis sampah dan harga untuk 9 jenis lainnya belum tersedia. Karena itu, pembaca belum bisa mengetahui berapa total sampah yang terjual atau berapa uang yang diterima anggota.\n\nSampai catatan ini disusun, pertanyaan tentang total sampah terjual dan pendapatan bersih anggota masih terbuka karena kedua angka itu belum ada. Keduanya baru tersedia setelah penimbangan dan perhitungan dilakukan.",
+      "grade": {
+        "id": "test-id-article-sampah",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 467,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.02379303,
+        "steps": 1,
+        "durationMs": 141088
+      }
+    },
+    {
+      "id": "test-id-caption-edit-tari",
+      "run": 1,
+      "broken": null,
+      "output": "Latihan tari Gandaria mulai 3 April 2027, 6 kali setiap Sabtu pukul 15.00 sampai 17.00 di Sanggar Gandaria, Jalan Kenanga 9.\n\nPeserta membawa kain selendang sendiri; penari pengajar menyediakan 4 kipas.\n\nKuota 20 peserta. Pendaftaran Rp50.000 ditutup 30 Maret 2027 lewat gandaria.example/tari.\n\n#tari #budaya #komunitas",
+      "grade": {
+        "id": "test-id-caption-edit-tari",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "instagram",
+          "language": "id",
+          "words": 50,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0058157799999999996,
+        "steps": 1,
+        "durationMs": 12558
+      }
+    },
+    {
+      "id": "test-id-caption-facebook-bazar",
+      "run": 1,
+      "broken": null,
+      "output": "Bazar Buku Pelajar Balai Pustaka berlangsung Minggu, 9 Mei 2027, pukul 09.00 sampai 14.00 di Halaman Balai Pustaka, Jalan Cempaka 21. Tiket masuk gratis.\n\nAda 42 lapak buku pelajar dan 8 lapak alat tulis yang bisa Anda kunjungi. Kami menyediakan 60 kursi baca dan 2 tenda untuk lokakarya menulis.\n\nSemua pembayaran di lapak memakai uang tunai karena tidak ada mesin pembayaran nontunai.\n\nKalau hujan deras, kami pindahkan bazar ke Aula Balai Pustaka pada jam yang sama.\n\nLangkah berikutnya: datang langsung ke Halaman Balai Pustaka, Jalan Cempaka 21, pada Minggu, 9 Mei 2027, dan bawa uang tunai.\n\n#BazarBukuPelajar #BalaiPustaka",
+      "grade": {
+        "id": "test-id-caption-facebook-bazar",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: tidak membayar tiket"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 100,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01160989,
+        "steps": 1,
+        "durationMs": 55483
+      }
+    },
+    {
+      "id": "test-id-policy-brief-museum",
+      "run": 1,
+      "broken": null,
+      "output": "# Tiket Gratis Museum Kota Lontar: Lanjutkan Empat Hari per Minggu, Ukur Biaya Perawatan Setahun\n\n## Ringkasan\n\nPemerintah Kota Lontar perlu memutuskan apakah tiket gratis Museum Kota Lontar dilanjutkan setelah uji coba 10 minggu pada awal 2027. Pengelola merekomendasikan tiket gratis 4 hari per minggu dengan biaya Rp420 juta per tahun, disertai pencatatan jumlah pengunjung dan biaya perawatan koleksi selama 1 tahun. Rekomendasi itu layak diterima sebagai keputusan sementara: kunjungan naik selama uji coba dan 204 dari 250 pengunjung yang disurvei ingin tiket gratis dilanjutkan. Namun, catatan belum menunjukkan bahwa tiket gratis menyebabkan kenaikan itu, dan dampak biaya perawatan koleksi belum dihitung. Karena itu, persetujuan sebaiknya terbatas pada 1 tahun dengan evaluasi berbasis data.\n\n## Masalah\n\nMuseum Kota Lontar buka 6 hari per minggu. Uji coba tiket gratis berlaku Selasa sampai Jumat selama 10 minggu pada awal 2027. Selama periode itu, pengunjung naik dari 1.180 menjadi 1.460 per minggu. Kenaikan tersebut menyisakan pertanyaan yang harus dijawab sebelum kebijakan diperluas: apakah pemerintah melanjutkan gratis 4 hari per minggu, gratis 6 hari per minggu, atau menghentikan tiket gratis? Pilihan ini menyangkut dua hal sekaligus, yaitu akses pengunjung dan keberlanjutan anggaran. Catatan sudah menyebut biaya kehilangan tiket dan tambahan petugas, tetapi belum memasukkan dampak pada anggaran perawatan koleksi. Tanpa angka perawatan, pemerintah belum bisa menilai biaya penuh dari setiap opsi.\n\n## Bukti\n\nSelama uji coba 10 minggu, kunjungan naik 280 orang per minggu, dari 1.180 menjadi 1.460. Pada periode yang sama, kunjungan di 2 museum swasta di kota yang sama naik 3%. Kenaikan di museum kota terjadi bersamaan dengan tiket gratis dan lebih besar daripada kenaikan di dua museum swasta. Perbandingan itu tidak membuktikan hubungan sebab-akibat. Catatan tidak menyediakan kelompok pembanding yang setara, data sebelum uji coba untuk jadwal yang sama, atau faktor lain yang mungkin berpengaruh. Data juga belum menunjukkan apa yang terjadi jika jadwal itu berlaku setahun atau diperluas menjadi 6 hari per minggu.\n\nSurvei terhadap 250 pengunjung menemukan 204 responden ingin tiket gratis dilanjutkan. Angka ini menunjukkan preferensi sebagian pengunjung yang disurvei, bukan dukungan seluruh warga atau kesediaan mereka menanggung biaya. Catatan tidak menjelaskan metode survei, tingkat respons, atau pertanyaan yang dipakai.\n\nBiaya uji coba tercatat Rp420 juta untuk kehilangan tiket dan tambahan petugas selama 10 minggu. Untuk opsi kebijakan, catatan menyebut Rp420 juta per tahun bagi gratis 4 hari per minggu dan Rp610 juta per tahun bagi gratis 6 hari per minggu. Dasar konversi dari biaya 10 minggu ke biaya tahunan tidak diuraikan. Selain itu, biaya perawatan koleksi belum dihitung, sehingga biaya penuh ketiga opsi belum diketahui. Catatan juga tidak mencantumkan angka biaya tahunan untuk opsi penghentian.\n\n## Opsi\n\nKetiga opsi dibandingkan dengan ukuran yang sama: jumlah hari gratis per minggu, biaya tahunan yang dicantumkan, dasar bukti kunjungan, dan ketidakpastian utama.\n\n| Opsi | Hari gratis per minggu | Biaya tahunan | Bukti kunjungan | Ketidakpastian utama |\n|---|---|---|---|---|\n| Lanjutkan 4 hari | 4 | Rp420 juta | Jadwal Selasa-Jumat diuji 10 minggu | Berlaku setahun penuh; biaya perawatan koleksi belum dihitung |\n| Lanjutkan 6 hari | 6 | Rp610 juta | Tidak ada data untuk 6 hari | Perluasan jadwal; biaya perawatan koleksi belum dihitung |\n| Hentikan | 0 | Tidak dicantumkan | Tidak ada data dampak penghentian | Kehilangan akses gratis; reaksi pengunjung tidak terukur |\n\nSelisih Rp190 juta per tahun antara opsi 6 hari dan 4 hari berasal dari angka catatan: Rp610 juta dikurangi Rp420 juta.\n\n## Rekomendasi\n\nSetujui gratis 4 hari per minggu untuk 1 tahun dengan alokasi Rp420 juta per tahun, lalu tinjau keputusan setelah data 1 tahun terkumpul. Opsi ini paling dekat dengan jadwal yang diuji, lebih murah Rp190 juta per tahun daripada opsi 6 hari, dan mempertahankan akses gratis yang didukung 204 dari 250 responden. Rekomendasi ini belum boleh diperlakukan sebagai bukti bahwa tiket gratis meningkatkan kunjungan. Pengelola perlu mencatat jumlah pengunjung setiap minggu, biaya perawatan koleksi, kehilangan tiket, dan tambahan petugas. Pemerintah juga perlu meminta dasar perhitungan biaya tahunan sebelum anggaran ditetapkan. Jika data 1 tahun menunjukkan biaya perawatan koleksi atau kebutuhan petugas tidak tertampung, keputusan dapat ditinjau sebelum kebijakan diperluas ke 6 hari.\n\n## Sumber\n\n- Catatan fiktif uji coba tiket gratis Museum Kota Lontar: data kunjungan 10 minggu, biaya uji coba, survei 250 pengunjung, dan opsi kebijakan. Tidak ada tanggal, metodologi, atau sumber eksternal yang dicantumkan.",
+      "grade": {
+        "id": "test-id-policy-brief-museum",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: belum menghitung"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 661,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01744703,
+        "steps": 1,
+        "durationMs": 78003
+      }
+    },
+    {
+      "id": "test-id-proposal-kebun",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Kebun Hidroponik Sekolah Cempaka untuk Kegiatan Belajar 96 Siswa Kelas 7\n\n## Ringkasan\n\nKomite Sekolah Cempaka mengusulkan pembangunan kebun hidroponik di halaman belakang seluas 48 meter persegi dan meminta hibah Rp10.000.000 dari Yayasan Pelita. Kebun ini akan dipakai untuk kegiatan belajar 96 siswa kelas 7. Fasilitas yang diusulkan terdiri atas 6 rak hidroponik dan 2 tangki air. Biaya total yang diajukan Rp31.500.000 mencakup rak dan pipa, pompa dan tangki, bibit dan media tanam, serta pelatihan 2 guru. Kas komite menyediakan Rp21.500.000. Pembangunan dijadwalkan pada 4 Sabtu mulai 8 Mei 2027 oleh 2 teknisi. Komite meminta keputusan Yayasan Pelita atas usulan hibah ini.\n\n## Kebutuhan\n\nSekolah Cempaka memiliki halaman belakang seluas 48 meter persegi yang akan digunakan untuk kebun hidroponik. Kegiatan belajar 96 siswa kelas 7 membutuhkan 6 rak hidroponik dan 2 tangki air. Komite juga menyiapkan bibit dan media tanam serta pelatihan bagi 2 guru. Pembangunan akan melibatkan 2 teknisi. Dengan rencana ini, komite membutuhkan dana Rp31.500.000 dan mengajukan hibah Rp10.000.000 kepada Yayasan Pelita. Usulan ini disusun untuk memenuhi kebutuhan sarana kegiatan belajar tersebut.\n\n## Lingkup\n\nLingkup usulan mencakup pembangunan 6 rak hidroponik dan 2 tangki air, termasuk pompa, pipa, bibit, dan media tanam. Pembangunan dikerjakan oleh 2 teknisi. Komite juga menyiapkan pelatihan bagi 2 guru. Kegiatan belajar ditujukan bagi 96 siswa kelas 7. Komite akan mencatat jumlah panen dan kehadiran siswa setiap minggu selama 12 minggu, lalu melaporkan keduanya kepada Yayasan Pelita.\n\n## Jadwal\n\nPembangunan dijadwalkan pada 4 Sabtu mulai 8 Mei 2027 dan dikerjakan oleh 2 teknisi. Panen pertama diperkirakan 10 minggu setelah tanam. Namun, hasil panen belum diuji di sekolah ini, sehingga jumlah panen pertama belum dapat dijadikan patokan pasti. Pencatatan jumlah panen dan kehadiran siswa berlangsung setiap minggu selama 12 minggu, lalu komite melaporkannya kepada Yayasan Pelita.\n\n## Anggaran\n\nTotal biaya yang diajukan Rp31.500.000, dengan rincian:\n\n- Rak dan pipa: Rp14.000.000\n- Pompa dan tangki: Rp7.500.000\n- Bibit dan media tanam: Rp4.000.000\n- Pelatihan 2 guru: Rp6.000.000\n\nKas komite menyediakan Rp21.500.000. Komite meminta hibah Rp10.000.000 dari Yayasan Pelita. Jumlah kas komite dan hibah yang diminta sama dengan total biaya yang diajukan.\n\n## Langkah berikutnya\n\nKomite meminta Yayasan Pelita meninjau proposal ini dan memberikan keputusan atas permohonan hibah Rp10.000.000. Setelah keputusan diterima, komite akan melaksanakan pembangunan sesuai jadwal mulai 8 Mei 2027. Komite juga akan menyampaikan laporan hasil pencatatan selama 12 minggu kepada Yayasan Pelita.",
+      "grade": {
+        "id": "test-id-proposal-kebun",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 19 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 386,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.03855339,
+        "steps": 1,
+        "durationMs": 196709
+      }
+    }
+  ]
+}

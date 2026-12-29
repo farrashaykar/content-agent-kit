@@ -29,6 +29,7 @@ node tools/kit.mjs prompt draft --workspace ./kampanye
 ### Limits and evaluation
 
 - Practice includes one Chinese article case (`practice-zh-article`), and the evaluation schema, runner prompt compiler, and grader accept `zh`. Official evaluation sets remain English and Indonesian. Adding Chinese cases to the official set requires re-freezing `evals/test-lock.json` and a fresh cycle.
+- Required-fact matching ignores whitespace adjacent to Han characters, so spaced case facts such as `松林路 12 号` match standard unspaced output such as `松林路12号`. A unit test covers this normalization. Spelling checks remain English and Indonesian pattern checks; Chinese cases set `check_spelling: false`.
 - `tests/language-pack.test.mjs` covers `--lang zh` scaffolding, Chinese brief validation, gap detection, template replacement, language label, and the reference file.
 
 ## Adding another language pack
