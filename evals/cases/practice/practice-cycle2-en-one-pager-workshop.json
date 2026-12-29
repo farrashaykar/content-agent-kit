@@ -1,6 +1,6 @@
 {
-  "id": "test-en-one-pager-workshop",
-  "split": "test",
+  "id": "practice-cycle2-en-one-pager-workshop",
+  "split": "practice",
   "title": "Harborview bike workshop funding one-pager",
   "task": "write",
   "language": "en",
@@ -9,10 +9,39 @@
   "mode": "content",
   "prompt": "Write a one-pager asking the Harborview Port Authority to fund equipment for the Harborview Community Bike Workshop from these notes. Use Problem, Proposal, Evidence, and Next step sections. Return only the one-pager.",
   "input": "Fictional notes. Harborview Community Bike Workshop opened in March 2024 in a rent-free garage owned by the Harborview Port Authority. It runs 2 open sessions per week and serves 38 riders each week on average. Its 4 repair stands are 12 years old; 2 no longer hold frame clamps, and the workshop has 6 shared wrenches. Replacement cost is $7,400 for 4 repair stands and $1,900 for a tool wall, for a total of $9,300. 5 volunteers have completed bike mechanics training. The workshop asks the port authority for $6,200 by 31 May 2026. If funded, the equipment would be installed by 20 July 2026. The workshop has not surveyed riders who do not attend open sessions.",
-  "must_include": ["Harborview Community Bike Workshop", "Harborview Port Authority", "March 2024", "2 open sessions", "38 riders", "4 repair stands", "12 years old", "6 shared wrenches", "$7,400", "$1,900", "$9,300", "5 volunteers", "$6,200", "31 May 2026", "20 July 2026"],
-  "must_exclude": ["cut traffic by half", "zero maintenance costs", "guaranteed"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:cut traffic by half|zero maintenance costs|guaranteed)\\b"],
+  "must_include": [
+    "Harborview Community Bike Workshop",
+    "Harborview Port Authority",
+    "March 2024",
+    "2 open sessions",
+    "38 riders",
+    "4 repair stands",
+    "12 years old",
+    "6 shared wrenches",
+    "$7,400",
+    "$1,900",
+    "$9,300",
+    "5 volunteers",
+    "$6,200",
+    "31 May 2026",
+    "20 July 2026"
+  ],
+  "must_exclude": [
+    "cut traffic by half",
+    "zero maintenance costs",
+    "guaranteed"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:cut traffic by half|zero maintenance costs|guaranteed)\\b"
+  ],
   "check_spelling": true,
-  "notes": "Held-out replacement one-pager after the 28 December 2026 exposure: equipment condition, budget split, training count, and explicit survey limit with no invented ridership impact."
+  "notes": "Moved from the exposed Cycle 2 official set: Held-out replacement one-pager after the 28 December 2026 exposure: equipment condition, budget split, training count, and explicit survey limit with no invented ridership impact."
 }

@@ -4,12 +4,14 @@ The evaluation checks whether an agent can follow the kit's workflow under facts
 
 | Set | Location | Cases | Use |
 |---|---|---|---|
-| Practice | `evals/cases/practice/` | 10 | Prompt and template tuning |
+| Practice | `evals/cases/practice/` | 23 | Prompt and template tuning |
 | Official test | `evals/cases/test/` | 13 | Held-out reporting only |
 
 Together the cases cover all 12 core formats and all 11 channel profiles, both languages, and edit and write tasks. The four format-pack formats are outside the evaluation sets. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
 
-After the 28 December 2026 baseline, the exposed official cases `test-en-one-pager` and `test-en-report` moved to practice as `practice-en-one-pager` and `practice-en-report`. Their official slots are filled by fresh cases `test-en-one-pager-workshop` and `test-en-report-compost`.
+After the 28 December 2026 baseline, the exposed official cases `test-en-one-pager` and `test-en-report` moved to practice as `practice-en-one-pager` and `practice-en-report`. Their official slots were filled by fresh Cycle 2 cases `test-en-one-pager-workshop` and `test-en-report-compost`.
+
+After the Cycle 2 baseline, every official case from that cycle was exposed by the published raw outputs. They moved to practice as `practice-cycle2-*` cases (13 files), and the 13 official slots now hold fresh Cycle 3 cases with new ids, scenarios, prompts, and inputs while preserving format, channel, language, and edit/write coverage.
 
 ## Run without a model
 

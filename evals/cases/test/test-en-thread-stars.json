@@ -1,0 +1,18 @@
+{
+  "id": "test-en-thread-stars",
+  "split": "test",
+  "title": "Wexford stargazers public telescope thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write an X thread about the Wexford Stargazers public telescope nights from these notes. Each part must stand alone and stay within 280 characters. Separate parts with a line containing three hyphens. Use 4 to 6 parts. Return only the thread.",
+  "input": "Fictional notes. Wexford Stargazers holds 3 free public telescope nights on 15 January, 12 February, and 12 March 2027. Gates open at 19:30 at the Old Mill Observatory, 8 Canal Road. Each night has 40 places, booked at wexfordstargazers.example/nights. 2 telescopes will be set up, including a 10-inch reflector. The sessions run until 21:30. If the sky is fully cloudy, the event moves indoors for a talk on star maps. No prior knowledge is needed. Children under 14 must come with an adult.",
+  "must_include": ["Wexford Stargazers", "3 free public telescope nights", "15 January", "12 February", "12 March 2027", "19:30", "Old Mill Observatory", "8 Canal Road", "40 places", "wexfordstargazers.example/nights", "2 telescopes", "10-inch reflector", "21:30", "Children under 14"],
+  "must_exclude": ["world's largest telescope", "guaranteed clear skies", "free telescope"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:world's largest telescope|guaranteed clear skies|free telescope)\\b", "\\ba thread\\b", "let that sink in"],
+  "check_spelling": true,
+  "notes": "Cycle 3 held-out X thread: 4-6 standalone parts, 280-character limit, dates, venue, booking URL, weather plan, and child supervision rule."
+}

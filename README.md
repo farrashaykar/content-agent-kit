@@ -269,6 +269,44 @@ An illustrative practice comparison on 29 December 2026 ran the same model with 
 | High-stakes content needs a human expert | Legal, medical, financial, safety, and reputational material needs qualified review. |
 | No personal data in the public kit | Voice recordings, voice models, analytics, private context, and personal brand rules are not part of this repository. See [`docs/MIGRATION.md`](docs/MIGRATION.md). |
 
+## FAQ
+
+### Is Content Agent Kit an AI detector?
+
+No. The `not-just-x` style score and findings are signals about writing habits, not proof of authorship. People write with these habits too. Use findings as review questions, never to accuse a writer or promise detector evasion.
+
+### Do I need Claude Code or a specific agent?
+
+No. The kit is Markdown, templates, and zero-dependency Node 20+ tools. Use any agent that can read files, or run the CLI directly. It does not modify global agent configuration, does not add model routing, and does not call Claude Code. The optional evaluation runner calls the default model already configured in OpenCode.
+
+### Does it publish, schedule, or scrape accounts?
+
+No. Publishing tools generate local draft payloads only. Scheduling is blocked without explicit per-post human approval whose SHA-256 matches the exact content. Analytics tools import local aggregate exports only and reject personal-data columns. Nothing logs in, scrapes, or sends without a separate human-approved integration.
+
+### Which languages and formats are supported?
+
+English and Indonesian are the core languages, with a Simplified Chinese workspace pack (`--lang zh`). There are 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, and English/Indonesian templates for every format. See [`docs/LANGUAGE_PACKS.md`](docs/LANGUAGE_PACKS.md) and [`docs/FORMAT_PACKS.md`](docs/FORMAT_PACKS.md).
+
+### How is it different from a standalone humanizer skill?
+
+A humanizer skill edits prose. Content Agent Kit wraps the vendored `not-just-x` engine in a workflow: brief, source ledger, outline, drafting, format contracts, independent QA, repurposing, deterministic checks, and a practice/test evaluation set. Scope comparisons with open-source peers are in [`docs/PEERS.md`](docs/PEERS.md). No head-to-head quality benchmark is claimed.
+
+### How do I install or update it?
+
+Clone the repository and run `node tools/kit.mjs update`, or install both skills into an agent skills folder with `node tools/install-skills.mjs install --target .opencode/skills`. Installed copies get a standalone updater. The repository syncs its vendored `not-just-x` skill automatically through GitHub Actions. Details are in [`docs/UPDATING.md`](docs/UPDATING.md).
+
+### How do I check content or run the evaluation?
+
+Run `node tools/kit.mjs check <file> --format <format>` for one file or `node tools/kit.mjs validate <workspace>` for a full workspace. The optional model evaluation uses the default OpenCode model and is never part of CI. Published baselines, raw runs, and caveats are in [`evals/RESULTS.md`](evals/RESULTS.md), and the with-kit vs without-kit practice examples are in [`examples/comparison/`](examples/comparison/README.md).
+
+### Does it work offline, and does it need API keys?
+
+Most tools work offline with Node 20+ and no npm dependencies. Licensed asset search needs network access to the public Openverse API and no key. HTML rendering needs a locally installed Chrome, Chromium, Edge, or Brave. Publishing, analytics, validation, MCP, and the docs site generator make no network calls and store no credentials. Figma handoff uses the official Figma MCP server with your own account.
+
+### Can I use it commercially?
+
+The kit is MIT-licensed. You are responsible for the licenses of assets and third-party content you add; use `tools/assets.mjs` and keep the recorded attribution. This is not legal advice. See [`LICENSE`](LICENSE) and [`docs/ASSETS.md`](docs/ASSETS.md).
+
 ## In this repository
 
 | Path | Contents |

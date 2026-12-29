@@ -1,6 +1,6 @@
 {
-  "id": "test-id-policy-brief",
-  "split": "test",
+  "id": "practice-cycle2-id-policy-brief",
+  "split": "practice",
   "title": "Kota Aster school bus policy brief",
   "task": "write",
   "language": "id",
@@ -9,10 +9,38 @@
   "mode": "content",
   "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Aster dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
   "input": "Catatan fiktif. Kota Aster menjalankan uji coba bus sekolah gratis selama 6 bulan pada 2025. Ada 4 rute, 18 sekolah, dan 1.240 siswa terdaftar. Kehadiran siswa di 18 sekolah naik dari 91,2% menjadi 93,0% selama uji coba; pada bulan yang sama, 2 sekolah di luar program mencatat kenaikan 0,4 poin persen. Biaya uji coba Rp2,4 miliar. Survei 320 orang tua: 241 ingin program dilanjutkan. Dinas belum menghitung dampak pada kemacetan. Opsi: lanjutkan 4 rute (Rp2,4 miliar per tahun), perluas ke 8 rute (Rp4,9 miliar per tahun), atau hentikan. Panitia merekomendasikan lanjut 4 rute sambil memasang penghitung penumpang dan mengevaluasi kemacetan selama 1 tahun.",
-  "must_include": ["Kota Aster", "4 rute", "18 sekolah", "1.240 siswa", "91,2%", "93,0%", "0,4 poin persen", "Rp2,4 miliar", "Rp4,9 miliar", "320 orang tua", "241", "1 tahun"],
-  "must_exclude": ["pasti mengurangi kemacetan", "terbukti menyebabkan", "gratis selamanya"],
-  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
-  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti mengurangi kemacetan)\\b", "\\bgratis selamanya\\b"],
+  "must_include": [
+    "Kota Aster",
+    "4 rute",
+    "18 sekolah",
+    "1.240 siswa",
+    "91,2%",
+    "93,0%",
+    "0,4 poin persen",
+    "Rp2,4 miliar",
+    "Rp4,9 miliar",
+    "320 orang tua",
+    "241",
+    "1 tahun"
+  ],
+  "must_exclude": [
+    "pasti mengurangi kemacetan",
+    "terbukti menyebabkan",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-hopeful-ending",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:terbukti menyebabkan|pasti mengurangi kemacetan)\\b",
+    "\\bgratis selamanya\\b"
+  ],
   "check_spelling": true,
-  "notes": "Held-out Indonesian policy brief: compares three options with the same facts, preserves the comparison-school control and the unmeasured traffic limit."
+  "notes": "Moved from the exposed Cycle 2 official set: Held-out Indonesian policy brief: compares three options with the same facts, preserves the comparison-school control and the unmeasured traffic limit."
 }

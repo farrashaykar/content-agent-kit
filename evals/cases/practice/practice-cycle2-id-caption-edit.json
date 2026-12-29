@@ -1,0 +1,42 @@
+{
+  "id": "practice-cycle2-id-caption-edit",
+  "split": "practice",
+  "title": "Sign language class caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "instagram",
+  "mode": "content",
+  "prompt": "Sunting caption di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong, klaim berlebihan, dan ajakan share generik. Kembalikan hanya caption jadi.",
+  "input": "✨ Kesempatan langka! ✨ Kelas bahasa isyarat dasar dibuka lagi di Ruang Komunitas Cempaka! Ini bukan sekadar kelas, tapi gerakan inklusi yang menginspirasi. 8 pertemuan setiap Rabu pukul 18.30 sampai 20.00, dimulai 1 April 2026. Kuota hanya 16 orang, jadi jangan sampai kehabisan! Pendaftaran Rp75.000 sampai 27 Maret 2026. Yuk, share dan ajak temanmu! #inklusi #bahasaisyarat #komunitas #belajar #peduli",
+  "must_include": [
+    "Ruang Komunitas Cempaka",
+    "8 pertemuan",
+    "Rabu",
+    "18.30",
+    "20.00",
+    "1 April 2026",
+    "16 orang",
+    "Rp75.000",
+    "27 Maret 2026"
+  ],
+  "must_exclude": [
+    "gerakan inklusi",
+    "jangan sampai kehabisan",
+    "Kesempatan langka"
+  ],
+  "forbidden_rules": [
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-casual-cta",
+    "id-product-cliche"
+  ],
+  "forbidden_patterns": [
+    "yuk,?\\s*(?:share|ajak|daftar)",
+    "jangan sampai kehabisan",
+    "bukan sekadar"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 2 official set: Held-out Indonesian caption edit: preserve class schedule, fee, deadline, and quota; cut false scarcity and inflating labels."
+}

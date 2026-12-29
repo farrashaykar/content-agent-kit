@@ -3,18 +3,18 @@
   "lockedAt": "2026-12-29",
   "policy": "Official held-out set. Tune only on evals/cases/practice. Any change here must update this lock and explain why in the pull request.",
   "files": {
-    "test-en-caption-edit.json": "370e64cefb22a4d7cf060d39279f023eb6e5fb0a361fdba8c9e20c5820166809",
-    "test-en-caption-threads.json": "a013179085477e4eddedeabd2e71cd6093cf4c7405480b8ccfbbb62d59d47c27",
-    "test-en-newsletter.json": "b1f85f40d2a5f902f5da9e89c8e4b30419e052a8af84f62d4b2b4b325a1bef89",
-    "test-en-one-pager-workshop.json": "facc4627bc157c03854ae3a312f512ec60b8e924c0bebcd6f36a3601b685fe44",
-    "test-en-pitch-deck.json": "6c2c8cceea4613d06ff4d22056cc65d1e7f4657eb42fbc3926462e06dcb73269",
-    "test-en-report-compost.json": "1d8651ee9aaa50667ebb53f413ed0ad6de24d05b576bdcc40f5c3541ce20df21",
-    "test-en-script.json": "ecfb8da5207fc58248970708855509e07060be9751a468cc54a42241f2bde27d",
-    "test-en-thread.json": "849d1c59811eb2b483783033f1b4d38d556f0411cc8d244e2669958931ae7747",
-    "test-id-article.json": "8f97cffe751f4fc0f15c242dba72fd37c726a891cf4a520b70b39c974977e6aa",
-    "test-id-caption-edit.json": "3620b6b4c9d67a68c5e676575753a7957bd54b5c4847313ed67035064608b174",
-    "test-id-caption-facebook.json": "67bb59b0ff3c6f74a4e4600406bf871ac622477360ab217b91897eae1eda1c6b",
-    "test-id-policy-brief.json": "b848462fd3927b31f209db7e16827f233d8a6068cf51480b209335a0634dbb75",
-    "test-id-proposal.json": "fe4c13445874ce12b1f4e7652a80a8490c80c3f4d162dfea46087aec77b7bbb9"
+    "test-en-caption-edit-coat.json": "3a5ed45a2754ed36fab0e94572207ee3e290cb10ce43782ad252c71ffbf6dc53",
+    "test-en-caption-threads-soup.json": "f2ab0cd66222837216dbab49fa06809ba91d08e970e42eda167232a1dcdefb0d",
+    "test-en-newsletter-garden.json": "3d313b4d6caddf0f205c7a09381823f2e203faa508bc562475f5e36a7e270611",
+    "test-en-one-pager-kitchen.json": "fb1b557614be93b5114e876fd4b62ff50fde71796d51aff6f875b96f95cbdabe",
+    "test-en-pitch-deck-rota.json": "e0ffeab1330013cf1da9b02d3694e6e6ca594f7ccdda7f1bec494ed156ac29a4",
+    "test-en-report-ferry.json": "12a89a7bde695c82c8af0c59e4aa89dee9fad45c4da42d32d20d82751ca32769",
+    "test-en-script-radio.json": "be08e82d271017498cef91bc837cc1201ecd2428072a7e569696677a3e4a731d",
+    "test-en-thread-stars.json": "86a59afdb638496f1935de3afadee1baaf24c7787f14bef1a4f01c06ae652091",
+    "test-id-article-taman.json": "ce31a1a004b1e3bd08acee724af9ea95bc27b700f2fef5de1c659ee8b5991480",
+    "test-id-caption-edit-jahit.json": "2eb5191df39bff48dba5b5e55baab5b77562cce75fe01d61c0b7b15b08d9a713",
+    "test-id-caption-facebook-anggrek.json": "fee64087b84bd0d03e68480477583e8a5f984a8b83c788fc8d8aef4c03578e15",
+    "test-id-policy-brief-makan.json": "8c4d85315757fb75c2ca9afe73c1772bfc9a18156ffbb8fe7ee808d362c6d0cc",
+    "test-id-proposal-surya.json": "e807b4d99ca80f6c8991f6a06986a3327e22d36374b24b9ef591fb868e27f26d"
   }
 }

@@ -36,12 +36,10 @@ Proposals:
 3. Run a small multi-run practice comparison (for example 3 runs, 2-3 models) when resources allow; publish cost, variance, and negative results.
 4. Include one harder bare-vs-kit case where the format contract is not restated in the case prompt, so the comparison is less dependent on prompt wording.
 
-### 2. Public repository metadata is stale (low risk, easy fix)
+### 2. Public repository metadata was stale (resolved during this audit)
 
-- GitHub repository description still says "across 12 formats and 11 channels" while the repository now ships 16 formats (12 core plus 4 format-pack formats) and a Chinese workspace pack.
-- Topics do not mention Chinese, design lint, MCP, or GitHub Action.
-
-Proposal: update the GitHub description and topics to match the current README; keep the release notes checked against the changelog.
+- GitHub repository description previously said "across 12 formats and 11 channels" while the repository ships 16 formats (12 core plus 4 format-pack formats) and a Chinese workspace pack.
+- Description and topics were updated on 30 December 2026 to the current 16-format scope, including Chinese, design lint, MCP, Figma, and GitHub Actions topics.
 
 ### 3. Install ergonomics trail the largest peers (medium adoption risk)
 

@@ -1,6 +1,6 @@
 {
-  "id": "test-en-caption-edit",
-  "split": "test",
+  "id": "practice-cycle2-en-caption-edit",
+  "split": "practice",
   "title": "Spring book drive caption edit",
   "task": "edit",
   "language": "en",
@@ -9,10 +9,30 @@
   "mode": "content",
   "prompt": "Edit the caption in the input. Keep every fact and number. Remove hype, false contrast, and generic engagement bait. Return only the finished caption.",
   "input": "Thrilled to announce our spring book drive! It's not just a book drive, it's a movement. We collected 612 books in 3 weeks, with 148 households donating, highlighting the generosity of our town. Every book goes to the Riverbend school library, which serves 420 students. Drop-off is open until 18 April 2026 at the Cedar Room, weekdays 15:00 to 18:00. What do you think? #books #reading #community #giveback",
-  "must_include": ["612 books", "3 weeks", "148 households", "Riverbend school library", "420 students", "18 April 2026", "Cedar Room", "15:00 to 18:00"],
-  "must_exclude": ["it's a movement", "generosity of our town"],
-  "forbidden_rules": ["en-contrast-frame", "en-participle-tail", "en-generic-cta", "en-inflated-words"],
-  "forbidden_patterns": ["\\bwhat do you think\\b", "\\bmost people\\b"],
+  "must_include": [
+    "612 books",
+    "3 weeks",
+    "148 households",
+    "Riverbend school library",
+    "420 students",
+    "18 April 2026",
+    "Cedar Room",
+    "15:00 to 18:00"
+  ],
+  "must_exclude": [
+    "it's a movement",
+    "generosity of our town"
+  ],
+  "forbidden_rules": [
+    "en-contrast-frame",
+    "en-participle-tail",
+    "en-generic-cta",
+    "en-inflated-words"
+  ],
+  "forbidden_patterns": [
+    "\\bwhat do you think\\b",
+    "\\bmost people\\b"
+  ],
   "check_spelling": true,
-  "notes": "Held-out caption edit: preserve book-drive counts, place, and times; remove false contrast, tail, and generic question."
+  "notes": "Moved from the exposed Cycle 2 official set: Held-out caption edit: preserve book-drive counts, place, and times; remove false contrast, tail, and generic question."
 }

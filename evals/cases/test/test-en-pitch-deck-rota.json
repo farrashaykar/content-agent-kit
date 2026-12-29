@@ -1,0 +1,18 @@
+{
+  "id": "test-en-pitch-deck-rota",
+  "split": "test",
+  "title": "RotaWell clinic scheduling seed pitch deck",
+  "task": "write",
+  "language": "en",
+  "format": "pitch-deck",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a 10 to 12 slide pitch deck for RotaWell from these notes. Every slide starts with a claim heading and stays under 80 words. Separate slides with a line containing three hyphens. Return only the deck.",
+  "input": "Fictional notes. RotaWell is a shift-scheduling tool for small medical clinics. A pilot with 9 clinics covered 420 staff and ran for 7 months. Each clinic pays $59 per month. The cost to serve one clinic is $24 per month. RotaWell has 4 staff and 2 advisors. It is asking for $380,000 to reach 55 clinics in 24 months. 6 clinics have signed letters of intent. The plan assumes break-even at 39 clinics.",
+  "must_include": ["RotaWell", "9 clinics", "420 staff", "7 months", "$59", "$24", "4 staff", "2 advisors", "$380,000", "55 clinics", "24 months", "6 clinics", "39 clinics"],
+  "must_exclude": ["risk-free", "guaranteed 10x", "thousands of clinics"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-product-cliche"],
+  "forbidden_patterns": ["\\b(?:guaranteed|risk-free)\\b", "\\b10x\\b", "\\bthousands of clinics\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 3 held-out pitch deck: 10-12 claim-led slides, unit economics, pipeline, ask, and explicit break-even assumption."
+}

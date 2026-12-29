@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle2-en-pitch-deck",
+  "split": "practice",
+  "title": "ToolShed seed pitch deck",
+  "task": "write",
+  "language": "en",
+  "format": "pitch-deck",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a 10 to 12 slide pitch deck for ToolShed from these notes. Every slide starts with a claim heading and stays under 80 words. Separate slides with a line containing three hyphens. Return only the deck.",
+  "input": "Fictional notes. ToolShed is a booking app for community tool libraries. A pilot with 3 libraries reached 620 members and 1,900 loans in 6 months. Each library pays £79 per month. The cost to serve one library is £31 per month. ToolShed has 2 staff and 4 advisors. It is asking for £250,000 to reach 40 libraries in 18 months. 7 libraries have signed letters of intent. The plan assumes break-even at 28 libraries.",
+  "must_include": [
+    "ToolShed",
+    "3 libraries",
+    "620 members",
+    "1,900 loans",
+    "6 months",
+    "£79",
+    "£31",
+    "2 staff",
+    "4 advisors",
+    "£250,000",
+    "40 libraries",
+    "18 months",
+    "7 libraries",
+    "28 libraries"
+  ],
+  "must_exclude": [
+    "risk-free",
+    "guaranteed 10x",
+    "thousands of libraries"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-product-cliche"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:guaranteed|risk-free)\\b",
+    "\\b10x\\b",
+    "\\bthousands of libraries\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 2 official set: Held-out pitch deck: 10-12 claim-led slides, unit economics, ask, pipeline, and explicit break-even assumption."
+}

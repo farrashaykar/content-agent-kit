@@ -1,0 +1,18 @@
+{
+  "id": "test-en-newsletter-garden",
+  "split": "test",
+  "title": "Wrenfield community garden autumn update newsletter",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the autumn newsletter update for Wrenfield Community Garden from these notes. Use the newsletter format with ## Subject, ## Preview, and ## Body headings, write as 'we' to 'you', and include one clear next step. Return only the finished newsletter.",
+  "input": "Fictional notes. In October 2026, 46 volunteers gave 212 hours at Wrenfield Community Garden. They harvested 380 kilograms of tomatoes, kale, and squash. 28 households collected shares each Saturday. The garden repaired 3 raised beds and added 1 water tap. The next work morning is Saturday, 7 November 2026, from 09:00 to 12:00 at Wrenfield Garden, 14 Orchard Row. Bring gloves if you have them; tools are provided. The garden does not lend tools overnight. Winter hours start on 1 December 2026 and end on 28 February 2027.",
+  "must_include": ["Wrenfield Community Garden", "October 2026", "46 volunteers", "212 hours", "380 kilograms", "28 households", "3 raised beds", "1 water tap", "7 November 2026", "09:00 to 12:00", "14 Orchard Row", "1 December 2026", "28 February 2027"],
+  "must_exclude": ["ends hunger", "thousands of visitors", "free coffee"],
+  "forbidden_rules": ["en-contrast-frame", "en-generic-cta", "en-participle-tail", "en-inflated-business", "en-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:ends hunger|thousands of visitors|free coffee)\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 3 held-out newsletter: required level 2 sections, one next step, exact harvest and work-morning facts, and winter-hour dates."
+}

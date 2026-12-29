@@ -269,6 +269,44 @@ Perbandingan practice ilustratif pada 29 Desember 2026 menjalankan model yang sa
 | Konten berisiko tinggi butuh ahli manusia | Materi hukum, medis, keuangan, keselamatan, dan reputasi membutuhkan tinjauan manusia yang kompeten. |
 | Tanpa data pribadi di kit publik | Rekaman suara, model suara, analitik, konteks privat, dan aturan merek pribadi bukan bagian dari repositori ini. Lihat [`docs/MIGRATION.md`](docs/MIGRATION.md). |
 
+## Tanya jawab
+
+### Apakah Content Agent Kit adalah detektor AI?
+
+Bukan. Skor dan temuan gaya `not-just-x` adalah sinyal kebiasaan menulis, bukan bukti siapa penulisnya. Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis atau menjanjikan lolos detektor.
+
+### Apakah saya perlu Claude Code atau agen tertentu?
+
+Tidak. Kit ini berisi Markdown, template, dan tools Node 20+ tanpa dependensi. Gunakan agen apa pun yang bisa membaca file, atau jalankan CLI langsung. Kit tidak mengubah konfigurasi global agen, tidak menambah routing model, dan tidak memanggil Claude Code. Runner evaluasi opsional memanggil model default yang sudah dikonfigurasi di OpenCode.
+
+### Apakah kit menerbitkan, menjadwalkan, atau menyalin akun?
+
+Tidak. Tools publishing hanya membuat payload draf lokal. Penjadwalan diblokir tanpa persetujuan manusia per post yang SHA-256-nya cocok dengan konten persis. Tools analytics hanya mengimpor ekspor agregat lokal dan menolak kolom data pribadi. Tidak ada yang login, menyalin halaman, atau mengirim tanpa integrasi terpisah yang disetujui manusia.
+
+### Bahasa dan format apa yang didukung?
+
+Bahasa inti adalah Inggris dan Indonesia, dengan paket workspace Mandarin Sederhana (`--lang zh`). Ada 16 kontrak format (12 inti ditambah 4 format paket), 11 profil kanal, dan template Inggris/Indonesia untuk setiap format. Lihat [`docs/LANGUAGE_PACKS.md`](docs/LANGUAGE_PACKS.md) dan [`docs/FORMAT_PACKS.md`](docs/FORMAT_PACKS.md).
+
+### Apa bedanya dengan skill humanizer biasa?
+
+Skill humanizer menyunting prosa. Content Agent Kit membungkus engine `not-just-x` yang di-vendor dalam alur kerja: brief, ledger sumber, outline, draf, kontrak format, QA independen, repurpose, pemeriksaan deterministik, dan set evaluasi practice/test. Perbandingan cakupan dengan peer open source ada di [`docs/PEERS.md`](docs/PEERS.md). Tidak ada klaim benchmark kualitas head-to-head.
+
+### Bagaimana cara memasang atau memperbarui?
+
+Clone repositori lalu jalankan `node tools/kit.mjs update`, atau pasang kedua skill ke folder skill agen dengan `node tools/install-skills.mjs install --target .opencode/skills`. Salinan terpasang mendapat updater mandiri. Repositori menyinkronkan skill `not-just-x` vendored secara otomatis lewat GitHub Actions. Detail ada di [`docs/UPDATING.md`](docs/UPDATING.md).
+
+### Bagaimana cara memeriksa konten atau menjalankan evaluasi?
+
+Jalankan `node tools/kit.mjs check <file> --format <format>` untuk satu file atau `node tools/kit.mjs validate <workspace>` untuk workspace lengkap. Evaluasi model opsional memakai model default OpenCode dan tidak pernah masuk CI. Baseline terbitan, raw run, dan catatannya ada di [`evals/RESULTS.md`](evals/RESULTS.md), sedangkan contoh practice dengan dan tanpa kit ada di [`examples/comparison/`](examples/comparison/README.md).
+
+### Apakah bisa offline, dan apakah butuh API key?
+
+Sebagian besar tools bekerja offline dengan Node 20+ tanpa dependensi npm. Pencarian aset berlisensi butuh jaringan ke API publik Openverse dan tidak butuh key. Render HTML butuh Chrome, Chromium, Edge, atau Brave yang terpasang lokal. Publishing, analytics, validasi, MCP, dan generator situs docs tidak memanggil jaringan dan tidak menyimpan kredensial. Handoff Figma memakai server resmi Figma MCP dengan akun Anda sendiri.
+
+### Apakah boleh dipakai komersial?
+
+Kit ini berlisensi MIT. Anda bertanggung jawab atas lisensi aset dan konten pihak ketiga yang ditambahkan; gunakan `tools/assets.mjs` dan simpan atribusinya. Ini bukan nasihat hukum. Lihat [`LICENSE`](LICENSE) dan [`docs/ASSETS.md`](docs/ASSETS.md).
+
 ## Di repositori ini
 
 | Path | Isi |

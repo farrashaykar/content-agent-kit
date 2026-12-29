@@ -1,0 +1,18 @@
+{
+  "id": "test-id-proposal-surya",
+  "split": "test",
+  "title": "Proposal panel surya Balai Warga Cendana",
+  "task": "write",
+  "language": "id",
+  "format": "proposal",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Tulis proposal bahasa Indonesia 350 sampai 500 kata untuk pengurus Yayasan Cendana tentang pemasangan panel surya di Balai Warga Cendana dari catatan berikut. Gunakan bagian Ringkasan, Kebutuhan, Lingkup, Jadwal, Anggaran, dan Langkah berikutnya. Kembalikan hanya proposal.",
+  "input": "Catatan fiktif. Balai Warga Cendana membayar listrik Rp2.400.000 per bulan pada 2026. Pengurus mengusulkan 12 panel surya dan 2 inverter untuk atap balai. Biaya total Rp86.000.000. Kas balai menyediakan Rp60.000.000, dan pengurus meminta hibah Rp26.000.000 dari Yayasan Cendana. Pemasangan dijadwalkan 3 hari pada Mei 2027 oleh 2 teknisi bersertifikat. Studi awal memperkirakan panel menutup 45% pemakaian listrik, tetapi angka itu belum diuji setelah pemasangan. Pengurus akan mencatat tagihan listrik setiap bulan selama 12 bulan dan melaporkan hasilnya kepada yayasan.",
+  "must_include": ["Balai Warga Cendana", "Rp2.400.000", "12 panel surya", "2 inverter", "Rp86.000.000", "Rp60.000.000", "Rp26.000.000", "Yayasan Cendana", "3 hari", "Mei 2027", "2 teknisi bersertifikat", "45%", "12 bulan"],
+  "must_exclude": ["dijamin berhasil", "gratis selamanya", "pasti menghemat 90%"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:dijamin|pasti) (?:berhasil|menghemat)\\b", "\\bgratis selamanya\\b", "\\bpasti menghemat 90%\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 3 held-out Indonesian proposal: six required sections, funding split, schedule, certified installers, untested 45% estimate, and 12-month billing check."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test-en-caption-edit-coat",
+  "split": "test",
+  "title": "Riverton winter coat exchange caption edit",
+  "task": "edit",
+  "language": "en",
+  "format": "caption",
+  "channel": "linkedin",
+  "mode": "content",
+  "prompt": "Edit the Riverton Winter Coat Exchange caption in the input. Keep every fact and number. Remove the hype and generic engagement question. Return only the finished caption.",
+  "input": "Big news! The Riverton Winter Coat Exchange is not just a coat drive, it is a warm hug for our town. Drop off clean coats at Riverton Library from 2 November to 20 November 2026. The exchange runs on 28 November 2026 from 9:00 a.m. to 2:00 p.m. at Riverside Hall. Last year the exchange gave out 310 coats, and this year 18 volunteers are sorting donations. What do you think? #coats #winter #community",
+  "must_include": ["Riverton Winter Coat Exchange", "Riverton Library", "2 November", "20 November 2026", "28 November 2026", "9:00 a.m.", "2:00 p.m.", "Riverside Hall", "310 coats", "18 volunteers"],
+  "must_exclude": ["warm hug", "Most people"],
+  "forbidden_rules": ["en-contrast-frame", "en-participle-tail", "en-generic-cta", "en-negation-list", "en-post-most-people"],
+  "forbidden_patterns": ["\\bmost people\\b", "what do you think", "\\bnot just a coat drive\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 3 held-out caption edit: removes false contrast, hype, and generic question while keeping coat drive dates, venue, and counts."
+}
