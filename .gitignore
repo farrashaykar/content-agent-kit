@@ -12,6 +12,9 @@ node_modules/
 evals/results/*
 !evals/results/.gitkeep
 
+# Generated documentation site
+docs/_site/
+
 # Upstream checkout used by the sync workflow
 .upstream/
 

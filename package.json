@@ -37,6 +37,8 @@
     "publish": "node tools/publish.mjs",
     "analytics": "node tools/analytics.mjs",
     "action": "node tools/action.mjs",
+    "mcp": "node tools/mcp.mjs",
+    "docs": "node tools/docs-site.mjs",
     "sync:skill": "node tools/sync-skill.mjs",
     "sync:check": "node tools/sync-skill.mjs --check",
     "eval:practice": "node evals/run.mjs --split practice",

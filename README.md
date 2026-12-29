@@ -201,6 +201,8 @@ node tools/install-skills.mjs install --target .opencode/skills
 
 Use `.claude/skills` or `.agents/skills` instead when your host expects that folder. You can also point the agent at `AGENTS.md` and `skills/` directly. The kit does not modify global agent configuration, does not add model or agent routing, and does not call Claude Code. Use the default model already configured in your host.
 
+An optional read-only MCP stdio server is available with `node tools/mcp.mjs`; add it to your host's MCP config yourself and read [`docs/MCP.md`](docs/MCP.md). To preview the documentation as a static site, run `node tools/docs-site.mjs build` and open `docs/_site/index.html`; see [`docs/SITE.md`](docs/SITE.md).
+
 ## Stay current
 
 The repository keeps itself current, and users update clones or installed skill copies with one command.
@@ -240,7 +242,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. Phase 4 adds draft-only publishing payloads with an approval gate, clear-data analytics import, similar-post review, performance review templates, and channel policy checklists. Phase 5 adds a Chinese language pack, four format packs, and a composite GitHub Action. The marketing reference library, optional MCP wrapper, and static documentation site remain on the roadmap. |
+| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. Phase 4 adds draft-only publishing payloads with an approval gate, clear-data analytics import, similar-post review, performance review templates, and channel policy checklists. Phase 5 adds a Chinese language pack, four format packs, a composite GitHub Action, an optional read-only MCP wrapper, and a static documentation site generator. The marketing reference library remains outside the public kit. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -255,7 +257,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, action helper, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, action helper, MCP server, docs site generator, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |

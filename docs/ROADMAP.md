@@ -12,7 +12,7 @@
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Done: export, browser checks, design lint, assets, shared templates, Figma handoff |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Done: voiceover, subtitles, teleprompter/training manifest, HTML timeline, video credits |
 | 4 | Publishing and analytics adapters with human approval gates | Done: draft payloads, approval gate, analytics import/review, templates and channel checklists |
-| 5 | Ecosystem: more languages, plugin packaging, community format packs | In progress: Chinese pack, four format packs, GitHub Action done; MCP wrapper and docs site next |
+| 5 | Ecosystem: more languages, plugin packaging, community format packs | Done: Chinese pack, four format packs, GitHub Action, MCP wrapper, static docs site |
 
 ## Phase 1: text core
 
@@ -74,9 +74,9 @@ These existed in the private `konten` workspace and are intentionally outside th
 
 - [x] Additional language packs beyond English and Indonesian, starting with languages where `not-just-x` has references. Simplified Chinese (`--lang zh`) workspace templates, brief heading aliases, prompt label, gap pattern, and editorial reference are in `templates/zh/` and `skills/content-agent-kit/references/language-packs/zh.md`; detailed in `docs/LANGUAGE_PACKS.md`.
 - [x] Format packs for product pages, landing pages, docs, and support replies. `landing-page`, `product-page`, `docs`, and `support-reply` contracts, English/Indonesian templates, channel support, and linter tests are in `config/formats.json` and `templates/{en,id}/formats/`; detailed in `docs/FORMAT_PACKS.md`.
-- [ ] Optional MCP wrapper for the CLI.
+- [x] Optional MCP wrapper for the CLI. `tools/mcp.mjs` is a zero-dependency read-only stdio JSON-RPC 2.0 server exposing `kit_lint`, `kit_check`, `kit_validate`, `kit_formats`, `design_lint`, and `subtitles_check`; no network, file writes, or credentials. Detailed in `docs/MCP.md`.
 - [x] GitHub Action for checking content changes in pull requests. Root `action.yml` is a composite action backed by `tools/action.mjs`; it checks explicit files or changed Markdown files from `git diff`, supports path filters and strict mode, and requires no write permissions. Detailed in `docs/ACTION.md`.
-- [ ] Static documentation site generated from `docs/`.
+- [x] Static documentation site generated from `docs/`. `tools/docs-site.mjs` renders Markdown docs, tables, code fences, lists, and links to static HTML with inline CSS, copies docs assets, rewrites internal links, points outside links to GitHub, and protects unsafe output directories. Default output `docs/_site` is ignored. Detailed in `docs/SITE.md`.
 
 ## Principles for every phase
 

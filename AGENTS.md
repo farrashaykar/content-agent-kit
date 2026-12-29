@@ -58,6 +58,8 @@ node tools/publish.mjs approve <publish-plan.json> --post <id> --by "<human>" --
 node tools/analytics.mjs import <export.csv|json> [--out <normalized.json>] [--json]
 node tools/analytics.mjs review <normalized.json> [--out <review.md>] [--json]
 node tools/action.mjs --format <format> [--files a.md,b.md] [--channel <channel>] [--strict] [--json]
+node tools/mcp.mjs             (optional read-only MCP stdio server; configure in your host)
+node tools/docs-site.mjs build [--out docs/_site] [--force] [--json]
 ```
 
 The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Markdown references and templates by eye and say that automated checks were not run.
@@ -85,7 +87,7 @@ The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Mar
 | `examples/` | Fictional English and Indonesian example workspaces |
 | `evals/` | Practice and frozen test cases, grader, runner, baseline results |
 | `tests/` | Model-free tests run with `node --test` |
-| `docs/` | English documentation index, `docs/id/` Indonesian guide, architecture, formats, channels, updating, roadmap, migration |
+| `docs/` | English documentation index, `docs/id/` Indonesian guide, architecture, formats, channels, updating, roadmap, migration, visual, audio, publishing, analytics, pack, action, MCP, and site guides |
 
 ## Checks before handover
 

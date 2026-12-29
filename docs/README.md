@@ -11,6 +11,8 @@ Start with the root [README](../README.md) for installation and the quick start.
 | [Format packs](FORMAT_PACKS.md) | Landing page, product page, documentation, and support reply contracts, templates, channels |
 | [Language packs](LANGUAGE_PACKS.md) | Chinese workspace pack, templates, aliases, limits, adding another language |
 | [GitHub Action](ACTION.md) | Composite pull-request content check, inputs, changed-file detection, local CLI |
+| [MCP wrapper](MCP.md) | Optional read-only stdio MCP server for lint, check, validate, design lint, and subtitles |
+| [Static docs site](SITE.md) | Zero-dependency HTML site generator from `docs/`, link rewriting, safety rules |
 | [Channels](CHANNELS.md) | All 11 channel profiles, choosing a channel, platform safety |
 | [HTML export and design lint](DESIGN.md) | PDF/PNG export with a local browser, layout, overflow, contrast and touch-target checks, static design rules |
 | [Licensed assets](ASSETS.md) | Openverse search, conservative license allowlist, manifest recording and verification |

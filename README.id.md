@@ -201,6 +201,8 @@ node tools/install-skills.mjs install --target .opencode/skills
 
 Gunakan `.claude/skills` atau `.agents/skills` bila host Anda memerlukan folder itu. Anda juga bisa mengarahkan agen langsung ke `AGENTS.md` dan `skills/`. Kit ini tidak mengubah konfigurasi global agen, tidak menambah routing model atau agen, dan tidak memanggil Claude Code. Gunakan model default yang sudah dikonfigurasi di host Anda.
 
+Server MCP stdio read-only opsional tersedia lewat `node tools/mcp.mjs`; tambahkan sendiri ke konfigurasi MCP host Anda dan baca [`docs/MCP.md`](docs/MCP.md). Untuk melihat dokumentasi sebagai situs statis, jalankan `node tools/docs-site.mjs build` lalu buka `docs/_site/index.html`; lihat [`docs/SITE.md`](docs/SITE.md).
+
 ## Selalu mutakhir
 
 Repo ini memperbarui dirinya sendiri, dan pengguna memperbarui clone atau salinan skill dengan satu perintah.
@@ -240,7 +242,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 menambahkan tag voiceover, pemeriksaan subtitle, antarmuka teleprompter dan manifest pelatihan, rencana video dan kredit, serta template timeline video HTML. Fase 4 menambahkan payload draf publish dengan gate persetujuan, impor analitik data bersih, tinjauan post sejenis, template tinjauan performa, dan checklist kebijakan kanal. Fase 5 menambahkan paket bahasa Mandarin, empat paket format, dan GitHub Action composite. Pustaka referensi marketing, wrapper MCP opsional, dan situs dokumentasi statis masih ada di roadmap. |
+| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 menambahkan tag voiceover, pemeriksaan subtitle, antarmuka teleprompter dan manifest pelatihan, rencana video dan kredit, serta template timeline video HTML. Fase 4 menambahkan payload draf publish dengan gate persetujuan, impor analitik data bersih, tinjauan post sejenis, template tinjauan performa, dan checklist kebijakan kanal. Fase 5 menambahkan paket bahasa Mandarin, empat paket format, GitHub Action composite, wrapper MCP read-only opsional, dan generator situs dokumentasi statis. Pustaka referensi marketing tetap di luar kit publik. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |
@@ -255,7 +257,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
 | [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, rekaman, kredit video, draf publishing, analytics, helper action, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, rekaman, kredit video, draf publishing, analytics, helper action, server MCP, generator situs docs, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |
