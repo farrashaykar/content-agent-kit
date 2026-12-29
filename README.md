@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="docs/assets/banner.svg" alt="content-agent-kit: from brief to every channel, without the slop" width="100%">
 </p>
 
