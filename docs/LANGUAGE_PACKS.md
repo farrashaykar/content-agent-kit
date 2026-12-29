@@ -28,7 +28,7 @@ node tools/kit.mjs prompt draft --workspace ./kampanye
 
 ### Limits and evaluation
 
-- Official evaluation sets remain English and Indonesian. Adding Chinese evaluation cases would require moving or adding cases, re-freezing `evals/test-lock.json`, and running practice first.
+- Practice includes one Chinese article case (`practice-zh-article`), and the evaluation schema, runner prompt compiler, and grader accept `zh`. Official evaluation sets remain English and Indonesian. Adding Chinese cases to the official set requires re-freezing `evals/test-lock.json` and a fresh cycle.
 - `tests/language-pack.test.mjs` covers `--lang zh` scaffolding, Chinese brief validation, gap detection, template replacement, language label, and the reference file.
 
 ## Adding another language pack

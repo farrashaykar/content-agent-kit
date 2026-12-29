@@ -27,10 +27,23 @@ export function normalizeForMatch(text) {
 }
 
 const NUMBER_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", nol: "0", satu: "1", dua: "2", tiga: "3", empat: "4", lima: "5", enam: "6", tujuh: "7", delapan: "8", sembilan: "9", sepuluh: "10", sebelas: "11" };
+const CONTRACTIONS = {
+  "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not",
+  "wasn't": "was not", "weren't": "were not", "can't": "cannot", "won't": "will not", "wouldn't": "would not",
+  "shouldn't": "should not", "couldn't": "could not", "hasn't": "has not", "haven't": "have not", "hadn't": "had not",
+  "it's": "it is", "that's": "that is", "there's": "there is", "we're": "we are", "they're": "they are",
+  "you're": "you are", "i'm": "i am", "we've": "we have", "they've": "they have", "you've": "you have",
+  "we'll": "we will", "they'll": "they will", "you'll": "you will", "i'll": "i will", "let's": "let us",
+};
 
-// Required facts compare numbers by value, so "4 nurses" and "Four nurses" match after normalization.
+// Required facts compare numbers by value and normalize equivalent surface forms:
+// "Four nurses" matches "4 nurses", "don't deliver" matches "do not deliver", and "10-inch" matches "10 inch".
 export function normalizeForFact(text) {
-  return normalizeForMatch(text).replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas)\b/gi, (word) => NUMBER_WORDS[word.toLowerCase()]);
+  const expanded = normalizeForMatch(text)
+    .replace(/\b(?:don't|doesn't|didn't|isn't|aren't|wasn't|weren't|can't|won't|wouldn't|shouldn't|couldn't|hasn't|haven't|hadn't|it's|that's|there's|we're|they're|you're|i'm|we've|they've|you've|we'll|they'll|you'll|i'll|let's)\b/g, (word) => CONTRACTIONS[word])
+    .replace(/[\u2010-\u2015-]/g, " ")
+    .replace(/&/g, " and ");
+  return expanded.replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas)\b/gi, (word) => NUMBER_WORDS[word.toLowerCase()]);
 }
 
 const FACT_STOPWORDS = new Set(["a", "an", "the", "to", "of", "and", "in", "on", "for", "at", "from", "by", "with", "or", "di", "ke", "dari", "yang", "dan", "untuk", "pada", "dengan", "atau"]);
@@ -112,7 +125,7 @@ export function validateCaseDefinition(data, { expectedSplit, file = "" } = {}) 
   if (expectedSplit && data.split !== expectedSplit) errors.push(`${label}split "${data.split}" does not match folder "${expectedSplit}"`);
   if (data.split && !data.id.startsWith(`${data.split}-`)) errors.push(`${label}id must start with "${data.split}-"`);
   if (!["edit", "write"].includes(data.task)) errors.push(`${label}task must be edit or write`);
-  if (!["en", "id"].includes(data.language)) errors.push(`${label}language must be en or id`);
+  if (!["en", "id", "zh"].includes(data.language)) errors.push(`${label}language must be en, id, or zh`);
   if (!FORMAT_KEYS.includes(data.format)) errors.push(`${label}unknown format "${data.format}"`);
   if (!CHANNEL_KEYS.includes(data.channel)) errors.push(`${label}unknown channel "${data.channel}"`);
   if (!MODES.includes(data.mode)) errors.push(`${label}mode must be one of: ${MODES.join(", ")}`);

@@ -62,7 +62,7 @@ function readFirst(relatives) {
 }
 
 export function buildEvalPrompt(caseData) {
-  const languageName = caseData.language === "id" ? "indonesian" : "english";
+  const languageName = caseData.language === "id" ? "indonesian" : caseData.language === "zh" ? "chinese" : "english";
   const languageRef = readFirst([`skills/not-just-x/references/language/${languageName}.md`, `skills/not-just-x/references/${languageName}.md`]);
   // not-just-x upstream supports both the flat reference layout and the core/mediums layout. Read whichever is vendored.
   const coreRefPath = "skills/not-just-x/references/core.md";

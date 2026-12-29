@@ -4,10 +4,10 @@ The evaluation checks whether an agent can follow the kit's workflow under facts
 
 | Set | Location | Cases | Use |
 |---|---|---|---|
-| Practice | `evals/cases/practice/` | 23 | Prompt and template tuning |
+| Practice | `evals/cases/practice/` | 28 | Prompt and template tuning |
 | Official test | `evals/cases/test/` | 13 | Held-out reporting only |
 
-Together the cases cover all 12 core formats and all 11 channel profiles, both languages, and edit and write tasks. The four format-pack formats are outside the evaluation sets. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
+Together the cases cover all 16 formats and all 11 channel profiles, English and Indonesian, and edit and write tasks. Practice also includes one Chinese article case and one case for each format-pack format (`landing-page`, `product-page`, `docs`, `support-reply`). The four format-pack formats and Chinese output are not in the official set yet. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
 
 After the 28 December 2026 baseline, the exposed official cases `test-en-one-pager` and `test-en-report` moved to practice as `practice-en-one-pager` and `practice-en-report`. Their official slots were filled by fresh Cycle 2 cases `test-en-one-pager-workshop` and `test-en-report-compost`.
 

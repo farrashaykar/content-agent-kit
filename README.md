@@ -242,7 +242,7 @@ The installer writes a manifest with SHA-256 hashes and copies a standalone upda
 
 | Set | Purpose | Policy |
 |---|---|---|
-| [`evals/cases/practice`](evals/cases/practice) | 10 practice cases for tuning prompts and templates | Tune freely |
+| [`evals/cases/practice`](evals/cases/practice) | 28 practice cases for tuning prompts and templates, covering all 16 formats plus a Chinese article | Tune freely |
 | [`evals/cases/test`](evals/cases/test) | 13 held-out official cases covering all 12 core formats and 11 channels | Frozen by SHA-256 in [`evals/test-lock.json`](evals/test-lock.json); never used for tuning |
 
 The deterministic grader checks format contracts, required facts, excluded fabricated claims, forbidden patterns, forbidden `not-just-x` rules, language, spelling, blockers, gaps, and changed facts for edit tasks. Model-free tests cover the grader on fixtures. The optional runner calls the default model configured in OpenCode, never Claude Code:

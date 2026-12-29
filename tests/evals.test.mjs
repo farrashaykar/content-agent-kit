@@ -26,12 +26,13 @@ test("practice and test sets load, validate, and have unique ids", () => {
   }
 });
 
-test("sets cover all seven core formats and business documents in both languages", () => {
+test("sets cover all 16 formats, all channels, both core languages, and Chinese in practice", () => {
   const practice = loadCases("practice"), official = loadCases("test");
   const allFormats = new Set([...practice, ...official].map((item) => item.format));
   for (const format of [...CORE, ...BUSINESS]) assert.ok(allFormats.has(format), `no case covers ${format}`);
-  assert.equal(allFormats.size, [...CORE, ...BUSINESS].length);
   for (const format of ["landing-page", "product-page", "docs", "support-reply"]) assert.ok(FORMAT_KEYS.includes(format), `format pack missing ${format}`);
+  assert.equal(allFormats.size, FORMAT_KEYS.length);
+  assert.ok(practice.some((item) => item.language === "zh"), "practice should include a Chinese language-pack case");
   const allChannels = new Set([...practice, ...official].map((item) => item.channel));
   assert.deepEqual([...allChannels].sort(), Object.keys(CHANNELS).sort());
   for (const split of [practice, official]) {
@@ -106,6 +107,23 @@ test("required facts accept explicit accepted wordings separated by a pipe", () 
   const wrongNumber = "8 adults volunteer on the route every Wednesday morning.";
   assert.equal(gradeOutput(pluralCase, pluralOutput).checks.find((check) => check.name === "required_facts").pass, true);
   assert.equal(gradeOutput(pluralCase, wrongNumber).checks.find((check) => check.name === "required_facts").pass, false);
+  assert.equal(normalizeForFact("Volunteers don't deliver meals"), normalizeForFact("Volunteers do not deliver meals"));
+  const contractionCase = { ...numberWordCase, must_include: ["do not deliver"] };
+  const hyphenCase = { ...numberWordCase, must_include: ["10-inch reflector"] };
+  assert.equal(gradeOutput(contractionCase, "Volunteers don't deliver meals.").checks.find((check) => check.name === "required_facts").pass, true);
+  assert.equal(gradeOutput(hyphenCase, "The telescope uses a 10 inch reflector.").checks.find((check) => check.name === "required_facts").pass, true);
+});
+
+test("every required fact has at least one wording present in its case input", () => {
+  for (const split of ["practice", "test"]) {
+    for (const caseData of loadCases(split)) {
+      const input = normalizeForFact(caseData.input);
+      for (const fact of caseData.must_include) {
+        const alternatives = fact.split("|").map((item) => normalizeForFact(item)).filter(Boolean);
+        assert.ok(alternatives.some((alternative) => input.includes(alternative)), `${caseData.id}: required fact not in input: ${fact}`);
+      }
+    }
+  }
 });
 
 test("excluded claims and forbidden patterns ignore negated mentions in the same clause", () => {

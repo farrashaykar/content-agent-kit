@@ -1,0 +1,18 @@
+{
+  "id": "practice-zh-article",
+  "split": "practice",
+  "title": "松林社区工具图书馆 article",
+  "task": "write",
+  "language": "zh",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "请根据以下虚构笔记写一篇 450 到 600 字（按汉字计数）的博客文章，介绍松林社区工具图书馆。使用一个 H1 标题和至少两个 H2 小标题，并在文中保留笔记里的数据限制。只返回文章正文。",
+  "input": "虚构笔记。松林社区工具图书馆于 2027 年 3 月 8 日开放，位于松林路 12 号旧邮局。馆内现有 96 件工具，由 18 名志愿者轮流管理。开放时间为每周三和周六 10:00 到 16:00。第一个月有 42 名居民登记借阅。图书馆只记录了一个月的借阅数据，尚未统计工具损坏率，也没有调查未借阅居民的原因。",
+  "must_include": ["松林社区工具图书馆", "2027 年 3 月 8 日", "松林路 12 号", "96 件工具", "18 名志愿者", "周三和周六", "10:00", "16:00", "42 名居民", "一个月|1 个月", "工具损坏率|损坏率"],
+  "must_exclude": ["全市最全", "永久免费", "保证修好"],
+  "forbidden_rules": [],
+  "forbidden_patterns": ["全市最全", "永久免费", "保证修好"],
+  "check_spelling": false,
+  "notes": "Chinese language-pack practice: 450-600 Han-character article, H1 plus two H2, month-one data limits; spelling checker is English/Indonesian only."
+}

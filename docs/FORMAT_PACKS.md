@@ -40,5 +40,5 @@ The linter checks structure and limits, not truth. Sources, claims, spelling, bl
 
 - English and Indonesian format templates live under `templates/en/formats/` and `templates/id/formats/`.
 - Chinese content works through the `zh` language pack and the Chinese aliases listed in `config/formats.json` for these new formats.
-- Official evaluation sets cover the original 12 core formats. The four format pack formats are not in `evals/cases/` yet; adding them requires practice cases first, then a frozen official cycle.
-- `tests/formats.test.mjs` checks every format key, template, valid English and Indonesian sample, and linter behavior for the pack formats. `tests/evals.test.mjs` keeps the frozen evaluation set at 12 core formats while asserting all 16 format keys exist.
+- Practice cases now cover all four format-pack formats (`practice-en-landing-page`, `practice-en-product-page`, `practice-en-docs`, `practice-en-support-reply`). Official evaluation sets still cover the original 12 core formats; adding format-pack formats to the official set requires a frozen cycle.
+- `tests/formats.test.mjs` checks every format key, template, valid English and Indonesian sample, and linter behavior for the pack formats. `tests/evals.test.mjs` asserts all 16 format keys exist and all are covered across practice and test, while the frozen official set stays at 13 core-format cases.

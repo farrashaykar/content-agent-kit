@@ -1,0 +1,18 @@
+{
+  "id": "practice-en-docs",
+  "split": "practice",
+  "title": "Cinderpath trail counter setup documentation",
+  "task": "write",
+  "language": "en",
+  "format": "docs",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Write a documentation page for installing the Cinderpath Trail Counter from these notes. Use an H1 and sections for Overview, Steps, Troubleshooting, and Limits. Keep it 180 to 280 words. Return only the page.",
+  "input": "Fictional notes. The Cinderpath Trail Counter counts walkers on a 2.1-metre-wide path. Mount the sensor 1.2 metres above the ground and at least 3 metres from a gate. Connect the sensor cable to the counter box, then press and hold the reset button for 5 seconds. The status light turns green when a reading is stored. The counter battery lasts about 90 days and uses 2 AA cells. It does not identify individuals, does not work through metal mesh, and must be checked once a month for debris. If the light stays red, check that the cable is fully inserted and the battery is seated.",
+  "must_include": ["Cinderpath Trail Counter", "2.1-metre-wide", "1.2 metres", "3 metres", "reset button", "5 seconds", "green", "90 days", "2 AA cells", "metal mesh", "once a month"],
+  "must_exclude": ["works in all weather", "never needs maintenance", "5-year warranty"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:works in all weather|never needs maintenance|5-year warranty)\\b"],
+  "check_spelling": true,
+  "notes": "Format-pack documentation practice: Overview, Steps, Troubleshooting, Limits; mounting distances, reset timing, battery, limits, and red-light fix."
+}

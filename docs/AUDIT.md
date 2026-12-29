@@ -7,7 +7,7 @@ Audit date: 29 December 2026. Scope: public repository structure, documentation 
 - Latest verified CI run at audit time: `tests` success on Linux (Node 20, 22, 26) and Windows (Node 24).
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
-- Evaluation surface: 23 practice cases, 13 fresh Cycle 3 frozen official cases with lock, deterministic grader, three published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 3 passed practice 23/23 and official 11/13 (12/13 after manual review).
+- Evaluation surface: 28 practice cases (including all four format-pack formats and one Chinese article), 13 fresh Cycle 3 frozen official cases with lock, deterministic grader, three published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 3 passed practice 23/23 and official 11/13 (12/13 after manual review).
 - Vendored upstream `not-just-x`: manifest commit `513e978`; upstream main was `9bfe59a` at audit time and sync runs every 6 hours when GitHub delivers the schedule.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
@@ -26,15 +26,15 @@ Audit date: 29 December 2026. Scope: public repository structure, documentation 
 
 - Official baseline: one model (`vercel/deepseek/deepseek-v4.1-flash-1214`), one run per case, one day. A 13/13 result is a snapshot, not a stable guarantee.
 - Practice comparison: 4 cases, one run per condition. The kit changed a deterministic outcome only on the newsletter format case (bare failed required `##` sections); the other three cases passed without the kit. With-kit cost roughly 3x to 14x more because the prompt is larger.
-- The four format-pack formats and Chinese output are not covered by evaluation cases.
+- The four format-pack formats and Chinese output were not covered by evaluation cases. Practice now has one case for each format-pack format and `practice-zh-article`; official coverage still excludes them.
 - Cycle 3 addressed earlier exposure: all 13 Cycle 2 official cases moved to practice and 13 fresh official cases were written, re-frozen, and run once (practice 23/23, official 11/13; 12/13 after manual review). Two findings remain for the next cycle: a genuine missing organization name in `test-en-caption-threads-soup`, and an exact-phrase grader false negative in `test-en-report-ferry` (`24 lockers` did not match required `24 secure bike lockers`). Cycle 3 outputs are now exposed too, so Cycle 4 must rotate the set again.
-- Exact-phrase required-fact matching is still too rigid for equivalent wording at times. Before Cycle 4, add generic matcher improvements or aliases for equivalent phrases, decided without looking at the new official outputs.
+- Required-fact normalization now expands common English contractions and normalizes hyphens and ampersands, with unit tests. The case authoring test also requires every required-fact alternative to appear in its input. Dropped qualifiers such as `24 lockers` versus `24 secure bike lockers` still need explicit accepted wording aliases or a smarter matcher; do not patch official cases after seeing outputs.
 
 Proposals:
 
 1. Start Cycle 4 before the next official claim: move the 13 exposed Cycle 3 official cases to practice and write fresh replacements.
-2. Improve generic fact matching for equivalent phrase-word variants (for example "24 lockers" when the required fact is "24 secure bike lockers") and contraction aliases such as "don't deliver", with unit tests; do this as a general grader change, not a per-case post-hoc patch.
-3. Add practice cases for the four format-pack formats and at least one Chinese workspace output before adding them to any official set.
+2. Add explicit accepted-wording aliases or generic phrase matching for qualifiers where equivalent wording is legitimate, and keep contractions/hyphen normalization covered by tests.
+3. Run a practice baseline that includes the five new format-pack and Chinese practice cases before adding them to any official set.
 4. Run a small multi-run practice comparison (for example 3 runs, 2-3 models) when resources allow; publish cost, variance, and negative results.
 5. Include one harder bare-vs-kit case where the format contract is not restated in the case prompt, so the comparison is less dependent on prompt wording.
 

@@ -51,6 +51,8 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Self-audit in `docs/AUDIT.md` with findings and prioritized proposals on evaluation coverage, repository metadata, install ergonomics, branch protection, docs deployment, peer metrics refresh, vendor sync, and test runtime.
 - Cycle 3 evaluation: all 13 exposed Cycle 2 official cases moved to practice as `practice-cycle2-*`; 13 fresh official cases added with new ids, scenarios, prompts, and inputs; lock re-frozen. Practice 23/23 passed; official 11/13 grader passes (12/13 after manual review: one missing organization name in a Threads caption, one exact-phrase grader false negative on a report). Raw runs in `evals/runs/2026-12-29-practice-cycle3.json` and `evals/runs/2026-12-29-test-cycle3.json`; full record in `evals/RESULTS.md`.
 - README and README.id FAQ covering detector limits, agent compatibility, publishing safety, languages, updates, evaluation, offline behavior, and licensing. GitHub repository description and topics updated to 16 formats, Chinese pack, MCP, design lint, Figma, and GitHub Actions.
+- Generic required-fact normalization now expands English contractions (`don't` to `do not`), normalizes hyphens/dashes and `&`, and a test asserts every required-fact alternative appears in its case input. Practice `practice-id-article` accepts `64 pedagang|64 orang` and `41 pedagang|41 orang`.
+- Five new practice cases: `practice-en-landing-page`, `practice-en-product-page`, `practice-en-docs`, `practice-en-support-reply`, and `practice-zh-article`. Evaluation schema and prompt compiler accept `zh`; official set stays 13 core-format cases.
 - Auto-sync updated vendored `not-just-x` to 0.7.0 (`5e76db0`, 70 files) through PR #3 with no manual step.
 
 ### Changed

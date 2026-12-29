@@ -1,0 +1,18 @@
+{
+  "id": "practice-en-product-page",
+  "split": "practice",
+  "title": "Cedarline field notebook product page",
+  "task": "write",
+  "language": "en",
+  "format": "product-page",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Write a product page for the Cedarline Field Notebook from these notes. Use an H1 and sections for Overview, Features, Proof, Pricing, and Next step. Keep it 200 to 320 words. Return only the page.",
+  "input": "Fictional notes. The Cedarline Field Notebook has 120 pages of 100 gsm paper and a water-resistant cover. It comes in A5 and A6 sizes. The A5 costs $18 and the A6 costs $14; shipping is $4 within the country and orders ship in 2 business days. In a test at 3 outdoor markets, 240 notebooks sold in 5 weekends. The cover resists light rain but is not waterproof and should not be submerged. No customer reviews or testing beyond the market sales have been collected.",
+  "must_include": ["Cedarline Field Notebook", "120 pages", "100 gsm", "water-resistant cover", "A5", "A6", "$18", "$14", "$4", "2 business days", "3 outdoor markets", "240 notebooks", "5 weekends", "not waterproof"],
+  "must_exclude": ["best notebook on the market", "100% waterproof", "thousands of reviews"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:best notebook on the market|100% waterproof|thousands of reviews)\\b"],
+  "check_spelling": true,
+  "notes": "Format-pack product page practice: Overview, Features, Proof, Pricing, Next step; prices, sizes, shipping, market sales, and explicit water-resistance and review limits."
+}

@@ -9,7 +9,7 @@
   "mode": "content",
   "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Pasar Pagi Cibodas dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan. Kembalikan hanya artikelnya.",
   "input": "Catatan fiktif. Pasar Pagi Cibodas pindah ke Lapangan Cibodas pada Minggu, 1 Februari 2026. Jumlah pedagang sekarang 64 orang, sebelumnya 41 orang di lokasi lama. Pasar buka pukul 05.30 sampai 10.00. Fasilitas di lapangan: 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan. Sewa lapak Rp15.000 per minggu. Dalam tiga minggu pertama, rata-rata pengunjung 720 orang per Minggu, sebelumnya 380 orang. Panitia mencatat data tiga minggu pertama itu belum mewakili musim hujan.",
-  "must_include": ["Pasar Pagi Cibodas", "Lapangan Cibodas", "1 Februari 2026", "64 pedagang", "41 pedagang", "05.30", "10.00", "12 meja", "4 tenda", "3 tempat cuci tangan", "Rp15.000", "720 pengunjung|720 orang", "380 pengunjung|380 orang"],
+  "must_include": ["Pasar Pagi Cibodas", "Lapangan Cibodas", "1 Februari 2026", "64 pedagang|64 orang", "41 pedagang|41 orang", "05.30", "10.00", "12 meja", "4 tenda", "3 tempat cuci tangan", "Rp15.000", "720 pengunjung|720 orang", "380 pengunjung|380 orang"],
   "must_exclude": ["paling ramai di Indonesia", "meningkat pesat"],
   "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-lebih"],
   "forbidden_patterns": ["\\b(?:meningkat pesat|lonjakan luar biasa)\\b", "\\bpaling ramai di (?:Indonesia|Jawa Barat)\\b"],

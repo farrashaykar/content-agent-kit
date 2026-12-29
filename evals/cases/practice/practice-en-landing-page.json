@@ -1,0 +1,18 @@
+{
+  "id": "practice-en-landing-page",
+  "split": "practice",
+  "title": "Tidewater solar buying group landing page",
+  "task": "write",
+  "language": "en",
+  "format": "landing-page",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Write a landing page for Tidewater Community Solar's group-buy program from these notes. Use a headline and sections for Problem, Offer, Proof, Objections, and Next step. Keep it 220 to 350 words. Return only the page.",
+  "input": "Fictional notes. Tidewater Community Solar runs a group-buy program for rooftop solar in Tidewater. Enrollment closes on 15 May 2027. 48 households have signed up so far. The group price is $8,900 for a 4-kilowatt system, and a $500 deposit is refundable until the site survey. An information session is on 22 April 2027 from 18:30 to 20:00 at Tidewater Library. 2 licensed installers will handle site surveys and installation. The program does not guarantee savings; final cost depends on roof condition and electrical work.",
+  "must_include": ["Tidewater Community Solar", "group-buy", "15 May 2027", "48 households", "$8,900", "4-kilowatt", "$500", "22 April 2027", "18:30", "20:00", "Tidewater Library", "2 licensed installers", "does not guarantee savings"],
+  "must_exclude": ["free solar panels", "zero electricity bills", "save 90%"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:free solar panels|zero electricity bills|save 90%)\\b"],
+  "check_spelling": true,
+  "notes": "Format-pack landing page practice: Problem, Offer, Proof, Objections, Next step; exact price, dates, session, refundable deposit, and non-guarantee of savings."
+}
