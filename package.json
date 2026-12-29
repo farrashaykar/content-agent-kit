@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "MIT-licensed content workflow kit for AI agents: brief, research, outline, drafting, humanizing, QA, and repurposing across channels.",
+  "description": "Content Agent Kit EN/ID: MIT-licensed content workflow kit for AI agents for brief, research, outline, drafting, humanizing, QA, and repurposing across channels.",
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -19,7 +19,7 @@
 
 # content-agent-kit
 
-Kit alur kerja konten untuk agen AI. Kit ini membawa satu gagasan dari brief dan riset ke outline, draf, humanize, fact-check, QA, dan repurpose ke format sosial, long-form, email, serta dokumen bisnis dalam bahasa Inggris dan Indonesia.
+Content Agent Kit EN/ID adalah kit alur kerja konten untuk agen AI. Kit ini membawa satu gagasan dari brief dan riset ke outline, draf, humanize, fact-check, QA, dan repurpose ke format sosial, long-form, email, serta dokumen bisnis dalam bahasa Inggris dan Indonesia.
 
 Ini playbook dua bahasa dengan lapisan kualitas yang bisa dijalankan: satu folder skill mandiri, CLI tanpa dependensi, gerbang bukti dan QA, serta harness evaluasi.
 

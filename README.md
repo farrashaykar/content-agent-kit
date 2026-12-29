@@ -19,7 +19,7 @@
 
 # content-agent-kit
 
-A content workflow kit for AI agents. It carries one idea from brief and research to outline, draft, humanizing, fact-check, QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
+Content Agent Kit EN/ID is a content workflow kit for AI agents. It carries one idea from brief and research to outline, draft, humanizing, fact-check, QA, and repurposing across social, long-form, email, and business formats in English and Indonesian.
 
 It is an English and Indonesian playbook with an executable quality layer: one self-contained skill folder, a zero-dependency CLI, evidence and QA gates, and an evaluation harness.
 
