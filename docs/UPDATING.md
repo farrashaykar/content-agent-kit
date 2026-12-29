@@ -6,7 +6,7 @@
 
 | What | How | Who does it |
 |---|---|---|
-| Vendored `not-just-x` skill | GitHub Actions `sync-not-just-x` runs daily at 02:23 UTC and on manual dispatch. It tests upstream in a read-only job, syncs the skill, tests the kit, uploads only `skills/not-just-x` and `tools/vendor-manifest.json`, then opens a PR in a write-only job and merges the tested snapshot | Repository automation |
+| Vendored `not-just-x` skill | GitHub Actions `sync-not-just-x` runs every 6 hours at 23 minutes past the hour and on manual dispatch. It tests upstream in a read-only job, syncs the skill, tests the kit, uploads only `skills/not-just-x` and `tools/vendor-manifest.json`, then opens a PR in a write-only job and merges the tested snapshot | Repository automation |
 | Repository `main` | Every manual push and pull request runs the `tests` workflow on Linux and Windows. Sync commits are validated by the full test, link, and visual checks in the read-only `prepare` job before the write job runs | Repository automation |
 | Your clone | `node tools/kit.mjs update` fetches `origin/main` and fast-forwards a clean checkout | You, your agent, or a scheduler |
 | Installed skill copies | `node tools/kit.mjs update --install <skills-dir>` updates the clone and the managed copies. The installed `.content-agent-kit-update.mjs` updates them directly from GitHub without a clone | You, your agent, or a scheduler |

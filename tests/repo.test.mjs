@@ -119,7 +119,7 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   const yml = read(".github/workflows/sync-not-just-x.yml");
   assert.match(yml, /schedule:/);
   assert.match(yml, /workflow_dispatch:/);
-  assert.match(yml, /cron: "23 2 \* \* \*"/);
+  assert.match(yml, /cron: "23 \*\/6 \* \* \*"/);
   assert.match(yml, /^permissions:\n  contents: read/m);
   assert.match(yml, /  prepare:\n[\s\S]*?    permissions:\n      contents: read/);
   assert.match(yml, /  open-pr:\n    needs: prepare\n    if: needs\.prepare\.outputs\.changed == 'true'[\s\S]*?    permissions:\n      contents: write\n      pull-requests: write/);

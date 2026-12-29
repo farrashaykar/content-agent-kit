@@ -141,7 +141,7 @@ Repo ini memperbarui dirinya sendiri, dan pengguna memperbarui clone atau salina
 
 | Tindakan | Perintah atau workflow |
 |---|---|
-| Repo memperbarui `not-just-x` vendored | GitHub Actions `sync-not-just-x`, harian pukul 02:23 UTC dan dispatch manual; menggabungkan snapshot yang sudah diuji lewat PR secara otomatis |
+| Repo memperbarui `not-just-x` vendored | GitHub Actions `sync-not-just-x`, tiap 6 jam dan dispatch manual; menggabungkan snapshot yang sudah diuji lewat PR secara otomatis |
 | Perbarui clone yang bersih | `node tools/kit.mjs update` |
 | Periksa clone atau salinan terpasang tanpa mengubah apa pun | `node tools/kit.mjs update --check` atau `node tools/kit.mjs update --install <skills-dir> --check` |
 | Perbarui clone sekaligus salinan skill | `node tools/kit.mjs update --install .opencode/skills` |

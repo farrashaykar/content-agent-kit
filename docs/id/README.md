@@ -131,7 +131,7 @@ Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .o
 
 Repo ini memperbarui dirinya sendiri:
 
-- `sync-not-just-x` berjalan harian pukul 02:23 UTC dan bisa dipicu manual. Job pertama hanya membaca: menjalankan tes upstream, sync, tes kit, cek tautan, dan cek visual. Job kedua menerima artefak berisi `skills/not-just-x` dan manifest saja, membuka PR, meminta auto-merge, lalu menggabungkan PR yang sudah diuji langsung dengan squash bila aturan proteksi branch tidak ada.
+- `sync-not-just-x` berjalan tiap 6 jam pada menit ke-23 dan bisa dipicu manual. Job pertama hanya membaca: menjalankan tes upstream, sync, tes kit, cek tautan, dan cek visual. Job kedua menerima artefak berisi `skills/not-just-x` dan manifest saja, membuka PR, meminta auto-merge, lalu menggabungkan PR yang sudah diuji langsung dengan squash bila aturan proteksi branch tidak ada.
 - Semua perubahan yang lolos digabung otomatis ke `main`. Merge dikunci ke commit yang sudah diuji di job pertama. Bila auto-merge dan merge langsung sama-sama ditolak, job gagal dan PR dibiarkan terbuka untuk ditinjau.
 
 Pengguna memperbarui salinan mereka dengan:

@@ -133,7 +133,7 @@ The upstream skill lives at `farrashaykar/not-just-x` under `skills/not-just-x/`
 - `tools/vendor-manifest.json` records the upstream commit, branch, dirty flag, sync date, file count, tree SHA-256, and per-file SHA-256.
 - When upstream content is identical, a re-sync keeps the previous `syncedAt` date, so scheduled runs do not open no-op PRs every day.
 - `tools/sync-skill.mjs --check` verifies the vendored tree against the manifest and, when an upstream checkout is available, against the source tree.
-- `.github/workflows/sync-not-just-x.yml` runs daily at 02:23 UTC and on manual dispatch.
+- `.github/workflows/sync-not-just-x.yml` runs every 6 hours at 23 minutes past the hour and on manual dispatch.
 
 ### Two-job sync workflow
 

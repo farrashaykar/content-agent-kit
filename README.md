@@ -141,7 +141,7 @@ The repository keeps itself current, and users update clones or installed skill 
 
 | Action | Command or workflow |
 |---|---|
-| Repository updates its vendored `not-just-x` | GitHub Actions `sync-not-just-x`, daily at 02:23 UTC and manual dispatch; merges the tested snapshot through a PR automatically |
+| Repository updates its vendored `not-just-x` | GitHub Actions `sync-not-just-x`, every 6 hours and on manual dispatch; merges the tested snapshot through a PR automatically |
 | Update a clean clone | `node tools/kit.mjs update` |
 | Check a clone or an installed copy without changing it | `node tools/kit.mjs update --check` or `node tools/kit.mjs update --install <skills-dir> --check` |
 | Update a clone and refresh installed skills | `node tools/kit.mjs update --install .opencode/skills` |
