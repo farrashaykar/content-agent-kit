@@ -44,6 +44,10 @@ node tools/assets.mjs search "<query>" [--limit N] [--allow-share-alike] [--reco
 node tools/assets.mjs verify <manifest.json> [--allow-share-alike]
 node tools/figma.mjs validate <frames.json> [--json]
 node tools/figma.mjs build <frames.json> [--out <build-figma.js>] [--json]
+node tools/voice.mjs check <script.md> [--json]
+node tools/voice.mjs convert <script.md> [--engine ssml|azure|elevenlabs|openai] [--voice <name>] [--out <file>] [--json]
+node tools/subtitles.mjs check <file.srt|file.vtt> [--strict] [--json]
+node tools/subtitles.mjs convert <file.srt|file.vtt> [--to srt|vtt] [--out <file>]
 ```
 
 The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Markdown references and templates by eye and say that automated checks were not run.
@@ -67,7 +71,7 @@ The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Mar
 | `skills/content-agent-kit/` | Self-contained core skill: `SKILL.md`, `references/`, `agents/`, `workflows/`, `prompts/`, `config/` |
 | `skills/not-just-x/` | Vendored upstream skill, rules, scripts, references, and license |
 | `templates/` | English and Indonesian workspace and format templates |
-| `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, Figma handoff, sync, links, visuals |
+| `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, Figma handoff, voiceover tags, subtitles, sync, links, visuals |
 | `examples/` | Fictional English and Indonesian example workspaces |
 | `evals/` | Practice and frozen test cases, grader, runner, baseline results |
 | `tests/` | Model-free tests run with `node --test` |

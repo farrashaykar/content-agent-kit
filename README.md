@@ -145,6 +145,19 @@ node tools/assets.mjs verify assets.json
 
 The search needs network access; manifest verification works offline. Read [`docs/ASSETS.md`](docs/ASSETS.md) for fields, license rules, and limits.
 
+## Voiceover and subtitles
+
+`tools/voice.mjs` checks neutral voiceover tags such as `[pause 0.5s]`, `[emphasis]`, `[spell]`, and `[lang id]`, then converts the script to generic SSML, Azure Speech SSML with a user-supplied voice, ElevenLabs break-tag text, or OpenAI plain text. No voice models, recordings, or credentials are bundled. `tools/subtitles.mjs` checks SRT and WebVTT captions for timing, line limits, and reading speed, and converts between the two formats.
+
+```text
+node tools/voice.mjs check templates/voiceover/example-script.md
+node tools/voice.mjs convert templates/voiceover/example-script.md --engine ssml --out script.ssml.xml
+node tools/subtitles.mjs check captions.srt --strict
+node tools/subtitles.mjs convert captions.srt --to vtt --out captions.vtt
+```
+
+Read [`docs/VOICE.md`](docs/VOICE.md) and [`docs/SUBTITLES.md`](docs/SUBTITLES.md) for tags, engines, thresholds, and limits.
+
 ## Bring your own agent
 
 [`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, such as OpenCode, Claude Code, Codex, and Cursor. The core skill is self-contained under `skills/content-agent-kit/`: references, agents, workflows, prompts, and format config travel together. Install both skills into a project skills directory with:
@@ -194,7 +207,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 starts with voiceover tags and subtitle checks. Recording workflows, video templates, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -209,7 +222,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |

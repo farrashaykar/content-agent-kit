@@ -52,7 +52,7 @@ Hard contract: required sections `## Hook`, `## Body`, `## CTA` (Indonesian: `##
 - Body: one problem, one mechanism, one proof, one limit. One sentence per breath. Write numbers and abbreviations the way the voice should read them (`two million`, `E-H-R`) while on-screen text keeps digits.
 - CTA: a next step or a specific invitation. No "like and subscribe" filler unless the brand genuinely asks for it.
 - The piece must still make sense muted (through visuals and captions) and with eyes closed (through the voice).
-- Subtitle notes: at most two lines per cue, around 32 to 42 characters per line for vertical video, at most about 17 characters per second, at least one second on screen, never splitting a name or number from its unit. Use `node skills/not-just-x/scripts/check.mjs` only for prose; subtitle timing needs a dedicated SRT check.
+- Subtitle notes: at most two lines per cue, around 32 to 42 characters per line for vertical video, at most about 17 characters per second, at least one second on screen, never splitting a name or number from its unit. Use `node tools/subtitles.mjs check <file.srt|file.vtt>` for timing, line length, and reading speed; use `not-just-x` only for prose.
 
 ## Second pass for social formats
 

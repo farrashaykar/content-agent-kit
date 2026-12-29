@@ -10,7 +10,7 @@
 | 1 | Text core: 12 formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, and model baseline; release not yet tagged |
 | 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files, model baseline | Done |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Done: export, browser checks, design lint, assets, shared templates, Figma handoff |
-| 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Planned |
+| 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | In progress: voiceover tags and subtitle checks done |
 | 4 | Publishing and analytics adapters with human approval gates | Planned |
 | 5 | Ecosystem: more languages, plugin packaging, community format packs | Exploratory |
 
@@ -56,8 +56,8 @@ These existed in the private `konten` workspace and are intentionally outside th
 
 ## Phase 3: audio and video adapters
 
-- [ ] Neutral voiceover tag schema and converters for multiple TTS engines; user-supplied voice models only.
-- [ ] Subtitle format and reading-speed checker, cross-platform.
+- [x] Neutral voiceover tag schema and converters for multiple TTS engines; user-supplied voice models only. `tools/voice.mjs` validates `[pause]`, `[emphasis]`, `[spell]`, `[lang]`, `[slow]`, and `[fast]` tags and converts to generic SSML, Azure Speech SSML (user-supplied voice and locale), ElevenLabs break-tag text, and OpenAI plain text. No voice models, recordings, credentials, or network calls are bundled. Detailed in `docs/VOICE.md`.
+- [x] Subtitle format and reading-speed checker, cross-platform. `tools/subtitles.mjs` parses and converts SRT/WebVTT and checks timing, overlaps, minimum duration, two-line and 42-character limits, 17 CPS reading speed, and number-unit line splits; warnings fail under `--strict`. Detailed in `docs/SUBTITLES.md`.
 - [ ] Recording teleprompter and training pipeline interfaces without bundling voice recordings or model weights.
 - [ ] HyperFrames or equivalent HTML-to-video project template, generic and optional.
 - [ ] Asset and credit manifest flow for video scenes.

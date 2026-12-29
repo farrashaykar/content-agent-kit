@@ -128,8 +128,11 @@ Batas platform dapat berubah. Periksa bantuan platform terbaru sebelum menerbitk
 | `node tools/assets.mjs verify <manifest.json>` | Verifikasi manifest aset: sumber, penulis, lisensi, URL, tanggal |
 | `templates/html/` | Template HTML bahasa Inggris dan Indonesia untuk sampul sosial, slide carousel, slide pitch, dan laporan |
 | `node tools/figma.mjs build <frames.json> --out build-figma.js` | Spec frame JSON ke skrip Plugin API Figma yang bisa diedit; dijalankan lewat Figma MCP resmi |
+| `node tools/voice.mjs convert <script.md> --engine ssml` | Tag voiceover netral ke SSML, Azure, ElevenLabs, atau teks OpenAI |
+| `node tools/subtitles.mjs check <file.srt>` | Pemeriksaan timing, panjang baris, dan kecepatan baca subtitle SRT/WebVTT |
+| `node tools/subtitles.mjs convert <file.srt> --to vtt` | Konversi SRT dan WebVTT |
 
-Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
+Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
 
 ## Selalu mutakhir
 

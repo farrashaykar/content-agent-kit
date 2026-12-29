@@ -145,6 +145,19 @@ node tools/assets.mjs verify assets.json
 
 Pencarian membutuhkan jaringan; verifikasi manifest bekerja offline. Baca [`docs/ASSETS.md`](docs/ASSETS.md) untuk field, aturan lisensi, dan batasnya.
 
+## Voiceover dan subtitle
+
+`tools/voice.mjs` memeriksa tag voiceover netral seperti `[pause 0.5s]`, `[emphasis]`, `[spell]`, dan `[lang id]`, lalu mengonversi skrip ke SSML generik, SSML Azure Speech dengan voice milik pengguna, teks ElevenLabs dengan tag break, atau teks polos OpenAI. Tidak ada model suara, rekaman, atau kredensial yang dibundel. `tools/subtitles.mjs` memeriksa subtitle SRT dan WebVTT untuk timing, batas baris, dan kecepatan baca, serta mengonversi keduanya.
+
+```text
+node tools/voice.mjs check templates/voiceover/example-script.md
+node tools/voice.mjs convert templates/voiceover/example-script.md --engine ssml --out script.ssml.xml
+node tools/subtitles.mjs check captions.srt --strict
+node tools/subtitles.mjs convert captions.srt --to vtt --out captions.vtt
+```
+
+Baca [`docs/VOICE.md`](docs/VOICE.md) dan [`docs/SUBTITLES.md`](docs/SUBTITLES.md) untuk tag, mesin, ambang, dan batasnya.
+
 ## Pakai agen apa pun
 
 [`AGENTS.md`](AGENTS.md) adalah pintu masuk portabel. File ini bisa dibaca agen yang memahami instruksi repositori, seperti OpenCode, Claude Code, Codex, dan Cursor. Skill inti bersifat mandiri di `skills/content-agent-kit/`: referensi, agen, workflow, prompt, dan konfigurasi format ikut di dalamnya. Pasang kedua skill ke folder skill proyek dengan:
@@ -194,7 +207,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
+| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 dimulai dengan tag voiceover dan pemeriksaan subtitle. Alur rekaman, template video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |
@@ -209,7 +222,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
 | [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |

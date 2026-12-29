@@ -30,6 +30,8 @@
     "render": "node tools/render.mjs",
     "assets": "node tools/assets.mjs",
     "figma": "node tools/figma.mjs",
+    "voice": "node tools/voice.mjs",
+    "subtitles": "node tools/subtitles.mjs",
     "sync:skill": "node tools/sync-skill.mjs",
     "sync:check": "node tools/sync-skill.mjs --check",
     "eval:practice": "node evals/run.mjs --split practice",

@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:02,000
+Volunteers repaired 18 items
+
+2
+00:00:02,200 --> 00:00:05,700
+Seven volunteers fixed 12 lamps
+and 6 chairs on Saturday.
+
+3
+00:00:06,000 --> 00:00:08,000
+Next clinic: 4 April, 09:00
