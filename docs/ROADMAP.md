@@ -11,7 +11,7 @@
 | 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files, model baseline | Done |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Done: export, browser checks, design lint, assets, shared templates, Figma handoff |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Done: voiceover, subtitles, teleprompter/training manifest, HTML timeline, video credits |
-| 4 | Publishing and analytics adapters with human approval gates | Planned |
+| 4 | Publishing and analytics adapters with human approval gates | Done: draft payloads, approval gate, analytics import/review, templates and channel checklists |
 | 5 | Ecosystem: more languages, plugin packaging, community format packs | Exploratory |
 
 ## Phase 1: text core
@@ -64,11 +64,11 @@ These existed in the private `konten` workspace and are intentionally outside th
 
 ## Phase 4: publishing and analytics adapters
 
-- [ ] Draft-only interfaces for Buffer, newsletter platforms, CMS, and YouTube.
-- [ ] Scheduling requires explicit per-post human approval and is blocked otherwise, on every platform.
-- [ ] Analytics import with clear-data rules; no scraping logged-in social platforms.
-- [ ] Performance review templates that compare similar posts and treat small samples as clues.
-- [ ] Channel policy checklists kept current.
+- [x] Draft-only interfaces for Buffer, newsletter platforms, CMS, and YouTube. `tools/publish.mjs` writes local draft payloads only, with `status: "draft"` and no network calls or stored credentials. Detailed in `docs/PUBLISHING.md`.
+- [x] Scheduling requires explicit per-post human approval and is blocked otherwise, on every platform. Any `action: "schedule"` post needs `approved_by`, `approved_at`, and a `content_sha256` matching the exact content file; edits invalidate approval. `approve` requires `--by` and `--confirm`.
+- [x] Analytics import with clear-data rules; no scraping logged-in social platforms. `tools/analytics.mjs` imports local aggregate CSV/JSON only, rejects unknown columns and email-like values, validates metric numbers and dates, and flags `sample_size` below 30.
+- [x] Performance review templates that compare similar posts and treat small samples as clues. `tools/analytics.mjs review` groups by platform and format, reports median engagement rate and clue flags; bilingual templates live in `templates/en/analytics/` and `templates/id/analytics/`.
+- [x] Channel policy checklists kept current. Bilingual checklists listing all 11 channel keys, review dates, source URLs, and a change log live in `templates/en/publishing/` and `templates/id/publishing/`; a test verifies every channel key is listed in both languages. Detailed in `docs/ANALYTICS.md`.
 
 ## Phase 5: ecosystem
 

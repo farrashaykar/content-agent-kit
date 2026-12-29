@@ -52,6 +52,11 @@ node tools/recording.mjs teleprompter <script.md> [--wpm 145] [--out <file>]
 node tools/recording.mjs check <voice-project.json> [--json]
 node tools/video.mjs validate <video-plan.json> [--allow-share-alike] [--json]
 node tools/video.mjs credits <video-plan.json> [--format markdown|text] [--out <file>]
+node tools/publish.mjs validate <publish-plan.json> [--json]
+node tools/publish.mjs draft <publish-plan.json> --out <dir> [--json]
+node tools/publish.mjs approve <publish-plan.json> --post <id> --by "<human>" --confirm
+node tools/analytics.mjs import <export.csv|json> [--out <normalized.json>] [--json]
+node tools/analytics.mjs review <normalized.json> [--out <review.md>] [--json]
 ```
 
 The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Markdown references and templates by eye and say that automated checks were not run.
@@ -75,7 +80,7 @@ The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Mar
 | `skills/content-agent-kit/` | Self-contained core skill: `SKILL.md`, `references/`, `agents/`, `workflows/`, `prompts/`, `config/` |
 | `skills/not-just-x/` | Vendored upstream skill, rules, scripts, references, and license |
 | `templates/` | English and Indonesian workspace and format templates |
-| `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, Figma handoff, voiceover tags, subtitles, recording, video credits, sync, links, visuals |
+| `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, sync, links, visuals |
 | `examples/` | Fictional English and Indonesian example workspaces |
 | `evals/` | Practice and frozen test cases, grader, runner, baseline results |
 | `tests/` | Model-free tests run with `node --test` |

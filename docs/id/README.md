@@ -135,8 +135,12 @@ Batas platform dapat berubah. Periksa bantuan platform terbaru sebelum menerbitk
 | `node tools/recording.mjs check <voice-project.json>` | Validasi manifest suara: consent, path rekaman eksternal, antarmuka pelatihan |
 | `node tools/video.mjs validate <video-plan.json>` | Validasi scene video, aset, dan kredit |
 | `node tools/video.mjs credits <video-plan.json> --out CREDITS.md` | Generate lembar kredit aset video |
+| `node tools/publish.mjs draft <publish-plan.json> --out <dir>` | Payload draf lokal untuk Buffer, newsletter, CMS, YouTube; tanpa jaringan |
+| `node tools/publish.mjs approve <plan.json> --post <id> --by <name> --confirm` | Catat persetujuan manusia per post untuk jadwal |
+| `node tools/analytics.mjs import <export.csv>` | Impor ekspor analitik agregat dengan aturan data bersih |
+| `node tools/analytics.mjs review <normalized.json>` | Tinjauan post sejenis; sampel kecil ditandai sebagai petunjuk |
 
-Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md), rekaman di [`docs/RECORDING.md`](../RECORDING.md), video dan kredit di [`docs/VIDEO.md`](../VIDEO.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
+Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md), rekaman di [`docs/RECORDING.md`](../RECORDING.md), video dan kredit di [`docs/VIDEO.md`](../VIDEO.md), publishing di [`docs/PUBLISHING.md`](../PUBLISHING.md), analytics di [`docs/ANALYTICS.md`](../ANALYTICS.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
 
 ## Selalu mutakhir
 

@@ -171,6 +171,19 @@ node tools/video.mjs credits templates/video/video-plan.json --out CREDITS.md
 
 Read [`docs/RECORDING.md`](docs/RECORDING.md) and [`docs/VIDEO.md`](docs/VIDEO.md) for manifest fields, privacy rules, and limits.
 
+## Publishing and analytics
+
+`tools/publish.mjs` builds local draft payloads for Buffer, newsletter platforms, CMS, and YouTube without calling any platform. It never sends or schedules anything, and any scheduled post is blocked unless it carries explicit per-post human approval whose SHA-256 matches the exact content file. `tools/analytics.mjs` imports local aggregate analytics exports, rejects personal-data columns, reviews similar posts by platform and format, and marks small samples as clues. Bilingual performance review and channel policy checklist templates live under `templates/en/` and `templates/id/`.
+
+```text
+node tools/publish.mjs validate templates/publishing/publish-plan.json
+node tools/publish.mjs draft templates/publishing/publish-plan.json --out drafts/
+node tools/analytics.mjs import export.csv --out normalized.json
+node tools/analytics.mjs review normalized.json --out review.md
+```
+
+Read [`docs/PUBLISHING.md`](docs/PUBLISHING.md) and [`docs/ANALYTICS.md`](docs/ANALYTICS.md) for plans, approval rules, clear-data rules, and limits.
+
 ## Bring your own agent
 
 [`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, such as OpenCode, Claude Code, Codex, and Cursor. The core skill is self-contained under `skills/content-agent-kit/`: references, agents, workflows, prompts, and format config travel together. Install both skills into a project skills directory with:
@@ -220,7 +233,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. The marketing reference library and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. Phase 4 adds draft-only publishing payloads with an approval gate, clear-data analytics import, similar-post review, performance review templates, and channel policy checklists. The marketing reference library and Phase 5 ecosystem work remain on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -235,7 +248,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, draft publishing, analytics, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |

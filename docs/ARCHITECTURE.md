@@ -31,12 +31,14 @@ content-agent-kit/
 │   ├── subtitles.mjs                 SRT/WebVTT timing, line, and reading-speed checker and converter
 │   ├── recording.mjs                 teleprompter text and voice/training project manifest validation
 │   ├── video.mjs                     video scene plan validation and credit sheet generation
+│   ├── publish.mjs                   draft-only publishing payloads and per-post approval gate
+│   ├── analytics.mjs                 aggregate analytics import and similar-post review
 │   ├── lint.mjs                      syntax, JSON, encoding, newline, whitespace lint
 │   ├── sync-skill.mjs                vendored skill sync and drift check
 │   ├── links.mjs                     Markdown links, encoding, switcher, README style
 │   ├── visuals.mjs                   banner.svg and demo.svg generator
 │   ├── vendor-manifest.json          upstream commit and SHA-256 manifest
-│   └── lib/                          format contracts, workspace validation, self-update, design, browser lookup, assets, Figma, voiceover, subtitles, recording, video
+│   └── lib/                          format contracts, workspace validation, self-update, design, browser lookup, assets, Figma, voiceover, subtitles, recording, video, publishing, analytics
 ├── examples/                         two complete fictional workspaces
 ├── evals/                            practice and frozen test sets, grader, runner, results
 ├── tests/                            model-free tests with node --test
@@ -53,9 +55,9 @@ The core skill is self-contained. Copying `skills/content-agent-kit` and `skills
 | Core Content OS | Self-contained skill, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling and lint checks, CLI, installer and updater, static QA, evaluation | Additional languages and formats |
 | Production adapters | Static design lint, HTML to PDF/PNG export with browser checks, licensed asset search and manifest verification, shared HTML visual templates, Figma frame spec and editable layer script handoff | Audio/video recording workflows |
 | Audio and video adapters | Neutral voiceover tags with SSML, Azure, ElevenLabs, and OpenAI converters; SRT/WebVTT reading-speed checker and converter; teleprompter text and voice/training manifest validation; video scene plan and credit sheet validation; optional HTML video timeline template | Rendering and audio mixing adapters are out of scope for this phase |
-| Publishing and analytics adapters | Not migrated | Draft and approval flows for Buffer, CMS, newsletter tools, platforms |
+| Publishing and analytics adapters | Draft-only local payloads for Buffer, newsletter, CMS, and YouTube with a per-post approval gate for scheduling; aggregate analytics import, clear-data rejection, similar-post review, performance review and channel policy templates; no network, credentials, scraping, or auto-send | Direct API publishing and account integrations stay outside the kit |
 
-Phase 1 deliberately kept only the text core. Phase 2 adds zero-dependency visual adapters: `tools/design-lint.mjs` for static HTML/CSS design checks, `tools/render.mjs` for PDF/PNG export plus browser-computed layout, overflow, contrast, and touch-target checks using a locally installed Chromium-family browser, `tools/assets.mjs` for licensed asset search and manifest verification, shared HTML visual templates under `templates/html/`, and `tools/figma.mjs` for turning a JSON frame spec into an editable-layer Plugin API script run through the official Figma MCP server with the user's own account. Phase 3 adds `tools/voice.mjs` for neutral voiceover tags and TTS converters, `tools/subtitles.mjs` for SRT/WebVTT conversion and reading-speed checks, `tools/recording.mjs` for teleprompter text and consent-aware voice/training manifest validation, `tools/video.mjs` for video scene plans and credit sheets, and an optional HTML video timeline template under `templates/video/html-timeline/`. The public repository stays small, license-clean, and free of personal recordings, voice models, analytics, and brand-specific templates.
+Phase 1 deliberately kept only the text core. Phase 2 adds zero-dependency visual adapters: `tools/design-lint.mjs` for static HTML/CSS design checks, `tools/render.mjs` for PDF/PNG export plus browser-computed layout, overflow, contrast, and touch-target checks using a locally installed Chromium-family browser, `tools/assets.mjs` for licensed asset search and manifest verification, shared HTML visual templates under `templates/html/`, and `tools/figma.mjs` for turning a JSON frame spec into an editable-layer Plugin API script run through the official Figma MCP server with the user's own account. Phase 3 adds `tools/voice.mjs` for neutral voiceover tags and TTS converters, `tools/subtitles.mjs` for SRT/WebVTT conversion and reading-speed checks, `tools/recording.mjs` for teleprompter text and consent-aware voice/training manifest validation, `tools/video.mjs` for video scene plans and credit sheets, and an optional HTML video timeline template under `templates/video/html-timeline/`. Phase 4 adds `tools/publish.mjs` for draft-only local payloads with a per-post approval gate, and `tools/analytics.mjs` for aggregate export import, clear-data rejection, and similar-post reviews, plus bilingual performance review and channel policy templates. The public repository stays small, license-clean, and free of personal recordings, voice models, private analytics, client data, and brand-specific templates.
 
 ## Request flow
 

@@ -31,7 +31,10 @@ test("required project files exist and the root layout is self-contained", () =>
     "templates/html/README.md", "templates/html/social-cover.html", "templates/html/report.html", "templates/html/id/social-cover.html",
     "templates/figma/example-frames.json", "templates/voiceover/example-script.md", "templates/voiceover/voice-project.json",
     "templates/video/video-plan.json", "templates/video/html-timeline/index.html", "templates/video/html-timeline/README.md",
-    "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/recording.mjs", "tools/video.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "tools/lib/recording.mjs", "tools/lib/video.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md", "docs/RECORDING.md", "docs/VIDEO.md",
+    "templates/publishing/publish-plan.json", "templates/publishing/sample-post.md",
+    "templates/en/analytics/performance-review.md", "templates/id/analytics/performance-review.md",
+    "templates/en/publishing/channel-policy-checklist.md", "templates/id/publishing/channel-policy-checklist.md",
+    "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/recording.mjs", "tools/video.mjs", "tools/publish.mjs", "tools/analytics.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "tools/lib/recording.mjs", "tools/lib/video.mjs", "tools/lib/publish.mjs", "tools/lib/analytics.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md", "docs/RECORDING.md", "docs/VIDEO.md", "docs/PUBLISHING.md", "docs/ANALYTICS.md",
     ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
     ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/false_positive.yml", ".github/ISSUE_TEMPLATE/format_or_rule_proposal.yml",
   ]) assert.ok(existsSync(join(ROOT, file)), file);
@@ -48,7 +51,7 @@ test("package.json is private, zero-dependency, Node 20+, and exposes the CLI an
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
   assert.equal(pkg.repository.url, "git+https://github.com/farrashaykar/content-agent-kit.git");
-  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "design", "render", "assets", "figma", "voice", "subtitles", "recording", "video", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
+  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "design", "render", "assets", "figma", "voice", "subtitles", "recording", "video", "publish", "analytics", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
   assert.match(pkg.scripts.test, /node --test tests\/\*\.test\.mjs/);
   assert.match(pkg.scripts.lint, /node tools\/lint\.mjs/);
 });
