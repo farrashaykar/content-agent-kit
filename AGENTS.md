@@ -42,6 +42,8 @@ node tools/design-lint.mjs <file.html> [--strict] [--json]
 node tools/render.mjs <file.html> --out <file.pdf|png> [--width N] [--height N] [--check] [--json]
 node tools/assets.mjs search "<query>" [--limit N] [--allow-share-alike] [--record <manifest.json> --pick N]
 node tools/assets.mjs verify <manifest.json> [--allow-share-alike]
+node tools/figma.mjs validate <frames.json> [--json]
+node tools/figma.mjs build <frames.json> [--out <build-figma.js>] [--json]
 ```
 
 The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Markdown references and templates by eye and say that automated checks were not run.
@@ -65,7 +67,7 @@ The CLI is zero-dependency and needs Node 20 or newer. Without Node, use the Mar
 | `skills/content-agent-kit/` | Self-contained core skill: `SKILL.md`, `references/`, `agents/`, `workflows/`, `prompts/`, `config/` |
 | `skills/not-just-x/` | Vendored upstream skill, rules, scripts, references, and license |
 | `templates/` | English and Indonesian workspace and format templates |
-| `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, sync, links, visuals |
+| `tools/` | CLI, installer and updater, lint, spelling checker, design lint, HTML to PDF/PNG export, licensed asset search and manifest, Figma handoff, sync, links, visuals |
 | `examples/` | Fictional English and Indonesian example workspaces |
 | `evals/` | Practice and frozen test cases, grader, runner, baseline results |
 | `tests/` | Model-free tests run with `node --test` |

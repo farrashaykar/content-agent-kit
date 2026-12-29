@@ -11,6 +11,7 @@ Start with the root [README](../README.md) for installation and the quick start.
 | [Channels](CHANNELS.md) | All 11 channel profiles, choosing a channel, platform safety |
 | [HTML export and design lint](DESIGN.md) | PDF/PNG export with a local browser, layout, overflow, contrast and touch-target checks, static design rules |
 | [Licensed assets](ASSETS.md) | Openverse search, conservative license allowlist, manifest recording and verification |
+| [Figma handoff](FIGMA.md) | Frame spec to editable Figma layers through the official Figma MCP server and user-owned account |
 | [Updating](UPDATING.md) | Automatic sync, clone updates, installed skill updates, scheduling, safety |
 | [Roadmap](ROADMAP.md) | Phase status and later production, audio/video, publishing, and ecosystem work |
 | [Migration](MIGRATION.md) | What moved from the private workspace, what stayed private, clean-history policy |

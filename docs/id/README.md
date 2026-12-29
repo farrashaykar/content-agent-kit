@@ -127,8 +127,9 @@ Batas platform dapat berubah. Periksa bantuan platform terbaru sebelum menerbitk
 | `node tools/assets.mjs search "<query>"` | Cari aset Openverse dengan filter lisensi konservatif dan catat ke manifest |
 | `node tools/assets.mjs verify <manifest.json>` | Verifikasi manifest aset: sumber, penulis, lisensi, URL, tanggal |
 | `templates/html/` | Template HTML bahasa Inggris dan Indonesia untuk sampul sosial, slide carousel, slide pitch, dan laporan |
+| `node tools/figma.mjs build <frames.json> --out build-figma.js` | Spec frame JSON ke skrip Plugin API Figma yang bisa diedit; dijalankan lewat Figma MCP resmi |
 
-Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
+Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
 
 ## Selalu mutakhir
 

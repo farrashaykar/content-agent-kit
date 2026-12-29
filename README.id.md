@@ -124,6 +124,15 @@ node tools/design-lint.mjs page.html --strict
 
 Kedua tools tidak memakai paket npm. Tes berbasis browser dilewati bila browser tidak terpasang. Template siap edit berbahasa Inggris dan Indonesia untuk sampul sosial, slide carousel, slide pitch, dan laporan ada di [`templates/html/`](templates/html/README.md). Baca [`docs/DESIGN.md`](docs/DESIGN.md) untuk pemeriksaan, ambang, opsi, dan batasnya.
 
+Untuk handoff Figma yang bisa diedit, `tools/figma.mjs` memvalidasi spec frame JSON dan menghasilkan skrip Plugin API yang membuat frame, layer teks, dan persegi bernama. Jalankan skrip lewat server resmi Figma MCP dengan akun Anda sendiri; CLI tidak menyimpan kredensial dan tidak melakukan panggilan jaringan.
+
+```text
+node tools/figma.mjs validate templates/figma/example-frames.json
+node tools/figma.mjs build templates/figma/example-frames.json --out build-figma.js
+```
+
+Baca [`docs/FIGMA.md`](docs/FIGMA.md) untuk spec frame dan alur MCP.
+
 ## Aset berlisensi
 
 `tools/assets.mjs` mencari di katalog gambar publik Openverse, menerapkan daftar izin lisensi yang konservatif, dan mencatat aset terpilih beserta sumber, penulis, lisensi, URL, dan tanggal. Daftar izin bawaan adalah CC0, Public Domain Mark, dan CC BY; CC BY-SA perlu `--allow-share-alike`, sedangkan lisensi non-komersial, tanpa turunan, dan tidak dikenal selalu ditolak.
@@ -185,7 +194,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, dan template visual bersama sudah dimulai di Fase 2. Figma, pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
+| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |
@@ -200,7 +209,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
 | [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |

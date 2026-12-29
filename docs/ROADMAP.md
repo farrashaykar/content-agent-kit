@@ -9,7 +9,7 @@
 | 0 | Audit private `konten` workspace and design the public split | Done |
 | 1 | Text core: 12 formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, and model baseline; release not yet tagged |
 | 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files, model baseline | Done |
-| 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | In progress: export, browser checks, design lint, assets, and shared templates done; Figma remains |
+| 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Done: export, browser checks, design lint, assets, shared templates, Figma handoff |
 | 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Planned |
 | 4 | Publishing and analytics adapters with human approval gates | Planned |
 | 5 | Ecosystem: more languages, plugin packaging, community format packs | Exploratory |
@@ -48,7 +48,7 @@
 These existed in the private `konten` workspace and are intentionally outside the public Phase 1.
 
 - [x] Generalized HTML to PDF/PNG export with layout, overflow, and contrast checks, platform-neutral (Chromium or installed Edge/Chrome). `tools/render.mjs` finds Chrome, Chromium, Edge, or Brave on Windows, macOS, or Linux, exports via headless browser, validates the file signature, and audits horizontal/vertical overflow, clipped text, computed contrast, and 44px touch targets. Browser-backed tests skip when no browser is installed.
-- [ ] Figma adapter for creating a new file and sending exported frames as editable layers, using official APIs and user-owned credentials.
+- [x] Figma adapter for creating a new file and sending exported frames as editable layers, using official APIs and user-owned credentials. `tools/figma.mjs` validates a JSON frame spec and generates a self-contained Plugin API script with named frames, text layers, rectangles, fills, positions, and font fallback. The user runs `create_new_file` and `use_figma` through the official Figma MCP server with their own account; the CLI makes no network calls and stores no tokens. Tested with a fake Plugin API in Node; detailed in `docs/FIGMA.md`.
 - [x] Design lint separated from `not-just-x`: gradients, default fonts, card grids, decoration, contrast, touch targets. `tools/design-lint.mjs` is static and zero-dependency; contrast and touch targets are errors, visual habits are warnings that fail under `--strict`. Detailed in `docs/DESIGN.md`.
 - [x] Licensed asset search with manifest recording (source, author, license, URL, date) and conservative license filters. `tools/assets.mjs` searches the public Openverse API, defaults to CC0/PDM/CC BY, opens CC BY-SA only with `--allow-share-alike`, always rejects NC/ND/unknown licenses, records picked results in `assets.json`, and verifies manifests offline. Detailed in `docs/ASSETS.md`.
 - [x] Cross-platform templates for carousel, report, pitch deck, and social covers with no personal name baked in. English and Indonesian HTML/CSS templates live in `templates/html/` (social cover 1080x1350, carousel slide 1080x1350, pitch slide 1280x720, report A4), with no remote assets or fonts, placeholder markers, and passing design lint plus browser audits.

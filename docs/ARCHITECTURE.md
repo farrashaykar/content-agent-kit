@@ -26,12 +26,13 @@ content-agent-kit/
 │   ├── design-lint.mjs               static HTML/CSS design lint (gradients, fonts, grids, contrast, targets)
 │   ├── render.mjs                    HTML to PDF/PNG export with browser layout, contrast, and target checks
 │   ├── assets.mjs                    Openverse asset search, conservative license filter, manifest verify
+│   ├── figma.mjs                     Figma frame spec validation and Plugin API script generator
 │   ├── lint.mjs                      syntax, JSON, encoding, newline, whitespace lint
 │   ├── sync-skill.mjs                vendored skill sync and drift check
 │   ├── links.mjs                     Markdown links, encoding, switcher, README style
 │   ├── visuals.mjs                   banner.svg and demo.svg generator
 │   ├── vendor-manifest.json          upstream commit and SHA-256 manifest
-│   └── lib/                          format contracts, workspace validation, self-update, design, browser lookup, assets
+│   └── lib/                          format contracts, workspace validation, self-update, design, browser lookup, assets, Figma
 ├── examples/                         two complete fictional workspaces
 ├── evals/                            practice and frozen test sets, grader, runner, results
 ├── tests/                            model-free tests with node --test
@@ -46,10 +47,10 @@ The core skill is self-contained. Copying `skills/content-agent-kit` and `skills
 | Layer | In this release | Later |
 |---|---|---|
 | Core Content OS | Self-contained skill, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling and lint checks, CLI, installer and updater, static QA, evaluation | Additional languages and formats |
-| Production adapters | Static design lint, HTML to PDF/PNG export with browser checks, licensed asset search and manifest verification, shared HTML visual templates | Figma adapter, audio/video and voice scripts |
+| Production adapters | Static design lint, HTML to PDF/PNG export with browser checks, licensed asset search and manifest verification, shared HTML visual templates, Figma frame spec and editable layer script handoff | Audio/video and voice scripts |
 | Publishing and analytics adapters | Not migrated | Draft and approval flows for Buffer, CMS, newsletter tools, platforms |
 
-Phase 1 deliberately kept only the text core. Phase 2 starts with zero-dependency visual adapters: `tools/design-lint.mjs` for static HTML/CSS design checks, `tools/render.mjs` for PDF/PNG export plus browser-computed layout, overflow, contrast, and touch-target checks using a locally installed Chromium-family browser, `tools/assets.mjs` for licensed asset search and manifest verification, and shared HTML visual templates under `templates/html/`. The public repository stays small, license-clean, and free of personal recordings, voice models, analytics, and brand-specific templates.
+Phase 1 deliberately kept only the text core. Phase 2 adds zero-dependency visual adapters: `tools/design-lint.mjs` for static HTML/CSS design checks, `tools/render.mjs` for PDF/PNG export plus browser-computed layout, overflow, contrast, and touch-target checks using a locally installed Chromium-family browser, `tools/assets.mjs` for licensed asset search and manifest verification, shared HTML visual templates under `templates/html/`, and `tools/figma.mjs` for turning a JSON frame spec into an editable-layer Plugin API script run through the official Figma MCP server with the user's own account. The public repository stays small, license-clean, and free of personal recordings, voice models, analytics, and brand-specific templates.
 
 ## Request flow
 

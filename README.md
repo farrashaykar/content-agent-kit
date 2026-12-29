@@ -124,6 +124,15 @@ node tools/design-lint.mjs page.html --strict
 
 Both tools use no npm packages. Browser-backed tests skip when no browser is installed. Ready-to-edit English and Indonesian starting points for social covers, carousel slides, pitch slides, and reports live in [`templates/html/`](templates/html/README.md). Read [`docs/DESIGN.md`](docs/DESIGN.md) for checks, thresholds, options, and limits.
 
+For an editable Figma handoff, `tools/figma.mjs` validates a JSON frame spec and generates a Plugin API script that creates named frames, text layers, and rectangles. Run the script through the official Figma MCP server with your own account; the CLI stores no credentials and makes no network calls.
+
+```text
+node tools/figma.mjs validate templates/figma/example-frames.json
+node tools/figma.mjs build templates/figma/example-frames.json --out build-figma.js
+```
+
+Read [`docs/FIGMA.md`](docs/FIGMA.md) for the frame spec and MCP workflow.
+
 ## Licensed assets
 
 `tools/assets.mjs` searches the public Openverse image catalog, applies a conservative license allowlist, and records chosen assets with source, author, license, URL, and date. The default allowlist is CC0, Public Domain Mark, and CC BY; CC BY-SA needs `--allow-share-alike`, while non-commercial, no-derivatives, and unknown licenses are rejected.
@@ -185,7 +194,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | HTML export, static design lint, licensed asset search with manifest verification, and shared visual templates have started in Phase 2. Figma, audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -200,7 +209,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |
