@@ -20,3 +20,24 @@ tmp/
 .DS_Store
 Thumbs.db
 *.log
+
+# Recordings, media, and model weights stay outside the repository
+recordings/
+models/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.opus
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.gguf
+*.safetensors
+*.onnx
+*.ckpt
+*.pt
+*.pth

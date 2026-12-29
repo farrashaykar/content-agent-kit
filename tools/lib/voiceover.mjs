@@ -69,14 +69,16 @@ export function parseVoiceScript(text) {
 
 function textStats(ast) {
   const stats = { words: 0, characters: 0, pauses: 0, pauseMs: 0, inlineTags: { emphasis: 0, spell: 0, lang: 0, slow: 0, fast: 0 } };
+  let wordText = "";
   const visit = (nodes) => {
     for (const node of nodes) {
       if (node.type === "text") {
         stats.characters += node.value.length;
-        stats.words += node.value.trim() ? node.value.trim().split(/\s+/).filter(Boolean).length : 0;
+        wordText += node.value;
       } else if (node.type === "pause") {
         stats.pauses += 1;
         stats.pauseMs += node.ms;
+        wordText += " ";
       } else if (node.type === "inline") {
         stats.inlineTags[node.tag] += 1;
         visit(node.children);
@@ -84,6 +86,7 @@ function textStats(ast) {
     }
   };
   visit(ast.children);
+  stats.words = wordText.trim() ? wordText.trim().split(/\s+/).filter(Boolean).length : 0;
   return stats;
 }
 

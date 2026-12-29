@@ -131,8 +131,12 @@ Batas platform dapat berubah. Periksa bantuan platform terbaru sebelum menerbitk
 | `node tools/voice.mjs convert <script.md> --engine ssml` | Tag voiceover netral ke SSML, Azure, ElevenLabs, atau teks OpenAI |
 | `node tools/subtitles.mjs check <file.srt>` | Pemeriksaan timing, panjang baris, dan kecepatan baca subtitle SRT/WebVTT |
 | `node tools/subtitles.mjs convert <file.srt> --to vtt` | Konversi SRT dan WebVTT |
+| `node tools/recording.mjs teleprompter <script.md>` | Teks teleprompter polos dan estimasi durasi dari skrip voiceover netral |
+| `node tools/recording.mjs check <voice-project.json>` | Validasi manifest suara: consent, path rekaman eksternal, antarmuka pelatihan |
+| `node tools/video.mjs validate <video-plan.json>` | Validasi scene video, aset, dan kredit |
+| `node tools/video.mjs credits <video-plan.json> --out CREDITS.md` | Generate lembar kredit aset video |
 
-Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
+Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .opencode/skills` memasang kedua skill ke folder skill agen Anda. Ekspor dan design lint dijelaskan di [`docs/DESIGN.md`](../DESIGN.md), aset berlisensi di [`docs/ASSETS.md`](../ASSETS.md), handoff Figma di [`docs/FIGMA.md`](../FIGMA.md), voiceover di [`docs/VOICE.md`](../VOICE.md), subtitle di [`docs/SUBTITLES.md`](../SUBTITLES.md), rekaman di [`docs/RECORDING.md`](../RECORDING.md), video dan kredit di [`docs/VIDEO.md`](../VIDEO.md). Tes berbasis browser dilewati bila Chrome, Chromium, Edge, atau Brave tidak terpasang.
 
 ## Selalu mutakhir
 

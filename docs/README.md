@@ -14,6 +14,8 @@ Start with the root [README](../README.md) for installation and the quick start.
 | [Figma handoff](FIGMA.md) | Frame spec to editable Figma layers through the official Figma MCP server and user-owned account |
 | [Voiceover tags](VOICE.md) | Neutral pause, emphasis, spell, language, and rate tags plus SSML, Azure, ElevenLabs, and OpenAI converters |
 | [Subtitles](SUBTITLES.md) | SRT/WebVTT parsing, conversion, line limits, timing checks, and reading-speed limits |
+| [Recording and teleprompter](RECORDING.md) | Teleprompter text, duration estimate, voice project manifest, consent, training interface |
+| [Video plan and credits](VIDEO.md) | Scene plan validation, credit sheet generation, HTML video timeline template |
 | [Updating](UPDATING.md) | Automatic sync, clone updates, installed skill updates, scheduling, safety |
 | [Roadmap](ROADMAP.md) | Phase status and later production, audio/video, publishing, and ecosystem work |
 | [Migration](MIGRATION.md) | What moved from the private workspace, what stayed private, clean-history policy |

@@ -158,6 +158,19 @@ node tools/subtitles.mjs convert captions.srt --to vtt --out captions.vtt
 
 Baca [`docs/VOICE.md`](docs/VOICE.md) dan [`docs/SUBTITLES.md`](docs/SUBTITLES.md) untuk tag, mesin, ambang, dan batasnya.
 
+## Rekaman dan video
+
+`tools/recording.mjs` mengubah skrip voiceover netral menjadi teks teleprompter dengan estimasi durasi dan memvalidasi manifest proyek suara untuk consent, path rekaman eksternal, dan pengaturan pelatihan. `tools/video.mjs` memvalidasi rencana scene video, mewajibkan kredit untuk setiap aset yang dipakai di scene, dan menghasilkan lembar kredit markdown atau teks. Template timeline HTML opsional di `templates/video/html-timeline/` menyediakan scene 1280 x 720 deterministik untuk HyperFrames atau alur capture HTML apa pun. Tidak ada rekaman, model, atau file video yang dibundel.
+
+```text
+node tools/recording.mjs teleprompter templates/voiceover/example-script.md --wpm 145
+node tools/recording.mjs check templates/voiceover/voice-project.json
+node tools/video.mjs validate templates/video/video-plan.json
+node tools/video.mjs credits templates/video/video-plan.json --out CREDITS.md
+```
+
+Baca [`docs/RECORDING.md`](docs/RECORDING.md) dan [`docs/VIDEO.md`](docs/VIDEO.md) untuk field manifest, aturan privasi, dan batasnya.
+
 ## Pakai agen apa pun
 
 [`AGENTS.md`](AGENTS.md) adalah pintu masuk portabel. File ini bisa dibaca agen yang memahami instruksi repositori, seperti OpenCode, Claude Code, Codex, dan Cursor. Skill inti bersifat mandiri di `skills/content-agent-kit/`: referensi, agen, workflow, prompt, dan konfigurasi format ikut di dalamnya. Pasang kedua skill ke folder skill proyek dengan:
@@ -207,7 +220,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 dimulai dengan tag voiceover dan pemeriksaan subtitle. Alur rekaman, template video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
+| Fase 1 adalah inti teks | Fase 2 menambahkan ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, template visual bersama, dan handoff Figma. Fase 3 menambahkan tag voiceover, pemeriksaan subtitle, antarmuka teleprompter dan manifest pelatihan, rencana video dan kredit, serta template timeline video HTML. Pustaka referensi marketing serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |
@@ -222,7 +235,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Skill inti mandiri: referensi, agen, workflow, prompt, konfigurasi format dan kanal |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Skill anti-slop dan humanizer vendored |
 | [`templates/`](templates/en/brief.md) | Brief dan 12 template format Inggris serta Indonesia |
-| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | CLI tanpa dependensi, installer dan updater, lint, ejaan, design lint, ekspor HTML, pencarian aset berlisensi, handoff Figma, tag voiceover, subtitle, rekaman, kredit video, sync, links, visuals |
 | [`examples/`](examples/README.md) | Dua kampanye fiktif yang tervalidasi |
 | [`evals/`](evals/README.md) | Kasus practice dan test terkunci, grader, runner, hasil baseline |
 | [`tests/`](tests/kit.test.mjs) | Tes tanpa model dengan `node --test` |

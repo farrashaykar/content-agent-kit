@@ -29,8 +29,9 @@ test("required project files exist and the root layout is self-contained", () =>
     "evals/README.md", "evals/rubric.md", "evals/grade.mjs", "evals/run.mjs", "evals/score.mjs", "evals/freeze.mjs", "evals/test-lock.json", "evals/RESULTS.md",
     "examples/README.md", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md",
     "templates/html/README.md", "templates/html/social-cover.html", "templates/html/report.html", "templates/html/id/social-cover.html",
-    "templates/figma/example-frames.json", "templates/voiceover/example-script.md",
-    "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md",
+    "templates/figma/example-frames.json", "templates/voiceover/example-script.md", "templates/voiceover/voice-project.json",
+    "templates/video/video-plan.json", "templates/video/html-timeline/index.html", "templates/video/html-timeline/README.md",
+    "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/recording.mjs", "tools/video.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "tools/lib/recording.mjs", "tools/lib/video.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md", "docs/RECORDING.md", "docs/VIDEO.md",
     ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
     ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/false_positive.yml", ".github/ISSUE_TEMPLATE/format_or_rule_proposal.yml",
   ]) assert.ok(existsSync(join(ROOT, file)), file);
@@ -47,7 +48,7 @@ test("package.json is private, zero-dependency, Node 20+, and exposes the CLI an
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
   assert.equal(pkg.repository.url, "git+https://github.com/farrashaykar/content-agent-kit.git");
-  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "design", "render", "assets", "figma", "voice", "subtitles", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
+  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "design", "render", "assets", "figma", "voice", "subtitles", "recording", "video", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
   assert.match(pkg.scripts.test, /node --test tests\/\*\.test\.mjs/);
   assert.match(pkg.scripts.lint, /node tools\/lint\.mjs/);
 });
@@ -74,7 +75,7 @@ test("READMEs keep the switcher, contain no em dash, and use no dash or asterisk
 test("public files contain no personal archive folders, media, model weights, or secrets", () => {
   const forbiddenDirs = ["rekaman", "konteks", "rencana", "analitik", "konten", "template", ".claude"];
   for (const dir of forbiddenDirs) assert.ok(!existsSync(join(ROOT, dir)), `private archive folder present: ${dir}`);
-  const forbiddenExt = new Set([".mp3", ".wav", ".flac", ".m4a", ".ogg", ".mp4", ".mov", ".webm", ".safetensors", ".bin", ".onnx", ".pt", ".pth", ".xlsx", ".zip", ".env", ".pem", ".key"]);
+  const forbiddenExt = new Set([".mp3", ".wav", ".flac", ".m4a", ".ogg", ".aac", ".opus", ".mp4", ".mov", ".webm", ".mkv", ".safetensors", ".bin", ".onnx", ".pt", ".pth", ".gguf", ".ckpt", ".xlsx", ".zip", ".env", ".pem", ".key"]);
   for (const file of relFiles) assert.ok(!forbiddenExt.has(extname(file).toLowerCase()), `forbidden artifact: ${file}`);
   const secretPatterns = [/sk_[a-f0-9]{32,}/, /sk-ant-[\w-]{20,}/, /gh[opsu]_\w{30,}/, /github_pat_\w{30,}/, /figd_[\w-]{20,}/, /AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY/];
   for (const file of files) {

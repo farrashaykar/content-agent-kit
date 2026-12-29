@@ -158,6 +158,19 @@ node tools/subtitles.mjs convert captions.srt --to vtt --out captions.vtt
 
 Read [`docs/VOICE.md`](docs/VOICE.md) and [`docs/SUBTITLES.md`](docs/SUBTITLES.md) for tags, engines, thresholds, and limits.
 
+## Recording and video
+
+`tools/recording.mjs` turns a neutral voiceover script into teleprompter text with a duration estimate and validates a voice project manifest for consent, external recording paths, and training settings. `tools/video.mjs` validates video scene plans, requires a credit for every asset used in a scene, and generates markdown or text credit sheets. The optional HTML timeline template in `templates/video/html-timeline/` provides deterministic 1280 x 720 scenes for HyperFrames or any HTML capture flow. No recordings, models, or video files are bundled.
+
+```text
+node tools/recording.mjs teleprompter templates/voiceover/example-script.md --wpm 145
+node tools/recording.mjs check templates/voiceover/voice-project.json
+node tools/video.mjs validate templates/video/video-plan.json
+node tools/video.mjs credits templates/video/video-plan.json --out CREDITS.md
+```
+
+Read [`docs/RECORDING.md`](docs/RECORDING.md) and [`docs/VIDEO.md`](docs/VIDEO.md) for manifest fields, privacy rules, and limits.
+
 ## Bring your own agent
 
 [`AGENTS.md`](AGENTS.md) is the portable entry point. It works in any agent that reads repository instructions, such as OpenCode, Claude Code, Codex, and Cursor. The core skill is self-contained under `skills/content-agent-kit/`: references, agents, workflows, prompts, and format config travel together. Install both skills into a project skills directory with:
@@ -207,7 +220,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 starts with voiceover tags and subtitle checks. Recording workflows, video templates, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Phase 1 is the text core | Phase 2 adds HTML export, static design lint, licensed asset search with manifest verification, shared visual templates, and Figma handoff. Phase 3 adds voiceover tags, subtitle checks, teleprompter and training manifest interfaces, video plans and credits, and an HTML video timeline template. The marketing reference library and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |
@@ -222,7 +235,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 | [`skills/content-agent-kit/`](skills/content-agent-kit/SKILL.md) | Self-contained core skill: references, agents, workflows, prompts, format and channel config |
 | [`skills/not-just-x/`](skills/not-just-x/SKILL.md) | Vendored anti-slop and humanizer skill |
 | [`templates/`](templates/en/brief.md) | English and Indonesian briefs and 12 format templates |
-| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, sync, links, visuals |
+| [`tools/`](tools/kit.mjs) | Zero-dependency CLI, installer and updater, lint, spelling, design lint, HTML export, licensed asset search, Figma handoff, voiceover tags, subtitles, recording, video credits, sync, links, visuals |
 | [`examples/`](examples/README.md) | Two validated fictional campaigns |
 | [`evals/`](evals/README.md) | Practice and frozen test cases, grader, runner, published baseline results |
 | [`tests/`](tests/kit.test.mjs) | Model-free tests run with `node --test` |

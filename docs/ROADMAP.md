@@ -10,7 +10,7 @@
 | 1 | Text core: 12 formats, 11 channels, self-contained skill, agents, workflows, prompts, templates, CLI, QA, evaluation, auto-updates | Done; public repository, auto-merge, and model baseline; release not yet tagged |
 | 1.1 | Open-source hardening: structure, Indonesian layer, grader fixes, workflow security, community files, model baseline | Done |
 | 2 | Production adapters: visual HTML export, Figma, licensed asset search, design lint | Done: export, browser checks, design lint, assets, shared templates, Figma handoff |
-| 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | In progress: voiceover tags and subtitle checks done |
+| 3 | Audio and video adapters: voiceover tags, subtitle checks, recording and training pipeline interfaces | Done: voiceover, subtitles, teleprompter/training manifest, HTML timeline, video credits |
 | 4 | Publishing and analytics adapters with human approval gates | Planned |
 | 5 | Ecosystem: more languages, plugin packaging, community format packs | Exploratory |
 
@@ -58,9 +58,9 @@ These existed in the private `konten` workspace and are intentionally outside th
 
 - [x] Neutral voiceover tag schema and converters for multiple TTS engines; user-supplied voice models only. `tools/voice.mjs` validates `[pause]`, `[emphasis]`, `[spell]`, `[lang]`, `[slow]`, and `[fast]` tags and converts to generic SSML, Azure Speech SSML (user-supplied voice and locale), ElevenLabs break-tag text, and OpenAI plain text. No voice models, recordings, credentials, or network calls are bundled. Detailed in `docs/VOICE.md`.
 - [x] Subtitle format and reading-speed checker, cross-platform. `tools/subtitles.mjs` parses and converts SRT/WebVTT and checks timing, overlaps, minimum duration, two-line and 42-character limits, 17 CPS reading speed, and number-unit line splits; warnings fail under `--strict`. Detailed in `docs/SUBTITLES.md`.
-- [ ] Recording teleprompter and training pipeline interfaces without bundling voice recordings or model weights.
-- [ ] HyperFrames or equivalent HTML-to-video project template, generic and optional.
-- [ ] Asset and credit manifest flow for video scenes.
+- [x] Recording teleprompter and training pipeline interfaces without bundling voice recordings or model weights. `tools/recording.mjs` outputs plain teleprompter text with a pressure-free duration estimate (words per minute plus pauses) and validates a voice project manifest with consent, external audio paths, unique recording ids, training consent, sample references, and an external output model path. `.gitignore` and repository tests exclude audio/video/model artifacts. Detailed in `docs/RECORDING.md`.
+- [x] HyperFrames or equivalent HTML-to-video project template, generic and optional. `templates/video/html-timeline/index.html` is a 1280x720, three-scene HTML/CSS/JS stage with deterministic `?scene=N` selection, no remote assets or libraries, and passing design lint plus browser checks. Detailed in `docs/VIDEO.md`.
+- [x] Asset and credit manifest flow for video scenes. `tools/video.mjs` validates ordered non-overlapping scenes, asset metadata under the conservative license allowlist, required credits for every used asset, author and license text in each credit, and generates markdown or text credit sheets. Example plan is in `templates/video/video-plan.json`; detailed in `docs/VIDEO.md`.
 
 ## Phase 4: publishing and analytics adapters
 
