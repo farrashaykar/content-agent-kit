@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="docs/assets/banner.svg" alt="content-agent-kit: from brief to every channel, without the slop" width="100%">
 </p>
 
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="English and Indonesian">
   <a href="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml/badge.svg" alt="tests"></a>
   <a href="https://toolindex.org/tools/content-agent-kit/"><img src="https://toolindex.org/badges/content-agent-kit.svg" alt="Listed in ToolIndex"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-v1.0.0-ff6a3d.svg" alt="ClawHub"></a>
+  <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
 </p>
 
 <p align="center">
