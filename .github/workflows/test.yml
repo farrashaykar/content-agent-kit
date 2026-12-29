@@ -11,9 +11,6 @@ permissions:
 
 jobs:
   test:
-    # The sync workflow tests the exact snapshot in its read-only prepare job and merges immediately.
-    # Skipping the automation branch prevents a red pull_request run after its short-lived branch is deleted.
-    if: github.event_name != 'pull_request' || github.head_ref != 'automation/sync-not-just-x'
     strategy:
       matrix:
         os: [ubuntu-latest]

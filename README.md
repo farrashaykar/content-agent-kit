@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://farrashaykar.github.io/content-agent-kit/"><img src="https://img.shields.io/badge/docs-site-0f172a.svg" alt="Documentation site"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://unyly.org/skill/content-agent-kit"><img src="https://unyly.org/badge/skill/content-agent-kit.svg" alt="content-agent-kit on Unyly"></a>
 </p>
@@ -219,7 +220,15 @@ node tools/install-skills.mjs install --target .opencode/skills
 
 Use `.claude/skills` or `.agents/skills` instead when your host expects that folder. You can also point the agent at `AGENTS.md` and `skills/` directly. The kit does not modify global agent configuration, does not add model or agent routing, and does not call Claude Code. Use the default model already configured in your host.
 
-An optional read-only MCP stdio server is available with `node tools/mcp.mjs`; add it to your host's MCP config yourself and read [`docs/MCP.md`](docs/MCP.md). To preview the documentation as a static site, run `node tools/docs-site.mjs build` and open `docs/_site/index.html`; see [`docs/SITE.md`](docs/SITE.md).
+For a skill-only install through the Skills CLI:
+
+```text
+npx skills add farrashaykar/content-agent-kit --skill content-agent-kit --skill not-just-x --agent opencode --copy
+```
+
+Replace `opencode` with your host id, or omit the agent flag for interactive selection. This copies the two skill folders and their Markdown references and agents; the CLI, workspace templates, and standalone updater stay in a clone or the ClawHub package. Details are in [`docs/UPDATING.md`](docs/UPDATING.md).
+
+An optional read-only MCP stdio server is available with `node tools/mcp.mjs`; add it to your host's MCP config yourself and read [`docs/MCP.md`](docs/MCP.md). The documentation site is live at [farrashaykar.github.io/content-agent-kit](https://farrashaykar.github.io/content-agent-kit/); preview it locally with `node tools/docs-site.mjs build` and read [`docs/SITE.md`](docs/SITE.md).
 
 ## Stay current
 
@@ -234,7 +243,7 @@ The repository keeps itself current, and users update clones or installed skill 
 | Update installed skills without a clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
 | Maintainer refresh from a sibling upstream checkout | `npm run sync:skill` and `npm run sync:check` |
 
-`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests and kit checks in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact, opens a PR, and merges it. It requests GitHub auto-merge first; when branch protection rules are absent, it merges the tested PR directly with squash and deletes the branch. Repository setting **Allow GitHub Actions to create and approve pull requests** is required to open the PR. **Allow auto-merge** is optional because the write job merges directly when branch protection is absent. Dependabot keeps pinned Actions current.
+`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests and kit checks in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact, opens a PR, waits for the required `tests` checks on that PR, merges with squash, deletes the branch, and dispatches `tests` on merged `main`. The `main-protection` ruleset requires the four Linux and Windows test checks for pull requests and blocks branch deletion and force pushes; repository admins keep a bypass for direct maintainer pushes. GitHub Actions cannot be added as a ruleset bypass actor on a personal repository, so the automation PR passes the same required checks instead of bypassing them. Repository setting **Allow GitHub Actions to create and approve pull requests** is required to open the PR. **Allow auto-merge** is optional and not used by the workflow. Dependabot keeps pinned Actions current.
 
 The installer writes a manifest with SHA-256 hashes and copies a standalone updater next to the skills. Local edits inside managed skill folders are not overwritten unless `--force` is passed. Do not edit `skills/not-just-x/` by hand in this repository; fixes belong upstream. Read [`docs/UPDATING.md`](docs/UPDATING.md) for scheduling, safety rules, and details.
 

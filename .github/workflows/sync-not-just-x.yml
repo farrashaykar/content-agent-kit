@@ -144,21 +144,34 @@ jobs:
             PR_NUMBER="${PR_URL##*/}"
           fi
           echo "Opened PR #$PR_NUMBER for $HEAD_SHA"
-          if gh pr merge "$PR_NUMBER" --auto --squash --match-head-commit "$HEAD_SHA"; then
-            echo "Auto-merge enabled for PR #$PR_NUMBER."
-            exit 0
+          echo "Waiting for pull request checks to appear."
+          checks_seen=false
+          for attempt in $(seq 1 20); do
+            CHECK_COUNT="$(gh pr view "$PR_NUMBER" --json statusCheckRollup --jq '.statusCheckRollup | length')"
+            if [ "$CHECK_COUNT" -gt 0 ]; then
+              checks_seen=true
+              break
+            fi
+            sleep 15
+          done
+          if [ "$checks_seen" != "true" ]; then
+            echo "::error::No pull request checks appeared for PR #$PR_NUMBER."
+            exit 1
           fi
-          echo "GitHub auto-merge is unavailable without branch protection rules; merging the tested PR directly."
+          if ! gh pr checks "$PR_NUMBER" --watch --fail-fast --interval 15; then
+            echo "::error::Pull request checks did not pass for PR #$PR_NUMBER. The PR is left open for review."
+            exit 1
+          fi
           merged=false
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if gh pr merge "$PR_NUMBER" --squash --delete-branch --match-head-commit "$HEAD_SHA"; then
               merged=true
               break
             fi
-            sleep 3
+            sleep 6
           done
           if [ "$merged" != "true" ]; then
-            echo "::error::PR #$PR_NUMBER could not be merged automatically. Merge it manually or enable branch protection with auto-merge."
+            echo "::error::PR #$PR_NUMBER could not be merged after checks passed. Merge it manually."
             exit 1
           fi
           echo "Merged PR #$PR_NUMBER into main."

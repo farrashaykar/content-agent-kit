@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://farrashaykar.github.io/content-agent-kit/"><img src="https://img.shields.io/badge/docs-site-0f172a.svg" alt="Situs dokumentasi"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://unyly.org/skill/content-agent-kit"><img src="https://unyly.org/badge/skill/content-agent-kit.svg" alt="content-agent-kit di Unyly"></a>
 </p>
@@ -219,7 +220,15 @@ node tools/install-skills.mjs install --target .opencode/skills
 
 Gunakan `.claude/skills` atau `.agents/skills` bila host Anda memerlukan folder itu. Anda juga bisa mengarahkan agen langsung ke `AGENTS.md` dan `skills/`. Kit ini tidak mengubah konfigurasi global agen, tidak menambah routing model atau agen, dan tidak memanggil Claude Code. Gunakan model default yang sudah dikonfigurasi di host Anda.
 
-Server MCP stdio read-only opsional tersedia lewat `node tools/mcp.mjs`; tambahkan sendiri ke konfigurasi MCP host Anda dan baca [`docs/MCP.md`](docs/MCP.md). Untuk melihat dokumentasi sebagai situs statis, jalankan `node tools/docs-site.mjs build` lalu buka `docs/_site/index.html`; lihat [`docs/SITE.md`](docs/SITE.md).
+Untuk pemasangan khusus skill lewat Skills CLI:
+
+```text
+npx skills add farrashaykar/content-agent-kit --skill content-agent-kit --skill not-just-x --agent opencode --copy
+```
+
+Ganti `opencode` dengan id host Anda, atau hilangkan flag agen untuk memilih secara interaktif. Perintah ini menyalin dua folder skill beserta referensi dan agen Markdown-nya; CLI, template workspace, dan updater mandiri tetap ada di clone atau paket ClawHub. Detailnya ada di [`docs/UPDATING.md`](docs/UPDATING.md).
+
+Server MCP stdio read-only opsional tersedia lewat `node tools/mcp.mjs`; tambahkan sendiri ke konfigurasi MCP host Anda dan baca [`docs/MCP.md`](docs/MCP.md). Situs dokumentasi tersedia di [farrashaykar.github.io/content-agent-kit](https://farrashaykar.github.io/content-agent-kit/); pratinjau lokal dengan `node tools/docs-site.mjs build` dan baca [`docs/SITE.md`](docs/SITE.md).
 
 ## Selalu mutakhir
 
@@ -234,7 +243,7 @@ Repo ini memperbarui dirinya sendiri, dan pengguna memperbarui clone atau salina
 | Perbarui salinan skill tanpa clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
 | Segarkan manual dari checkout upstream bersebelahan | `npm run sync:skill` dan `npm run sync:check` |
 
-`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream dan pemeriksaan kit di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak, membuka PR, dan menggabungkannya. Workflow meminta auto-merge GitHub lebih dulu; bila aturan proteksi branch tidak ada, PR yang sudah diuji digabung langsung dengan squash dan branch-nya dihapus. Pengaturan repo **Allow GitHub Actions to create and approve pull requests** wajib agar PR bisa dibuka. **Allow auto-merge** opsional karena job tulis menggabung langsung bila proteksi branch tidak ada. Dependabot menjaga Actions yang di-pin tetap mutakhir.
+`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream dan pemeriksaan kit di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak, membuka PR, menunggu pemeriksaan `tests` wajib di PR itu, menggabungkan dengan squash, menghapus branch, dan memicu `tests` di `main` hasil merge. Ruleset `main-protection` mewajibkan empat pemeriksaan tes Linux dan Windows untuk pull request serta memblokir penghapusan branch dan force push; admin repositori tetap punya bypass untuk push langsung maintainer. GitHub Actions tidak bisa dijadikan aktor bypass ruleset di repositori pribadi, jadi PR otomasi lulus pemeriksaan wajib yang sama, bukan melewatinya. Pengaturan repo **Allow GitHub Actions to create and approve pull requests** wajib agar PR bisa dibuka. **Allow auto-merge** opsional dan tidak dipakai workflow. Dependabot menjaga Actions yang di-pin tetap mutakhir.
 
 Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di samping skill. Suntingan lokal di dalam folder skill terkelola tidak ditimpa tanpa `--force`. Jangan menyunting `skills/not-just-x/` di repo ini secara manual; perbaikan dikirim ke upstream. Jadwal, aturan keamanan, dan detailnya ada di [`docs/UPDATING.md`](docs/UPDATING.md).
 

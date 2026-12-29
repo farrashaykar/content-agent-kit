@@ -40,7 +40,7 @@ test("required project files exist and the root layout is self-contained", () =>
     "templates/id/formats/landing-page.md", "templates/id/formats/product-page.md", "templates/id/formats/docs.md", "templates/id/formats/support-reply.md",
     "skills/content-agent-kit/references/language-packs/zh.md",
     "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/recording.mjs", "tools/video.mjs", "tools/publish.mjs", "tools/analytics.mjs", "tools/action.mjs", "tools/mcp.mjs", "tools/docs-site.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "tools/lib/recording.mjs", "tools/lib/video.mjs", "tools/lib/publish.mjs", "tools/lib/analytics.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md", "docs/RECORDING.md", "docs/VIDEO.md", "docs/PUBLISHING.md", "docs/ANALYTICS.md", "docs/LANGUAGE_PACKS.md", "docs/FORMAT_PACKS.md", "docs/ACTION.md", "docs/MCP.md", "docs/SITE.md", "docs/PEERS.md", "docs/AUDIT.md", "action.yml",
-    ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
+    ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/workflows/pages.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
     ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/false_positive.yml", ".github/ISSUE_TEMPLATE/format_or_rule_proposal.yml",
   ]) assert.ok(existsSync(join(ROOT, file)), file);
   assert.deepEqual(rootDirs, [".github", "docs", "evals", "examples", "skills", "templates", "tests", "tools"]);
@@ -121,9 +121,25 @@ test("CI workflow runs lint, tests, links, and visuals on Linux and Windows with
   assert.match(yml, /node --test tests\/\*\.test\.mjs/);
   assert.match(yml, /node tools\/links\.mjs/);
   assert.match(yml, /node tools\/visuals\.mjs --check/);
-  assert.match(yml, /if: github\.event_name != 'pull_request' \|\| github\.head_ref != 'automation\/sync-not-just-x'/);
+  assert.match(yml, /pull_request:/);
+  assert.doesNotMatch(yml, /automation\/sync-not-just-x/);
   const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
   assert.ok(uses.length >= 2);
+  for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
+});
+
+test("pages workflow builds the docs site and deploys it with Pages permissions and pinned actions", () => {
+  const yml = read(".github/workflows/pages.yml");
+  assert.match(yml, /push:\n    branches: \[main\]/);
+  assert.match(yml, /workflow_dispatch:/);
+  assert.match(yml, /permissions:\n  contents: read\n  pages: write\n  id-token: write/);
+  assert.match(yml, /node tools\/docs-site\.mjs build --out docs\/_site --force/);
+  assert.match(yml, /actions\/upload-pages-artifact@[0-9a-f]{40}/);
+  assert.match(yml, /path: docs\/_site/);
+  assert.match(yml, /actions\/deploy-pages@[0-9a-f]{40}/);
+  assert.match(yml, /environment:\n      name: github-pages/);
+  const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
+  assert.ok(uses.length >= 5);
   for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
 });
 
@@ -144,8 +160,7 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   assert.match(yml, /find \.sync -type l/);
   assert.match(yml, /UNEXPECTED=/);
   assert.match(yml, /gh pr create/);
-  assert.match(yml, /gh pr merge "\$PR_NUMBER" --auto --squash --match-head-commit "\$HEAD_SHA"/);
-  assert.match(yml, /GitHub auto-merge is unavailable without branch protection rules; merging the tested PR directly\./);
+  assert.match(yml, /gh pr checks "\$PR_NUMBER" --watch --fail-fast --interval 15/);
   assert.match(yml, /gh pr merge "\$PR_NUMBER" --squash --delete-branch --match-head-commit "\$HEAD_SHA"/);
   assert.match(yml, /if \[ "\$merged" != "true" \]; then/);
   assert.match(yml, /gh workflow run test\.yml --ref main/);

@@ -33,10 +33,11 @@ Do not edit files under `skills/not-just-x/` by hand. That folder is a byte-for-
 
 - Local refresh from a sibling checkout: `npm run sync:skill`
 - Verify the manifest and local copy: `npm run sync:check`
-- CI refresh: the `sync-not-just-x` workflow runs every 6 hours at 23 minutes past the hour and on manual dispatch. Its read-only `prepare` job runs upstream tests, syncs, tests the kit, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json`. Its `open-pr` job has write access, rejects symlinks and unexpected paths, commits those two paths, opens a PR, requests auto-merge, merges the tested PR directly with squash when branch protection rules are absent, and dispatches the `tests` workflow on merged `main`. The `tests` workflow skips the short-lived `automation/sync-not-just-x` pull request so no failed check appears after its branch is deleted.
-- If upstream content is unchanged, a sync keeps the previous date and creates no diff. If upstream tests fail, nothing merges.
+- CI refresh: the `sync-not-just-x` workflow runs every 6 hours at 23 minutes past the hour and on manual dispatch. Its read-only `prepare` job runs upstream tests, syncs, tests the kit, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json`. Its `open-pr` job has write access, rejects symlinks and unexpected paths, commits those two paths, opens a PR, waits for the `tests` checks on that PR to pass, squash-merges the PR pinned to the tested head commit, deletes the branch, and dispatches the `tests` workflow on merged `main`.
+- The `main-protection` ruleset requires the four `tests` matrix checks on pull requests, blocks branch deletion and non-fast-forward updates, and keeps an admin-role bypass for direct maintainer pushes. GitHub Actions cannot be a ruleset bypass actor on a personal repository, so automation PRs pass the same required checks.
+- If upstream content is unchanged, a sync keeps the previous date and creates no diff. If upstream tests or pull request checks fail, nothing merges and the PR stays open.
 - Actions are pinned to full commit SHAs. Dependabot updates them weekly; do not replace pins with floating tags.
-- Required repository settings are **Allow GitHub Actions to create and approve pull requests**. The default workflow token stays read-only; only the final job asks for write permissions. **Allow auto-merge** is optional because the direct merge fallback runs without branch protection.
+- Required repository settings are **Allow GitHub Actions to create and approve pull requests**. The default workflow token stays read-only; only the final job asks for write permissions. **Allow auto-merge** is optional and not used by the workflow.
 - Upstream changes that add rules, references, scripts, or license files are copied automatically. Local kit logic must call the upstream scripts and exports instead of reimplementing their rules.
 
 ## User updates
