@@ -17,7 +17,7 @@ The GitHub repository settings are:
 - **Ruleset `main-protection`** is active on `main`. It requires the four `tests` matrix checks `test (ubuntu-latest, 20)`, `test (ubuntu-latest, 22)`, `test (ubuntu-latest, 26)`, and `test (windows-latest, 24)` for pull requests, with `integration_id` 15368 so only GitHub Actions can satisfy them. It also blocks branch deletion and non-fast-forward updates. The repository admin role keeps an always bypass for direct maintainer pushes; external pull requests still need green required checks.
 - **Allow auto-merge** is optional and no longer used by the sync workflow. GitHub Actions cannot be a bypass actor in a ruleset on a personal repository, so the sync workflow lets the `tests` workflow run on its PR, watches the required checks, then squash-merges the PR pinned to the tested head commit. If checks fail or the merge is rejected, the job fails and leaves the PR open for review.
 
-The `tests` workflow runs on every pull request, including `automation/sync-not-just-x`, so the required checks always report. The separate `prepare` job also runs upstream tests and the kit checks on the exact artifact snapshot before the write job starts. When the write job commits to `main` with `GITHUB_TOKEN`, GitHub does not start a second `tests` workflow for that push; the write job therefore dispatches `tests` on merged `main` after the merge completes.
+The `tests` workflow runs on every pull request. A pull request created with `GITHUB_TOKEN` can leave its `pull_request` run in `action_required`, with no jobs, so the sync write job explicitly dispatches `tests` on the PR branch; those check runs attach to the tested head commit and satisfy the ruleset. The separate `prepare` job also runs upstream tests and the kit checks on the exact artifact snapshot before the write job starts. When the write job commits to `main` with `GITHUB_TOKEN`, GitHub does not start a second `tests` workflow for that push; the write job therefore dispatches `tests` on merged `main` after the merge completes.
 
 ## Use a clone
 
@@ -109,6 +109,10 @@ Schedule that command the same way as the clone update if you want zero-touch re
 - The installer and updater do not change global agent configuration, model routing, or shell profiles.
 - Remote updates require `git` and network access to GitHub. `--from` with a local path works without network.
 - The updater does not execute code from the downloaded skills. It clones or reads the source, copies the two managed skill folders, and records hashes.
+
+## Maintainer pre-release check
+
+Scheduled runs can be delayed, and upstream may move between runs. Before a release or a public comparison, run `gh workflow run sync-not-just-x.yml --ref main` and confirm the workflow either reports the vendored copy current or opens and merges a tested sync PR. Then confirm CI and the `pages` workflow are green on `main`. Do not edit `skills/not-just-x/` locally to simulate an update.
 
 ## Upstream `not-just-x` changes
 

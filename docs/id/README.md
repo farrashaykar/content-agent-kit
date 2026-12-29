@@ -150,7 +150,7 @@ Semua tools tanpa dependensi. `node tools/install-skills.mjs install --target .o
 
 Repo ini memperbarui dirinya sendiri:
 
-- `sync-not-just-x` berjalan tiap 6 jam pada menit ke-23 dan bisa dipicu manual. Job pertama hanya membaca: menjalankan tes upstream, sync, tes kit, cek tautan, dan cek visual. Job kedua menerima artefak berisi `skills/not-just-x` dan manifest saja, membuka PR, menunggu pemeriksaan `tests` wajib di PR itu lulus, menggabungkannya dengan squash, menghapus branch, lalu memicu `tests` di `main` hasil merge.
+- `sync-not-just-x` berjalan tiap 6 jam pada menit ke-23 dan bisa dipicu manual. Job pertama hanya membaca: menjalankan tes upstream, sync, tes kit, cek tautan, dan cek visual. Job kedua menerima artefak berisi `skills/not-just-x` dan manifest saja, membuka PR, memicu `tests` di branch PR agar pemeriksaan wajib muncul meski run pull request dari token berstatus `action_required`, menunggu pemeriksaan itu lulus, menggabungkannya dengan squash, menghapus branch, lalu memicu `tests` di `main` hasil merge.
 - Ruleset `main-protection` mewajibkan empat pemeriksaan matriks `tests` untuk pull request, memblokir penghapusan branch dan non-fast-forward, serta menyimpan bypass role admin untuk push langsung maintainer. GitHub Actions tidak bisa menjadi aktor bypass ruleset di repositori pribadi, jadi PR otomasi lulus pemeriksaan yang sama. Bila pemeriksaan atau merge gagal, job gagal dan PR dibiarkan terbuka untuk ditinjau.
 
 Pengguna memperbarui salinan mereka dengan:

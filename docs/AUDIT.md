@@ -7,7 +7,7 @@ Audit date: 29 December 2026. Scope: public repository structure, documentation 
 - Latest verified CI run at audit time: `tests` success on Linux (Node 20, 22, 26) and Windows (Node 24).
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
-- Evaluation surface: 28 practice cases (including all four format-pack formats and one Chinese article), 13 fresh Cycle 3 frozen official cases with lock, deterministic grader, three published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 3 passed practice 23/23 and official 11/13 (12/13 after manual review).
+- Evaluation surface: 41 practice cases (including all four format-pack formats, one Chinese article, and the rotated Cycle 2 and Cycle 3 official cases), 13 fresh Cycle 4 frozen official cases with lock, deterministic grader, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 3 baseline passed practice 23/23 and official 11/13 (12/13 after manual review); the expanded practice check and Cycle 4 results are recorded after their runs.
 - Vendored upstream `not-just-x`: manifest commit `513e978`; upstream main was `9bfe59a` at audit time and sync runs every 6 hours when GitHub delivers the schedule.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
@@ -43,25 +43,23 @@ Proposals:
 - GitHub repository description previously said "across 12 formats and 11 channels" while the repository ships 16 formats (12 core plus 4 format-pack formats) and a Chinese workspace pack.
 - Description and topics were updated on 30 December 2026 to the current 16-format scope, including Chinese, design lint, MCP, Figma, and GitHub Actions topics.
 
-### 3. Install ergonomics trail the largest peers (medium adoption risk)
+### 3. Install ergonomics trailed the largest peers (resolved during this audit)
 
 - Leading skill repositories support one-command installs through `npx skills` and agent plugin marketplaces, and several ship browser demos or one-file local checks.
-- Content Agent Kit has `tools/install-skills.mjs`, a CLI, an Action, and MCP, but no registry/skills-CLI install path is documented or tested.
+- Content Agent Kit already had `tools/install-skills.mjs`, a CLI, an Action, and MCP, but no documented skills-CLI install path.
+- Verified `npx skills add farrashaykar/content-agent-kit --list` discovers both skills and an install with `--skill content-agent-kit --skill not-just-x --agent opencode --copy` copies both sibling skills and `skills-lock.json` into `.agents/skills`. README, README.id, and `docs/UPDATING.md` now document it as a skill-only install; CLI tools, templates, and the standalone updater remain in the clone or ClawHub package.
 
-Proposal: document and test an `npx skills` or skills.sh-compatible install route, or add a small install guide that copies `skills/content-agent-kit` and `skills/not-just-x` into common host folders. Keep it optional and zero-config.
+### 4. Main branch had no required checks (ruleset active; sync verification pending)
 
-### 4. Main branch has no required checks (medium security/process risk)
+- Workflows are pinned and least-privilege, but `main` previously had no branch protection or ruleset. Human pull requests could merge without green CI.
+- Created the active `main-protection` ruleset on `refs/heads/main`: it blocks deletion and non-fast-forward updates, requires the four `tests` matrix checks `test (ubuntu-latest, 20)`, `test (ubuntu-latest, 22)`, `test (ubuntu-latest, 26)`, and `test (windows-latest, 24)` with `integration_id` 15368, and keeps an always bypass for the repository admin role so maintainers can still push directly.
+- GitHub rejects the built-in GitHub Actions integration as a ruleset bypass actor on a personal repository (`HTTP 422: Actor GitHub Actions integration must be part of the ruleset source or owner organization`). The sync workflow was therefore changed: `test.yml` runs on every pull request including `automation/sync-not-just-x`, and `open-pr` opens the PR, waits for the required checks, squash-merges pinned to the tested head commit, deletes the branch, and dispatches `tests` on merged `main`.
+- First end-to-end sync run after enabling the ruleset is pending; record its run ID here when verified.
 
-- Workflows are pinned and least-privilege, but `main` has no branch protection or ruleset. Human pull requests can merge without green CI.
-- Auto-sync deliberately falls back to direct merge because auto-merge requires branch protection; keep that path working.
+### 5. Docs site was generated locally but not deployed (resolved during this audit)
 
-Proposal: add a ruleset that requires the `tests` workflow for human pull requests while allowing the automation actor to bypass or dispatch tests on the merge commit. Verify the sync workflow after enabling it.
-
-### 5. Docs site is generated locally but not deployed (low risk)
-
-- `tools/docs-site.mjs` builds a script-free static site with internal link rewriting and safe output handling, but there is no Pages workflow.
-
-Proposal: add an optional GitHub Pages workflow pinned to full SHAs, building `docs/_site` on `main` and uploading the artifact. Keep the Markdown files as source of truth.
+- `tools/docs-site.mjs` builds a script-free static site with internal link rewriting and safe output handling, but previously had no Pages workflow.
+- Added `.github/workflows/pages.yml` with pinned full-SHA Actions, `contents: read`, `pages: write`, and `id-token: write`. Enabled repository Pages with `build_type: workflow`, deployed successfully from `main` (run `52583923599`), and verified [farrashaykar.github.io/content-agent-kit](https://farrashaykar.github.io/content-agent-kit/) returns the generated documentation home. The Markdown files remain the source of truth.
 
 ### 6. Peer comparison needs a refresh habit (low risk)
 
@@ -88,9 +86,9 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 |---|---|---|---|
 | P0 | Start Cycle 4 with unexposed replacement cases before any new official claim | Cycle 3 official outputs are now published, so that set is no longer held out | Medium |
 | P0 | Update GitHub description/topics to 16 formats and current adapter list | Completed during this audit | Done |
-| P1 | Add `npx skills`-style install documentation or packaging | Peer benchmark shows install friction matters | Small |
-| P1 | Add branch/ruleset protection with automation bypass | Protects `main` while keeping auto-sync working | Medium |
-| P1 | Deploy `docs/_site` with a pinned Pages workflow | Makes the documentation site discoverable | Small |
+| P1 | Add `npx skills`-style install documentation or packaging | Skills CLI route verified and documented; skill-only scope is explicit | Done |
+| P1 | Add branch/ruleset protection with automation bypass | Ruleset active; sync workflow updated to pass required checks because GitHub Actions cannot bypass on personal repos; end-to-end sync verification pending | In progress |
+| P1 | Deploy `docs/_site` with a pinned Pages workflow | Live at farrashaykar.github.io/content-agent-kit; run `52583923599` succeeded | Done |
 | P2 | Add format-pack and Chinese practice cases, then evaluate | Coverage aligns with shipped features | Medium |
 | P2 | Run multi-run, multi-model practice comparisons | Turns one-run examples into evidence | Medium |
 | P2 | Add a release checklist reminder to refresh peer metrics and sync upstream | Keeps comparison and vendored engine current | Small |

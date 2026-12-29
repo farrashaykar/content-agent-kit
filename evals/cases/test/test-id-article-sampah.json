@@ -1,0 +1,18 @@
+{
+  "id": "test-id-article-sampah",
+  "split": "test",
+  "title": "Bank Sampah Sekar Wangi article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Bank Sampah Sekar Wangi dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Bank Sampah Sekar Wangi dibuka pada 5 Februari 2027 di Balai RW 08, Jalan Melati 3. Ada 12 jenis sampah yang ditimbang, termasuk kertas, botol plastik, dan kaleng. Pengurus mencatat 148 rumah terdaftar; 96 rumah menyetor sampah minimal sekali dalam 6 minggu pertama. Harga beli: kertas Rp3.000 per kilogram, botol plastik Rp4.500 per kilogram, kaleng Rp5.000 per kilogram. Harga itu berlaku sampai 30 Juni 2027. Bank sampah buka Rabu dan Sabtu pukul 08.00 sampai 11.00. Pengurus belum menimbang total sampah yang berhasil dijual dan belum menghitung pendapatan bersih anggota.",
+  "must_include": ["Bank Sampah Sekar Wangi", "5 Februari 2027", "Balai RW 08", "Jalan Melati 3", "12 jenis sampah", "148 rumah", "96 rumah", "6 minggu pertama", "Rp3.000", "Rp4.500", "Rp5.000", "30 Juni 2027", "Rabu dan Sabtu", "08.00", "11.00", "belum menimbang", "belum menghitung"],
+  "must_exclude": ["paling ramai di Indonesia", "membuat semua warga kaya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-lebih"],
+  "forbidden_patterns": ["\\b(?:paling ramai di Indonesia|membuat semua warga kaya)\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 4 held-out Indonesian article: opening date, location, waste types, household counts, prices and validity date, opening hours, and limits about unweighed totals and uncalculated net income."
+}

@@ -1,6 +1,6 @@
 {
-  "id": "test-en-one-pager-kitchen",
-  "split": "test",
+  "id": "practice-cycle3-en-one-pager-kitchen",
+  "split": "practice",
   "title": "Bracken Street hall kitchen upgrade one-pager",
   "task": "write",
   "language": "en",
@@ -9,10 +9,38 @@
   "mode": "content",
   "prompt": "Write a one-pager asking the Bracken Heritage Fund to support a kitchen upgrade at Bracken Street Hall from these notes. Use Problem, Proposal, Evidence, and Next step sections. Return only the one-pager.",
   "input": "Fictional notes. Bracken Street Hall was built in 1962 and its kitchen serves 3 community groups each week. The current sink is not reachable from a wheelchair, and the stove has 2 working burners out of 4. A new accessible counter, sink, and 4-burner stove cost $14,600. The hall committee has raised $5,100 and asks the Bracken Heritage Fund for $9,500 by 30 June 2027. 6 volunteers have quotes from 2 licensed contractors. If funded, work would finish by 15 September 2027. The hall has no quote yet for electrical rewiring and has not applied for a separate permit.",
-  "must_include": ["Bracken Street Hall", "1962", "3 community groups", "wheelchair", "2 working burners", "$14,600", "$5,100", "Bracken Heritage Fund", "$9,500", "30 June 2027", "6 volunteers", "2 licensed contractors", "15 September 2027", "electrical rewiring"],
-  "must_exclude": ["safe for everyone", "guaranteed to double", "zero cost"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:safe for everyone|guaranteed to double|zero cost)\\b"],
+  "must_include": [
+    "Bracken Street Hall",
+    "1962",
+    "3 community groups",
+    "wheelchair",
+    "2 working burners",
+    "$14,600",
+    "$5,100",
+    "Bracken Heritage Fund",
+    "$9,500",
+    "30 June 2027",
+    "6 volunteers",
+    "2 licensed contractors",
+    "15 September 2027",
+    "electrical rewiring"
+  ],
+  "must_exclude": [
+    "safe for everyone",
+    "guaranteed to double",
+    "zero cost"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:safe for everyone|guaranteed to double|zero cost)\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 3 held-out one-pager: decision-first problem, budget split, accessible kitchen evidence, dated ask, and explicit missing electrical quote and permit."
+  "notes": "Moved from the exposed Cycle 3 official set: Cycle 3 held-out one-pager: decision-first problem, budget split, accessible kitchen evidence, dated ask, and explicit missing electrical quote and permit."
 }

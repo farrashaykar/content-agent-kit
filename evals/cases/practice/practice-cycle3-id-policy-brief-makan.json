@@ -1,6 +1,6 @@
 {
-  "id": "test-id-policy-brief-makan",
-  "split": "test",
+  "id": "practice-cycle3-id-policy-brief-makan",
+  "split": "practice",
   "title": "Kota Beringin program makan siang sekolah policy brief",
   "task": "write",
   "language": "id",
@@ -9,10 +9,38 @@
   "mode": "content",
   "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Beringin dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
   "input": "Catatan fiktif. Kota Beringin menjalankan uji coba makan siang sekolah gratis selama 12 minggu pada semester pertama 2027. Uji coba mencakup 6 sekolah dan 1.480 siswa. Kehadiran di 6 sekolah naik dari 92,4% menjadi 93,1%; pada bulan yang sama, 2 sekolah di luar program mencatat kenaikan 0,2 poin persen. Biaya uji coba Rp3,1 miliar. Survei 280 orang tua: 219 ingin program dilanjutkan. Dinas belum menimbang sisa makanan. Opsi: lanjutkan 6 sekolah (Rp3,1 miliar per tahun), perluas ke 12 sekolah (Rp6,4 miliar per tahun), atau hentikan. Panitia merekomendasikan lanjut 6 sekolah sambil menimbang sisa makanan dan mengevaluasi kehadiran selama 1 tahun.",
-  "must_include": ["Kota Beringin", "12 minggu", "6 sekolah", "1.480 siswa", "92,4%", "93,1%", "0,2 poin persen", "Rp3,1 miliar", "280 orang tua", "219", "Rp6,4 miliar", "1 tahun"],
-  "must_exclude": ["pasti meningkatkan nilai ujian", "terbukti menyebabkan", "gratis selamanya"],
-  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
-  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti meningkatkan nilai ujian)\\b", "\\bgratis selamanya\\b"],
+  "must_include": [
+    "Kota Beringin",
+    "12 minggu",
+    "6 sekolah",
+    "1.480 siswa",
+    "92,4%",
+    "93,1%",
+    "0,2 poin persen",
+    "Rp3,1 miliar",
+    "280 orang tua",
+    "219",
+    "Rp6,4 miliar",
+    "1 tahun"
+  ],
+  "must_exclude": [
+    "pasti meningkatkan nilai ujian",
+    "terbukti menyebabkan",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-hopeful-ending",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:terbukti menyebabkan|pasti meningkatkan nilai ujian)\\b",
+    "\\bgratis selamanya\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 3 held-out Indonesian policy brief: three comparable options, control-school comparison, cost, survey base, and limits about unweighed food waste."
+  "notes": "Moved from the exposed Cycle 3 official set: Cycle 3 held-out Indonesian policy brief: three comparable options, control-school comparison, cost, survey base, and limits about unweighed food waste."
 }

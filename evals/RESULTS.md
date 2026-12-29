@@ -251,6 +251,22 @@ Three passing outputs had advisory `not-just-x` findings outside their forbidden
 - The four format-pack formats and Chinese output still are not part of the official set.
 - The Cycle 3 official cases are now exposed by the published raw run. Before any Cycle 4 official run, move them to practice and write fresh replacements.
 
+## Expanded practice check (2026-12-30)
+
+After adding five practice cases for the four format-pack formats and one Chinese article, the 28-case practice set ran once with the default model and vendored `not-just-x` `513e978`.
+
+- Raw run: [`runs/2026-12-30-practice-expanded.json`](runs/2026-12-30-practice-expanded.json)
+- Timestamp: `2026-12-29T18:12:12.860Z`
+- Total reported model cost: **$0.35156**
+- Result: **26 of 28 passed** the deterministic grader on the first pass
+
+Two failures were grader equivalence false negatives, both fixed on practice cases or generic normalization without changing any model output:
+
+1. `practice-cycle2-en-one-pager-workshop` wrote "riders share six wrenches" where the case required the adjacent phrase "6 shared wrenches". The practice case now also accepts `share 6 wrenches`, and the same output passes.
+2. `practice-zh-article` used standard Chinese spacing, writing "松林路12号", "18名志愿者", and "42名居民" without spaces around numerals, while required facts had spaces. `normalizeForFact` now ignores whitespace adjacent to Han characters, with a unit test; the same output passes.
+
+Regrading the published outputs with the updated grader and practice alias gives 28 of 28 passing. The raw run above remains the honest first-pass record. The five new cases had also passed individually in a separate smoke run before the full set: `practice-en-landing-page`, `practice-en-product-page`, `practice-en-docs`, `practice-en-support-reply`, and `practice-zh-article`.
+
 ## Policy for future cycles
 
 The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.json). If an official case becomes exposed, or a requirement or grader rule changes:

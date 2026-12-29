@@ -243,7 +243,7 @@ The repository keeps itself current, and users update clones or installed skill 
 | Update installed skills without a clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
 | Maintainer refresh from a sibling upstream checkout | `npm run sync:skill` and `npm run sync:check` |
 
-`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests and kit checks in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact, opens a PR, waits for the required `tests` checks on that PR, merges with squash, deletes the branch, and dispatches `tests` on merged `main`. The `main-protection` ruleset requires the four Linux and Windows test checks for pull requests and blocks branch deletion and force pushes; repository admins keep a bypass for direct maintainer pushes. GitHub Actions cannot be added as a ruleset bypass actor on a personal repository, so the automation PR passes the same required checks instead of bypassing them. Repository setting **Allow GitHub Actions to create and approve pull requests** is required to open the PR. **Allow auto-merge** is optional and not used by the workflow. Dependabot keeps pinned Actions current.
+`skills/not-just-x/` is a vendored copy of upstream `skills/not-just-x/` plus its MIT license. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) records the upstream commit, dirty flag, file count, tree hash, and SHA-256 of every file. The sync workflow runs upstream tests and kit checks in a read-only job, then a separate write job copies only `skills/not-just-x` and `tools/vendor-manifest.json` from an artifact, opens a PR, dispatches `tests` on the PR branch so the required checks report even when a token-created pull request run needs approval, waits for those checks, merges with squash, deletes the branch, and dispatches `tests` on merged `main`. The `main-protection` ruleset requires the four Linux and Windows test checks for pull requests and blocks branch deletion and force pushes; repository admins keep a bypass for direct maintainer pushes. GitHub Actions cannot be added as a ruleset bypass actor on a personal repository, so the automation PR passes the same required checks instead of bypassing them. Repository setting **Allow GitHub Actions to create and approve pull requests** is required to open the PR. **Allow auto-merge** is optional and not used by the workflow. Dependabot keeps pinned Actions current.
 
 The installer writes a manifest with SHA-256 hashes and copies a standalone updater next to the skills. Local edits inside managed skill folders are not overwritten unless `--force` is passed. Do not edit `skills/not-just-x/` by hand in this repository; fixes belong upstream. Read [`docs/UPDATING.md`](docs/UPDATING.md) for scheduling, safety rules, and details.
 
@@ -251,7 +251,7 @@ The installer writes a manifest with SHA-256 hashes and copies a standalone upda
 
 | Set | Purpose | Policy |
 |---|---|---|
-| [`evals/cases/practice`](evals/cases/practice) | 28 practice cases for tuning prompts and templates, covering all 16 formats plus a Chinese article | Tune freely |
+| [`evals/cases/practice`](evals/cases/practice) | 41 practice cases for tuning prompts and templates, covering all 16 formats plus a Chinese article | Tune freely |
 | [`evals/cases/test`](evals/cases/test) | 13 held-out official cases covering all 12 core formats and 11 channels | Frozen by SHA-256 in [`evals/test-lock.json`](evals/test-lock.json); never used for tuning |
 
 The deterministic grader checks format contracts, required facts, excluded fabricated claims, forbidden patterns, forbidden `not-just-x` rules, language, spelling, blockers, gaps, and changed facts for edit tasks. Model-free tests cover the grader on fixtures. The optional runner calls the default model configured in OpenCode, never Claude Code:
@@ -302,7 +302,7 @@ A humanizer skill edits prose. Content Agent Kit wraps the vendored `not-just-x`
 
 ### How do I install or update it?
 
-Clone the repository and run `node tools/kit.mjs update`, or install both skills into an agent skills folder with `node tools/install-skills.mjs install --target .opencode/skills`. Installed copies get a standalone updater. The repository syncs its vendored `not-just-x` skill automatically through GitHub Actions. Details are in [`docs/UPDATING.md`](docs/UPDATING.md).
+Clone the repository and run `node tools/kit.mjs update`, or install both skills into an agent skills folder with `node tools/install-skills.mjs install --target .opencode/skills`. Installed copies get a standalone updater. For a skill-only install through the Skills CLI, run `npx skills add farrashaykar/content-agent-kit --skill content-agent-kit --skill not-just-x --agent opencode --copy`. The repository syncs its vendored `not-just-x` skill automatically through GitHub Actions. Details are in [`docs/UPDATING.md`](docs/UPDATING.md).
 
 ### How do I check content or run the evaluation?
 

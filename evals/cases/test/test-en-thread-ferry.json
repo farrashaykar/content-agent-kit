@@ -1,0 +1,18 @@
+{
+  "id": "test-en-thread-ferry",
+  "split": "test",
+  "title": "Crosstown Ferry winter schedule thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 or 6 part thread for X about the Crosstown Ferry winter schedule from these notes. Each part must stay under 280 characters and make sense alone. Separate parts with a line containing three hyphens. Return only the thread.",
+  "input": "Fictional notes. The Crosstown Ferry switches to its winter schedule on 1 November 2027. Crossings leave every 40 minutes from 06:20 to 20:00 on weekdays. The last Saturday crossing leaves at 18:40. A one-way ticket costs $4.50; a 10-trip card costs $38. Bicycles travel free on all crossings except the 07:40 weekday departure. The ferry carries 98 passengers per crossing and has a 12-bike rack. The operator added 2 later weekday crossings on 15 October 2027.",
+  "must_include": ["Crosstown Ferry", "1 November 2027", "every 40 minutes", "06:20", "20:00", "weekdays", "18:40", "$4.50", "$38", "Bicycles travel free|bikes travel free|bicycles ride free|bikes ride free", "07:40", "98 passengers", "12-bike rack", "2 later weekday crossings|2 additional weekday crossings|2 more weekday crossings", "15 October 2027"],
+  "must_exclude": ["world's fastest ferry", "free every day"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-generic-cta", "en-chat-wrapper", "en-aphorism"],
+  "forbidden_patterns": ["\\ba thread\\b", "let that sink in", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Cycle 4 held-out thread: standalone parts, character limit, weekday and Saturday schedule, fares, bicycle exception, capacity, and added crossings."
+}

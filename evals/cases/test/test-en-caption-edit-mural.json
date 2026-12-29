@@ -1,0 +1,18 @@
+{
+  "id": "test-en-caption-edit-mural",
+  "split": "test",
+  "title": "Westgate mural unveiling caption edit",
+  "task": "edit",
+  "language": "en",
+  "format": "caption",
+  "channel": "linkedin",
+  "mode": "content",
+  "prompt": "Edit the Westgate Community Mural unveiling caption in the input. Keep every fact and number. Remove hype, false contrast, and generic engagement bait. Return only the finished caption.",
+  "input": "Big news! Our Westgate Community Mural is not just an art project, it's a movement. Over 3 weekends, 24 volunteers painted 18 panels on the west wall of Westgate Library. The unveiling is Saturday, 15 May 2027, 14:00 to 16:00 at Westgate Library, 8 Mill Road. The mural was designed by 6 students from Westgate Secondary School. Light refreshments will be served, and no tickets are needed. What do you think? #mural #community #art #westgate",
+  "must_include": ["Westgate Community Mural", "3 weekends", "24 volunteers", "18 panels", "Westgate Library", "8 Mill Road", "15 May 2027", "14:00 to 16:00", "6 students", "Westgate Secondary School", "no tickets"],
+  "must_exclude": ["it's a movement", "Big news"],
+  "forbidden_rules": ["en-contrast-frame", "en-participle-tail", "en-generic-cta", "en-inflated-words"],
+  "forbidden_patterns": ["\\bwhat do you think\\b", "\\bnot just\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 4 held-out caption edit: preserve mural counts, location, date, times, designers, and ticket rule; remove hype, false contrast, and question bait."
+}

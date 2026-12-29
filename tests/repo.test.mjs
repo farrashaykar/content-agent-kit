@@ -77,6 +77,8 @@ test("READMEs keep the switcher, contain no em dash, and use no dash or asterisk
     for (const format of ["caption", "thread", "newsletter", "article", "email", "script", "carousel", "report", "pitch deck", "one-pager", "proposal", "policy brief", "landing page", "product page", "documentation", "support reply"]) assert.ok(text.toLowerCase().includes(format), `${readme} misses ${format}`);
     for (const channel of ["LinkedIn", "Threads", "Instagram", "TikTok", "YouTube Shorts", "Facebook", "Blog", "Newsletter", "Email"]) assert.ok(text.includes(channel), `${readme} misses ${channel}`);
     assert.match(text, /update --install|Update a clone|Perbarui clone/i);
+    assert.ok(text.includes("npx skills add farrashaykar/content-agent-kit"), `${readme} misses the Skills CLI install path`);
+    assert.ok(text.includes("https://farrashaykar.github.io/content-agent-kit/"), `${readme} misses the live docs site link`);
   }
 });
 
@@ -160,6 +162,7 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   assert.match(yml, /find \.sync -type l/);
   assert.match(yml, /UNEXPECTED=/);
   assert.match(yml, /gh pr create/);
+  assert.match(yml, /gh workflow run test\.yml --ref "\$BRANCH"/);
   assert.match(yml, /gh pr checks "\$PR_NUMBER" --watch --fail-fast --interval 15/);
   assert.match(yml, /gh pr merge "\$PR_NUMBER" --squash --delete-branch --match-head-commit "\$HEAD_SHA"/);
   assert.match(yml, /if \[ "\$merged" != "true" \]; then/);

@@ -1,6 +1,6 @@
 {
-  "id": "test-en-report-ferry",
-  "split": "test",
+  "id": "practice-cycle3-en-report-ferry",
+  "split": "practice",
   "title": "North Quay ferry bike locker pilot report",
   "task": "write",
   "language": "en",
@@ -9,10 +9,38 @@
   "mode": "content",
   "prompt": "Write a report for the North Quay Transit Board from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
   "input": "Fictional notes. North Quay Transit tested 24 secure bike lockers at the ferry terminal from 3 March to 26 May 2027. The pilot recorded 186 rentals by 52 registered users. 14 lockers were used on the busiest day. Before the pilot, the terminal had no secure bicycle parking. A survey of 61 registered users found 47 wanted the lockers to stay. The pilot cost $7,200, including $1,900 for repairs after 2 locker doors jammed. The transit board meets on 18 June 2027 to decide whether to continue. The pilot did not track how users reached the terminal before using a locker or whether they changed modes from driving.",
-  "must_include": ["North Quay Transit", "24 secure bike lockers", "3 March to 26 May 2027", "186 rentals", "52 registered users", "14 lockers", "61 registered users", "47", "$7,200", "$1,900", "2 locker doors", "18 June 2027", "did not track|does not track"],
-  "must_exclude": ["reduced traffic congestion", "cut car trips in half", "proven to increase cycling"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:reduced traffic congestion|cut car trips in half|proven to increase cycling)\\b", "\\bproves that\\b"],
+  "must_include": [
+    "North Quay Transit",
+    "24 secure bike lockers",
+    "3 March to 26 May 2027",
+    "186 rentals",
+    "52 registered users",
+    "14 lockers",
+    "61 registered users",
+    "47",
+    "$7,200",
+    "$1,900",
+    "2 locker doors",
+    "18 June 2027",
+    "did not track|does not track"
+  ],
+  "must_exclude": [
+    "reduced traffic congestion",
+    "cut car trips in half",
+    "proven to increase cycling"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:reduced traffic congestion|cut car trips in half|proven to increase cycling)\\b",
+    "\\bproves that\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 3 held-out report: decision-first summary, locker usage counts, repair cost, survey base, and explicit travel-mode limits."
+  "notes": "Moved from the exposed Cycle 3 official set: Cycle 3 held-out report: decision-first summary, locker usage counts, repair cost, survey base, and explicit travel-mode limits."
 }

@@ -112,6 +112,8 @@ test("required facts accept explicit accepted wordings separated by a pipe", () 
   const hyphenCase = { ...numberWordCase, must_include: ["10-inch reflector"] };
   assert.equal(gradeOutput(contractionCase, "Volunteers don't deliver meals.").checks.find((check) => check.name === "required_facts").pass, true);
   assert.equal(gradeOutput(hyphenCase, "The telescope uses a 10 inch reflector.").checks.find((check) => check.name === "required_facts").pass, true);
+  assert.equal(normalizeForFact("松林路 12 号"), normalizeForFact("松林路12号"));
+  assert.equal(normalizeForFact("18 名志愿者"), normalizeForFact("18名志愿者"));
 });
 
 test("every required fact has at least one wording present in its case input", () => {

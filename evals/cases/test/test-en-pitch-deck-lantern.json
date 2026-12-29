@@ -1,0 +1,18 @@
+{
+  "id": "test-en-pitch-deck-lantern",
+  "split": "test",
+  "title": "Lantern Grid shared solar pitch deck",
+  "task": "write",
+  "language": "en",
+  "format": "pitch-deck",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a 10 to 12 slide pitch deck for Lantern Grid from these notes. Every slide starts with a claim heading and stays under 80 words. Separate slides with a line containing three hyphens. Return only the deck.",
+  "input": "Fictional notes. Lantern Grid is a booking and metering app for shared rooftop solar in apartment buildings. A pilot with 4 apartment buildings has 860 residents and 41 rooftop solar panels. Each building pays $140 per month. The cost to serve one building is $62 per month. Lantern Grid has 3 staff and 5 advisors. It is asking for $400,000 to reach 60 buildings in 24 months. 9 buildings have signed letters of intent. The plan assumes break-even at 38 buildings. It has not signed contracts with the 9 buildings yet, only letters of intent.",
+  "must_include": ["Lantern Grid", "4 apartment buildings|4 buildings", "860 residents", "41 rooftop solar panels|41 solar panels", "$140", "$62", "3 staff", "5 advisors", "$400,000", "60 buildings", "24 months", "9 buildings", "38 buildings", "letters of intent"],
+  "must_exclude": ["risk-free", "guaranteed 10x", "thousands of buildings"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-product-cliche"],
+  "forbidden_patterns": ["\\b(?:guaranteed|risk-free)\\b", "\\b10x\\b", "\\bthousands of buildings\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 4 held-out pitch deck: 10 to 12 claim-led slides, pilot counts, unit economics, ask, pipeline, break-even assumption, and letters-of-intent limit."
+}

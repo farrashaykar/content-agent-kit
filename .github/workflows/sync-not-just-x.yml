@@ -144,6 +144,11 @@ jobs:
             PR_NUMBER="${PR_URL##*/}"
           fi
           echo "Opened PR #$PR_NUMBER for $HEAD_SHA"
+          echo "Dispatching tests workflow on $BRANCH so required checks report for the pull request."
+          if ! gh workflow run test.yml --ref "$BRANCH"; then
+            echo "::error::Could not dispatch tests workflow on $BRANCH."
+            exit 1
+          fi
           echo "Waiting for pull request checks to appear."
           checks_seen=false
           for attempt in $(seq 1 20); do

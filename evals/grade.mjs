@@ -37,12 +37,14 @@ const CONTRACTIONS = {
 };
 
 // Required facts compare numbers by value and normalize equivalent surface forms:
-// "Four nurses" matches "4 nurses", "don't deliver" matches "do not deliver", and "10-inch" matches "10 inch".
+// "Four nurses" matches "4 nurses", "don't deliver" matches "do not deliver",
+// "10-inch" matches "10 inch", and "松林路 12 号" matches "松林路12号".
 export function normalizeForFact(text) {
   const expanded = normalizeForMatch(text)
     .replace(/\b(?:don't|doesn't|didn't|isn't|aren't|wasn't|weren't|can't|won't|wouldn't|shouldn't|couldn't|hasn't|haven't|hadn't|it's|that's|there's|we're|they're|you're|i'm|we've|they've|you've|we'll|they'll|you'll|i'll|let's)\b/g, (word) => CONTRACTIONS[word])
     .replace(/[\u2010-\u2015-]/g, " ")
-    .replace(/&/g, " and ");
+    .replace(/&/g, " and ")
+    .replace(/\s+(?=\p{Script=Han})|(?<=\p{Script=Han})\s+/gu, "");
   return expanded.replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas)\b/gi, (word) => NUMBER_WORDS[word.toLowerCase()]);
 }
 

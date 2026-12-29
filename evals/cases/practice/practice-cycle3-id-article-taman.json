@@ -1,0 +1,44 @@
+{
+  "id": "practice-cycle3-id-article-taman",
+  "split": "practice",
+  "title": "Taman Bacaan Kampung Sukamaju article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Taman Bacaan Kampung Sukamaju dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Taman Bacaan Kampung Sukamaju dibuka pada 1 Maret 2027 di bekas balai warga. Koleksinya 240 buku, dengan 18 relawan yang bergiliran. Taman bacaan buka setiap Selasa, Kamis, dan Sabtu pukul 15.30 sampai 18.00. Ada 2 meja baca dan 1 sudut mendongeng. Dalam 4 minggu pertama, 32 anak terdaftar sebagai anggota. Panitia belum mencatat berapa anak yang datang berulang, dan data 4 minggu itu belum mewakili musim liburan.",
+  "must_include": [
+    "Taman Bacaan Kampung Sukamaju",
+    "1 Maret 2027",
+    "240 buku",
+    "18 relawan",
+    "Selasa, Kamis, dan Sabtu",
+    "15.30",
+    "18.00",
+    "2 meja baca",
+    "1 sudut mendongeng",
+    "32 anak",
+    "4 minggu pertama",
+    "belum mencatat|tidak mencatat"
+  ],
+  "must_exclude": [
+    "paling lengkap di Indonesia",
+    "meningkatkan kecerdasan semua anak"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-tail-clause",
+    "id-lebih"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:paling lengkap di Indonesia|meningkatkan kecerdasan semua anak)\\b",
+    "\\bpaling ramai di (?:Indonesia|Jawa Barat)\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 3 official set: Cycle 3 held-out Indonesian article: length, heading structure, factual numbers, and explicit limits about repeat visitors and holiday-season data."
+}

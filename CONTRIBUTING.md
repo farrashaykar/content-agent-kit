@@ -33,7 +33,7 @@ Do not edit files under `skills/not-just-x/` by hand. That folder is a byte-for-
 
 - Local refresh from a sibling checkout: `npm run sync:skill`
 - Verify the manifest and local copy: `npm run sync:check`
-- CI refresh: the `sync-not-just-x` workflow runs every 6 hours at 23 minutes past the hour and on manual dispatch. Its read-only `prepare` job runs upstream tests, syncs, tests the kit, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json`. Its `open-pr` job has write access, rejects symlinks and unexpected paths, commits those two paths, opens a PR, waits for the `tests` checks on that PR to pass, squash-merges the PR pinned to the tested head commit, deletes the branch, and dispatches the `tests` workflow on merged `main`.
+- CI refresh: the `sync-not-just-x` workflow runs every 6 hours at 23 minutes past the hour and on manual dispatch. Its read-only `prepare` job runs upstream tests, syncs, tests the kit, and uploads only `skills/not-just-x` and `tools/vendor-manifest.json`. Its `open-pr` job has write access, rejects symlinks and unexpected paths, commits those two paths, opens a PR, dispatches `tests` on the PR branch so required checks report even when the token-created pull request run needs approval, waits for those checks, squash-merges the PR pinned to the tested head commit, deletes the branch, and dispatches the `tests` workflow on merged `main`.
 - The `main-protection` ruleset requires the four `tests` matrix checks on pull requests, blocks branch deletion and non-fast-forward updates, and keeps an admin-role bypass for direct maintainer pushes. GitHub Actions cannot be a ruleset bypass actor on a personal repository, so automation PRs pass the same required checks.
 - If upstream content is unchanged, a sync keeps the previous date and creates no diff. If upstream tests or pull request checks fail, nothing merges and the PR stays open.
 - Actions are pinned to full commit SHAs. Dependabot updates them weekly; do not replace pins with floating tags.
@@ -82,6 +82,7 @@ The project uses **English canonical instructions plus a complete Indonesian lay
 - Keep pull requests focused. Explain test-set changes and user-update changes clearly.
 - Commits are short and specific: what changed and why.
 - Releases and tags are created by maintainers only after checks and the changelog are ready. Merging a pull request does not create a release.
+- Before a release, run `gh workflow run sync-not-just-x.yml --ref main` and confirm the vendored `not-just-x` manifest matches upstream. Refresh the dated metrics, links, licenses, and scope statements in `docs/PEERS.md` and `README.md`; do not reuse an exposed official evaluation set for a new official claim. Check that CI and the `pages` workflow are green on `main`, update `CHANGELOG.md` and any version references, and have a maintainer create the tag and release explicitly.
 
 ## Licensing
 

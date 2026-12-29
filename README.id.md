@@ -243,7 +243,7 @@ Repo ini memperbarui dirinya sendiri, dan pengguna memperbarui clone atau salina
 | Perbarui salinan skill tanpa clone | `node .opencode/skills/.content-agent-kit-update.mjs` |
 | Segarkan manual dari checkout upstream bersebelahan | `npm run sync:skill` dan `npm run sync:check` |
 
-`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream dan pemeriksaan kit di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak, membuka PR, menunggu pemeriksaan `tests` wajib di PR itu, menggabungkan dengan squash, menghapus branch, dan memicu `tests` di `main` hasil merge. Ruleset `main-protection` mewajibkan empat pemeriksaan tes Linux dan Windows untuk pull request serta memblokir penghapusan branch dan force push; admin repositori tetap punya bypass untuk push langsung maintainer. GitHub Actions tidak bisa dijadikan aktor bypass ruleset di repositori pribadi, jadi PR otomasi lulus pemeriksaan wajib yang sama, bukan melewatinya. Pengaturan repo **Allow GitHub Actions to create and approve pull requests** wajib agar PR bisa dibuka. **Allow auto-merge** opsional dan tidak dipakai workflow. Dependabot menjaga Actions yang di-pin tetap mutakhir.
+`skills/not-just-x/` adalah salinan vendored dari `skills/not-just-x/` upstream beserta lisensi MIT-nya. [`tools/vendor-manifest.json`](tools/vendor-manifest.json) mencatat commit upstream, status kotor, jumlah file, hash pohon, dan SHA-256 tiap file. Workflow sync menjalankan tes upstream dan pemeriksaan kit di job read-only, lalu job tulis terpisah menyalin hanya `skills/not-just-x` dan `tools/vendor-manifest.json` dari artefak, membuka PR, memicu `tests` di branch PR agar pemeriksaan wajib tetap muncul walau run pull request dari token butuh persetujuan, menunggu pemeriksaan itu, menggabungkan dengan squash, menghapus branch, dan memicu `tests` di `main` hasil merge. Ruleset `main-protection` mewajibkan empat pemeriksaan tes Linux dan Windows untuk pull request serta memblokir penghapusan branch dan force push; admin repositori tetap punya bypass untuk push langsung maintainer. GitHub Actions tidak bisa dijadikan aktor bypass ruleset di repositori pribadi, jadi PR otomasi lulus pemeriksaan wajib yang sama, bukan melewatinya. Pengaturan repo **Allow GitHub Actions to create and approve pull requests** wajib agar PR bisa dibuka. **Allow auto-merge** opsional dan tidak dipakai workflow. Dependabot menjaga Actions yang di-pin tetap mutakhir.
 
 Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di samping skill. Suntingan lokal di dalam folder skill terkelola tidak ditimpa tanpa `--force`. Jangan menyunting `skills/not-just-x/` di repo ini secara manual; perbaikan dikirim ke upstream. Jadwal, aturan keamanan, dan detailnya ada di [`docs/UPDATING.md`](docs/UPDATING.md).
 
@@ -251,7 +251,7 @@ Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di sampin
 
 | Set | Fungsi | Kebijakan |
 |---|---|---|
-| [`evals/cases/practice`](evals/cases/practice) | 28 kasus latihan untuk menyetel prompt dan template, mencakup 16 format plus satu artikel Mandarin | Bebas dipakai untuk tuning |
+| [`evals/cases/practice`](evals/cases/practice) | 41 kasus latihan untuk menyetel prompt dan template, mencakup 16 format plus satu artikel Mandarin | Bebas dipakai untuk tuning |
 | [`evals/cases/test`](evals/cases/test) | 13 kasus resmi held-out yang mencakup 12 format inti dan 11 kanal | Dikunci dengan SHA-256 di [`evals/test-lock.json`](evals/test-lock.json); tidak pernah dipakai untuk tuning |
 
 Grader deterministik memeriksa kontrak format, fakta wajib, klaim karangan yang dilarang, pola terlarang, aturan `not-just-x` terlarang, bahasa, ejaan, blocker, gap, dan fakta yang berubah pada tugas edit. Tes tanpa model menguji grader dengan fixture. Runner opsional memanggil model default yang dikonfigurasi di OpenCode, bukan Claude Code:
@@ -302,7 +302,7 @@ Skill humanizer menyunting prosa. Content Agent Kit membungkus engine `not-just-
 
 ### Bagaimana cara memasang atau memperbarui?
 
-Clone repositori lalu jalankan `node tools/kit.mjs update`, atau pasang kedua skill ke folder skill agen dengan `node tools/install-skills.mjs install --target .opencode/skills`. Salinan terpasang mendapat updater mandiri. Repositori menyinkronkan skill `not-just-x` vendored secara otomatis lewat GitHub Actions. Detail ada di [`docs/UPDATING.md`](docs/UPDATING.md).
+Clone repositori lalu jalankan `node tools/kit.mjs update`, atau pasang kedua skill ke folder skill agen dengan `node tools/install-skills.mjs install --target .opencode/skills`. Salinan terpasang mendapat updater mandiri. Untuk pemasangan khusus skill lewat Skills CLI, jalankan `npx skills add farrashaykar/content-agent-kit --skill content-agent-kit --skill not-just-x --agent opencode --copy`. Repositori menyinkronkan skill `not-just-x` vendored secara otomatis lewat GitHub Actions. Detail ada di [`docs/UPDATING.md`](docs/UPDATING.md).
 
 ### Bagaimana cara memeriksa konten atau menjalankan evaluasi?
 
