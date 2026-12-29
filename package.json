@@ -41,6 +41,7 @@
     "docs": "node tools/docs-site.mjs",
     "sync:skill": "node tools/sync-skill.mjs",
     "sync:check": "node tools/sync-skill.mjs --check",
+    "build:clawhub": "node tools/build-clawhub.mjs",
     "eval:practice": "node evals/run.mjs --split practice",
     "eval:test": "node evals/run.mjs --split test --official",
     "eval:grade": "node evals/score.mjs",

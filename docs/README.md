@@ -26,6 +26,7 @@ Start with the root [README](../README.md) for installation and the quick start.
 | [Peers and market](PEERS.md) | Snapshot of related open-source projects, positioning, lessons, and sources |
 | [Audit and proposals](AUDIT.md) | Dated self-audit, findings, and prioritized proposals for evaluation, metadata, install, CI, and docs |
 | [Updating](UPDATING.md) | Automatic sync, clone updates, installed skill updates, scheduling, safety |
+| [ClawHub package](CLAWHUB.md) | Standalone ClawHub skill bundle: build, contents, publish, checks |
 | [Roadmap](ROADMAP.md) | Phase status and later production, audio/video, publishing, and ecosystem work |
 | [Migration](MIGRATION.md) | What moved from the private workspace, what stayed private, clean-history policy |
 | [Evaluation](../evals/README.md) | Practice and frozen test sets, grader, runner, result publication |
