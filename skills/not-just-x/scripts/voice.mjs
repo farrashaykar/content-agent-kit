@@ -5,7 +5,7 @@
 //   add --json for machine-readable output
 // The numbers only describe habits. What the person cares about and how they argue has to be read, not counted.
 import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { isMain } from "./cli.mjs";
 
 const PRONOUNS = { id: ["gue", "gua", "gw", "lo", "lu", "aku", "kamu", "saya", "anda", "kami", "kita"], en: ["i", "we", "you", "one"], zh: ["我", "你", "您", "我们", "大家"] };
 const CASUAL_ID = /(?<!\p{L})(nggak|enggak|gak|ga|banget|sih|dong|deh|kok|nih|tuh|kayak|gimana|udah|aja|cuma|bikin|emang|kalo|biar|ngerti)(?!\p{L})/giu;
@@ -78,7 +78,7 @@ export function differences(sample, draft) {
   return out;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--draft"), draftFile = at < 0 ? null : args[at + 1];
   const files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1));
   if (!files.length || (at >= 0 && !draftFile)) { console.error("Usage: node voice.mjs sample.md [more samples] [--draft draft.md] [--json]"); process.exit(1); }

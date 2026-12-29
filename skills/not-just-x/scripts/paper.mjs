@@ -6,7 +6,7 @@
 // Every line is a question to look into, not a verdict: statcheck-style tests cannot see one-tailed or corrected tests,
 // and many real sources, most of all Indonesian books, theses and regulations, have no DOI.
 import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { isMain } from "./cli.mjs";
 import { toNumber } from "./facts.mjs";
 
 // --- p-values -----------------------------------------------------------------------------------------------------------------
@@ -173,7 +173,7 @@ export async function lookup(doi, entry = "", get = fetch) {
   return wrong.length ? { doi, level: wrong.includes("title") ? "important" : "check", message: `the ${wrong.join(" and ")} differ${wrong.length > 1 ? "" : "s"} from the record: ${record}`, record } : { doi, level: "ok", message: record, record };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), files = args.filter((x) => !x.startsWith("--"));
   if (files.length !== 1) { console.error("Usage: node paper.mjs draft.md [--lookup] [--json]"); process.exit(1); }
   const r = check(readFileSync(files[0], "utf8"));

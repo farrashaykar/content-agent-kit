@@ -1,6 +1,6 @@
 # Formal and public writing
 
-Surat resmi, notices, announcements, SOPs, office policies, formal memos and public statements. The document carries an institution's name and must be exact. Keep the official frame, facts and legal references; remove the padding and the stiff boilerplate that hides the request.
+Surat resmi, notices, announcements, SOPs, office policies, formal memos, public statements and speeches or formal remarks. The document carries an institution's name and must be exact. Keep the official frame, facts and legal references; remove the padding and the stiff boilerplate that hides the request.
 
 ## Read first
 
@@ -23,6 +23,7 @@ Surat resmi, notices, announcements, SOPs, office policies, formal memos and pub
 - **Announcement.** Who or what, when, where, what the reader must do, contact and source of the facts. Put the date and action before the background.
 - **SOP.** Purpose, scope, definitions, roles, numbered steps, exceptions, records, effective date and review owner. Steps start with a bare verb; one step is one action.
 - **Policy or public statement.** Scope, rules, exceptions, effective date, who to contact, and what happens next. Put breaking or unpleasant changes first, not hidden in a closing paragraph.
+- **Speech, toast or MC script.** Write for the room: short spoken lines, the occasion and audience in the first sentence, required protocol openings kept in order, concrete names and moments, and a clear thank-you, toast or next step. Stage cues go in separate square brackets and never invent a guest, quote or memory. See `speech.md`.
 
 ## Examples
 

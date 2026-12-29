@@ -21,6 +21,8 @@ Look at the pronouns, the verbs and who will read it.
 
 The request does not decide it. Someone who writes "bikinin dong" to you may need a post with *saya*. The draft, the samples and the reader decide.
 
+For slang, chat spellings and abbreviations, read `slang-abbreviations.md`: it covers when to keep *gabut, bgt, yg, ngl, yyds* and when to expand them for another register or reader, plus acronyms and ambiguous forms.
+
 ## Pronouns
 
 *Saya/Anda*, *aku/kamu* and *gue/lo* say who is talking to whom. In a new text use one set. In somebody's own text leave the mix alone: 71 of the 836
