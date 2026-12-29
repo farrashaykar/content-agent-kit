@@ -7,7 +7,7 @@ Audit date: 29 December 2026. Scope: public repository structure, documentation 
 - Latest verified CI run at audit time: `tests` success on Linux (Node 20, 22, 26) and Windows (Node 24).
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
-- Evaluation surface: 10 practice cases, 13 frozen official cases with lock, deterministic grader, two published baselines, raw runs, and an illustrative with-kit/without-kit practice comparison.
+- Evaluation surface: 23 practice cases, 13 fresh Cycle 3 frozen official cases with lock, deterministic grader, three published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 3 passed practice 23/23 and official 11/13 (12/13 after manual review).
 - Vendored upstream `not-just-x`: manifest commit `513e978`; upstream main was `9bfe59a` at audit time and sync runs every 6 hours when GitHub delivers the schedule.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
@@ -27,14 +27,16 @@ Audit date: 29 December 2026. Scope: public repository structure, documentation 
 - Official baseline: one model (`vercel/deepseek/deepseek-v4.1-flash-1214`), one run per case, one day. A 13/13 result is a snapshot, not a stable guarantee.
 - Practice comparison: 4 cases, one run per condition. The kit changed a deterministic outcome only on the newsletter format case (bare failed required `##` sections); the other three cases passed without the kit. With-kit cost roughly 3x to 14x more because the prompt is larger.
 - The four format-pack formats and Chinese output are not covered by evaluation cases.
-- The Cycle 2 raw run includes full outputs for all 13 official cases, so those cases are now exposed for future tuning even though the lock still protects accidental edits. The policy in `evals/RESULTS.md` already says the next cycle should replace exposed cases and make excluded-phrase checks negation-aware; keep that policy.
+- Cycle 3 addressed earlier exposure: all 13 Cycle 2 official cases moved to practice and 13 fresh official cases were written, re-frozen, and run once (practice 23/23, official 11/13; 12/13 after manual review). Two findings remain for the next cycle: a genuine missing organization name in `test-en-caption-threads-soup`, and an exact-phrase grader false negative in `test-en-report-ferry` (`24 lockers` did not match required `24 secure bike lockers`). Cycle 3 outputs are now exposed too, so Cycle 4 must rotate the set again.
+- Exact-phrase required-fact matching is still too rigid for equivalent wording at times. Before Cycle 4, add generic matcher improvements or aliases for equivalent phrases, decided without looking at the new official outputs.
 
 Proposals:
 
-1. Before the next official benchmark, move current exposed official cases into practice, write fresh official replacements, and create a new held-out cycle.
-2. Add practice cases for the four format-pack formats and at least one Chinese workspace output before adding them to any official set.
-3. Run a small multi-run practice comparison (for example 3 runs, 2-3 models) when resources allow; publish cost, variance, and negative results.
-4. Include one harder bare-vs-kit case where the format contract is not restated in the case prompt, so the comparison is less dependent on prompt wording.
+1. Start Cycle 4 before the next official claim: move the 13 exposed Cycle 3 official cases to practice and write fresh replacements.
+2. Improve generic fact matching for equivalent phrase-word variants (for example "24 lockers" when the required fact is "24 secure bike lockers") and contraction aliases such as "don't deliver", with unit tests; do this as a general grader change, not a per-case post-hoc patch.
+3. Add practice cases for the four format-pack formats and at least one Chinese workspace output before adding them to any official set.
+4. Run a small multi-run practice comparison (for example 3 runs, 2-3 models) when resources allow; publish cost, variance, and negative results.
+5. Include one harder bare-vs-kit case where the format contract is not restated in the case prompt, so the comparison is less dependent on prompt wording.
 
 ### 2. Public repository metadata was stale (resolved during this audit)
 
@@ -84,8 +86,8 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 
 | Priority | Proposal | Why | Effort |
 |---|---|---|---|
-| P0 | Start a fresh official evaluation cycle with unexposed replacement cases before any new official claim | Current official outputs are published, so the set is no longer held out | Medium |
-| P0 | Update GitHub description/topics to 16 formats and current adapter list | Public metadata is inconsistent with README | Small |
+| P0 | Start Cycle 4 with unexposed replacement cases before any new official claim | Cycle 3 official outputs are now published, so that set is no longer held out | Medium |
+| P0 | Update GitHub description/topics to 16 formats and current adapter list | Completed during this audit | Done |
 | P1 | Add `npx skills`-style install documentation or packaging | Peer benchmark shows install friction matters | Small |
 | P1 | Add branch/ruleset protection with automation bypass | Protects `main` while keeping auto-sync working | Medium |
 | P1 | Deploy `docs/_site` with a pinned Pages workflow | Makes the documentation site discoverable | Small |
@@ -99,3 +101,6 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 - Added `evals/compare.mjs` with practice-only dry-run, resume, retry-once, and paired grading.
 - Published an illustrative with-kit/without-kit run for four practice cases in [`examples/comparison/`](../examples/comparison/README.md) and [`evals/RESULTS.md`](../evals/RESULTS.md), including the case where the bare prompt failed format sections and the cases where it passed.
 - Reconciled docs, channel tables, banners, roadmap, and tests with 16 format contracts, the Chinese language pack, and release `v0.1.0`.
+- Ran Cycle 3: moved all 13 exposed Cycle 2 official cases to practice, wrote 13 fresh official cases, re-froze the lock, passed practice 23/23, and ran the official set once (grader 11/13; 12/13 after manual review of the exact-phrase false negative).
+- Updated GitHub repository description and topics to the current 16-format scope.
+- Added README/README.id FAQ and recorded the with-kit/without-kit practice comparison.

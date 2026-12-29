@@ -42,6 +42,7 @@
 - [x] Record model-backed practice and official baseline results in `evals/RESULTS.md` without tuning on the official test set. Practice: 8/8. Official grader: 11/13, with one genuine one-pager length miss and one confirmed grader false positive on a negated sentence (12/13 after manual review). Raw runs are in `evals/runs/`.
 - [x] Make the evaluation runner read both the flat `not-just-x` reference layout and the 0.4.0 `core`/`language`/`mediums` layout; sync to upstream 0.4.0 (`365241f`) passes all model-free tests.
 - [x] Cycle 2 evaluation: moved `test-en-one-pager` and `test-en-report` to practice, added `test-en-one-pager-workshop` and `test-en-report-compost` to the official set, made excluded-claim and forbidden-pattern checks negation-aware in the same clause, re-froze the 13-case lock, and ran a fresh baseline on `not-just-x` 0.4.0. Practice: 10/10. Official: 13/13 grader passes, with 4 advisory `not-just-x` findings outside case rules. Raw runs are in `evals/runs/` and the full record is in `evals/RESULTS.md`.
+- [x] Cycle 3 evaluation: after every Cycle 2 official case was exposed by raw runs, moved all 13 to practice as `practice-cycle2-*`, wrote 13 fresh official cases, re-froze the lock, ran practice 23/23, then ran official once: 11/13 grader passes (12/13 after manual review; one genuine missing organization name in a Threads caption and one exact-phrase grader false negative on a report). Raw runs: `evals/runs/2026-12-29-practice-cycle3.json`, `evals/runs/2026-12-29-test-cycle3.json`.
 
 ## Phase 2: production adapters
 

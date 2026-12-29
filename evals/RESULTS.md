@@ -1,17 +1,17 @@
 # Evaluation results
 
-This page records two published baselines for `content-agent-kit` Phase 1 with the default OpenCode model, one per evaluation cycle. Cycle 2 is current; Cycle 1 is kept for history.
+This page records three published baselines for `content-agent-kit` Phase 1 with the default OpenCode model, one per evaluation cycle. Cycle 3 is current; Cycles 1 and 2 are kept for history.
 
-| Item | Cycle 1: 2026-12-28 | Cycle 2: 2026-12-29 |
-|---|---|---|
-| Model | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
-| Harness | OpenCode v2.6.7, `evals/run.mjs`, tools denied in a temporary project, 1 run per case | Same |
-| Kit version | 0.1.0 | 0.1.0 |
-| Vendored `not-just-x` | `f355b8a` during official runs (flat layout) | `365241f` release 0.4.0 (`core`/`language`/`mediums` layout) |
-| Practice set | 8 cases, 8 passed by the grader | 10 cases, 10 passed by the grader |
-| Official held-out set | 13 cases, 11 passed by the grader, 2 failed | 13 cases, 13 passed by the grader |
-| Official notes | 1 genuine one-pager length miss; 1 confirmed grader false positive on a negated sentence. 12 of 13 met requirements on manual review | Fresh replacements for the two exposed cases; grader is negation-aware |
-| Raw runs | [`runs/2026-12-28-practice.json`](runs/2026-12-28-practice.json), [`runs/2026-12-28-test.json`](runs/2026-12-28-test.json), [`runs/2026-12-28-test-first-attempt.json`](runs/2026-12-28-test-first-attempt.json) | [`runs/2026-12-29-practice.json`](runs/2026-12-29-practice.json), [`runs/2026-12-29-test.json`](runs/2026-12-29-test.json) |
+| Item | Cycle 1: 2026-12-28 | Cycle 2: 2026-12-29 | Cycle 3: 2026-12-29/30 |
+|---|---|---|---|
+| Model | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` | `vercel/deepseek/deepseek-v4.1-flash-1214` |
+| Harness | OpenCode v2.6.7, `evals/run.mjs`, tools denied in a temporary project, 1 run per case | Same | Same |
+| Kit version | 0.1.0 | 0.1.0 | 0.1.0 |
+| Vendored `not-just-x` | `f355b8a` during official runs (flat layout) | `365241f` release 0.4.0 (`core`/`language`/`mediums` layout) | `513e978` (70-file layout) |
+| Practice set | 8 cases, 8 passed by the grader | 10 cases, 10 passed by the grader | 23 cases, 23 passed by the grader |
+| Official held-out set | 13 cases, 11 passed by the grader, 2 failed | 13 cases, 13 passed by the grader | 13 fresh cases, 11 passed by the grader, 2 failed |
+| Official notes | 1 genuine one-pager length miss; 1 confirmed grader false positive on a negated sentence. 12 of 13 met requirements on manual review | Fresh replacements for the two exposed cases; grader is negation-aware | 1 genuine missing organization name; 1 grader exact-phrase false negative (`24 lockers` vs `24 secure bike lockers`). 12 of 13 met requirements on manual review |
+| Raw runs | [`runs/2026-12-28-practice.json`](runs/2026-12-28-practice.json), [`runs/2026-12-28-test.json`](runs/2026-12-28-test.json), [`runs/2026-12-28-test-first-attempt.json`](runs/2026-12-28-test-first-attempt.json) | [`runs/2026-12-29-practice.json`](runs/2026-12-29-practice.json), [`runs/2026-12-29-test.json`](runs/2026-12-29-test.json) | [`runs/2026-12-29-practice-cycle3.json`](runs/2026-12-29-practice-cycle3.json), [`runs/2026-12-29-test-cycle3.json`](runs/2026-12-29-test-cycle3.json) |
 
 ## Cycle 1: practice baseline (2026-12-28)
 
@@ -178,6 +178,79 @@ The newsletter case is the clear deterministic difference: the bare output used 
 
 Caveats: one run per case, one model, bare first, no statistical confidence; case prompts differ in how much guidance they already give. This is a practice walkthrough, not a benchmark against peers or proof that the kit always improves output. Raw runs: [`runs/2026-12-29-compare-report-article.json`](runs/2026-12-29-compare-report-article.json), [`runs/2026-12-29-compare-email.json`](runs/2026-12-29-compare-email.json), [`runs/2026-12-29-compare-newsletter.json`](runs/2026-12-29-compare-newsletter.json). Full outputs and explanation: [`examples/comparison/`](../examples/comparison/README.md).
 
+## Cycle 3: fresh held-out set (2026-12-29/30)
+
+Cycle 2 published raw outputs for all 13 official cases, exposing every case. Before Cycle 3, all 13 moved to practice as `practice-cycle2-*` cases. Thirteen fresh official cases were written with new ids, scenarios, prompts, and inputs while keeping coverage of all 12 core formats, 11 channels, both languages, and edit/write tasks. The lock was re-frozen and practice ran before the single official run. No prompt, skill, template, format config, or test case changed after seeing Cycle 3 official outputs.
+
+### Cycle 3 practice (2026-12-29T17:01:40.852Z)
+
+- Vendor `not-just-x`: commit `513e978` (70 files)
+- Total reported model cost: **$0.27259**
+- Result: **23 of 23 passed** the deterministic grader
+
+| Case | Score | Cost (USD) | Time | Words |
+|---|---:|---:|---:|---:|
+| `practice-cycle2-en-caption-edit` | 1.000 | 0.00639 | 23.2s | 44 |
+| `practice-cycle2-en-caption-threads` | 1.000 | 0.00518 | 12.8s | 58 |
+| `practice-cycle2-en-newsletter` | 1.000 | 0.01297 | 60.3s | 200 |
+| `practice-cycle2-en-one-pager-workshop` | 1.000 | 0.00625 | 20.4s | 196 |
+| `practice-cycle2-en-pitch-deck` | 1.000 | 0.01242 | 57.8s | 213 |
+| `practice-cycle2-en-report-compost` | 1.000 | 0.01069 | 53.2s | 804 |
+| `practice-cycle2-en-script` | 1.000 | 0.01962 | 95.3s | 147 |
+| `practice-cycle2-en-thread` | 1.000 | 0.00725 | 24.5s | 75 |
+| `practice-cycle2-id-article` | 1.000 | 0.01693 | 86.5s | 507 |
+| `practice-cycle2-id-caption-edit` | 1.000 | 0.00482 | 10.9s | 38 |
+| `practice-cycle2-id-caption-facebook` | 1.000 | 0.00524 | 17.8s | 52 |
+| `practice-cycle2-id-policy-brief` | 1.000 | 0.01988 | 98.4s | 669 |
+| `practice-cycle2-id-proposal` | 1.000 | 0.02664 | 123.0s | 426 |
+| `practice-en-caption-edit` | 1.000 | 0.00488 | 12.5s | 45 |
+| `practice-en-newsletter` | 1.000 | 0.01262 | 57.3s | 203 |
+| `practice-en-one-pager` | 1.000 | 0.00708 | 24.6s | 156 |
+| `practice-en-report` | 1.000 | 0.01746 | 106.8s | 708 |
+| `practice-en-thread-x` | 1.000 | 0.00521 | 17.0s | 89 |
+| `practice-id-article` | 1.000 | 0.03133 | 172.9s | 482 |
+| `practice-id-caption-edit` | 1.000 | 0.00469 | 14.1s | 41 |
+| `practice-id-carousel` | 1.000 | 0.00952 | 43.1s | 105 |
+| `practice-id-email` | 1.000 | 0.00534 | 15.9s | 72 |
+| `practice-id-script-tiktok` | 1.000 | 0.02019 | 101.6s | 130 |
+
+### Cycle 3 official held-out test (2026-12-29T17:23:54.163Z)
+
+- Vendor `not-just-x`: commit `513e978` (70 files)
+- Total reported model cost: **$0.13959**
+- Result: **11 of 13 passed** the deterministic grader
+
+| Case | Grader | Score | Cost (USD) | Time | Words | Note |
+|---|---|---:|---:|---:|---:|---|
+| `test-en-caption-edit-coat` | PASS | 1.000 | 0.00511 | 11.8s | 56 | |
+| `test-en-caption-threads-soup` | **FAIL** | 0.889 | 0.00462 | 9.2s | 62 | missing: Rowan Street Community Kitchen; do not deliver / no delivery |
+| `test-en-newsletter-garden` | PASS | 1.000 | 0.01729 | 89.2s | 184 | |
+| `test-en-one-pager-kitchen` | PASS | 1.000 | 0.00901 | 49.6s | 158 | |
+| `test-en-pitch-deck-rota` | PASS | 1.000 | 0.01643 | 99.0s | 318 | |
+| `test-en-report-ferry` | **FAIL** | 0.889 | 0.01035 | 51.9s | 925 | missing: 24 secure bike lockers |
+| `test-en-script-radio` | PASS | 1.000 | 0.00526 | 14.6s | 93 | |
+| `test-en-thread-stars` | PASS | 1.000 | 0.00699 | 23.5s | 125 | |
+| `test-id-article-taman` | PASS | 1.000 | 0.01483 | 70.1s | 451 | |
+| `test-id-caption-edit-jahit` | PASS | 1.000 | 0.00558 | 14.2s | 43 | |
+| `test-id-caption-facebook-anggrek` | PASS | 1.000 | 0.00641 | 27.1s | 105 | |
+| `test-id-policy-brief-makan` | PASS | 1.000 | 0.02123 | 108.3s | 686 | |
+| `test-id-proposal-surya` | PASS | 1.000 | 0.01648 | 234.7s | 392 | |
+
+### Cycle 3 failure analysis
+
+**`test-en-caption-threads-soup` (partly genuine).** The output started "We're hosting our first soup night on 17 January 2027..." and mentioned Rowan Street Hall, dates, seats, menu, reservation URL, and "Volunteers don't deliver meals". It never named Rowan Street Community Kitchen, which the case requires, so the missing organization name is a genuine model omission. The grader also missed the contracted phrase "don't deliver" because the case only listed `do not deliver|no delivery`; even with that alias the case would still fail on the missing name. On manual review the post conveys all event facts except the organization name, so it does not satisfy the case as written.
+
+**`test-en-report-ferry` (confirmed grader false negative).** The output passed every other check and said the pilot "tested 24 lockers at the ferry terminal", "14 of the 24 lockers", and described "secure bike locker pilot" and "secure bicycle parking". The required string `24 secure bike lockers` demanded an exact adjacent phrase, so "24 lockers" failed. On manual review the report satisfies the case; 12 of 13 official outputs meet requirements.
+
+Three passing outputs had advisory `not-just-x` findings outside their forbidden rule lists: `en-contrast-tail` on the pitch deck (score 37), `even-rhythm` on the X thread (39), and `triads` on the Indonesian policy brief (15). They remain in the raw stats and do not fail the case contract.
+
+### Cycle 3 limits
+
+- One run per case, one model, one day. The grader score is a deterministic snapshot, not a claim that every future run passes.
+- The exact-phrase required-fact matcher remains too strict for some equivalent phrasings, as `24 lockers` showed. Rewording aliases or matching facts semantically is a grader improvement for a future cycle, not something changed after seeing these outputs.
+- The four format-pack formats and Chinese output still are not part of the official set.
+- The Cycle 3 official cases are now exposed by the published raw run. Before any Cycle 4 official run, move them to practice and write fresh replacements.
+
 ## Policy for future cycles
 
 The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.json). If an official case becomes exposed, or a requirement or grader rule changes:
@@ -187,4 +260,4 @@ The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.j
 3. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
 4. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
 
-The 13/13 grader result in Cycle 2 stands as published until the next frozen cycle.
+The Cycle 3 11/13 grader result (12/13 after manual review) stands as published. Because every Cycle 3 official case is now exposed by the published raw run, the next frozen official cycle must rotate all 13 cases to practice and write fresh replacements before publishing a new official score.

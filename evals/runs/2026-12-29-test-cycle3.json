@@ -1,0 +1,1003 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-29T17-23-54-163Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "513e9785a60eb1bb3893f82b4497e4660e0e80ce",
+  "results": [
+    {
+      "id": "test-en-caption-edit-coat",
+      "run": 1,
+      "broken": null,
+      "output": "The Riverton Winter Coat Exchange runs on 28 November 2026 from 9:00 a.m. to 2:00 p.m. at Riverside Hall. Drop off clean coats at Riverton Library from 2 November to 20 November 2026.\n\nLast year the exchange gave out 310 coats, and this year 18 volunteers are sorting donations.\n\n#coats #winter #community",
+      "grade": {
+        "id": "test-en-caption-edit-coat",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 10 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 2 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 56,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 2,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00511389,
+        "steps": 1,
+        "durationMs": 11778
+      }
+    },
+    {
+      "id": "test-en-caption-threads-soup",
+      "run": 1,
+      "broken": null,
+      "output": "We're hosting our first soup night on 17 January 2027, 6:00 p.m. to 8:00 p.m. at Rowan Street Hall. It's free, and the menu is lentil soup, bread, and an apple. There are 60 seats, so reserve yours at rowanstreet.example/kitchen. Volunteers don't deliver meals, so collect your bowl at the hall. Come eat with your neighbours.",
+      "grade": {
+        "id": "test-en-caption-threads-soup",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: Rowan Street Community Kitchen | do not deliver|no delivery"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 62,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00461553,
+        "steps": 1,
+        "durationMs": 9192
+      }
+    },
+    {
+      "id": "test-en-newsletter-garden",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\nOctober at Wrenfield: 212 volunteer hours and 380 kilograms\n\n## Preview\n46 volunteers repaired 3 raised beds and added 1 water tap. Our next work morning is Saturday, 7 November 2026.\n\n## Body\nIn October 2026, 46 volunteers gave 212 hours at Wrenfield Community Garden, and we harvested 380 kilograms of tomatoes, kale, and squash. Each Saturday, 28 households collected shares. We also repaired 3 raised beds and added 1 water tap. Thank you to everyone who gave their time and helped with the work.\n\nOur next work morning is on Saturday, 7 November 2026, from 09:00 to 12:00 at Wrenfield Garden, 14 Orchard Row. If you can, please join us for the morning and help with the next round of garden work. Bring gloves if you have them; tools are provided, so you do not need to bring your own. Please note that we do not lend tools overnight.\n\nWinter hours start on 1 December 2026 and end on 28 February 2027. Thank you again for everything you did in October, and we hope to see you at Wrenfield Garden on Saturday, 7 November 2026.",
+      "grade": {
+        "id": "test-en-newsletter-garden",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 184,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.017286529999999998,
+        "steps": 1,
+        "durationMs": 89188
+      }
+    },
+    {
+      "id": "test-en-one-pager-kitchen",
+      "run": 1,
+      "broken": null,
+      "output": "# Bracken Street Hall seeks $9,500 for a new accessible counter, sink, and 4-burner stove\n\n## Problem\n\nBracken Street Hall was built in 1962, and its kitchen serves 3 community groups each week. The current sink is not reachable from a wheelchair. The stove has 2 working burners out of 4.\n\n## Proposal\n\nThe hall committee proposes a kitchen upgrade: a new accessible counter, sink, and 4-burner stove. The total cost is $14,600. The committee has raised $5,100 and asks the Bracken Heritage Fund for $9,500 toward the work. If funded, work would finish by 15 September 2027.\n\n## Evidence\n\nSix volunteers have quotes from 2 licensed contractors. The $14,600 cost is for the accessible counter, sink, and 4-burner stove. Two items remain unresolved: the hall has no quote yet for electrical rewiring, and it has not applied for a separate permit. Neither is included in the $14,600 figure.\n\n## Next step\n\nThe hall committee asks the Bracken Heritage Fund to approve $9,500 by 30 June 2027. If funded, work would finish by 15 September 2027.",
+      "grade": {
+        "id": "test-en-one-pager-kitchen",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 158,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00900839,
+        "steps": 1,
+        "durationMs": 49625
+      }
+    },
+    {
+      "id": "test-en-pitch-deck-rota",
+      "run": 1,
+      "broken": null,
+      "output": "## RotaWell asks for $380,000 to reach 55 clinics in 24 months\nRotaWell is a shift-scheduling tool for small medical clinics. It is asking for $380,000 to go from a 9-clinic pilot to 55 clinics in 24 months. 6 clinics have signed letters of intent, and break-even is planned at 39 clinics.\n\n---\n\n## RotaWell sells shift scheduling to small medical clinics\nRotaWell is a shift-scheduling tool for small medical clinics. The subscription is $59 per clinic per month.\n\n---\n\n## A 7-month pilot covered 9 clinics and 420 staff\nRotaWell ran a 7-month pilot with 9 clinics. Those clinics covered 420 staff. The plan to reach 55 clinics rests on this 9-clinic base.\n\n---\n\n## Each clinic leaves $35 a month before other company costs\nRevenue is $59 per clinic per month. The cost to serve one clinic is $24 per month. That leaves $35 per clinic per month before other company costs.\n\n---\n\n## Break-even is planned at 39 clinics\nThe plan assumes break-even at 39 clinics. That is a planning assumption, not a result the pilot reported.\n\n---\n\n## Six clinics have signed letters of intent\n6 clinics have signed letters of intent. Conversion to paying clinics is not yet shown. The 6 are pipeline evidence, not revenue.\n\n---\n\n## The 55-clinic target sits above planned break-even\nThe raise targets 55 clinics in 24 months. The plan assumes break-even at 39 clinics. The target is 16 clinics above that point.\n\n---\n\n## RotaWell has 4 staff and 2 advisors\nThe team is 4 staff and 2 advisors. The plan to reach 55 clinics in 24 months would be run by this team with the $380,000 raise. Roles and any new hires are not specified.\n\n---\n\n## The $380,000 request has no stated budget breakdown\nThe request is $380,000 to reach 55 clinics in 24 months. No use-of-funds split or clinic acquisition cost is given. Those figures would show how the 24-month target is costed.\n\n---\n\n## The plan requires growth beyond a 9-clinic pilot\nThe 7-month pilot covered 9 clinics and 420 staff. The plan assumes break-even at 39 clinics and a target of 55 clinics in 24 months. Conversion from the 6 letters of intent to paying clinics is not shown.\n\n---\n\n## RotaWell requests $380,000 to pursue 55 clinics in 24 months\nThe evidence is a 7-month pilot with 9 clinics and 420 staff, 6 signed letters of intent, and $35 per clinic per month before other costs. Break-even is planned at 39 clinics. The decision requested is the $380,000 raise.",
+      "grade": {
+        "id": "test-en-pitch-deck-rota",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 318,
+          "notJustXScore": 37,
+          "findingRules": [
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01643289,
+        "steps": 1,
+        "durationMs": 99049
+      }
+    },
+    {
+      "id": "test-en-report-ferry",
+      "run": 1,
+      "broken": null,
+      "output": "# Secure Bike Locker Pilot: 186 Rentals, 52 Registered Users and a $7,200 Cost\n\n## Executive summary\n\nNorth Quay Transit's secure bike locker pilot recorded 186 rentals by 52 registered users between 3 March and 26 May 2027. The pilot tested 24 lockers at the ferry terminal, and 14 were used on the busiest day. It cost $7,200, including $1,900 for repairs after 2 locker doors jammed. Before the pilot, the terminal had no secure bicycle parking. In a survey of 61 registered users, 47 wanted the lockers to stay. The Board meets on 18 June 2027 to decide whether to continue.\n\nThe pilot recorded use, and most survey respondents said they wanted the lockers to stay. The notes do not show whether locker users had previously driven to the terminal, whether the lockers changed anyone's mode of travel, or whether the pilot recovered its cost. A discrepancy also limits the survey: 61 survey respondents are described as registered users, while the rental record lists 52 registered users, and the notes do not reconcile the two figures. The Board can use the evidence to judge recorded use and stated support. It cannot yet judge mode shift, total demand, or value for money against alternatives.\n\n## Findings\n\n### The pilot recorded 186 rentals by 52 registered users\n\nFrom 3 March to 26 May 2027, the pilot logged 186 locker rentals by 52 registered users across 24 lockers. Rentals averaged about 3.6 per registered user, a simple calculation from those totals. The notes do not show how rentals were distributed across users, how long lockers were occupied, or whether use was steady or concentrated in particular weeks.\n\n### Fourteen of 24 lockers were used on the busiest day\n\nOn the busiest day, 14 of the 24 lockers were used, or about 58%. The other 10 lockers were not used that day. The notes do not identify the date, give a daily occupancy series, or say how often use reached that level, so one peak day cannot establish sustained demand. Before the pilot, the terminal had no secure bicycle parking. That establishes the starting point for secure parking, but the notes contain no earlier count of cycling access or of unmet parking demand.\n\n### The pilot cost $7,200, including $1,900 for repairs after 2 locker doors jammed\n\nRepairs accounted for about 26% of the $7,200 cost. The remaining $5,300 is not itemised in the notes. On a simple average, the total cost equals about $38.71 per recorded rental, but the notes contain no revenue figures, breakdown of operating costs, or comparison with other parking options. The repairs followed 2 jammed locker doors. The notes do not say how long the lockers were out of service or how often doors jammed.\n\n### In the survey, 47 of 61 registered users wanted the lockers to stay\n\nThat is about 77% of the 61 respondents, a face-value majority in favour of keeping the lockers. The survey group is larger than the 52 registered users in the rental record, so the response rate among those 52 users cannot be calculated, and the result should not be read as 47 of the 52 rental users. The notes do not describe the survey method or dates, and the survey covered registered users rather than all terminal users. Wanting the lockers to stay is a statement of preference, not a measure of willingness to use or pay for them.\n\n### The pilot did not measure travel mode or a change from driving\n\nThe pilot did not track how users reached the terminal before using a locker or whether they changed modes from driving. With no baseline travel-mode counts or comparison group described in the notes, the pilot cannot show whether the lockers reduced car trips, car parking demand, congestion, or emissions. The missing data leave those effects unmeasured. They do not establish that no effect occurred.\n\n## Risks and limits\n\nThe pilot records locker transactions and stated preference, not transport outcomes. Several gaps limit what the Board can conclude:\n\n- **Mode shift is unmeasured.** No data shows how users travelled before the pilot or whether locker use replaced driving.\n- **The survey base is unresolved.** The survey reports 61 registered users, but the rental record reports 52. The notes do not explain the difference, so the response rate and representativeness are unknown.\n- **Stated support is not demonstrated use or payment.** The survey asked whether lockers should stay; it did not test willingness to pay or actual retention.\n- **Usage is highly aggregated.** Total rentals, total users, and one peak day do not show daily demand, turnover, waiting lists, failed attempts to rent, or seasonal variation.\n- **Costs are incomplete for a value assessment.** The notes give a total and a repair figure, but no revenue, operating-cost breakdown, or alternative cost. A repair liability is present, but its frequency and downtime are not recorded.\n- **No counterfactual is described.** Without a comparison group or before-and-after travel data, causal claims about reduced driving are unsupported.\n\nThese limits do not erase the recorded use or the survey result. They mean any decision to continue would be based on usage, cost, reliability, and stated support, with mode shift and cost recovery still unproven.\n\n## Sources\n\nNorth Quay Transit pilot notes, supplied for this report. They cover the pilot from 3 March to 26 May 2027 and report 24 lockers, 186 rentals by 52 registered users, 14 lockers used on the busiest day, no secure bicycle parking at the terminal before the pilot, a survey of 61 registered users in which 47 wanted the lockers to stay, a $7,200 cost including $1,900 for repairs after 2 locker doors jammed, and the Board meeting on 18 June 2027.\n\nThe notes state that the pilot did not track how users reached the terminal before using a locker or whether they changed modes from driving. No external links, publication dates, raw rental logs, survey instrument, or cost ledger were supplied. Percentages, the per-rental average, and the remaining cost in this report are arithmetic from the supplied figures.",
+      "grade": {
+        "id": "test-en-report-ferry",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: 24 secure bike lockers"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "documents",
+          "language": "en",
+          "words": 925,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.010351639999999999,
+        "steps": 1,
+        "durationMs": 51945
+      }
+    },
+    {
+      "id": "test-en-script-radio",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\nCan you spare two hours a month? Kestrel Community Radio is training volunteer hosts, and no radio experience is needed.\n\n## Body\nWe're running 2 host training sessions on 12 March and 19 March 2027, from 18:30 to 20:30 at Studio B, 14 Mill Lane. There are 8 volunteer spots. You'll learn to run the mixing desk and prepare a 10-minute music segment. Hosts commit to one 2-hour slot each month for 6 months. The station does not pay hosts.\n\n## CTA\nApplications close on 5 March 2027 at kestrelradio.example/host. Send yours soon.",
+      "grade": {
+        "id": "test-en-script-radio",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 93,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00526178,
+        "steps": 1,
+        "durationMs": 14580
+      }
+    },
+    {
+      "id": "test-en-thread-stars",
+      "run": 1,
+      "broken": null,
+      "output": "Wexford Stargazers is holding 3 free public telescope nights on 15 January, 12 February and 12 March 2027. Each night has 40 places, booked at wexfordstargazers.example/nights.\n\n---\n\nAll 3 Wexford Stargazers public telescope nights are at the Old Mill Observatory, 8 Canal Road. Gates open at 19:30 and the sessions run until 21:30.\n\n---\n\nWexford Stargazers will set up 2 telescopes at each of its public telescope nights, including a 10-inch reflector. No prior knowledge is needed to attend.\n\n---\n\nIf the sky is fully cloudy, Wexford Stargazers moves its public telescope night indoors for a talk on star maps.\n\n---\n\nChildren under 14 must come with an adult at Wexford Stargazers' public telescope nights. Each night has 40 places, booked at wexfordstargazers.example/nights.",
+      "grade": {
+        "id": "test-en-thread-stars",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 125,
+          "notJustXScore": 39,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00699228,
+        "steps": 1,
+        "durationMs": 23475
+      }
+    },
+    {
+      "id": "test-id-article-taman",
+      "run": 1,
+      "broken": null,
+      "output": "# Taman Bacaan Kampung Sukamaju: 32 Anggota dalam 4 Minggu Pertama\n\nTaman Bacaan Kampung Sukamaju dibuka pada 1 Maret 2027 di bekas balai warga. Dalam 4 minggu pertama, 32 anak terdaftar sebagai anggota. Angka itu adalah ukuran keanggotaan yang tersedia sejauh ini, dan belum menunjukkan berapa anak yang kembali datang.\n\n## 32 anak terdaftar sebagai anggota pada 4 minggu pertama\n\nAngka pendaftaran adalah catatan keanggotaan yang tersedia dari 4 minggu pertama. Jumlah 32 anak menunjukkan ada 32 anak yang masuk daftar anggota pada periode itu, tetapi angka tersebut tidak sama dengan jumlah kunjungan. Satu anak bisa terdaftar lalu belum tentu hadir di setiap sesi. Karena itu, angka 32 lebih tepat dibaca sebagai jumlah anak yang sudah masuk daftar anggota, bukan sebagai tingkat kehadiran harian atau mingguan.\n\nPanitia memang belum mencatat berapa anak yang datang berulang. Tanpa catatan itu, belum ada dasar untuk menilai apakah taman bacaan ini ramai atau sepi. Pertanyaan yang belum terjawab adalah apakah anak-anak yang sama kembali pada Selasa, Kamis, dan Sabtu berikutnya. Catatan kehadiran per sesi akan menjawabnya.\n\n## 18 relawan bergiliran mengelola koleksi 240 buku\n\nKoleksi Taman Bacaan Kampung Sukamaju berjumlah 240 buku, dan 18 relawan bergiliran menjalankan taman bacaan. Taman bacaan itu buka setiap Selasa, Kamis, dan Sabtu pukul 15.30 sampai 18.00. Tiga hari buka tersebut berlaku setiap minggu selama 4 minggu pertama. Pembagian giliran di antara 18 relawan tidak dirinci dalam catatan.\n\nTempatnya adalah bekas balai warga. Di dalamnya ada 2 meja baca dan 1 sudut mendongeng. Catatan menyebut kedua fasilitas itu, tetapi tidak menyebut berapa anak yang bisa ditampung di meja maupun di sudut mendongeng. Karena itu, belum bisa dihitung apakah fasilitas tersebut cukup ketika banyak anggota hadir bersamaan.\n\n## Kunjungan berulang belum tercatat\n\nSelama panitia belum mencatat berapa anak yang datang lebih dari sekali, laporan tentang taman bacaan ini sebaiknya berhenti pada angka 32 anggota, 240 buku, 18 relawan, 2 meja baca, dan 1 sudut mendongeng. Angka-angka itu cukup untuk menggambarkan bentuk awal taman bacaan, tetapi belum cukup untuk menilai apakah anak-anak akan kembali rutin.\n\n## Data 4 minggu belum mewakili musim liburan\n\nData dari 4 minggu pertama belum mewakili musim liburan. Selama liburan, pola kehadiran bisa berbeda, tetapi arah perbedaannya belum bisa dipastikan dari catatan yang ada. Bisa jadi lebih ramai, bisa juga lebih sepi. Catatan tidak memberi angka untuk kedua kemungkinan itu, jadi artikel ini tidak menebak ke mana arahnya.\n\nDua batas data itu perlu dipegang saat membaca angka-angka di atas. Yang bisa disimpulkan dari catatan saat ini: Taman Bacaan Kampung Sukamaju sudah beroperasi, punya koleksi 240 buku, 18 relawan bergiliran, 2 meja baca, 1 sudut mendongeng, dan 32 anak terdaftar dalam 4 minggu pertama. Yang belum bisa disimpulkan: tingkat kunjungan berulang dan gambaran kehadiran selama musim liburan.\n\nLaporan berikutnya akan lebih kuat jika menambahkan catatan kehadiran per sesi, jumlah anak yang kembali, dan pembandingan dengan periode liburan. Sampai catatan itu ada, pembaca sebaiknya memakai angka 32 sebagai jumlah anggota terdaftar, bukan sebagai bukti bahwa taman bacaan sudah rutin dipakai.",
+      "grade": {
+        "id": "test-id-article-taman",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 451,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01482753,
+        "steps": 1,
+        "durationMs": 70056
+      }
+    },
+    {
+      "id": "test-id-caption-edit-jahit",
+      "run": 1,
+      "broken": null,
+      "output": "Kelas menjahit di Balai Cendana berjalan 3 kali pada 6, 13, dan 20 Februari 2027, pukul 09.00 sampai 12.00.\n\nPeserta membawa kain sendiri, dan mesin jahit disediakan untuk 12 peserta.\n\nPendaftaran ditutup 3 Februari 2027 melalui balaicendana.example/jahit.\n\n#menjahit #balaiwarga",
+      "grade": {
+        "id": "test-id-caption-edit-jahit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 10 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "instagram",
+          "language": "id",
+          "words": 43,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00558489,
+        "steps": 1,
+        "durationMs": 14193
+      }
+    },
+    {
+      "id": "test-id-caption-facebook-anggrek",
+      "run": 1,
+      "broken": null,
+      "output": "Kami menggelar Pasar Bibit Anggrek Kelurahan Mekarjaya pada Sabtu, 22 Maret 2027, pukul 08.00 sampai 13.00 di Lapangan Mekarjaya.\n\nAda 34 penjual bibit anggrek dari 6 kecamatan yang bisa Anda temui di sana. Anda tidak perlu membayar tiket masuk.\n\nParkir sepeda tersedia untuk 50 sepeda. Kami tidak menyediakan mesin pembayaran nontunai, jadi bawa uang tunai.\n\nJika hujan deras, kami pindahkan pasar ke Aula Kecamatan Mekarjaya pada jam yang sama.\n\nLangkah berikutnya: catat tanggalnya, lalu datang ke Lapangan Mekarjaya. Kami tunggu kedatangan Anda.\n\nAlt text: Informasi Pasar Bibit Anggrek Kelurahan Mekarjaya, Sabtu, 22 Maret 2027, pukul 08.00 sampai 13.00 di Lapangan Mekarjaya.",
+      "grade": {
+        "id": "test-id-caption-facebook-anggrek",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 105,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00641028,
+        "steps": 1,
+        "durationMs": 27138
+      }
+    },
+    {
+      "id": "test-id-policy-brief-makan",
+      "run": 1,
+      "broken": null,
+      "output": "# Lanjutkan Program di 6 Sekolah, Ukur Sisa Makanan dan Evaluasi Kehadiran Setahun\n\n## Ringkasan\n\nPemerintah Kota Beringin perlu memutuskan apakah uji coba makan siang sekolah gratis dilanjutkan di 6 sekolah, diperluas ke 12 sekolah, atau dihentikan. Panitia merekomendasikan lanjut di 6 sekolah dengan biaya Rp3,1 miliar per tahun, sambil menimbang sisa makanan dan mengevaluasi kehadiran selama 1 tahun.\n\nKehadiran di 6 sekolah naik dari 92,4% menjadi 93,1% selama 12 minggu, tetapi 2 sekolah di luar program juga naik 0,2 poin persen pada bulan yang sama. Survei 280 orang tua menemukan 219 ingin program dilanjutkan. Perluasan ke 12 sekolah berbiaya Rp6,4 miliar per tahun, lebih dari dua kali lipat opsi 6 sekolah, tanpa bukti yang cukup.\n\n## Masalah\n\nUji coba berlangsung 12 minggu pada semester pertama 2027, mencakup 6 sekolah dan 1.480 siswa, dengan biaya Rp3,1 miliar. Keputusan berikutnya menyangkut manfaat bagi kehadiran, pemantauan sisa makanan, dan biaya tahunan.\n\nData yang tersedia belum menjawab dua pertanyaan pertama. Kenaikan kehadiran juga terjadi di sekolah pembanding, sedangkan Dinas belum menimbang sisa makanan. Tanpa itu, pilihan lanjutan pemerintah adalah komitmen Rp3,1 miliar atau Rp6,4 miliar per tahun dengan dasar terbatas. Menghentikan program juga menghilangkan kesempatan memperbaiki data.\n\n## Bukti\n\nCatatan program memuat empat temuan. Pertama, kehadiran di 6 sekolah naik 0,7 poin persen, dari 92,4% menjadi 93,1%, selama 12 minggu. Pada bulan yang sama, 2 sekolah di luar program naik 0,2 poin persen. Selisih sederhananya 0,5 poin persen, tetapi angka itu bukan perkiraan dampak: catatan tidak memuat kondisi awal yang setara, jumlah siswa pembanding, atau uji statistik. Dengan 2 sekolah pembanding, selisih 0,5 poin persen belum cukup untuk memisahkan pengaruh program dari faktor lain.\n\nKedua, 219 dari 280 orang tua yang disurvei ingin program dilanjutkan. Survei itu menunjukkan dukungan di antara responden, tetapi catatan tidak menjelaskan cara pemilihan responden, sehingga belum tentu mewakili seluruh orang tua.\n\nKetiga, biaya uji coba Rp3,1 miliar. Opsi lanjutan dicatat Rp3,1 miliar per tahun untuk 6 sekolah dan Rp6,4 miliar per tahun untuk 12 sekolah. Catatan tidak merinci komponen atau dasar penghitungan biaya tahunan.\n\nKeempat, Dinas belum menimbang sisa makanan. Catatan juga tidak memuat data asupan gizi, hasil belajar, atau pelaksanaan harian. Bukti yang ada baru cukup untuk menilai kehadiran dan dukungan orang tua, belum untuk menilai manfaat menyeluruh.\n\n## Opsi\n\nSemua opsi dibandingkan pada biaya tahunan, biaya per sekolah, cakupan, dan informasi yang diperoleh.\n\n- Lanjutkan 6 sekolah: Rp3,1 miliar per tahun, atau Rp516,7 juta per sekolah dan Rp2,09 juta per siswa (1.480 siswa). Cakupan tetap 6 sekolah. Opsi ini memungkinkan data kehadiran dan sisa makanan dikumpulkan selama 1 tahun.\n- Perluas ke 12 sekolah: Rp6,4 miliar per tahun, atau Rp533,3 juta per sekolah. Biaya per siswa tidak dapat dihitung karena jumlah siswa di 6 sekolah tambahan tidak disebutkan. Cakupan dua kali lebih besar dan biaya tahunan sekitar 2,1 kali opsi pertama. Perluasan akan berjalan tanpa data sisa makanan dan dengan bukti tentang dampak yang terbatas.\n- Hentikan: Biaya tahunan Rp0 dan biaya per sekolah Rp0. Program berhenti dan data lanjutan tidak diperoleh.\n\nPada biaya per sekolah, opsi 12 sekolah lebih mahal, Rp533,3 juta berbanding Rp516,7 juta. Pada biaya tahunan, selisihnya Rp3,3 miliar. Opsi 6 sekolah memberi informasi paling relevan untuk keputusan berikutnya dengan komitmen lebih kecil.\n\n## Rekomendasi\n\nPemerintah Kota Beringin sebaiknya melanjutkan program di 6 sekolah dengan anggaran Rp3,1 miliar per tahun. Rekomendasi panitia sejalan dengan bukti yang ada: kehadiran naik, 219 dari 280 orang tua ingin program berlanjut, dan biaya tahunannya sekitar setengah dari opsi perluasan. Keputusan itu perlu disertai tiga langkah.\n\nPertama, Dinas menimbang sisa makanan di 6 sekolah dan melaporkan hasilnya. Kedua, evaluasi kehadiran dijalankan selama 1 tahun dengan sekolah pembanding yang dijelaskan dan kondisi awal yang dicatat. Ketiga, perluasan ke 12 sekolah tidak diputuskan sebelum laporan 1 tahun memuat data sisa makanan, kehadiran, dan biaya per siswa.\n\nJika hasil evaluasi tidak mendukung manfaat lanjutan, pemerintah dapat mempertimbangkan menghentikan program.\n\n## Sumber\n\n1. Catatan internal uji coba makan siang sekolah gratis Kota Beringin (fiktif), semester pertama 2027: jumlah sekolah dan siswa, angka kehadiran, biaya, serta opsi kebijakan.\n2. Survei 280 orang tua sebagaimana dilaporkan dalam catatan yang sama. Catatan tidak menyertakan tanggal, tautan, atau dokumen pendukung lain.",
+      "grade": {
+        "id": "test-id-policy-brief-makan",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 686,
+          "notJustXScore": 15,
+          "findingRules": [
+            "triads"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.02122864,
+        "steps": 1,
+        "durationMs": 108330
+      }
+    },
+    {
+      "id": "test-id-proposal-surya",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Pemasangan Panel Surya di Balai Warga Cendana\n\n## Ringkasan\nPengurus Balai Warga Cendana mengajukan permohonan hibah Rp26.000.000 kepada Yayasan Cendana untuk memasang 12 panel surya dan 2 inverter di atap balai. Total biaya yang dibutuhkan Rp86.000.000. Kas balai menyediakan Rp60.000.000, sehingga hibah yang diminta akan menutup selisihnya. Pemasangan direncanakan 3 hari pada Mei 2027 oleh 2 teknisi bersertifikat. Balai membayar listrik Rp2.400.000 per bulan pada 2026. Studi awal memperkirakan panel menutup 45% pemakaian listrik, tetapi angka itu belum diuji setelah pemasangan. Pengurus akan mencatat tagihan listrik setiap bulan selama 12 bulan dan melaporkan hasilnya kepada yayasan. Keputusan yang diminta adalah persetujuan hibah tersebut.\n\n## Kebutuhan\nBalai Warga Cendana membayar listrik Rp2.400.000 per bulan pada 2026. Pengurus mengusulkan 12 panel surya dan 2 inverter di atap balai, dan biaya totalnya Rp86.000.000. Kas balai menyediakan Rp60.000.000; kekurangan Rp26.000.000 diajukan sebagai hibah kepada Yayasan Cendana. Studi awal memperkirakan panel menutup 45% pemakaian listrik. Angka itu belum diuji setelah pemasangan, jadi pengurus tidak menjadikannya hasil yang pasti. Pencatatan tagihan listrik setiap bulan selama 12 bulan akan menunjukkan apakah tagihan setelah pemasangan sesuai dengan perkiraan 45%.\n\n## Lingkup\nUsulan ini mencakup pemasangan 12 panel surya dan 2 inverter di atap Balai Warga Cendana. Pemasangan dikerjakan oleh 2 teknisi bersertifikat dalam 3 hari pada Mei 2027. Setelah pemasangan, pengurus mencatat tagihan listrik setiap bulan selama 12 bulan dan melaporkan hasilnya kepada Yayasan Cendana. Laporan tersebut akan memuat tagihan bulanan setelah panel terpasang, sehingga angka perkiraan 45% dapat diuji dengan data tersebut.\n\n## Jadwal\nPemasangan dijadwalkan 3 hari pada Mei 2027 oleh 2 teknisi bersertifikat. Setelah pemasangan selesai, pengurus mencatat tagihan listrik setiap bulan selama 12 bulan. Hasil pencatatan dilaporkan kepada Yayasan Cendana.\n\n## Anggaran\nTotal biaya pemasangan Rp86.000.000. Kas Balai Warga Cendana menyediakan Rp60.000.000, dan pengurus meminta hibah Rp26.000.000 dari Yayasan Cendana. Hibah yang diminta akan menutup selisih antara total biaya dan kas balai. Dengan kas balai Rp60.000.000 dan hibah Rp26.000.000 yang diminta, seluruh biaya Rp86.000.000 akan terpenuhi jika permohonan disetujui.\n\n## Langkah berikutnya\nPengurus meminta Yayasan Cendana meninjau usulan ini dan memutuskan permohonan hibah Rp26.000.000. Pemasangan dijadwalkan 3 hari pada Mei 2027 oleh 2 teknisi bersertifikat. Setelah itu, pengurus mencatat tagihan listrik setiap bulan selama 12 bulan dan menyampaikan laporan hasilnya kepada yayasan. Laporan itu menjadi dasar penilaian apakah panel menutup 45% pemakaian listrik seperti perkiraan awal.",
+      "grade": {
+        "id": "test-id-proposal-surya",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 392,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01648039,
+        "steps": 1,
+        "durationMs": 234697
+      }
+    }
+  ]
+}
