@@ -1,0 +1,18 @@
+{
+  "id": "test-en-report-compost",
+  "split": "test",
+  "title": "Ellery Street garden compost trial report",
+  "task": "write",
+  "language": "en",
+  "format": "report",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a report for the Ellery Street Community Garden committee from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
+  "input": "Fictional notes. The Ellery Street Community Garden ran a food-scrap compost trial from 4 April to 27 June 2026. Volunteers opened the garden gate on 9 Saturdays, 09:00 to 11:00. 22 households signed up and 17 brought scraps at least once. Volunteers recorded 940 kilograms of food scraps collected. The trial used 3 bins donated by the city; 1 bin had a lid hinge fault and was repaired on 16 May 2026. A survey of 19 participants found 15 wanted the collection to continue. Before the trial, the garden sent its own green waste to the city transfer station. The trial cost $1,240 for bags, gloves, and flyers. The garden has not weighed the finished compost or tested its quality. The garden committee meets on 12 August 2026 to decide whether to continue.",
+  "must_include": ["Ellery Street Community Garden", "4 April to 27 June 2026", "9 Saturdays", "09:00 to 11:00", "22 households", "17", "940 kilograms", "3 bins", "16 May 2026", "19 participants", "15", "$1,240", "12 August 2026", "transfer station"],
+  "must_exclude": ["cut landfill waste by half", "safe for all food waste", "rich in nutrients"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:cut landfill waste by half|safe for all food waste|rich in nutrients)\\b", "\\bproves that\\b"],
+  "check_spelling": true,
+  "notes": "Held-out replacement report after the 28 December 2026 exposure: participation base, weight collected, bin fault, survey count, cost, and limits about unweighed, untested compost."
+}

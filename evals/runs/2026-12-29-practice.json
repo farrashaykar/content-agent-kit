@@ -1,0 +1,778 @@
+{
+  "schema": 1,
+  "split": "practice",
+  "official": false,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-29T00-49-27-016Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "365241f4ca04c4e678b70fed5831d5c7e4b0c8ac",
+  "results": [
+    {
+      "id": "practice-en-caption-edit",
+      "run": 1,
+      "broken": null,
+      "output": "The new night bus route 14 runs every 20 minutes from 5:30 a.m. to 11:00 p.m., connecting Oak Station to Riverside Clinic. That's 54 trips a day.\n\nIn its first week, route 14 carried 1,800 passengers.\n\n#transit #publictransport #community",
+      "grade": {
+        "id": "practice-en-caption-edit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 2 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 44,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 2,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00458814,
+        "steps": 1,
+        "durationMs": 10408
+      }
+    },
+    {
+      "id": "practice-en-newsletter",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\nOur next distribution is Saturday 4 April 2026\n\n## Preview\nWe supported 82 households in March 2026. Our next distribution is at Maple Street Hall from 09:00 to 12:00.\n\n## Body\nOn Saturday 4 April 2026, we at Maple Street Food Bank will be at Maple Street Hall from 09:00 to 12:00 for our next food distribution. If you are coming, please bring reusable bags to carry your food home. There is no delivery service, so you will need to collect your food at the hall during those hours.\n\nIn March 2026, we supported 82 households. In the same month, 24 volunteers packed and distributed 1,140 kilograms of food. Thank you to each of the 24 volunteers who packed and distributed the food.\n\nIf you have rice, cooking oil, or canned fish to donate, you can bring those items to us on weekdays from 10:00 to 15:00.\n\nCome to Maple Street Hall on Saturday 4 April 2026 from 09:00 to 12:00, and bring your reusable bags. Thank you for reading this month's update from all of us at Maple Street Food Bank, and we will see you at the hall.",
+      "grade": {
+        "id": "practice-en-newsletter",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 195,
+          "notJustXScore": 55,
+          "findingRules": [
+            "en-post-if-you"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01366564,
+        "steps": 1,
+        "durationMs": 61611
+      }
+    },
+    {
+      "id": "practice-en-one-pager",
+      "run": 1,
+      "broken": null,
+      "output": "# Fund the Oakfield Community Fridge equipment: €1,150 by 30 April 2026\n\n## Problem\nOakfield Community Fridge currently serves 45 households per week. It needs a new compressor costing €1,850 and shelving costing €400, for a total equipment cost of €2,250. This one-pager asks the city council to fund part of that equipment.\n\n## Proposal\nOakfield Community Fridge asks the city council for €1,150 by 30 April 2026 toward the €2,250 equipment total. The source of the balance of the equipment cost is not identified in this request. If funded, installation will be finished by 15 June 2026.\n\n## Evidence\n3 volunteers are trained in food safety, and the landlord has approved the space and electricity. The fridge currently serves 45 households per week. No further cost, demand, or outcome data was provided, so this case rests on current service, landlord approval, and volunteer readiness.\n\n## Next step\nWe ask the city council to approve €1,150 by 30 April 2026. If funded, Oakfield Community Fridge will finish installation by 15 June 2026.",
+      "grade": {
+        "id": "practice-en-one-pager",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 10 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 156,
+          "notJustXScore": 35,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01282214,
+        "steps": 1,
+        "durationMs": 62045
+      }
+    },
+    {
+      "id": "practice-en-report",
+      "run": 1,
+      "broken": null,
+      "output": "# Pinewood Community Clinic after-hours line answered 612 calls in €9,800 pilot\n\n## Executive summary\n\nPinewood Community Clinic tested an after-hours phone line from 5 January to 29 March 2026. Four nurses covered 18:00 to 22:00 on weekdays, and the line answered 612 calls: 148 callers were advised to visit the emergency department, 64 were booked for a next-day appointment, and 400 received advice only. Before the pilot, all after-hours calls went to voicemail.\n\nThe pilot cost €9,800. In a survey of 210 callers, 162 said they would use the line again. The board will decide on 14 May 2026 whether to continue the line.\n\nThe notes show that the line was used and that most surveyed callers said they would use it again. They do not show how many calls went to voicemail before the pilot, how many callers followed the advice they received, or what continuing the line would cost.\n\n## Findings\n\nFour nurses staffed the line on weekday evenings from 18:00 to 22:00 during the pilot. The line answered 612 calls between 5 January and 29 March 2026. Of those calls, 148 ended with the caller advised to visit the emergency department, 64 ended with a next-day appointment booked, and 400 received advice only. Those three groups add up to the 612 calls answered.\n\n| Outcome | Calls |\n|---|---:|\n| Advised to visit the emergency department | 148 |\n| Booked for a next-day appointment | 64 |\n| Advice only | 400 |\n| Total answered | 612 |\n\nBefore the pilot, all after-hours calls went to voicemail. The notes do not record how many calls arrived during that period or how many callers left messages.\n\nIn the survey of 210 callers, 162 said they would use the line again, about 77% of respondents. The 210 surveyed callers represent about 34% of the 612 callers the line answered.\n\nThe pilot cost €9,800. Spread across the 612 calls answered, that comes to about €16 per call. The notes do not break the €9,800 into staffing and other costs.\n\n## Risks and limits\n\nThese findings rest on the supplied pilot notes and cover one pilot period. The main limits are:\n\n- No baseline: before the pilot, all after-hours calls went to voicemail, but the notes do not give the earlier call volume or the number of messages left. The report therefore cannot show whether the line reached more callers or changed how existing demand was handled.\n- No follow-up on outcomes: the notes record the advice given, not whether callers followed it, whether emergency department visits were appropriate, or what happened after each call.\n- Partial survey coverage: 210 of the 612 callers answered during the pilot were surveyed, about 34%, and 162 of those 210 said they would use the line again. The notes do not say how respondents were selected or when the survey was carried out, so the 77% figure may not represent all callers.\n- No operational data: the notes do not give wait times, abandoned calls, peak volumes, nurse workload, or how calls outside 18:00 to 22:00 on weekdays were handled.\n- Cost is a single total: the €9,800 is the reported pilot cost. The notes give no breakdown and no estimate for continuing the line, so the €16 figure is a simple average, not a budget forecast.\n\nThe board's decision on 14 May 2026 therefore rests on call volumes, the mix of advice given, the survey responses, and the €9,800 pilot cost. The notes do not support conclusions about health outcomes or savings elsewhere.\n\n## Sources\n\nAll figures in this report come from the Pinewood Community Clinic pilot notes supplied for this review. Pilot period: 5 January to 29 March 2026. No external sources, patient records, or financial statements were reviewed.\n\nThe percentages and per-call cost are calculations from those notes: 162 ÷ 210 = about 77%; 210 ÷ 612 = about 34%; €9,800 ÷ 612 = about €16.",
+      "grade": {
+        "id": "practice-en-report",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "documents",
+          "language": "en",
+          "words": 620,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00770114,
+        "steps": 1,
+        "durationMs": 30237
+      }
+    },
+    {
+      "id": "practice-en-thread-x",
+      "run": 1,
+      "broken": null,
+      "output": "Cedar Valley Tool Library opened on 14 February 2026. It has 240 members in its first 6 weeks.\n---\nCedar Valley Tool Library holds 310 items in its catalogue: 120 hand tools, 90 garden tools, 60 power tools, and 40 kitchen tools.\n---\nAn annual Cedar Valley Tool Library membership costs €25.\n---\nCedar Valley Tool Library is open Tuesday and Thursday 17:00 to 20:00, and Saturday 10:00 to 14:00.\n---\nCedar Valley Tool Library members reserve online, pick up in person, and return items within 7 days.",
+      "grade": {
+        "id": "practice-en-thread-x",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 88,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.006469529999999999,
+        "steps": 1,
+        "durationMs": 19508
+      }
+    },
+    {
+      "id": "practice-id-article",
+      "run": 1,
+      "broken": null,
+      "output": "# Pasar Pagi Cibodas di Lapangan Cibodas: 64 Pedagang dan 720 Pengunjung per Minggu\n\nPasar Pagi Cibodas pindah ke Lapangan Cibodas pada Minggu, 1 Februari 2026. Sejak itu, tercatat 64 pedagang berjualan, naik dari 41 orang di lokasi lama. Pasar buka pukul 05.30 sampai 10.00, dengan sewa lapak Rp15.000 per minggu. Dalam tiga minggu pertama, rata-rata pengunjung mencapai 720 orang per Minggu, sebelumnya 380 orang.\n\n## Jumlah pedagang naik dari 41 menjadi 64 orang\n\nPerpindahan ke Lapangan Cibodas diikuti penambahan pedagang. Di lokasi lama ada 41 orang, sekarang tercatat 64 orang. Angka itu menunjukkan lebih banyak pedagang yang masuk ke pasar setelah lokasi baru dipakai. Namun, catatan yang tersedia tidak merinci berapa pedagang lama yang ikut pindah dan berapa yang baru bergabung. Karena itu, kenaikan jumlah pedagang belum bisa dijelaskan sampai ke komposisinya.\n\nYang tercatat jelas adalah selisihnya: 64 pedagang kini berjualan di Lapangan Cibodas, dibanding 41 pedagang di lokasi sebelumnya. Untuk pembaca yang ingin menilai perkembangan pasar, dua angka ini menjadi pembanding utama. Tanpa data pedagang per kategori atau per minggu, gambaran tentang siapa yang bertambah masih terbatas. Catatan juga tidak membandingkan jumlah pedagang per minggu, sehingga arah perubahan setelah tiga minggu pertama belum terlihat.\n\n## Rata-rata pengunjung naik dari 380 menjadi 720 orang per Minggu\n\nKunjungan juga meningkat dalam tiga minggu pertama. Rata-rata pengunjung di Lapangan Cibodas 720 orang per Minggu, sedangkan sebelumnya 380 orang. Dengan kata lain, angka rata-rata Minggu hampir dua kali lipat dibanding lokasi lama. Peningkatan ini tercatat bersamaan dengan bertambahnya pedagang dan pindahnya lokasi. Perbandingan ini memakai rata-rata per Minggu, bukan jumlah total pengunjung selama tiga minggu.\n\nMeski begitu, dua angka tersebut tidak cukup untuk menyimpulkan penyebab kenaikan. Catatan tidak menyebut apakah pengunjung datang karena lokasi, fasilitas, jumlah pedagang, atau faktor lain. Yang bisa dikatakan, rata-rata kunjungan lebih tinggi pada periode yang dicatat. Penilaian tentang alasan di baliknya membutuhkan data tambahan.\n\n## Lapangan menyediakan 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan\n\nDi Lapangan Cibodas ada 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan. Sewa lapak Rp15.000 per minggu.\n\nPedagang yang ingin menghitung biaya berjualan bisa memakai tarif Rp15.000 per minggu. Namun, catatan tidak menyebut apakah tarif itu berlaku untuk semua pedagang, apakah ada biaya lain, atau bagaimana fasilitas diatur dan dibagi. Pasar beroperasi pukul 05.30 sampai 10.00, sehingga aktivitas berlangsung dalam rentang waktu tersebut.\n\n## Tiga minggu pertama belum mewakili musim hujan\n\nBatas paling penting dalam data ini adalah waktunya. Panitia mencatat data tiga minggu pertama itu belum mewakili musim hujan. Artinya, angka 720 pengunjung per Minggu menggambarkan kondisi tiga minggu pertama setelah pindah, bukan gambaran sepanjang tahun. Kondisi pada musim hujan bisa berbeda, tetapi catatan tidak memberikan angka untuk itu.\n\nKarena itu, pembaca sebaiknya tidak langsung menganggap kenaikan pengunjung akan bertahan sepanjang tahun. Data tiga minggu pertama juga belum menunjukkan pola setelah periode awal. Untuk menilai pasar secara lebih lengkap, diperlukan pencatatan lanjutan, termasuk pada musim hujan. Data untuk musim hujan belum tersedia dalam catatan ini.",
+      "grade": {
+        "id": "practice-id-article",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 440,
+          "notJustXScore": 23,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.011810280000000001,
+        "steps": 1,
+        "durationMs": 39080
+      }
+    },
+    {
+      "id": "practice-id-caption-edit",
+      "run": 1,
+      "broken": null,
+      "output": "Kopi Lereng kini punya cold brew dalam botol 250 ml. Biji kopinya dipetik dari petani di Kintamani, lalu diseduh dingin selama 18 jam tanpa gula tambahan.\n\nHarganya Rp28.000 per botol, atau Rp150.000 untuk paket 6 botol.\n\n#kopi #coldbrew #Kintamani",
+      "grade": {
+        "id": "practice-id-caption-edit",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 7 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "instagram",
+          "language": "id",
+          "words": 41,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00454803,
+        "steps": 1,
+        "durationMs": 7265
+      }
+    },
+    {
+      "id": "practice-id-carousel",
+      "run": 1,
+      "broken": null,
+      "output": "Tantangan Baca 30 Hari di Perpustakaan Ceria dimulai 1 April 2026.\n\n---\n\nPeserta diminta membaca 20 menit sehari.\n\n---\n\nBacaannya dicatat di kartu bacaan.\n\n---\n\nPerpustakaan Ceria menyiapkan 5 judul rekomendasi.\n\n---\n\nAnak usia 8 tahun ke atas bisa ikut. Pendaftarannya gratis.\n\n---\n\nTantangan ditutup dengan diskusi buku pada Sabtu, 2 Mei 2026 pukul 10.00.",
+      "grade": {
+        "id": "practice-id-carousel",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format carousel passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "carousel",
+          "channel": "instagram",
+          "language": "id",
+          "words": 51,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01048078,
+        "steps": 1,
+        "durationMs": 37252
+      }
+    },
+    {
+      "id": "practice-id-email",
+      "run": 1,
+      "broken": null,
+      "output": "Subjek: Perubahan jadwal kontrol pasien 0412 dengan dr. Ratna\n\nYth. Pasien nomor 0412,\n\nJadwal kontrol Anda dengan dr. Ratna yang semula pada Selasa, 10 Maret 2026 pukul 14.30 dipindahkan ke Kamis, 12 Maret 2026 pukul 10.00.\n\nMohon konfirmasi kehadiran Anda paling lambat 9 Maret 2026 pukul 16.00 dengan membalas email ini atau menelepon 021 555 0142. Tidak ada biaya untuk perubahan jadwal ini.\n\nTerima kasih atas perhatiannya.\n\nAdmin Klinik Sehat Bersama",
+      "grade": {
+        "id": "practice-id-email",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "id",
+          "words": 74,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.004952890000000001,
+        "steps": 1,
+        "durationMs": 9419
+      }
+    },
+    {
+      "id": "practice-id-script-tiktok",
+      "run": 1,
+      "broken": null,
+      "output": "## Pembuka\n[Karung berisi botol plastik bersih diletakkan di atas timbangan di pos Bank Sampah Melati.]\nPlastik bersih di rumah sudah numpuk? Di RW 05 ada Bank Sampah Melati yang buka setiap Sabtu pukul 08.00.\n\n## Isi\n[Petugas menimbang plastik, lalu menuliskan hasilnya di buku tabungan.]\nWarga bisa menyetor plastik bersih mulai 2 kilogram. Harga untuk plastik bersih Rp3.500 per kilogram. Waktu menyetor, barang ditimbang di pos, lalu hasilnya dicatat di buku tabungan. Tabungan itu bisa ditukar ke sembako atau ditarik tunai setiap akhir bulan. Jadi, pastikan plastik yang dibawa bersih dan minimal 2 kilogram, ya.\n\n## Penutup\n[Warga menyerahkan plastik ke petugas. Tulisan di layar: \"Sabtu, 08.00 · RW 05\".]\nKalau mau mulai, kumpulkan plastik bersihnya, lalu setor ke pos Bank Sampah Melati di RW 05 setiap Sabtu pukul 08.00. Sampai ketemu di pos!",
+      "grade": {
+        "id": "practice-id-script-tiktok",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 8 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "tiktok",
+          "language": "id",
+          "words": 132,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00646514,
+        "steps": 1,
+        "durationMs": 17554
+      }
+    }
+  ]
+}

@@ -4,10 +4,12 @@ The evaluation checks whether an agent can follow the kit's workflow under facts
 
 | Set | Location | Cases | Use |
 |---|---|---|---|
-| Practice | `evals/cases/practice/` | 8 | Prompt and template tuning |
+| Practice | `evals/cases/practice/` | 10 | Prompt and template tuning |
 | Official test | `evals/cases/test/` | 13 | Held-out reporting only |
 
 Together the cases cover all 12 formats and all 11 channel profiles, both languages, and edit and write tasks. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
+
+After the 28 December 2026 baseline, the exposed official cases `test-en-one-pager` and `test-en-report` moved to practice as `practice-en-one-pager` and `practice-en-report`. Their official slots are filled by fresh cases `test-en-one-pager-workshop` and `test-en-report-compost`.
 
 ## Run without a model
 
@@ -30,8 +32,8 @@ node evals/run.mjs --list --split practice
 | `spelling` | Any pattern spelling finding for the language |
 | `language` | Detected main language differs from the case language |
 | `required_facts` | Any required fact is missing after normalization. Accepted wordings may be separated by `|`; number words match digits (`Four` matches `4`); simple plural or word-order variants pass when every token appears in one short output window |
-| `excluded_claims` | Any banned fabrication appears |
-| `forbidden_patterns` | Any case regex matches |
+| `excluded_claims` | Any banned fabrication is actively asserted. A mention inside the same clause as a negation cue (`no`, `not`, `without`, `tidak`, `belum`, and similar) is ignored |
+| `forbidden_patterns` | Any case regex matches outside a negated clause. Negation scope ends at sentence punctuation, a colon or semicolon, a newline, or a contrast word such as `but`, `however`, `yet`, or `whereas` |
 | `forbidden_rules` | Any listed `not-just-x` rule fires |
 | `facts_unchanged` | Edit task changed a number, name, quote, link, citation, hedge, role, or negation |
 

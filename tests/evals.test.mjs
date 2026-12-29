@@ -107,6 +107,33 @@ test("required facts accept explicit accepted wordings separated by a pipe", () 
   assert.equal(gradeOutput(pluralCase, wrongNumber).checks.find((check) => check.name === "required_facts").pass, false);
 });
 
+test("excluded claims and forbidden patterns ignore negated mentions in the same clause", () => {
+  const base = loadCases("practice", { filter: "practice-en-caption-edit" })[0];
+  const block = (extra = {}) => ({ ...base, format: "article", channel: "blog", must_include: [], forbidden_rules: [], ...extra });
+  const reportCase = block({ must_exclude: ["reduced emergency visits"], forbidden_patterns: ["\\b(?:reduced emergency visits|saved lives)\\b"] });
+  const claimCheck = (result) => result.checks.find((check) => check.name === "excluded_claims").pass;
+  const patternCheck = (result) => result.checks.find((check) => check.name === "forbidden_patterns").pass;
+  const negated = gradeOutput(reportCase, "The pilot collected call outcomes. There was no evidence that the line improved health outcomes, reduced emergency visits or cost less than voicemail.");
+  assert.equal(claimCheck(negated), true);
+  assert.equal(patternCheck(negated), true);
+  const asserted = gradeOutput(reportCase, "The pilot collected call outcomes. The line reduced emergency visits and saved lives.");
+  assert.equal(claimCheck(asserted), false);
+  assert.equal(patternCheck(asserted), false);
+  const otherSentence = gradeOutput(reportCase, "There was no evidence of a staffing problem. The line reduced emergency visits.");
+  assert.equal(claimCheck(otherSentence), false);
+  const contrast = gradeOutput(reportCase, "There was no evidence that the line reduced emergency visits, but it saved lives.");
+  assert.equal(claimCheck(contrast), true);
+  assert.equal(patternCheck(contrast), false);
+  const idiom = gradeOutput(reportCase, "Not only did the line reduce costs, it reduced emergency visits.");
+  assert.equal(claimCheck(idiom), false);
+  const indonesian = block({ language: "id", must_exclude: ["mengurangi kunjungan darurat"], forbidden_patterns: ["\\bmengurangi kunjungan darurat\\b"] });
+  const negatedId = gradeOutput(indonesian, "Tidak ada bukti bahwa telepon malam ini mengurangi kunjungan darurat.");
+  assert.equal(claimCheck(negatedId), true);
+  assert.equal(patternCheck(negatedId), true);
+  const assertedId = gradeOutput(indonesian, "Telepon malam ini mengurangi kunjungan darurat.");
+  assert.equal(claimCheck(assertedId), false);
+});
+
 test("case definition validation reports schema errors", () => {
   const errors = validateCaseDefinition({ id: "bad-id", split: "practice", title: "x", task: "rewrite", language: "fr", format: "poem", channel: "nowhere", mode: "content", prompt: "x", input: "x", must_include: [], must_exclude: [], forbidden_rules: [], forbidden_patterns: ["("], check_spelling: "yes", notes: "x" });
   for (const pattern of [/id must start with/, /task must be/, /language must be/, /unknown format/, /unknown channel/, /must_include must contain/, /invalid forbidden pattern/, /check_spelling/]) assert.ok(errors.some((error) => pattern.test(error)), `${pattern}: ${errors.join(" | ")}`);

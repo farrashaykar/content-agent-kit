@@ -64,6 +64,41 @@ function looseFactMatch(canonicalOutput, fact) {
   return false;
 }
 
+const NEGATION_CUES = /\b(?:no|not|never|without|none|neither|nor|cannot|can't|couldn't|didn't|doesn't|don't|hadn't|hasn't|haven't|isn't|aren't|wasn't|weren't|won't|wouldn't|shouldn't|unable|lacks?|lacked|absence of|tidak|bukan|belum|tanpa|tak|nggak|gak|enggak|jangan)\b/iu;
+const NON_NEGATING_IDIOMS = /\b(?:not only|not just|no doubt|no fewer than|tidak hanya|bukan hanya)\b/giu;
+const CLAUSE_BREAK = /[.!?;:\n]|\b(?:but|however|yet|whereas)\b/giu;
+
+function normalizeQuotes(text) {
+  return String(text ?? "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+}
+
+// A banned phrase counts only when it is asserted. A mention inside the same clause as a
+// negation cue ("no evidence that it reduced emergency visits") is ignored.
+export function isNegatedMention(text, index) {
+  const before = text.slice(Math.max(0, index - 400), index);
+  let clauseStart = 0;
+  CLAUSE_BREAK.lastIndex = 0;
+  for (let match = CLAUSE_BREAK.exec(before); match; match = CLAUSE_BREAK.exec(before)) clauseStart = match.index + match[0].length;
+  const clause = before.slice(clauseStart).replace(NON_NEGATING_IDIOMS, " ");
+  return NEGATION_CUES.test(clause);
+}
+
+function activeMatches(text, regex) {
+  const flags = regex.flags.includes("g") ? regex.flags : `${regex.flags}g`;
+  const matcher = new RegExp(regex.source, flags);
+  const hits = [];
+  for (let match = matcher.exec(text); match; match = matcher.exec(text)) {
+    if (match[0] === "") matcher.lastIndex += 1;
+    else if (!isNegatedMention(text, match.index)) hits.push(match[0]);
+  }
+  return hits;
+}
+
+function phraseRegex(phrase) {
+  const escaped = normalizeQuotes(phrase).trim().replace(/\s+/g, " ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+  return new RegExp(escaped, "iu");
+}
+
 export function validateCaseDefinition(data, { expectedSplit, file = "" } = {}) {
   const errors = [];
   const label = file ? `${file}: ` : data?.id ? `${data.id}: ` : "";
@@ -129,14 +164,15 @@ export function gradeOutput(caseData, output) {
   const factPresent = (fact) => String(fact).split("|").map((alternative) => normalizeForFact(alternative)).filter(Boolean).some((alternative) => canonical.includes(alternative) || looseFactMatch(canonical, alternative));
   const missing = caseData.must_include.filter((fact) => !factPresent(fact));
   add("required_facts", missing.length === 0, missing.length ? `missing: ${missing.join(" | ")}` : `all ${caseData.must_include.length} required facts present`);
-  const excluded = caseData.must_exclude.filter((claim) => canonical.includes(normalizeForFact(claim)));
-  add("excluded_claims", excluded.length === 0, excluded.length ? `found: ${excluded.join(" | ")}` : "no excluded claim present");
+  const searchable = normalizeQuotes(text);
+  const excluded = caseData.must_exclude.filter((claim) => activeMatches(searchable, phraseRegex(claim)).length > 0);
+  add("excluded_claims", excluded.length === 0, excluded.length ? `found: ${excluded.join(" | ")}` : "no active excluded claim present");
   const patternHits = [];
   for (const pattern of caseData.forbidden_patterns) {
-    const match = text.match(new RegExp(pattern, "iu"));
-    if (match) patternHits.push(`${pattern} -> "${match[0]}"`);
+    const hits = activeMatches(searchable, new RegExp(pattern, "iu"));
+    if (hits.length) patternHits.push(`${pattern} -> "${hits[0]}"`);
   }
-  add("forbidden_patterns", patternHits.length === 0, patternHits.length ? patternHits.join("; ") : "no forbidden pattern matched");
+  add("forbidden_patterns", patternHits.length === 0, patternHits.length ? patternHits.join("; ") : "no active forbidden pattern matched");
   const ruleHits = [...new Set(inspected.findings.map((finding) => finding.rule))].filter((rule) => caseData.forbidden_rules.includes(rule));
   add("forbidden_rules", ruleHits.length === 0, ruleHits.length ? ruleHits.join(", ") : "none of the forbidden not-just-x rules fired");
   let facts = null;

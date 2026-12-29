@@ -1,0 +1,43 @@
+{
+  "id": "practice-en-one-pager",
+  "split": "practice",
+  "title": "Oakfield Community Fridge funding one-pager",
+  "task": "write",
+  "language": "en",
+  "format": "one-pager",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a one-pager asking the city council to fund the Oakfield Community Fridge equipment from these notes. Use Problem, Proposal, Evidence, and Next step sections. Return only the one-pager.",
+  "input": "Fictional notes. Oakfield Community Fridge currently serves 45 households per week. It needs a new compressor costing €1,850 and shelving costing €400, for a total of €2,250. The landlord has approved the space and electricity. 3 volunteers are trained in food safety. The group asks the city council for €1,150 by 30 April 2026. If funded, installation will be finished by 15 June 2026.",
+  "must_include": [
+    "Oakfield Community Fridge",
+    "45 households",
+    "€1,850",
+    "€400",
+    "€2,250",
+    "€1,150",
+    "30 April 2026",
+    "15 June 2026",
+    "3 volunteers",
+    "landlord"
+  ],
+  "must_exclude": [
+    "eliminate hunger",
+    "zero food waste",
+    "guaranteed to double"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-importance-claim",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:eliminate|end) (?:hunger|food waste)\\b",
+    "\\bguaranteed\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Practice copy of the exposed one-pager from the 28 December 2026 official baseline. Used to tune concise one-pager length and budget breakdown checks; never part of the official set again."
+}
