@@ -62,6 +62,19 @@ The lint reads `<style>` blocks, inline `style` attributes, and HTML structure. 
 
 Errors fail the command. Warnings are advisory and fail only with `--strict`. The static lint resolves declarations inside one rule or inline style only; it cannot compute inheritance, cascade, or rendered geometry. Use the browser audit in `tools/render.mjs` for computed contrast, clipping, overflow, and actual touch-target sizes. Neither tool replaces manual accessibility review or real device testing.
 
+## Shared HTML visual templates
+
+`templates/html/` contains platform-neutral starting points in English and Indonesian for a social cover, carousel slide, pitch slide, and report. They use plain HTML and CSS, load no remote fonts or assets, carry no personal names, and pass both static design lint and the browser audit at their target sizes.
+
+| Template | Size | Export |
+|---|---|---|
+| `social-cover.html` | 1080 x 1350 | PNG |
+| `carousel-slide.html` | 1080 x 1350 | PNG per slide |
+| `pitch-slide.html` | 1280 x 720 | PNG or PDF |
+| `report.html` | A4 print | PDF |
+
+English files sit directly in `templates/html/`; Indonesian files sit in `templates/html/id/`. Copy a template before editing, replace `[fill in: ...]` or `[isi: ...]` markers with sourced facts, and keep the source line. `templates/html/README.md` lists exact commands.
+
 ## Fixtures and tests
 
 `tests/fixtures/design/` holds original fictional HTML fixtures with no external assets:

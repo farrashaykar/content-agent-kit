@@ -122,7 +122,7 @@ node tools/render.mjs card.html --check --json
 node tools/design-lint.mjs page.html --strict
 ```
 
-Both tools use no npm packages. Browser-backed tests skip when no browser is installed. Read [`docs/DESIGN.md`](docs/DESIGN.md) for checks, thresholds, options, and limits.
+Both tools use no npm packages. Browser-backed tests skip when no browser is installed. Ready-to-edit English and Indonesian starting points for social covers, carousel slides, pitch slides, and reports live in [`templates/html/`](templates/html/README.md). Read [`docs/DESIGN.md`](docs/DESIGN.md) for checks, thresholds, options, and limits.
 
 ## Licensed assets
 
@@ -185,7 +185,7 @@ Practice results tune the kit. Test results are reported, never tuned against. I
 
 | Limit | What it means |
 |---|---|
-| Phase 1 is the text core | HTML export, static design lint, and licensed asset search with manifest verification have started in Phase 2. Figma, shared visual templates, audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
+| Phase 1 is the text core | HTML export, static design lint, licensed asset search with manifest verification, and shared visual templates have started in Phase 2. Figma, audio and video pipelines, the marketing reference library, and publishing or analytics adapters are not migrated yet. They remain in the private archive and on the roadmap. |
 | Format lint checks shape | A passing lint does not make a claim true or a piece good. QA and human review still matter. |
 | Anti-slop scores are not authorship proof | People write with these habits too. Use findings as review questions, never to accuse a writer. |
 | Platform limits change | Check current platform help before scheduling. |

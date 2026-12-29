@@ -122,7 +122,7 @@ node tools/render.mjs card.html --check --json
 node tools/design-lint.mjs page.html --strict
 ```
 
-Kedua tools tidak memakai paket npm. Tes berbasis browser dilewati bila browser tidak terpasang. Baca [`docs/DESIGN.md`](docs/DESIGN.md) untuk pemeriksaan, ambang, opsi, dan batasnya.
+Kedua tools tidak memakai paket npm. Tes berbasis browser dilewati bila browser tidak terpasang. Template siap edit berbahasa Inggris dan Indonesia untuk sampul sosial, slide carousel, slide pitch, dan laporan ada di [`templates/html/`](templates/html/README.md). Baca [`docs/DESIGN.md`](docs/DESIGN.md) untuk pemeriksaan, ambang, opsi, dan batasnya.
 
 ## Aset berlisensi
 
@@ -185,7 +185,7 @@ Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak perna
 
 | Batas | Artinya |
 |---|---|
-| Fase 1 adalah inti teks | Ekspor HTML, design lint statis, dan pencarian aset berlisensi dengan verifikasi manifest sudah dimulai di Fase 2. Figma, template visual bersama, pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
+| Fase 1 adalah inti teks | Ekspor HTML, design lint statis, pencarian aset berlisensi dengan verifikasi manifest, dan template visual bersama sudah dimulai di Fase 2. Figma, pipeline audio dan video, pustaka referensi marketing, serta adapter publish dan analytics belum dimigrasikan. Semuanya tetap di arsip privat dan ada di roadmap. |
 | Lint format memeriksa bentuk | Lint yang lulus tidak membuat klaim jadi benar atau tulisan jadi bagus. QA dan tinjauan manusia tetap diperlukan. |
 | Skor anti-slop bukan bukti penulis | Orang juga menulis dengan kebiasaan ini. Gunakan temuan sebagai pertanyaan tinjauan, bukan untuk menuduh penulis. |
 | Batas platform berubah | Periksa bantuan platform terbaru sebelum menjadwalkan konten. |

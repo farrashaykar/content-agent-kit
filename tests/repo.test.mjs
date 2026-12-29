@@ -28,6 +28,7 @@ test("required project files exist and the root layout is self-contained", () =>
     "docs/assets/banner.svg", "docs/assets/demo.svg", "docs/assets/demo.txt",
     "evals/README.md", "evals/rubric.md", "evals/grade.mjs", "evals/run.mjs", "evals/score.mjs", "evals/freeze.mjs", "evals/test-lock.json", "evals/RESULTS.md",
     "examples/README.md", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md",
+    "templates/html/README.md", "templates/html/social-cover.html", "templates/html/report.html", "templates/html/id/social-cover.html",
     "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "docs/DESIGN.md", "docs/ASSETS.md",
     ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
     ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/false_positive.yml", ".github/ISSUE_TEMPLATE/format_or_rule_proposal.yml",

@@ -46,10 +46,10 @@ The core skill is self-contained. Copying `skills/content-agent-kit` and `skills
 | Layer | In this release | Later |
 |---|---|---|
 | Core Content OS | Self-contained skill, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling and lint checks, CLI, installer and updater, static QA, evaluation | Additional languages and formats |
-| Production adapters | Static design lint, HTML to PDF/PNG export with browser checks, licensed asset search and manifest verification | Figma adapter, shared visual templates, audio/video and voice scripts |
+| Production adapters | Static design lint, HTML to PDF/PNG export with browser checks, licensed asset search and manifest verification, shared HTML visual templates | Figma adapter, audio/video and voice scripts |
 | Publishing and analytics adapters | Not migrated | Draft and approval flows for Buffer, CMS, newsletter tools, platforms |
 
-Phase 1 deliberately kept only the text core. Phase 2 starts with zero-dependency visual adapters: `tools/design-lint.mjs` for static HTML/CSS design checks and `tools/render.mjs` for PDF/PNG export plus browser-computed layout, overflow, contrast, and touch-target checks using a locally installed Chromium-family browser. The public repository stays small, license-clean, and free of personal recordings, voice models, analytics, and brand-specific templates.
+Phase 1 deliberately kept only the text core. Phase 2 starts with zero-dependency visual adapters: `tools/design-lint.mjs` for static HTML/CSS design checks, `tools/render.mjs` for PDF/PNG export plus browser-computed layout, overflow, contrast, and touch-target checks using a locally installed Chromium-family browser, `tools/assets.mjs` for licensed asset search and manifest verification, and shared HTML visual templates under `templates/html/`. The public repository stays small, license-clean, and free of personal recordings, voice models, analytics, and brand-specific templates.
 
 ## Request flow
 
