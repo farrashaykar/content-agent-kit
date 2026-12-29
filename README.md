@@ -76,6 +76,20 @@ Every format has a machine-readable contract in [`skills/content-agent-kit/confi
 
 Channel profiles live in [`skills/content-agent-kit/config/channels.json`](skills/content-agent-kit/config/channels.json) and [`docs/CHANNELS.md`](docs/CHANNELS.md). They carry limits, checklists, and traps such as first lines before "see more", standalone thread parts, alt text notes, and no engagement bait. Platform limits change, so verify them before publishing.
 
+## How it compares
+
+Open-source peers overlap with parts of this kit rather than the whole workflow. This is a scope comparison dated 29 December 2026, not a quality ranking. Snapshot metrics, evaluation-framework peers (promptfoo and Inspect AI), sources, and market notes are in [`docs/PEERS.md`](docs/PEERS.md).
+
+| Project | Main focus | License | How Content Agent Kit differs |
+|---|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer) | Agent skill that rewrites English prose to remove AI-writing patterns | MIT | Adds the workflow around the text: source ledger, 16 format contracts, 11 channel profiles, QA gates, CLI, and a practice/test evaluation harness. The anti-slop engine itself is vendored from `not-just-x`. |
+| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Audit and rewrite skill with a deterministic detector CLI, GitHub Action, and companion MCP | MIT | Focuses on de-AI-ing prose. Content Agent Kit connects anti-slop editing to brief, research, format contracts, fact-change checks, repurposing, and evaluation, with English, Indonesian, and a Chinese workspace pack. |
+| [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) | 55-pattern skill with a score and fact-check CLI | MIT | A rewriting and scoring tool. Content Agent Kit is a multi-format production workspace with channel profiles, deterministic grading, frozen test cases, and published raw runs. |
+| [danielmiessler/Fabric](https://github.com/danielmiessler/Fabric) | Crowdsourced prompt patterns and a Go CLI for general tasks | MIT | A broad prompt framework. Content Agent Kit ships content-specific contracts, evidence and QA gates, bilingual workspaces, and offline verification tools. |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Large marketing skill library covering copywriting, CRO, SEO, and growth | MIT | Broader marketing advice. Content Agent Kit focuses on content production quality with machine-readable formats, deterministic lint, source checks, and evaluation. |
+
+No head-to-head quality benchmark has been run against these projects. Star counts and peer scope change; re-check [`docs/PEERS.md`](docs/PEERS.md) before quoting the table.
+
 ## Quick start
 
 No install step and no dependencies. You need Node 20 or newer for the tools, or you can use the Markdown references and templates with any agent.
@@ -238,6 +252,8 @@ node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption
 ```
 
 Practice results tune the kit. Test results are reported, never tuned against. In the current baseline from 29 December 2026 with the default OpenCode model (`vercel/deepseek/deepseek-v4.1-flash-1214`) and vendored `not-just-x` 0.4.0, 10 of 10 practice cases and 13 of 13 official cases passed the deterministic grader. Four official outputs still had advisory `not-just-x` findings outside their case rules. The earlier 28 December baseline (8 of 8 practice, 11 of 13 official, one genuine length miss and one negation false positive) and the fresh test cases plus negation-aware grader changes are documented in [`evals/RESULTS.md`](evals/RESULTS.md). Read it for full tables, costs, failure analysis, and limits, and read [`evals/README.md`](evals/README.md) and [`evals/rubric.md`](evals/rubric.md) before changing cases or prompts.
+
+An illustrative practice comparison on 29 December 2026 ran the same model with and without the kit on four cases. With-kit passed 4 of 4 and bare passed 3 of 4: the newsletter case failed the required format sections without the kit, while the other three cases passed in both conditions. With-kit cost roughly 3x to 14x more because the prompt is larger. Raw outputs, grader details, and caveats are in [`examples/comparison/`](examples/comparison/README.md) and [`evals/RESULTS.md`](evals/RESULTS.md).
 
 ## Limits
 

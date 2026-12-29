@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "practice-comparison",
+  "split": "practice",
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-29T16-43-53-136Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "513e9785a60eb1bb3893f82b4497e4660e0e80ce",
+  "caseIds": [
+    "practice-en-newsletter"
+  ],
+  "runs": 1,
+  "order": "bare-first",
+  "note": "Illustrative practice-only comparison. The bare prompt gets the task instruction and input only; the kit prompt adds the core skill, not-just-x, language and medium references, format contract, and channel profile. Not the official test set and not a multi-model benchmark.",
+  "summary": {
+    "conditions": {
+      "bare": {
+        "runs": 1,
+        "completed": 1,
+        "broken": 0,
+        "passed": 0,
+        "averageScore": 0.889,
+        "cost": 0.00115
+      },
+      "kit": {
+        "runs": 1,
+        "completed": 1,
+        "broken": 0,
+        "passed": 1,
+        "averageScore": 1,
+        "cost": 0.01655
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "practice-en-newsletter",
+      "run": 1,
+      "condition": "bare",
+      "promptChars": 829,
+      "broken": null,
+      "output": "**MAPLE STREET FOOD BANK**  \n**Monthly Newsletter | March 2026**\n\nHello,\n\nThanks to you and our community, March was a busy month at Maple Street Food Bank. We supported 82 households, while 24 volunteers packed and distributed 1,140 kilograms of food. Your support helps us keep shelves stocked and neighbors fed, and we are grateful for every hour and every contribution.\n\n**Upcoming distribution**  \nOur next distribution is Saturday, 4 April 2026, from 09:00 to 12:00 at Maple Street Hall. Please bring reusable bags. We do not offer a delivery service.\n\n**Donations**  \nWe accept donations of rice, cooking oil, and canned fish on weekdays from 10:00 to 15:00.\n\n**Your next step**  \nMark your calendar for Saturday, 4 April, and come to Maple Street Hall between 09:00 and 12:00 with your reusable bags.\n\nSee you there,  \nThe Maple Street Food Bank team",
+      "grade": {
+        "id": "practice-en-newsletter",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": false,
+            "detail": "Missing section \"## subject\".; Missing section \"## preview\".; Missing section \"## body\"."
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 145,
+          "notJustXScore": 18,
+          "findingRules": [
+            "bold-title"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00115364,
+        "steps": 1,
+        "durationMs": 8678,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "practice-en-newsletter",
+      "run": 1,
+      "condition": "kit",
+      "promptChars": 62242,
+      "broken": null,
+      "output": "## Subject\n\nMaple Street Food Bank: March update and 4 April distribution\n\n## Preview\n\nWe supported 82 households in March. Bring reusable bags to our next pickup.\n\n## Body\n\nAt Maple Street Food Bank, we supported 82 households in March 2026. We did that with 24 volunteers, who packed and distributed 1,140 kilograms of food. Thank you to each of the 24 volunteers.\n\nOur next distribution is on Saturday 4 April 2026, from 09:00 to 12:00, at the Maple Street Hall. Visitors should bring reusable bags. We have no delivery service, so you need to come to the hall in person during those hours to collect your food.\n\nDonations of rice, cooking oil, and canned fish are accepted on weekdays from 10:00 to 15:00, so those are the hours to use if you are bringing a donation.\n\nYour next step is to come to the Maple Street Hall on Saturday 4 April 2026, from 09:00 to 12:00, with reusable bags. This is a pickup at the hall, and there is no delivery service, so please plan to collect your food in person during that window. We hope to see you at the hall on 4 April.",
+      "grade": {
+        "id": "practice-en-newsletter",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 197,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01655253,
+        "steps": 1,
+        "durationMs": 91330,
+        "attempts": 1
+      }
+    }
+  ]
+}

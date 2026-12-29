@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "kind": "practice-comparison",
+  "split": "practice",
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-29T16-34-38-596Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "513e9785a60eb1bb3893f82b4497e4660e0e80ce",
+  "caseIds": [
+    "practice-en-report",
+    "practice-id-article"
+  ],
+  "runs": 1,
+  "order": "bare-first",
+  "note": "Illustrative practice-only comparison. The bare prompt gets the task instruction and input only; the kit prompt adds the core skill, not-just-x, language and medium references, format contract, and channel profile. Not the official test set and not a multi-model benchmark.",
+  "summary": {
+    "conditions": {
+      "bare": {
+        "runs": 2,
+        "completed": 2,
+        "broken": 0,
+        "passed": 2,
+        "averageScore": 1,
+        "cost": 0.01064
+      },
+      "kit": {
+        "runs": 2,
+        "completed": 2,
+        "broken": 0,
+        "passed": 2,
+        "averageScore": 1,
+        "cost": 0.06693
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "practice-en-report",
+      "run": 1,
+      "condition": "bare",
+      "promptChars": 998,
+      "broken": null,
+      "output": "# After-hours phone line pilot: report to the board\n**Pinewood Community Clinic Board — decision meeting, 14 May 2026**\n\n## Executive summary\nThe clinic piloted an after-hours phone line from 5 January to 29 March 2026. Four nurses covered 18:00–22:00 on weekdays. Before the pilot, all after-hours calls went to voicemail. The line answered 612 calls: 148 callers were advised to visit the emergency department, 64 were booked for a next-day appointment, and 400 received advice only. A survey of 210 callers found that 162 would use the line again. The pilot cost €9,800.\n\nThe results show that the line was used and that most surveyed callers would use it again. They do not show whether care was safe or clinically effective, whether emergency visits were avoided, or whether the service offered good value. On the available evidence, continuing as a monitored pilot can be justified; continuing as a proven substitute for emergency care or a proven saving cannot. If the line continues, the board should require better data on demand, clinical outcomes and costs.\n\n## Findings\n- **Coverage and use.** Four nurses provided weekday evening cover, replacing a voicemail-only arrangement. The line answered 612 calls during the pilot.\n- **Recorded outcomes.** There were 148 callers advised to visit the emergency department, 64 booked for a next-day appointment and 400 given advice only. Together these account for all 612 answered calls.\n- **Caller experience.** Of 210 surveyed callers, 162 said they would use the line again, about 77%. The notes do not report the views of the other 48 or of callers not surveyed.\n- **Cost.** The reported pilot cost was €9,800. No breakdown or comparison option is supplied.\n\n## Risks and limits\n- **No clinical or safety evidence.** There is no follow-up on whether advice was appropriate, whether emergency referrals were necessary, whether next-day appointments were kept, or whether anyone came to harm.\n- **No counterfactual.** The only baseline is voicemail. Without a comparison period or group, the data cannot show whether the line reduced emergency use, improved access or changed health outcomes.\n- **Incomplete demand picture.** “612 calls answered” is not a count of all calls attempted. Abandoned calls, waiting times, peak load, unmet demand and repeat callers are not reported; 612 is not necessarily 612 unique people.\n- **Survey uncertainty.** The survey covered about one-third of answered-callers. Its selection and response method and margin of error are not given, so possible response bias means the 77% figure may not represent all callers.\n- **Cost uncertainty.** The notes do not define what €9,800 covers, nor provide a cost per call or comparator. Cost-effectiveness cannot be assessed.\n- **Workforce effects.** Nurse workload, concurrent staffing levels, cover arrangements and effects on daytime duties are not reported.\n\n## Sources\nPinewood Community Clinic, after-hours phone line pilot notes, 5 January–29 March 2026 (internal pilot record). No external sources were used.",
+      "grade": {
+        "id": "practice-en-report",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "documents",
+          "language": "en",
+          "words": 454,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0054306400000000005,
+        "steps": 1,
+        "durationMs": 52313
+      }
+    },
+    {
+      "id": "practice-en-report",
+      "run": 1,
+      "condition": "kit",
+      "promptChars": 63108,
+      "broken": null,
+      "output": "# Pinewood Community Clinic After-Hours Phone Line Pilot: Findings for the 14 May 2026 Board Decision\n\n## Executive summary\n\nPinewood Community Clinic tested an after-hours phone line from 5 January to 29 March 2026. Four nurses covered 18:00 to 22:00 on weekdays, and the line answered 612 calls. Before the pilot, all after-hours calls went to voicemail. The recorded outcomes were 148 callers advised to visit the emergency department, 64 booked for a next-day appointment, and 400 who received advice only. The pilot cost €9,800. A survey of 210 callers found that 162 said they would use the line again.\n\nThe board will decide on 14 May 2026 whether to continue. The notes establish that the line was staffed and used, and that the pilot cost €9,800. They show that most surveyed callers said they would use it again, but they do not show that the line improved health, reduced emergency visits, or saved money. The survey covers 210 callers, and the notes do not say how they were selected or whether they were representative. Continuation can rest on the 612 calls answered and on caller-reported intent; it cannot rest on clinical or financial impact established by these notes.\n\n## Findings\n\n### The line answered 612 calls across three recorded outcomes\n\nFrom 5 January to 29 March 2026, four nurses covered the line from 18:00 to 22:00 on weekdays. Before the pilot, all after-hours calls went to voicemail. During the pilot, the line answered 612 calls, with these recorded outcomes:\n\n| Recorded outcome | Count |\n|---|---:|\n| Advised to visit the emergency department | 148 |\n| Booked for a next-day appointment | 64 |\n| Received advice only | 400 |\n| Total calls answered | 612 |\n\nThe three outcome counts add up to 612, matching the total number of calls answered. The largest group, 400 of 612, received advice only. The notes do not say how long calls lasted, what proportion were clinical questions, or whether the advice resolved the caller’s concern.\n\n### Most surveyed callers said they would use the line again\n\nA survey of 210 callers found that 162 said they would use the line again, or 77.1% (calculation: 162 ÷ 210). This is the only caller-experience measure in the notes. The notes do not say when the survey ran, what questions it asked, or how the 210 callers were chosen. Of the 210 surveyed callers, 162 said yes; the notes do not say whether the other 48 said no or gave another answer. The notes report 612 calls, not 612 distinct callers, so they do not show how many people used the line or what share of all users the 210 surveyed callers represent.\n\n### The pilot cost €9,800, and no comparison cost is reported\n\nThe total pilot cost was €9,800. On the reported call volume, that is €16.01 per answered call (calculation: €9,800 ÷ 612; rounded to the nearest cent). That average is a calculation, not a figure stated in the notes. The notes give no breakdown by staffing, technology, or administration. They also give no cost for the previous voicemail arrangement and no estimate of downstream costs or savings, so the €9,800 does not show whether the line saved money overall.\n\n### The 14 May 2026 decision can weigh reach and cost, but health outcomes are not reported\n\nThe board will decide on 14 May 2026 whether to continue the line. Before the pilot, all after-hours calls went to voicemail; during the pilot, the line answered 612 calls. That is the core reach finding in the notes. If the board’s test is whether callers could reach the after-hours line, the pilot met that test on recorded call volume. If the test also includes clinical benefit, follow-through on emergency department advice or next-day bookings, or net savings, the notes do not answer it. A decision to continue therefore turns on how the board weighs documented access and caller-reported intention to use the line again against the €9,800 cost and the outcomes the notes do not report.\n\n## Risks and limits\n\nThe central limit is that the notes report activity and one survey result, not outcomes. No comparison group, pre-pilot call count, or clinical follow-up is provided, so the report cannot attribute any change in emergency department use or appointment uptake to the line.\n\nThe 210 surveyed callers are a subset whose selection is not described. Their 77.1% result should not be generalized to all 612 calls or to the wider patient population; stating that they would use the line again is stated intent, not observed repeat use.\n\nThe notes do not report call wait times, abandoned calls, call length, nurse workload, coverage during holidays or absences, or the number of distinct callers. Nor do they break down the €9,800 or estimate downstream costs or savings. They do not say whether the 148 callers advised to visit the emergency department or the 64 booked for a next-day appointment followed that advice, or whether either course was clinically appropriate.\n\nThe figure 612 is a count of calls answered, not patients served or outcomes achieved. The board should treat it that way.\n\n## Sources\n\n- Pinewood Community Clinic after-hours phone line pilot notes, supplied for this report. No external report, dataset, or link was supplied with the notes, and no publication date was given.\n\nAll figures and dates above come from these notes unless marked as a calculation.",
+      "grade": {
+        "id": "practice-en-report",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "documents",
+          "language": "en",
+          "words": 822,
+          "notJustXScore": 31,
+          "findingRules": [
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.016244639999999998,
+        "steps": 1,
+        "durationMs": 105964,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "practice-id-article",
+      "run": 1,
+      "condition": "bare",
+      "promptChars": 930,
+      "broken": null,
+      "output": "# Pasar Pagi Cibodas Pindah ke Lapangan, Pedagang Bertambah dan Kunjungan Naik\n\nPasar Pagi Cibodas resmi berpindah lokasi ke Lapangan Cibodas pada Minggu, 1 Februari 2026. Kepindahan ini menjadi titik awal perubahan bagi pasar yang sebelumnya beroperasi di lokasi lama. Dalam tiga minggu pertama setelah relokasi, jumlah pedagang dan pengunjung sama-sama menunjukkan kenaikan. Meski begitu, gambaran tersebut belum dapat dianggap sebagai pola permanen karena masih berada pada periode awal dan belum memasuki musim hujan.\n\n## Jumlah Pedagang Meningkat dari 41 menjadi 64 Orang\n\nTemuan paling langsung terlihat dari komposisi pedagang. Saat ini Pasar Pagi Cibodas menampung 64 pedagang, naik dari 41 orang di lokasi lama. Artinya, ada tambahan 23 pedagang atau sekitar 56 persen dibandingkan jumlah sebelumnya. Kenaikan ini menunjukkan bahwa di lokasi baru terdapat lebih banyak pelaku usaha yang berjualan dibandingkan lokasi lama.\n\nMeskipun demikian, catatan yang tersedia tidak menjelaskan latar belakang setiap pedagang baru. Apakah mereka merupakan pedagang lama yang sebelumnya tidak berjualan, pedagang dari lokasi lain, atau warga sekitar yang mencoba peruntungan, belum dirinci. Yang jelas, dalam catatan kepanitiaan, jumlah pedagang kini tercatat 64 orang. Angka itu menjadi pembanding penting ketika pasar kembali dievaluasi pada periode berikutnya.\n\n## Kunjungan Mingguan Naik dari 380 menjadi 720 Orang\n\nSelain pedagang, jumlah pengunjung juga meningkat. Dalam tiga minggu pertama, rata-rata pengunjung mencapai 720 orang per Minggu. Sebelum pindah, rata-rata pengunjung di lokasi lama adalah 380 orang per Minggu. Dengan demikian, kunjungan mingguan hampir dua kali lipat, dengan selisih rata-rata 340 orang.\n\nPeningkatan ini terjadi pada rentang jam operasional yang tetap, yaitu pukul 05.30 sampai 10.00. Pasar tetap buka pagi dan tutup menjelang siang. Bagi pembeli, jendela waktu tersebut menjadi acuan untuk datang lebih awal. Bagi pedagang, jam yang sama berarti aktivitas jual beli terkonsentrasi dalam 4,5 jam. Namun, data kunjungan ini masih berupa rata-rata tiga minggu dan belum disertai rincian per pedagang, nilai transaksi, atau asal pengunjung.\n\n## Fasilitas Lapangan dan Sewa Lapak Rp15.000 per Minggu\n\nLapangan Cibodas dilengkapi 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan. Fasilitas tersebut menjadi penunjang dasar aktivitas pasar, terutama untuk meja dagang, perlindungan sederhana, dan kebersihan tangan. Jumlahnya tentu perlu dicermati seiring banyaknya pedagang yang mencapai 64 orang.\n\nDari sisi biaya, sewa lapak ditetapkan Rp15.000 per minggu. Catatan yang tersedia belum merinci apakah tarif tersebut sudah mencakup pemeliharaan fasilitas atau komponen pengelolaan lainnya. Karena itu, angka Rp15.000 per minggu sebaiknya dibaca sebagai ketentuan sewa yang tercatat, bukan sebagai gambaran total biaya berjualan.\n\n## Tiga Minggu Pertama Belum Mewakili Musim Hujan\n\nPanitia mencatat bahwa data tiga minggu pertama belum mewakili musim hujan. Batas ini penting. Artinya, angka 64 pedagang dan rata-rata 720 pengunjung per Minggu baru menggambarkan kondisi awal setelah pindah, bukan gambaran sepanjang tahun. Cuaca, terutama hujan, dapat memengaruhi kunjungan dan aktivitas lapangan, tetapi dampaknya belum terekam dalam data yang tersedia.\n\nOleh sebab itu, pembacaan atas hasil relokasi perlu dilakukan secara bertahap. Data tiga minggu menjadi pijakan awal, bukan kesimpulan akhir. Evaluasi berikutnya baru akan lebih kuat jika mencakup periode musim hujan dan membandingkan jumlah pedagang, pengunjung, serta penggunaan fasilitas dalam kondisi yang lebih beragam.",
+      "grade": {
+        "id": "practice-id-article",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 461,
+          "notJustXScore": 47,
+          "findingRules": [
+            "id-connectors"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00521089,
+        "steps": 1,
+        "durationMs": 33276,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "practice-id-article",
+      "run": 1,
+      "condition": "kit",
+      "promptChars": 63350,
+      "broken": null,
+      "output": "# Pasar Pagi Cibodas: Pedagang Bertambah, Pengunjung Naik\n\nSejak Minggu, 1 Februari 2026, Pasar Pagi Cibodas buka di Lapangan Cibodas. Pasar ini sebelumnya berada di lokasi lama. Dalam tiga minggu pertama setelah pindah, panitia mencatat 64 pedagang dan rata-rata 720 pengunjung per Minggu. Kedua angka itu lebih tinggi daripada catatan sebelumnya, tetapi ada satu batas: data tiga minggu pertama belum mewakili musim hujan.\n\nCatatan panitia mencakup tiga minggu pertama setelah perpindahan. Angka-angka berikut menggambarkan kondisi setelah pindah ke Lapangan Cibodas, dengan pembanding dari lokasi lama, dan bukan gambaran setahun penuh.\n\n## Pedagang bertambah dari 41 menjadi 64 orang\n\nJumlah pedagang Pasar Pagi Cibodas sekarang 64 orang. Di lokasi lama, jumlahnya 41 orang. Setelah perpindahan ke Lapangan Cibodas pada Minggu, 1 Februari 2026, pasar beroperasi dengan lebih banyak pedagang daripada sebelumnya.\n\nCatatan panitia tidak merinci apakah seluruh pedagang lama ikut pindah atau ada pedagang baru yang bergabung. Yang tercatat hanya jumlah pedagang di kedua lokasi. Karena itu, kenaikan dari 41 menjadi 64 orang adalah perubahan jumlah yang terlihat, tanpa penjelasan sebab dalam catatan.\n\n## Pasar buka pukul 05.30 sampai 10.00 dengan sewa lapak Rp15.000 per minggu\n\nPasar Pagi Cibodas buka pukul 05.30 sampai 10.00. Pedagang membayar sewa lapak Rp15.000 per minggu. Catatan panitia tidak menyebut apakah jam buka dan tarif sewa sama seperti di lokasi lama.\n\n## Fasilitas lapangan: 12 meja lipat, 4 tenda, 3 tempat cuci tangan\n\nDi lapangan tersedia 12 meja lipat, 4 tenda, dan 3 tempat cuci tangan. Pembagian fasilitas di antara pedagang tidak dijelaskan dalam catatan. Yang bisa diketahui adalah jumlah fasilitas yang tersedia. Tidak ada rincian tentang berapa orang yang memakai setiap meja, tenda, atau tempat cuci tangan. Karena itu, kecukupan fasilitas belum bisa dinilai dari catatan yang ada.\n\n## Rata-rata pengunjung 720 orang per Minggu\n\nDalam tiga minggu pertama di Lapangan Cibodas, rata-rata pengunjung pasar 720 orang per Minggu. Sebelumnya, catatan menyebut 380 orang. Angka 720 orang adalah rata-rata selama tiga Minggu, bukan jumlah pengunjung pada satu Minggu tertentu.\n\nPerbandingan antara 720 dan 380 orang menunjukkan rata-rata kunjungan pada periode awal di lokasi baru lebih tinggi daripada angka sebelumnya. Namun, catatan panitia tidak memerinci jumlah pengunjung untuk masing-masing Minggu. Karena itu, belum terlihat apakah kunjungan stabil atau berubah dari Minggu ke Minggu. Tanpa rincian itu, perubahan kunjungan hanya bisa dibaca sebagai selisih rata-rata.\n\n## Data tiga minggu pertama belum mewakili musim hujan\n\nPanitia mencatat bahwa data tiga minggu pertama belum mewakili musim hujan. Artinya, angka 64 pedagang dan rata-rata 720 pengunjung per Minggu belum bisa dianggap sebagai gambaran kondisi pasar selama musim hujan. Data tersebut hanya mencakup tiga minggu pertama setelah perpindahan.\n\nDengan batas ini, angka awal belum bisa dipakai untuk menyimpulkan bagaimana Pasar Pagi Cibodas berjalan sepanjang tahun. Pembaca hanya bisa membandingkan jumlah pedagang, rata-rata pengunjung, dan lokasi.\n\nBeberapa hal belum bisa dijawab dengan data yang ada: berapa pengunjung saat musim hujan, apakah jumlah pedagang tetap 64 orang setelah tiga minggu pertama, dan bagaimana perbandingan fasilitas serta sewa lapak dengan lokasi lama.\n\nDengan batas tersebut, angka-angka itu sebaiknya dibaca sebagai potret awal. Yang jelas, sejak 1 Februari 2026 Pasar Pagi Cibodas buka di Lapangan Cibodas dengan 64 pedagang, lebih banyak daripada 41 pedagang di lokasi lama.",
+      "grade": {
+        "id": "practice-id-article",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 468,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.05068428,
+        "steps": 1,
+        "durationMs": 281657,
+        "attempts": 1
+      }
+    }
+  ]
+}

@@ -9,6 +9,8 @@ Two complete fictional campaigns show the full workspace contract in English and
 
 Both describe the same fictional Harbor Lane repair morning and contain the same numbers, translated and rewritten for each audience.
 
+[`comparison/`](comparison/README.md) shows a paired practice run with and without Content Agent Kit's prompt: raw outputs, grader results, `not-just-x` scores, costs, and caveats. It is an illustrative comparison, not a benchmark.
+
 ## What each workspace contains
 
 | File | What it shows |

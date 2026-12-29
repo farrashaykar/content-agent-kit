@@ -161,6 +161,23 @@ Every deterministic check passed in all 13 outputs. The raw stats still record a
 - No detector score, human preference, or cross-model comparison is claimed.
 - Costs are provider-reported from `step_finish` events. Cycle 2 totals are $0.08350 for practice and $0.15079 for official runs.
 
+## Illustrative comparison: with kit vs without kit (2026-12-29)
+
+`evals/compare.mjs` ran a paired practice-only comparison with the default OpenCode model (`vercel/deepseek/deepseek-v4.1-flash-1214`). The bare prompt received only the case task and input. The with-kit prompt received the normal evaluation prompt with the core skill, `not-just-x`, language and medium references, format contract, and channel profile. One run per case per condition, bare first. No official test case was used.
+
+| Case | Bare | With kit | Grader (bare → kit) | Words | `not-just-x` score | Cost USD (bare → kit) |
+|---|---|---|---|---|---:|---|
+| `practice-en-newsletter` | [bare](../examples/comparison/newsletter-bare.md) | [kit](../examples/comparison/newsletter-with-kit.md) | FAIL 0.889 → PASS 1.000 | 145 → 197 | 18 → 0 | 0.00115 → 0.01655 |
+| `practice-en-report` | [bare](../examples/comparison/report-bare.md) | [kit](../examples/comparison/report-with-kit.md) | PASS 1.000 → PASS 1.000 | 454 → 822 | 0 → 31 | 0.00543 → 0.01624 |
+| `practice-id-article` | [bare](../examples/comparison/article-bare.md) | [kit](../examples/comparison/article-with-kit.md) | PASS 1.000 → PASS 1.000 | 461 → 468 | 47 → 0 | 0.00521 → 0.05068 |
+| `practice-id-email` | [bare](../examples/comparison/email-bare.md) | [kit](../examples/comparison/email-with-kit.md) | PASS 1.000 → PASS 1.000 | 73 → 67 | 0 → 0 | 0.00065 → 0.00541 |
+
+Totals: bare passed 3 of 4 (cost $0.01244); with kit passed 4 of 4 (cost $0.08888).
+
+The newsletter case is the clear deterministic difference: the bare output used bold labels and plain lines instead of required level 2 sections (`Missing section "## subject".; Missing section "## preview".; Missing section "## body".`), while the kit output used `## Subject`, `## Preview`, and `## Body`, passed the contract, and scored 0 on `not-just-x`. On the other three easy or already specified cases both conditions passed. The kit improved the Indonesian article's `not-just-x` score (47 to 0) but introduced an advisory `en-contrast-tail` finding in the English report (0 to 31, not a forbidden rule), and cost roughly 3x to 14x more because the prompt is larger.
+
+Caveats: one run per case, one model, bare first, no statistical confidence; case prompts differ in how much guidance they already give. This is a practice walkthrough, not a benchmark against peers or proof that the kit always improves output. Raw runs: [`runs/2026-12-29-compare-report-article.json`](runs/2026-12-29-compare-report-article.json), [`runs/2026-12-29-compare-email.json`](runs/2026-12-29-compare-email.json), [`runs/2026-12-29-compare-newsletter.json`](runs/2026-12-29-compare-newsletter.json). Full outputs and explanation: [`examples/comparison/`](../examples/comparison/README.md).
+
 ## Policy for future cycles
 
 The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.json). If an official case becomes exposed, or a requirement or grader rule changes:

@@ -63,6 +63,19 @@ node evals/run.mjs --split test --official
 
 Model-backed runs are not part of CI. The published baseline records the default OpenCode model, date, kit version, vendor commit (`tools/vendor-manifest.json`), costs, and every failure, including broken runs. Practice results are used for tuning. Official test results are reported once and never used for tuning.
 
+### With kit vs without kit (practice only)
+
+`evals/compare.mjs` runs an illustrative paired comparison on practice cases. The bare prompt gets only the case task and input. The kit prompt is the normal evaluation prompt with the core skill, `not-just-x`, language and medium references, format contract, and channel profile. Both outputs are graded by the same deterministic grader.
+
+```text
+node evals/compare.mjs --cases practice-en-report,practice-id-article --dry-run
+node evals/compare.mjs --cases practice-en-report,practice-id-article --runs 1 --resume --out evals/runs/compare.json
+```
+
+The script refuses test-split ids. It uses the default OpenCode model, retries a broken call once, supports `--resume`, and exits 1 only if a run stays broken. Results are illustrative: one model, one run per condition, and case prompts vary in how much format guidance they already contain. They are not a multi-model benchmark or a replacement for the frozen official set. Published runs are summarized in [`RESULTS.md`](RESULTS.md) and [`examples/comparison/`](../examples/comparison/README.md).
+
+The 29 December 2026 illustrative run covered four practice cases. The newsletter case differentiated the conditions: the bare output used bold labels and missed the required `## Subject`, `## Preview`, and `## Body` sections (FAIL 0.889), while the with-kit output passed (1.000, `not-just-x` score 0 vs 18). The report, Indonesian article, and Indonesian email cases passed in both conditions; the with-kit article removed an `id-connectors` finding (47 to 0), while the with-kit report introduced one advisory `en-contrast-tail` finding (0 to 31, not a forbidden rule). With-kit model cost was about 3x to 14x higher because the prompt is larger.
+
 ## Practice and test are kept apart
 
 - Tuning prompts, templates, or grading rules against `evals/cases/test/` is not allowed. Practice cases exist for that work.

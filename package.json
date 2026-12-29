@@ -43,6 +43,7 @@
     "sync:check": "node tools/sync-skill.mjs --check",
     "eval:practice": "node evals/run.mjs --split practice",
     "eval:test": "node evals/run.mjs --split test --official",
-    "eval:grade": "node evals/score.mjs"
+    "eval:grade": "node evals/score.mjs",
+    "eval:compare": "node evals/compare.mjs"
   }
 }

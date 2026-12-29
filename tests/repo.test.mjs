@@ -26,8 +26,9 @@ test("required project files exist and the root layout is self-contained", () =>
     "skills/not-just-x/SKILL.md", "skills/not-just-x/LICENSE",
     "docs/README.md", "docs/id/README.md", "docs/ARCHITECTURE.md", "docs/ROADMAP.md", "docs/FORMATS.md", "docs/CHANNELS.md", "docs/MIGRATION.md", "docs/UPDATING.md",
     "docs/assets/banner.svg", "docs/assets/demo.svg", "docs/assets/demo.txt",
-    "evals/README.md", "evals/rubric.md", "evals/grade.mjs", "evals/run.mjs", "evals/score.mjs", "evals/freeze.mjs", "evals/test-lock.json", "evals/RESULTS.md",
-    "examples/README.md", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md",
+    "evals/README.md", "evals/rubric.md", "evals/grade.mjs", "evals/run.mjs", "evals/score.mjs", "evals/freeze.mjs", "evals/compare.mjs", "evals/test-lock.json", "evals/RESULTS.md",
+    "examples/README.md", "examples/en/community-repair/final.md", "examples/id/balai-perbaikan/final.md", "examples/comparison/README.md",
+    "evals/runs/2026-12-29-compare-report-article.json", "evals/runs/2026-12-29-compare-email.json", "evals/runs/2026-12-29-compare-newsletter.json",
     "templates/html/README.md", "templates/html/social-cover.html", "templates/html/report.html", "templates/html/id/social-cover.html",
     "templates/figma/example-frames.json", "templates/voiceover/example-script.md", "templates/voiceover/voice-project.json",
     "templates/video/video-plan.json", "templates/video/html-timeline/index.html", "templates/video/html-timeline/README.md",
@@ -38,7 +39,7 @@ test("required project files exist and the root layout is self-contained", () =>
     "templates/en/formats/landing-page.md", "templates/en/formats/product-page.md", "templates/en/formats/docs.md", "templates/en/formats/support-reply.md",
     "templates/id/formats/landing-page.md", "templates/id/formats/product-page.md", "templates/id/formats/docs.md", "templates/id/formats/support-reply.md",
     "skills/content-agent-kit/references/language-packs/zh.md",
-    "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/recording.mjs", "tools/video.mjs", "tools/publish.mjs", "tools/analytics.mjs", "tools/action.mjs", "tools/mcp.mjs", "tools/docs-site.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "tools/lib/recording.mjs", "tools/lib/video.mjs", "tools/lib/publish.mjs", "tools/lib/analytics.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md", "docs/RECORDING.md", "docs/VIDEO.md", "docs/PUBLISHING.md", "docs/ANALYTICS.md", "docs/LANGUAGE_PACKS.md", "docs/FORMAT_PACKS.md", "docs/ACTION.md", "docs/MCP.md", "docs/SITE.md", "action.yml",
+    "tools/kit.mjs", "tools/spelling.mjs", "tools/design-lint.mjs", "tools/render.mjs", "tools/assets.mjs", "tools/figma.mjs", "tools/voice.mjs", "tools/subtitles.mjs", "tools/recording.mjs", "tools/video.mjs", "tools/publish.mjs", "tools/analytics.mjs", "tools/action.mjs", "tools/mcp.mjs", "tools/docs-site.mjs", "tools/install-skills.mjs", "tools/lint.mjs", "tools/sync-skill.mjs", "tools/links.mjs", "tools/visuals.mjs", "tools/vendor-manifest.json", "tools/lib/self-update.mjs", "tools/lib/design.mjs", "tools/lib/browser.mjs", "tools/lib/assets.mjs", "tools/lib/figma.mjs", "tools/lib/voiceover.mjs", "tools/lib/subtitles.mjs", "tools/lib/recording.mjs", "tools/lib/video.mjs", "tools/lib/publish.mjs", "tools/lib/analytics.mjs", "docs/DESIGN.md", "docs/ASSETS.md", "docs/FIGMA.md", "docs/VOICE.md", "docs/SUBTITLES.md", "docs/RECORDING.md", "docs/VIDEO.md", "docs/PUBLISHING.md", "docs/ANALYTICS.md", "docs/LANGUAGE_PACKS.md", "docs/FORMAT_PACKS.md", "docs/ACTION.md", "docs/MCP.md", "docs/SITE.md", "docs/PEERS.md", "docs/AUDIT.md", "action.yml",
     ".github/workflows/test.yml", ".github/workflows/sync-not-just-x.yml", ".github/dependabot.yml", ".github/CODEOWNERS",
     ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/false_positive.yml", ".github/ISSUE_TEMPLATE/format_or_rule_proposal.yml",
   ]) assert.ok(existsSync(join(ROOT, file)), file);
@@ -55,7 +56,7 @@ test("package.json is private, zero-dependency, Node 20+, and exposes the CLI an
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.devDependencies, undefined);
   assert.equal(pkg.repository.url, "git+https://github.com/farrashaykar/content-agent-kit.git");
-  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "design", "render", "assets", "figma", "voice", "subtitles", "recording", "video", "publish", "analytics", "action", "mcp", "docs", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade"]) assert.ok(pkg.scripts[script], script);
+  for (const script of ["test", "lint", "links", "visuals", "visuals:check", "kit", "update", "install:skills", "spell", "design", "render", "assets", "figma", "voice", "subtitles", "recording", "video", "publish", "analytics", "action", "mcp", "docs", "sync:skill", "sync:check", "eval:practice", "eval:test", "eval:grade", "eval:compare"]) assert.ok(pkg.scripts[script], script);
   assert.match(pkg.scripts.test, /node --test tests\/\*\.test\.mjs/);
   assert.match(pkg.scripts.lint, /node tools\/lint\.mjs/);
 });

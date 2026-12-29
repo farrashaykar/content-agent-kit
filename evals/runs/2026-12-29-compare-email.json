@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "practice-comparison",
+  "split": "practice",
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-29T16-42-49-049Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "513e9785a60eb1bb3893f82b4497e4660e0e80ce",
+  "caseIds": [
+    "practice-id-email"
+  ],
+  "runs": 1,
+  "order": "bare-first",
+  "note": "Illustrative practice-only comparison. The bare prompt gets the task instruction and input only; the kit prompt adds the core skill, not-just-x, language and medium references, format contract, and channel profile. Not the official test set and not a multi-model benchmark.",
+  "summary": {
+    "conditions": {
+      "bare": {
+        "runs": 1,
+        "completed": 1,
+        "broken": 0,
+        "passed": 1,
+        "averageScore": 1,
+        "cost": 0.00065
+      },
+      "kit": {
+        "runs": 1,
+        "completed": 1,
+        "broken": 0,
+        "passed": 1,
+        "averageScore": 1,
+        "cost": 0.00541
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "practice-id-email",
+      "run": 1,
+      "condition": "bare",
+      "promptChars": 718,
+      "broken": null,
+      "output": "Subjek: Perubahan Jadwal Kontrol Pasien No. 0412\n\nYth. Pasien No. 0412,\n\nKami informasikan bahwa jadwal kontrol Anda dengan dr. Ratna yang semula Selasa, 10 Maret 2026 pukul 14.30 telah dipindahkan menjadi Kamis, 12 Maret 2026 pukul 10.00.\n\nMohon konfirmasi kehadiran Anda paling lambat Senin, 9 Maret 2026 pukul 16.00 dengan membalas email ini atau menelepon 021 555 0142.\n\nPerubahan jadwal ini tidak dikenakan biaya.\n\nTerima kasih.\n\nAdmin Klinik Sehat Bersama",
+      "grade": {
+        "id": "practice-id-email",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "id",
+          "words": 73,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00065089,
+        "steps": 1,
+        "durationMs": 9044,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "practice-id-email",
+      "run": 1,
+      "condition": "kit",
+      "promptChars": 63014,
+      "broken": null,
+      "output": "Subjek: Perubahan jadwal kontrol pasien 0412\n\nYth. Pasien nomor 0412,\n\nJadwal kontrol Anda dengan dr. Ratna pada Selasa, 10 Maret 2026 pukul 14.30 kami pindahkan ke Kamis, 12 Maret 2026 pukul 10.00.\n\nMohon konfirmasi kehadiran Anda paling lambat 9 Maret 2026 pukul 16.00 dengan membalas email ini atau menelepon 021 555 0142. Perubahan jadwal ini tidak dikenakan biaya.\n\nHormat kami,\n\nAdmin Klinik Sehat Bersama",
+      "grade": {
+        "id": "practice-id-email",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 9 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "id",
+          "words": 67,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00540678,
+        "steps": 1,
+        "durationMs": 10179,
+        "attempts": 1
+      }
+    }
+  ]
+}

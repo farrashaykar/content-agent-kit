@@ -23,6 +23,8 @@ Start with the root [README](../README.md) for installation and the quick start.
 | [Video plan and credits](VIDEO.md) | Scene plan validation, credit sheet generation, HTML video timeline template |
 | [Publishing](PUBLISHING.md) | Draft-only payloads for Buffer, newsletter, CMS, and YouTube; per-post approval gate for scheduling |
 | [Analytics](ANALYTICS.md) | Aggregate export import, clear-data rules, similar-post review, performance review and channel policy templates |
+| [Peers and market](PEERS.md) | Snapshot of related open-source projects, positioning, lessons, and sources |
+| [Audit and proposals](AUDIT.md) | Dated self-audit, findings, and prioritized proposals for evaluation, metadata, install, CI, and docs |
 | [Updating](UPDATING.md) | Automatic sync, clone updates, installed skill updates, scheduling, safety |
 | [Roadmap](ROADMAP.md) | Phase status and later production, audio/video, publishing, and ecosystem work |
 | [Migration](MIGRATION.md) | What moved from the private workspace, what stayed private, clean-history policy |

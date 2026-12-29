@@ -76,6 +76,20 @@ Setiap format punya kontrak yang bisa dibaca mesin di [`skills/content-agent-kit
 
 Profil kanal ada di [`skills/content-agent-kit/config/channels.json`](skills/content-agent-kit/config/channels.json) dan [`docs/CHANNELS.md`](docs/CHANNELS.md). Isinya batas, checklist, dan jebakan seperti dua baris pertama sebelum "see more", bagian thread yang berdiri sendiri, catatan alt text, dan larangan engagement bait. Batas platform bisa berubah, jadi periksa bantuan platform sebelum menerbitkan.
 
+## Perbandingan dengan proyek lain
+
+Proyek open source lain bersinggungan dengan sebagian alur kit ini, bukan seluruhnya. Ini perbandingan cakupan per 29 Desember 2026, bukan peringkat kualitas. Snapshot metrik, peer framework evaluasi (promptfoo dan Inspect AI), sumber, dan catatan pasar ada di [`docs/PEERS.md`](docs/PEERS.md).
+
+| Proyek | Fokus utama | Lisensi | Perbedaan Content Agent Kit |
+|---|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer) | Skill agen yang menulis ulang prosa Inggris untuk menghapus pola tulisan AI | MIT | Menambahkan alur kerja di sekitar teks: ledger sumber, 16 kontrak format, 11 profil kanal, gate QA, CLI, dan harness evaluasi practice/test. Mesin anti-slop-nya di-vendor dari `not-just-x`. |
+| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Skill audit dan tulis ulang dengan CLI detektor deterministik, GitHub Action, dan MCP pendamping | MIT | Berfokus pada membersihkan pola AI dari prosa. Content Agent Kit menghubungkan penyuntingan anti-slop dengan brief, riset, kontrak format, cek perubahan fakta, repurpose, dan evaluasi, dengan bahasa Inggris, Indonesia, dan paket workspace Mandarin. |
+| [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) | Skill 55 pola dengan CLI skor dan cek fakta | MIT | Alat tulis ulang dan skor. Content Agent Kit adalah workspace produksi multi-format dengan profil kanal, grader deterministik, test case terkunci, dan raw run terbitan. |
+| [danielmiessler/Fabric](https://github.com/danielmiessler/Fabric) | Pustaka pola prompt crowdsourced dan CLI Go untuk tugas umum | MIT | Framework prompt yang luas. Content Agent Kit menyediakan kontrak khusus konten, gate bukti dan QA, workspace dwibahasa, serta tools verifikasi offline. |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Pustaka skill marketing besar untuk copywriting, CRO, SEO, dan growth | MIT | Saran marketing yang lebih luas. Content Agent Kit berfokus pada kualitas produksi konten dengan format yang bisa dibaca mesin, lint deterministik, cek sumber, dan evaluasi. |
+
+Belum ada benchmark kualitas head-to-head melawan proyek tersebut. Jumlah bintang dan cakupan peer bisa berubah; periksa [`docs/PEERS.md`](docs/PEERS.md) sebelum mengutip tabelnya.
+
 ## Mulai cepat
 
 Tanpa langkah instalasi dan tanpa dependensi. Butuh Node 20 atau lebih baru untuk tools, atau pakai referensi dan template Markdown dengan agen apa pun.
@@ -238,6 +252,8 @@ node evals/score.mjs practice-en-caption-edit evals/fixtures/practice-en-caption
 ```
 
 Hasil practice dipakai untuk menyetel kit. Hasil test dilaporkan dan tidak pernah dipakai untuk tuning. Pada baseline terbaru 29 Desember 2026 dengan model default OpenCode (`vercel/deepseek/deepseek-v4.1-flash-1214`) dan `not-just-x` 0.4.0 vendored, 10 dari 10 kasus practice dan 13 dari 13 kasus resmi lulus grader deterministik. Empat output resmi masih memiliki temuan `not-just-x` yang bersifat nasihat di luar aturan kasusnya. Baseline sebelumnya, 28 Desember 2026 (8 dari 8 practice, 11 dari 13 resmi, satu kegagalan panjang one-pager dan satu positif palsu negasi), serta kasus resmi baru dan grader yang memahami negasi dicatat di [`evals/RESULTS.md`](evals/RESULTS.md). Baca file itu untuk tabel lengkap, biaya, analisis kegagalan, dan batasnya, serta [`evals/README.md`](evals/README.md) dan [`evals/rubric.md`](evals/rubric.md) sebelum mengubah kasus atau prompt.
+
+Perbandingan practice ilustratif pada 29 Desember 2026 menjalankan model yang sama dengan dan tanpa kit pada empat kasus. Dengan kit lulus 4 dari 4, tanpa kit lulus 3 dari 4: kasus newsletter gagal memenuhi bagian format wajib tanpa kit, sedangkan tiga kasus lain lulus di kedua kondisi. Biaya dengan kit sekitar 3x sampai 14x lebih tinggi karena prompt lebih besar. Output mentah, detail grader, dan catatannya ada di [`examples/comparison/`](examples/comparison/README.md) dan [`evals/RESULTS.md`](evals/RESULTS.md).
 
 ## Batas
 
