@@ -116,6 +116,7 @@ test("CI workflow runs lint, tests, links, and visuals on Linux and Windows with
   assert.match(yml, /node --test tests\/\*\.test\.mjs/);
   assert.match(yml, /node tools\/links\.mjs/);
   assert.match(yml, /node tools\/visuals\.mjs --check/);
+  assert.match(yml, /if: github\.event_name != 'pull_request' \|\| github\.head_ref != 'automation\/sync-not-just-x'/);
   const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
   assert.ok(uses.length >= 2);
   for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
@@ -128,7 +129,7 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   assert.match(yml, /cron: "23 \*\/6 \* \* \*"/);
   assert.match(yml, /^permissions:\n  contents: read/m);
   assert.match(yml, /  prepare:\n[\s\S]*?    permissions:\n      contents: read/);
-  assert.match(yml, /  open-pr:\n    needs: prepare\n    if: needs\.prepare\.outputs\.changed == 'true'[\s\S]*?    permissions:\n      contents: write\n      pull-requests: write/);
+  assert.match(yml, /  open-pr:\n    needs: prepare\n    if: needs\.prepare\.outputs\.changed == 'true'[\s\S]*?    permissions:\n      contents: write\n      pull-requests: write\n      actions: write/);
   assert.match(yml, /repository: farrashaykar\/not-just-x/);
   assert.match(yml, /ref: main/);
   assert.match(yml, /working-directory: \.upstream\/not-just-x[\s\S]*node --test tests\/\*\.test\.mjs/);
@@ -142,6 +143,7 @@ test("not-just-x sync workflow separates read-only preparation from the write jo
   assert.match(yml, /GitHub auto-merge is unavailable without branch protection rules; merging the tested PR directly\./);
   assert.match(yml, /gh pr merge "\$PR_NUMBER" --squash --delete-branch --match-head-commit "\$HEAD_SHA"/);
   assert.match(yml, /if \[ "\$merged" != "true" \]; then/);
+  assert.match(yml, /gh workflow run test\.yml --ref main/);
   const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
   for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
   const dependabot = read(".github/dependabot.yml");

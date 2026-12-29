@@ -89,6 +89,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - name: Check out content-agent-kit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -161,3 +162,9 @@ jobs:
             exit 1
           fi
           echo "Merged PR #$PR_NUMBER into main."
+          echo "Dispatching tests workflow on the merged main commit."
+          if gh workflow run test.yml --ref main; then
+            echo "Requested tests run on main."
+          else
+            echo "::warning::Merged the tested snapshot, but could not dispatch the tests workflow on main."
+          fi

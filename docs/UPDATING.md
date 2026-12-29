@@ -13,7 +13,7 @@
 
 The GitHub repository settings are:
 
-- **Allow GitHub Actions to create and approve pull requests** so the workflow token can open the PR. This is required. The workflow keeps the default token read-only; only the final write job receives `contents: write` and `pull-requests: write`.
+- **Allow GitHub Actions to create and approve pull requests** so the workflow token can open the PR. This is required. The workflow keeps the default token read-only; only the final write job receives `contents: write`, `pull-requests: write`, and `actions: write`. The `actions: write` permission lets that job dispatch the `tests` workflow on merged `main` after the sync PR is merged. The `tests` workflow skips the short-lived `automation/sync-not-just-x` pull request because the read-only `prepare` job already tested the exact snapshot, so no red pull-request run appears when its branch is deleted.
 - **Allow auto-merge** is optional. The workflow requests auto-merge first. GitHub requires branch protection rules for auto-merge; without them, the write job merges the tested pull request directly with squash and deletes the branch. If the direct merge also fails, the job fails and leaves the PR open for review.
 
 When the write job commits to `main` with `GITHUB_TOKEN`, GitHub does not start a second `tests` workflow for that push. The `prepare` job already ran the same lint, test, link, and visual commands on the exact snapshot that gets merged.
