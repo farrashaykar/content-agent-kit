@@ -16,11 +16,12 @@ const json = (...args) => {
   return JSON.parse(result.stdout);
 };
 
-test("formats and channels list the 12 formats and 11 channel profiles", () => {
+test("formats and channels list the 16 formats and 11 channel profiles", () => {
   const formats = json("formats");
-  assert.equal(Object.keys(formats.formats).length, 12);
+  assert.equal(Object.keys(formats.formats).length, 16);
   assert.equal(Object.keys(formats.channels).length, 11);
   assert.ok(formats.formats.caption && formats.formats["pitch-deck"] && formats.formats["policy-brief"]);
+  for (const format of ["landing-page", "product-page", "docs", "support-reply"]) assert.ok(formats.formats[format], format);
   const channels = json("channels");
   assert.equal(Object.keys(channels.channels).length, 11);
   const linkedin = json("channels", "linkedin");
