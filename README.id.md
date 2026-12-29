@@ -6,10 +6,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baru"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
-  <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-0f172a.svg" alt="versi 0.1.0"></a>
+  <a href="package.json"><img src="https://img.shields.io/github/package-json/v/farrashaykar/content-agent-kit?label=version&color=0f172a" alt="versi package.json"></a>
   <img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inggris dan Indonesia">
   <a href="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/content-agent-kit/actions/workflows/test.yml/badge.svg" alt="tes"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
+  <a href="https://unyly.org/skill/content-agent-kit"><img src="https://unyly.org/badge/skill/content-agent-kit.svg" alt="content-agent-kit di Unyly"></a>
 </p>
 
 <p align="center">
