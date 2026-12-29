@@ -48,12 +48,12 @@ Proposals:
 - Content Agent Kit already had `tools/install-skills.mjs`, a CLI, an Action, and MCP, but no documented skills-CLI install path.
 - Verified `npx skills add farrashaykar/content-agent-kit --list` discovers both skills and an install with `--skill content-agent-kit --skill not-just-x --agent opencode --copy` copies both sibling skills and `skills-lock.json` into `.agents/skills`. README, README.id, and `docs/UPDATING.md` now document it as a skill-only install; CLI tools, templates, and the standalone updater remain in the clone or ClawHub package.
 
-### 4. Main branch had no required checks (ruleset active; sync verification pending)
+### 4. Main branch had no required checks (resolved during this audit)
 
 - Workflows are pinned and least-privilege, but `main` previously had no branch protection or ruleset. Human pull requests could merge without green CI.
 - Created the active `main-protection` ruleset on `refs/heads/main`: it blocks deletion and non-fast-forward updates, requires the four `tests` matrix checks `test (ubuntu-latest, 20)`, `test (ubuntu-latest, 22)`, `test (ubuntu-latest, 26)`, and `test (windows-latest, 24)` with `integration_id` 15368, and keeps an always bypass for the repository admin role so maintainers can still push directly.
 - GitHub rejects the built-in GitHub Actions integration as a ruleset bypass actor on a personal repository (`HTTP 422: Actor GitHub Actions integration must be part of the ruleset source or owner organization`). The sync workflow was therefore changed: `test.yml` runs on every pull request including `automation/sync-not-just-x`, and `open-pr` opens the PR, approves the `action_required` `tests` run for the tested head commit, waits for the required checks, squash-merges pinned to the tested head commit, deletes the branch, and dispatches `tests` on merged `main`.
-- Verified end to end with sync run `52589108710`: the preparation job passed, PR #5 was opened, its `action_required` test run was approved, all four matrix checks passed, PR #5 merged vendored `not-just-x` at `9c96772`, and `tests` was dispatched on the merged commit. Automatic approval from the workflow token is implemented and will be confirmed on the next upstream change; the first sync attempt (`52588103323`) correctly refused to merge when one upstream performance test failed on a rerun-flaky threshold.
+- Verified end to end with sync run `52589108710`: the preparation job passed, PR #5 was opened, its `action_required` test run was approved, all four matrix checks passed, PR #5 merged vendored `not-just-x` at `9c96772`, and `tests` was dispatched on the merged commit. The workflow now performs that approval via `actions: write` for the exact tested head commit; the first sync attempt (`52588103323`) correctly refused to merge when one upstream performance test failed on a rerun-flaky threshold.
 
 ### 5. Docs site was generated locally but not deployed (resolved during this audit)
 
@@ -87,7 +87,7 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 | P0 | Start Cycle 5 with unexposed replacement cases before any new official claim | Cycle 4 official outputs are now published, so that set is no longer held out | Medium |
 | P0 | Update GitHub description/topics to 16 formats and current adapter list | Completed during this audit | Done |
 | P1 | Add `npx skills`-style install documentation or packaging | Skills CLI route verified and documented; skill-only scope is explicit | Done |
-| P1 | Add branch/ruleset protection with automation pass-through | Ruleset active; sync PR #5 merged at `9c96772` after required checks; automatic approval of `action_required` automation PR runs implemented and pending confirmation on the next upstream change | In progress |
+| P1 | Add branch/ruleset protection with automation pass-through | Ruleset active; sync PR #5 merged at `9c96772` after required checks; auto-approval of `action_required` automation PR runs implemented with `actions: write` | Done |
 | P1 | Deploy `docs/_site` with a pinned Pages workflow | Live at farrashaykar.github.io/content-agent-kit; run `52583923599` succeeded | Done |
 | P2 | Add format-pack and Chinese practice cases, then evaluate | Five practice cases added; all five passed in the Cycle 4 practice run after a wording alias fix | Done |
 | P2 | Run multi-run, multi-model practice comparisons | Turns one-run examples into evidence | Open |

@@ -269,7 +269,7 @@ Regrading the published outputs with the updated grader and practice alias gives
 
 ## Cycle 4: fresh held-out set (2026-12-29/30)
 
-Cycle 3 published raw outputs for all 13 official cases, exposing every case. Before Cycle 4, all 13 moved to practice as `practice-cycle3-*` cases, bringing practice to 41 cases. Thirteen fresh official cases were written with new ids, scenarios, prompts, and inputs while preserving coverage of all 12 core formats, all 9 official channels used in the set, both languages, and edit/write tasks. The lock was re-frozen and practice ran before the single official run. No prompt, skill, template, format config, or test case changed after seeing Cycle 4 official outputs.
+Cycle 3 published raw outputs for all 13 official cases, exposing every case. Before Cycle 4, all 13 moved to practice as `practice-cycle3-*` cases, bringing practice to 41 cases. Thirteen fresh official cases were written with new ids, scenarios, prompts, and inputs while preserving format, channel, language, and edit/write coverage parity with Cycle 3 (all 12 core formats, the 9 official channels used in the set, both languages, and edit/write tasks). The lock was re-frozen and practice ran before the single official run. No prompt, skill, template, format config, or test case changed after seeing Cycle 4 official outputs.
 
 ### Cycle 4 practice (2026-12-29T18:54:05.062Z)
 
