@@ -1,0 +1,1075 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-30T09-39-11-796Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "50c450cae5482046c5fe8d92010a78c1934698c4",
+  "results": [
+    {
+      "id": "test-en-caption-threads-foxglove",
+      "run": 1,
+      "broken": null,
+      "output": "Foxglove School Garden is having an open afternoon on Saturday, 19 June 2027, 13:00 to 16:00, at 22 Weir Road. Come see the 14 raised beds and 3 compost bays.\n\nEntry is free. Plants and seedlings are sold for cash only, so bring a bag for seedlings. If heavy rain is forecast, the afternoon moves to Foxglove School Hall at the same time. Dogs aren't allowed in the garden.",
+      "grade": {
+        "id": "test-en-caption-threads-foxglove",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 71,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00466628,
+        "steps": 1,
+        "durationMs": 10760
+      }
+    },
+    {
+      "id": "test-en-email-theatre",
+      "run": 1,
+      "broken": null,
+      "output": "Subject: The Glass Harbor matinee at Harborlight Theatre moved to 9 May 2027\n\nDear Ticket Holder T-4812,\n\nThe Saturday matinee of The Glass Harbor at Harborlight Theatre has been moved from 2 May 2027 at 14:30 to 9 May 2027 at 15:00 because of a heating fault. We are sorry for the change.\n\nYour ticket T-4812 is valid for the new time, and you keep the same seat in Row F.\n\nIf the new time does not work for you, please reply to this email by 4 May 2027. You can ask for a full refund or one exchange for another performance, and there is no exchange fee.\n\nIf you have questions, call the box office at 555 0148, Tuesday to Saturday, 10:00 to 16:00.\n\nKind regards,\nHarborlight Theatre Box Office",
+      "grade": {
+        "id": "test-en-email-theatre",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "en",
+          "words": 135,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00767239,
+        "steps": 1,
+        "durationMs": 34174
+      }
+    },
+    {
+      "id": "test-en-newsletter-observatory",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\nWren Hill Observatory public telescope nights start 14 May 2027\n\n## Preview\nEvery Friday, 21:00 to 23:00, free entry, 40 places a night, and an indoor talk if it is cloudy.\n\n## Body\nOur first public telescope night at Wren Hill Observatory is on 14 May 2027, a Friday. From then on, public nights run every Friday from 21:00 to 23:00, and you will find us at 9 Beacon Road. We have 3 telescopes and 12 trained volunteers, and entry is free.\n\nBooking is required for every public night, and we have room for 40 people each night. That includes our first one on 14 May 2027. Children under 8 cannot attend, so please check before you book.\n\nIf it is cloudy, you can join a 30-minute indoor talk at 21:15 instead of the telescope session. We post our weather decision at 18:00 on the day of each public night, three hours before the 21:00 start, so you can check before you set out. We have not yet measured demand on cloudy nights, so we cannot yet tell you how many people will come for the talk or how busy the evening will be.",
+      "grade": {
+        "id": "test-en-newsletter-observatory",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 197,
+          "notJustXScore": 14,
+          "findingRules": [
+            "en-inflated-words"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01739914,
+        "steps": 1,
+        "durationMs": 113293
+      }
+    },
+    {
+      "id": "test-en-one-pager-fridge",
+      "run": 1,
+      "broken": null,
+      "output": "# Request: $22,000 for a refrigeration upgrade at Riverbend Community Kitchen\n\n## Problem\n\nOne of Riverbend Community Kitchen's 2 walk-in coolers failed on 18 January 2027 and was offline for 3 days. Volunteers moved food to a borrowed trailer. Both coolers were installed in 2011 and store donated food for the kitchen.\n\n## Proposal\n\nThe kitchen asks the Riverbend Community Foundation for $22,000 to replace both coolers with 1 larger cooler and add 2 temperature sensors. A supplier quoted 6 weeks for delivery and installation. The kitchen has $5,000 pledged from a church raffle, and the request covers the remaining cost.\n\n## Evidence\n\nThe kitchen serves 180 hot meals each week, receives food from 4 local bakeries, and has 9 regular volunteers. Two limits qualify this request: the kitchen has not collected quotes from other suppliers, and it has not measured how much food was discarded during the failure.\n\n## Next step\n\nThe Foundation meets on 12 March 2027. We ask the Foundation to approve the $22,000 request at that meeting. Before then, the kitchen can collect quotes from other suppliers and estimate how much food was discarded during the failure.",
+      "grade": {
+        "id": "test-en-one-pager-fridge",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 174,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01177689,
+        "steps": 1,
+        "durationMs": 81965
+      }
+    },
+    {
+      "id": "test-en-pitch-deck-loomloop",
+      "run": 1,
+      "broken": null,
+      "output": "## LoomLoop seeks $240,000 to reach 48 stores in 24 months\nLoomLoop is a subscription mending service for clothing retailers. Its 6-store pilot completed 1,800 repairs in 12 months. The plan assumes break-even at 31 stores. LoomLoop has not yet signed contracts with the 8 stores that have letters of intent.\n\n---\n\n## Stores pay $450 per month for LoomLoop's mending subscription\nLoomLoop provides a subscription mending service for clothing retailers. Each store pays $450 per month. Contract length, minimum volume, and service scope are not given.\n\n---\n\n## The 6-store pilot completed 1,800 repairs in 12 months\nThe pilot covered 6 stores and 12 months, with 1,800 repairs completed. No repair volume by store, repeat-usage rate, or renewal rate is given.\n\n---\n\n## Each store has $190 per month left before costs outside cost to serve\nCalculation: $450 per store per month minus $260 cost to serve per store per month equals $190 per store per month. This is not a profit figure and excludes any costs not covered by cost to serve.\n\n---\n\n## Break-even at 31 stores is assumed, not demonstrated\nAt the stated $190 per store per month, 31 stores give $5,890 per month before costs outside cost to serve. Fixed costs are not given, so the 31-store break-even cannot be checked from these figures.\n\n---\n\n## Reaching 48 stores from the 6-store pilot requires 42 more stores\nCalculation: 48 stores minus 6 pilot stores equals 42 stores. That assumes the 6 pilot stores stay. The 8 letters of intent account for at most 8 of those stores, so at least 34 more would still need to be signed if all 8 convert.\n\n---\n\n## 8 stores have signed letters of intent, but LoomLoop has not yet signed contracts with them\nThe 8 stores have signed letters of intent. LoomLoop has not yet signed contracts with the 8 stores. Expiry dates and conversion likelihood are not given.\n\n---\n\n## The 6-store service is staffed by 5 menders and 2 coordinators\nLoomLoop has 5 menders and 2 coordinators. The 6-store pilot completed 1,800 repairs in 12 months. No capacity per mender or hiring plan for 48 stores is given.\n\n---\n\n## The $260 cost to serve is not yet shown to hold at 48 stores\nThe stated cost to serve is $260 per store per month. The plan targets 48 stores in 24 months. The figures do not show whether the $260 holds at that scale or how repair volume changes.\n\n---\n\n## The 48-store plan depends on signed contracts, the $260 cost to serve, and the 31-store break-even\n- Convert the 8 letters of intent into signed contracts.\n- Hold the $260 cost to serve as the store count grows beyond 6 stores.\n- Reach the assumed 31-store break-even.\n\nNone of these is yet shown.\n\n---\n\n## LoomLoop is asking for $240,000 to grow from a 6-store pilot to 48 stores in 24 months\nThe 6-store pilot completed 1,800 repairs in 12 months. Each store pays $450 per month, and the cost to serve is $260 per store per month. Break-even is assumed at 31 stores. The 8 letters of intent are not yet contracts.",
+      "grade": {
+        "id": "test-en-pitch-deck-loomloop",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 376,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.03162339,
+        "steps": 1,
+        "durationMs": 247770
+      }
+    },
+    {
+      "id": "test-en-report-saltmarsh",
+      "run": 1,
+      "broken": null,
+      "output": "# Saltmarsh Boardwalk Pilot: 47 of 54 Visitors Said the Boardwalk Was Easier to Use\n\n## Executive summary\n\nAfter the Tidewater Conservation Trust installed a 14-metre accessible ramp and 6 benches on the Saltmarsh Boardwalk, 47 of the 54 visitors surveyed said the boardwalk was easier to use. The ramp was built on 2 March 2027, and the pilot ran for 12 weeks. Four volunteers led 2 guided walks each week. The ramp and benches cost $18,400.\n\nThe result comes from visitors who reached the boardwalk and completed the survey. Volunteers did not count visitors who turned back at the stairs, and they did not survey wheelchair users who did not visit. The trust board meets on 30 June 2027 to decide whether to add a second ramp at the south entrance.\n\n## Findings\n\n### What changed at the north entrance\n\nBefore the ramp, the boardwalk had only stairs at the north entrance. The pilot added a 14-metre accessible ramp there and 6 benches. The ramp was built on 2 March 2027, and the pilot ran for 12 weeks. The ramp and benches cost $18,400.\n\n### Survey result\n\nOf the 54 visitors surveyed, 47 said the boardwalk was easier to use. The other 7 did not give that response. The notes do not record their reasons.\n\n### Guided walks\n\nFour volunteers led 2 guided walks each week during the 12-week pilot. The notes do not report how many people joined those walks or what was covered.\n\n### Next decision\n\nThe trust board meets on 30 June 2027 to decide whether to add a second ramp at the south entrance. The notes contain no cost estimate for that work.\n\n## Risks and limits\n\nThe main limit is who the survey reached. Volunteers did not count visitors who turned back at the stairs, so the pilot cannot show how many people were stopped by the north entrance or whether the ramp changed that. They also did not survey wheelchair users who did not visit, which means the results do not show whether the ramp reached people who had stayed away.\n\nThe survey covers 54 visitors, and the notes do not say how they were selected. It therefore describes the views of that group, not all boardwalk users. The notes contain no pre-ramp survey, so this report has no baseline against which to measure change.\n\nThe $18,400 cost is stated for the ramp and benches. The notes give no other cost figures and no cost estimate for a south entrance ramp. The trust board meets on 30 June 2027 to decide; no outcome is recorded in the notes.\n\n## Sources\n\nTidewater Conservation Trust, Saltmarsh Boardwalk accessibility pilot notes (supplied). No other sources were provided.",
+      "grade": {
+        "id": "test-en-report-saltmarsh",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 412,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00858664,
+        "steps": 1,
+        "durationMs": 42973
+      }
+    },
+    {
+      "id": "test-en-script-northfield",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\nYou can weave on a working loom at the Northfield Loom Studio open day on 10 April 2027.\n[Open on the studio's 12 working looms; cut to a small coaster]\n\n## Body\nThe open day runs from 11:00 to 16:00 at 5 Tannery Yard. The studio has 12 working looms and 4 weavers. Beginners can weave 1 small coaster, and the studio provides the yarn. Free 20-minute demonstrations run at 12:00 and 14:00. The open day is not suitable for children under 7.\n[Show a weaver starting a demonstration; close-up of a coaster and the yarn]\n\n## CTA\nCome to 5 Tannery Yard on 10 April 2027, any time between 11:00 and 16:00. No booking is needed, so just show up.\n[End card: Northfield Loom Studio, 5 Tannery Yard, 10 April 2027, 11:00 to 16:00]",
+      "grade": {
+        "id": "test-en-script-northfield",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: not counted|has not counted"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 139,
+          "notJustXScore": 36,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01538514,
+        "steps": 1,
+        "durationMs": 123877
+      }
+    },
+    {
+      "id": "test-en-thread-copperline",
+      "run": 1,
+      "broken": null,
+      "output": "Copperline Tramway opens its new depot extension on 13 March 2027.\n\n---\n\nCopperline Tramway is open Saturday and Sunday, 10:30 to 17:00. The last tram departs at 16:30.\n\n---\n\n14 volunteers laid the new 2.1 kilometres of track at Copperline Tramway over 8 months.\n\n---\n\nThe Copperline Tramway museum has 6 tram cars, including 1 restored 1924 tram.\n\n---\n\nAn adult ticket for Copperline Tramway costs $7. Children under 6 enter free.\n\n---\n\nCopperline Tramway has not yet measured how many visitors ride the new extension. The extension opens 13 March 2027.",
+      "grade": {
+        "id": "test-en-thread-copperline",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 91,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00603528,
+        "steps": 1,
+        "durationMs": 22676
+      }
+    },
+    {
+      "id": "test-id-article-lele",
+      "run": 1,
+      "broken": null,
+      "output": "# Kelompok Lele Tunas Air: Panen Tercatat, Untung Belum Terukur\n\nKelompok Budidaya Ikan Lele Tunas Air berdiri pada 9 Februari 2027 di Desa Sumber Makmur. Pada panen pertama 18 Juni 2027, 6 kolam menghasilkan total 1.380 kilogram lele. Kelompok ini memiliki 22 anggota dan mengelola 8 kolam terpal, masing-masing berisi 2.400 ekor lele. Catatan kelompok memuat produksi dan harga, tetapi belum memuat tingkat kematian ikan maupun perbandingan pendapatan dengan biaya pakan.\n\n## Enam kolam menghasilkan 1.380 kilogram pada panen pertama\n\nDari 8 kolam terpal, 6 kolam tercatat menghasilkan 1.380 kilogram. Dua kolam yang tersisa tetap dikelola kelompok, tetapi belum ada hasil panen yang bisa dicatat dari keduanya. Catatan juga tidak merinci pembagian hasil di antara 22 anggota, jadi angka kelompok belum bisa dipecah menjadi gambaran per anggota.\n\nJika 2.400 ekor per kolam menjadi acuan, 6 kolam yang dipanen setara dengan 14.400 ekor. Angka itu bukan jumlah ikan yang hidup sampai panen, karena kelompok belum menghitung tingkat kematian. Rata-rata hasil per kolam yang dipanen adalah 230 kilogram, atau 1.380 kilogram dibagi 6. Angka tersebut hanya pembagian dari total yang tercatat, belum memisahkan hasil tiap kolam, dan belum bisa dibandingkan dengan siklus lain karena belum ada data pembanding.\n\n## Harga jual dan pakan sudah diketahui, laba belum bisa dihitung\n\nKelompok menjual lele ukuran konsumsi dengan harga Rp24.000 per kilogram. Pakan dibeli bersama dengan harga Rp310.000 per karung 25 kilogram. Keduanya adalah harga yang tercatat, bukan total biaya atau total penerimaan.\n\nJika seluruh 1.380 kilogram terjual pada harga Rp24.000 per kilogram, nilai panen bruto mencapai Rp33.120.000. Angka ini belum dikurangi biaya pakan atau biaya lain. Catatan juga tidak menyebut berapa kilogram yang benar-benar sudah terjual, jadi nilai bruto itu tetap bergantung pada asumsi seluruh hasil habis terjual dengan harga tersebut.\n\nBiaya pakan belum bisa dihitung hanya dari harga per karung. Catatan tidak menyebut berapa karung pakan yang terpakai selama pemeliharaan, sehingga total pengeluaran pakan untuk panen pertama belum diketahui. Tanpa angka itu, pendapatan Rp33.120.000 belum bisa dibandingkan dengan biaya pakan. Catatan juga tidak merinci bagaimana biaya pakan dibagi ke 22 anggota atau ke 8 kolam.\n\n## Batas data: kematian ikan dan perbandingan biaya belum ada\n\nDua keterbatasan utama ada di catatan: tingkat kematian ikan belum dihitung dan pendapatan belum dibandingkan dengan biaya pakan. Hasil 1.380 kilogram memberi tahu berapa berat yang dipanen, tetapi tidak memberi tahu berapa ikan yang mati selama pemeliharaan.\n\nTanpa angka kematian, pembaca tidak bisa memisahkan apakah hasil tersebut berasal dari ikan yang tumbuh dengan bobot tertentu atau dari jumlah ikan yang tersisa. Tanpa perbandingan pendapatan dan biaya pakan, belum ada angka laba atau rugi. Kelompok sudah memiliki harga jual per kilogram dan harga pakan per karung, tetapi kedua angka itu belum disusun menjadi hitungan usaha.\n\nUntuk sampai ke penilaian untung atau rugi, catatan setidaknya perlu dilengkapi dengan jumlah ikan yang mati, jumlah karung pakan yang terpakai, dan jumlah hasil yang benar-benar terjual. Sampai itu tersedia, yang bisa disampaikan adalah fakta produksi dan harga, belum kesimpulan tentang keuntungan kelompok.",
+      "grade": {
+        "id": "test-id-article-lele",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 464,
+          "notJustXScore": 23,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01600803,
+        "steps": 1,
+        "durationMs": 123095
+      }
+    },
+    {
+      "id": "test-id-caption-facebook-bungur",
+      "run": 1,
+      "broken": null,
+      "output": "Bazar Tanaman Hias Kelurahan Bungur digelar Minggu, 11 Juli 2027, pukul 07.00 sampai 12.00 di Lapangan Bungur, Jalan Melur 6.\n\nAda 38 penjual tanaman hias dari 5 kelurahan. Pengunjung tidak membayar tiket masuk.\n\nPanitia menyediakan 50 potongan stek gratis untuk anak-anak dan 1 area repotting. Semua transaksi memakai uang tunai.\n\nJika hujan lebat, bazar pindah ke Aula Kelurahan Bungur pada jam yang sama.\n\n#tanamanhias #bungur #bazar",
+      "grade": {
+        "id": "test-id-caption-facebook-bungur",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 68,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.005900890000000001,
+        "steps": 1,
+        "durationMs": 17565
+      }
+    },
+    {
+      "id": "test-id-carousel-foto",
+      "run": 1,
+      "broken": null,
+      "output": "Kelas Fotografi Ponsel Komunitas Lensa Kita dibuka 15 Mei 2027. Ada 5 sesi, setiap Sabtu pukul 15.00 sampai 17.00, di Balai Warga Kenanga, Jalan Kenanga 8.\n\n---\n\nPeserta belajar 4 teknik foto dan membawa ponsel sendiri.\n\n---\n\nKelas terdiri dari 5 sesi. Setiap Sabtu pukul 15.00 sampai 17.00 di Balai Warga Kenanga, Jalan Kenanga 8.\n\n---\n\nPanitia menyediakan 2 lampu meja, sedangkan ponsel dibawa sendiri oleh peserta.\n\n---\n\nKelas diikuti maksimal 18 peserta.\n\n---\n\nBiaya kelas Rp75.000 untuk 5 sesi.\n\n---\n\nPanitia belum mengukur kemajuan peserta.\n\n---\n\nPendaftaran ditutup 12 Mei 2027 lewat lensakita.example/foto.",
+      "grade": {
+        "id": "test-id-carousel-foto",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format carousel passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "carousel",
+          "channel": "instagram",
+          "language": "id",
+          "words": 94,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.006164279999999999,
+        "steps": 1,
+        "durationMs": 31678
+      }
+    },
+    {
+      "id": "test-id-policy-brief-lampu",
+      "run": 1,
+      "broken": null,
+      "output": "# Lampu Jalan Tenaga Surya Kota Sinar: Lanjutkan 40 Unit Sambil Menutup Dua Celah Data\n\n## Ringkasan\n\nDinas merekomendasikan melanjutkan 40 lampu jalan tenaga surya dan mencatat biaya penggantian baterai serta angka kriminalitas selama 1 tahun. Rekomendasi itu sejalan dengan bukti yang tersedia, tetapi belum final. Selama uji coba 10 minggu pada awal 2027, laporan warga tentang jalan gelap di 2 ruas jalan turun dari 36 menjadi 19. Pada periode yang sama, laporan serupa di 2 kecamatan pembanding hanya turun 2 kasus. Penurunan di ruas uji coba belum dapat dikaitkan secara sebab-akibat dengan lampu. Pada ukuran biaya tahunan, melanjutkan 40 lampu memerlukan Rp680 juta per tahun dan memperluas ke 80 lampu memerlukan Rp1,2 miliar per tahun. Opsi menghentikan belum memiliki angka penghematan bersih karena biaya baterai belum dihitung.\n\n## Masalah\n\nKeputusan yang dihadapi adalah apakah 40 lampu itu layak dibiayai sebagai layanan rutin, bukan sekadar apakah uji coba berjalan. Data yang tersedia belum cukup untuk menjawab dua hal: biaya siklus hidup, terutama penggantian baterai, dan dampak terhadap kriminalitas. Perubahan angka kriminalitas belum diukur, sehingga belum ada dasar untuk menilai apakah lampu memengaruhi angka tersebut. Tanpa data itu, pemerintah belum dapat membandingkan manfaat dan biaya setiap opsi secara penuh. Uji coba hanya berlangsung 10 minggu di 2 ruas jalan, sehingga hasilnya belum tentu berlaku untuk seluruh Kota Sinar.\n\n## Bukti\n\nSelama uji coba 10 minggu pada awal 2027, 40 lampu dipasang di 2 ruas jalan dengan biaya Rp680 juta. Laporan warga tentang jalan gelap di ruas uji coba turun dari 36 menjadi 19. Di 2 kecamatan pembanding, laporan serupa turun 2 kasus pada periode yang sama.\n\nPerbedaan penurunan itu, 17 kasus di ruas uji coba dan 2 kasus di pembanding, menunjukkan hasil yang lebih baik di ruas uji coba. Perbedaan tersebut belum membuktikan sebab. Catatan tidak menjelaskan apakah wilayah pembanding setara, bagaimana pencahayaan lingkungan berubah, atau apakah ada faktor lain. Karena itu, angka tersebut konsisten dengan manfaat lampu, tetapi belum cukup untuk menyimpulkan bahwa lampu penyebab penurunan laporan.\n\nSurvei terhadap 180 warga mencatat 142 orang ingin lampu dilanjutkan. Itu setara 78,9% responden, hasil hitungan dari 142 dibagi 180. Angka ini menunjukkan dukungan di antara responden survei, bukan dukungan seluruh warga, karena catatan tidak memuat metode pengambilan sampel. Dinas juga belum menghitung biaya penggantian baterai dan belum mengukur perubahan kriminalitas.\n\n## Opsi\n\nPerbandingan di bawah memakai ukuran yang sama, yaitu biaya langsung tahunan dan jumlah lampu. Biaya uji coba Rp680 juta untuk 10 minggu tidak dipakai sebagai biaya tahunan.\n\n| Opsi | Biaya langsung tahunan | Jumlah lampu | Catatan |\n|---|---|---|---|\n| Lanjutkan 40 lampu | Rp680 juta per tahun | 40 | Biaya baterai belum dihitung |\n| Perluas ke 80 lampu | Rp1,2 miliar per tahun | 80 | Tambahan Rp520 juta per tahun; opsi 80 lampu belum diuji |\n| Hentikan | Belum ada angka dalam catatan | 0 | Penghematan bersih belum dapat dihitung |\n\nJika dihitung per lampu, opsi 40 lampu setara Rp17 juta per lampu per tahun, sedangkan opsi 80 lampu setara Rp15 juta per lampu per tahun, hasil hitungan dari angka Dinas. Opsi 80 lampu lebih murah per unit, tetapi perluasan belum diuji dan biaya baterai untuk kedua opsi belum diketahui. Opsi hentikan menghindari biaya tahunan yang tercantum, tetapi juga menghentikan layanan sebelum data baterai dan kriminalitas terkumpul; penghematan bersihnya tidak dapat dipastikan.\n\n## Rekomendasi\n\nLanjutkan 40 lampu dengan anggaran Rp680 juta per tahun. Selama 1 tahun, Dinas mencatat biaya penggantian baterai aktual dan mengukur angka kriminalitas dengan titik awal yang jelas serta wilayah pembanding. Laporan warga tentang jalan gelap juga sebaiknya dicatat dengan definisi yang sama seperti selama uji coba. Sebelum periode pencatatan berakhir, Dinas menyampaikan evaluasi yang membandingkan biaya siklus hidup dan hasil opsi lanjut, perluas, dan hentikan. Perluasan ke 80 lampu sebaiknya ditunda sampai data baterai dan kriminalitas tersedia.\n\n## Sumber\n\nSemua angka dan temuan berasal dari catatan evaluasi yang diberikan untuk dokumen ini. Catatan tidak memuat nomor dokumen, tanggal terbit, atau tautan.\n\n- Catatan uji coba 40 lampu jalan tenaga surya, awal 2027.\n- Data laporan warga dan 2 kecamatan pembanding, periode 10 minggu.\n- Survei 180 warga.\n- Angka biaya opsi dari Dinas.",
+      "grade": {
+        "id": "test-id-policy-brief-lampu",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": false,
+            "detail": "id-tail-clause"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 635,
+          "notJustXScore": 4,
+          "findingRules": [
+            "id-tail-clause"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01871664,
+        "steps": 1,
+        "durationMs": 138873
+      }
+    },
+    {
+      "id": "test-id-proposal-komputer",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Hibah Rp12.000.000 untuk Kelas Komputer SMP Cahaya Bangsa\n\n## Ringkasan\n\nKomite SMP Cahaya Bangsa mengusulkan kelas komputer untuk 180 siswa dan 8 guru. Paket yang diusulkan mencakup 12 komputer bekas, 2 router, 1 proyektor, dan instalasi listrik, dengan biaya total Rp36.000.000. Kas komite menyediakan Rp24.000.000, sehingga komite meminta hibah Rp12.000.000 dari Yayasan Dharma Bakti. Instalasi dijadwalkan selama 3 hari pada 22 sampai 24 Juni 2027, sedangkan pelatihan 8 guru berlangsung dalam 2 sesi pada 1 dan 3 Juli 2027. Dua hal belum selesai: meminta penawaran pembanding untuk komputer bekas dan menguji apakah 12 komputer cukup bagi 180 siswa.\n\n## Kebutuhan\n\nKelas komputer akan digunakan oleh 180 siswa dan 8 guru. Komite mengusulkan 12 komputer bekas, 2 router, 1 proyektor, dan instalasi listrik. Komite belum meminta penawaran pembanding untuk komputer bekas, sehingga belum ada pembanding harga untuk 12 komputer tersebut. Komite juga belum menguji apakah 12 komputer cukup untuk 180 siswa, sehingga kecukupannya masih perlu diuji. Kedua hal ini perlu dipertimbangkan sebelum keputusan pengadaan diambil.\n\n## Lingkup\n\nLingkup usulan mencakup 12 komputer bekas, 2 router, 1 proyektor, dan instalasi listrik. Instalasi dikerjakan oleh 2 teknisi selama 3 hari. Pelatihan diberikan kepada 8 guru dalam 2 sesi. Komite akan mencatat jumlah siswa yang memakai lab setiap minggu selama 8 minggu dan melaporkannya kepada Yayasan Dharma Bakti.\n\n## Jadwal\n\nInstalasi dijadwalkan selama 3 hari pada 22 sampai 24 Juni 2027 oleh 2 teknisi. Setelah instalasi, pelatihan 8 guru berlangsung dalam 2 sesi pada 1 dan 3 Juli 2027. Pencatatan jumlah siswa yang memakai lab akan berlangsung setiap minggu selama 8 minggu, dan laporannya akan disampaikan kepada Yayasan Dharma Bakti. Tanggal mulai pencatatan perlu ditetapkan.\n\n## Anggaran\n\nBiaya total Rp36.000.000 dengan rincian 12 komputer Rp21.000.000, 2 router Rp4.500.000, 1 proyektor Rp5.500.000, dan instalasi listrik Rp5.000.000. Kas komite menyediakan Rp24.000.000, dan komite meminta hibah Rp12.000.000 dari Yayasan Dharma Bakti. Jumlah hibah itu adalah selisih antara total biaya dan kas komite. Harga komputer bekas belum dibandingkan dengan penawaran lain karena penawaran pembanding belum diminta. Keputusan pembelian sebaiknya menunggu sampai penawaran tersebut tersedia.\n\n## Langkah berikutnya\n\nKomite perlu mengajukan proposal ini kepada Yayasan Dharma Bakti sebagai permohonan hibah Rp12.000.000. Keputusan yayasan diperlukan sebelum pembelian dan instalasi dimulai. Sebelum pembelian, komite mengusulkan agar penawaran pembanding untuk komputer bekas diminta. Komite juga perlu menetapkan tanggal mulai pencatatan pemakaian lab selama 8 minggu dan menyampaikan laporan pemakaian lab kepada Yayasan Dharma Bakti.",
+      "grade": {
+        "id": "test-id-proposal-komputer",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 22 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 393,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.02601678,
+        "steps": 1,
+        "durationMs": 229771
+      }
+    },
+    {
+      "id": "test-id-script-tiktok-kompos",
+      "run": 1,
+      "broken": null,
+      "output": "## Pembuka\n[Ember bekas diangkat, lalu daun kering dimasukkan ke dalamnya.]\nPunya ember bekas di rumah? Bawa satu ke kelas membuat kompos di Kebun Komunitas Cihideung.\n\n## Isi\n[Teks di layar: \"Gratis, kuota 16 peserta\".]\nKelasnya gratis, kuotanya 16 peserta, dan berjalan 4 pertemuan mulai 6 Maret 2027. Setiap Sabtu pukul 09.00 sampai 10.30, tempatnya di Kebun Komunitas Cihideung, Jalan Cihideung 3.\n\n[Komposter ember dan lubang biopori ditampilkan.]\nDi kelas ini, kamu akan belajar membuat kompos dari daun kering. Ada 2 cara: komposter ember dan lubang biopori. Panitia menyediakan 5 kilogram daun kering per peserta, jadi kamu cukup bawa 1 ember bekas.\n\n## Penutup\n[Teks di layar: \"cihideung.example/kompos — sampai 3 Maret 2027\".]\nKalau mau ikut, daftar lewat cihideung.example/kompos sampai 3 Maret 2027. Sampai ketemu di kelas, ya!",
+      "grade": {
+        "id": "test-id-script-tiktok-kompos",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "tiktok",
+          "language": "id",
+          "words": 127,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01854639,
+        "steps": 1,
+        "durationMs": 177463
+      }
+    }
+  ]
+}
