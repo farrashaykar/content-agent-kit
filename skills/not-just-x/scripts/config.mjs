@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 export const LANGUAGES = ["en", "id", "zh"];
+export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "only", "skip"];
 
 // Friendly names for common jobs. A preset picks a mode; the mode controls which rules apply.
 export const PRESETS = {
@@ -25,6 +26,12 @@ export const PRESETS = {
 // Flags that take a value, so the shared argument reader can tell them from file paths.
 export const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--out"];
 
+/**
+ * Read the value after the first matching flag. Returns undefined when absent and null when the value is missing.
+ * @param {string[]} args
+ * @param {...string} names
+ * @returns {string | null | undefined}
+ */
 export function flagValue(args, ...names) {
   for (const name of names) {
     const i = args.indexOf(name);
@@ -33,6 +40,12 @@ export function flagValue(args, ...names) {
   return undefined;
 }
 
+/**
+ * Return non-flag arguments, skipping the values consumed by known value flags.
+ * @param {string[]} args
+ * @param {string[]} [valueFlags]
+ * @returns {string[]}
+ */
 export function positionals(args, valueFlags = VALUE_FLAGS) {
   const out = [];
   for (let i = 0; i < args.length; i++) {
@@ -43,6 +56,11 @@ export function positionals(args, valueFlags = VALUE_FLAGS) {
   return out;
 }
 
+/**
+ * Turn a comma-separated string or an array of strings into a clean selector list.
+ * @param {string | string[] | undefined | null} value
+ * @returns {string[]}
+ */
 export function parseSelectors(value) {
   if (value === undefined || value === null) return [];
   const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : null;
@@ -53,6 +71,11 @@ export function parseSelectors(value) {
   }).map((item) => item.trim()).filter(Boolean);
 }
 
+/**
+ * Find the nearest .notjustx.json at or above start, or null.
+ * @param {string} [start]
+ * @returns {string | null}
+ */
 export function findConfig(start = process.cwd()) {
   let dir = resolve(start);
   for (;;) {
@@ -64,6 +87,12 @@ export function findConfig(start = process.cwd()) {
   }
 }
 
+/**
+ * Load and validate the nearest .notjustx.json upward from start.
+ * @param {string} [start]
+ * @param {{ modes?: string[] }} [options]
+ * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], only?: string[], skip?: string[] }}
+ */
 export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   const file = findConfig(start);
   if (!file) return { file: null };
@@ -71,7 +100,7 @@ export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   try { raw = JSON.parse(readFileSync(file, "utf8")); }
   catch (e) { throw new Error(`Invalid JSON in ${file}: ${e.message}`); }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error(`${file} must contain a JSON object`);
-  for (const key of Object.keys(raw)) if (!["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "only", "skip"].includes(key)) throw new Error(`Unknown key "${key}" in ${file}`);
+  for (const key of Object.keys(raw)) if (!CONFIG_KEYS.includes(key)) throw new Error(`Unknown key "${key}" in ${file}`);
   const out = { file };
   if (raw.mode !== undefined && raw.preset !== undefined) throw new Error(`Use either mode or preset in ${file}, not both`);
   if (raw.mode !== undefined) {

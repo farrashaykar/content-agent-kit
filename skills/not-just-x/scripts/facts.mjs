@@ -9,6 +9,7 @@
 // "must" became "should", "12%" became "about 12%"), or a number now counts something else.
 import { readFileSync } from "node:fs";
 import { isMain } from "./cli.mjs";
+import { redactText, redactValue } from "./redact.mjs";
 
 const words = (s) => s.split("|");
 const anyOf = (list) => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${list})(?![\\p{L}\\p{N}-])`, "giu");
@@ -51,7 +52,73 @@ const MARKERS = {
   recommendation: { kind: "modality", re: /(?<![\p{L}\p{N}-])(?:should|recommended|recommend|advisable|advised|disarankan|sebaiknya|seharusnya|dianjurkan)(?![\p{L}\p{N}-])|建议|应该|应当/giu },
 };
 const QUALIFIER_GROUPS = ["about", "average", "fastest", "slowest", "only", "exact", "lower", "upper"];
-const DATE_WORDS = /(?<![\p{L}\p{N}])(?:January|February|March|April|May(?![ \t]+(?:I|we|you|he|she|it|they|there|this|that|be|have|need|want|seem|sound|look|feel|become)\b)|June|July|August|September|October|November|December|Januari|Februari|Maret|Mei|Juni|Juli|Agustus|Oktober|Desember|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?![\p{L}\p{N}])|(?:上|下|这|本)?(?:星期|周|礼拜)[一二三四五六日天]|(?:(?:\d{4})\s*年\s*)?\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号號])?/gu;
+// Dates are written in one shape before comparing: "12 月" and "bulan 12" are both "month 12", and month-less
+// days ("the 12th", "tanggal 12", "12 日") are "day 12" so a day cannot silently turn into a month.
+const DATE_WORDS = /(?<![\p{L}\p{N}])(?:January|February|March|April|May(?![ \t]+(?:I|we|you|he|she|it|they|there|this|that|be|have|need|want|seem|sound|look|feel|become)\b)|June|July|August|September|October|November|December|Januari|Februari|Maret|Mei|Juni|Juli|Agustus|Oktober|Desember|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?![\p{L}\p{N}])|(?:上|下|这|本)?(?:星期|周|礼拜)[一二三四五六日天]|(?:(?:\d{4})\s*年\s*)?\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号號])?|(?<![\p{L}\p{N}])[Bb]ulan\s*(?:ke-?\s*)?\d{1,2}(?!\d)/gu;
+// Month-less days stay in the text so their number is also read as a number; they are only added to the date list.
+const DAY_WORDS = /(?<![\p{L}\p{N}])\d{1,2}(?:st|nd|rd|th)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])(?:[Tt]anggal|[Tt]gl\.?)\s*\d{1,2}(?!\d)|\d{1,2}\s*[日号號]/gu;
+function canonDate(raw, after = "") {
+  const s = raw.replace(/\s+/g, " ").trim();
+  if (/[月日号號]/.test(s)) {
+    const compact = s.replace(/\s+/g, "").replace(/[号號]/g, "日");
+    const m = compact.match(/^(?:(\d{4})年)?(?:(\d{1,2})月)?(?:(\d{1,2})日)?$/);
+    if (m) return [m[1] && `${m[1]} year`, m[2] && `month ${Number(m[2])}`, m[3] && `day ${Number(m[3])}`].filter(Boolean).join(" ") || s;
+  }
+  let m = s.match(/^(?:tanggal|tgl\.?)\s*(\d{1,2})$/i);
+  if (m) return `day ${Number(m[1])}`;
+  m = s.match(/^bulan\s*(?:ke-?\s*)?(\d{1,2})$/i);
+  if (m) return `month ${Number(m[1])}`;
+  m = s.match(/^(\d{1,2})(?:st|nd|rd|th)$/);
+  if (m) return /^\s*(?:century|centuries|anniversary|floor|place|grade|edition|term|year|week|month)/i.test(after) ? null : `day ${Number(m[1])}`;
+  return s.toLowerCase();
+}
+// Han personal names: a common surname followed by one or two given-name characters, with a person cue before or after.
+// This is a heuristic: it only looks at names that the text itself frames as people, and skips common surname-led words.
+const HAN_SURNAMES = new Set("王李张刘陈杨黄赵吴周徐孙马朱胡郭何高林罗郑梁谢宋唐许韩冯邓曹彭曾萧田董袁潘于蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦付方白邹孟熊秦邱江尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵万钱严覃武戴莫孔汤");
+const HAN_COMPOUND = new Set(["欧阳", "上官", "司马", "诸葛", "东方", "皇甫", "尉迟", "公孙", "慕容", "宇文", "司徒", "司空", "夏侯", "令狐", "轩辕", "长孙", "南宫", "西门", "东郭", "百里", "呼延", "端木", "独孤", "闻人", "赫连", "澹台", "公羊", "宗政", "濮阳", "太叔", "申屠", "钟离", "鲜于", "闾丘", "子车", "司寇", "巫马", "公西", "颛孙", "公良", "漆雕", "乐正", "谷梁", "拓跋", "夹谷", "段干", "东里", "南门", "羊舌", "微生", "公冶", "第五"]);
+const HAN_STOP_CHARS = new Set("的了是在和与及或说等为有将已曾也不没对向给把被让使请叫据同跟替帮找们");
+const HAN_STOP_WORDS = new Set(["高兴", "高级", "高校", "高效", "高原", "高手", "高度", "高温", "高压", "高速", "高价", "高尚", "王国", "国王", "周末", "周年", "周期", "周围", "周全", "周折", "周一", "周二", "周三", "周四", "周五", "周六", "周日", "马上", "马路", "马匹", "马车", "许多", "许可", "曾经", "历史", "史学", "史上", "程序", "方面", "方便", "方法", "方向", "方案", "方式", "范围", "容易", "容器", "容纳", "经常", "常常", "常年", "常见", "常规", "常态", "非常", "白色", "白天", "白菜", "白宫", "黄金", "黄色", "黄昏", "石头", "石油", "叶子", "叶片", "夏天", "夏季", "金融", "金额", "阶段", "段落", "钱包", "钱财", "谢谢", "感谢", "主张", "主要", "主持", "主动", "主题", "主体", "参加", "参与", "参考", "陈述", "陈列", "陈旧", "胡说", "胡须", "林木", "林区", "林业", "何处", "何时", "何况", "何等", "余下", "其余", "余地", "余额", "潜伏", "沉默", "沉重", "纱布", "钟表", "钟情", "田地", "田野", "任何", "任务", "任期", "任人", "唐突", "宋朝", "宋体", "郑重", "谢意", "谢绝", "韩国", "韩语", "文字", "文学", "文明", "文物", "文件", "文化", "文章", "温和", "武力", "武器", "武术", "龙门", "龙头", "龙年", "万一", "万分", "万众", "汤圆", "乔装", "贺卡", "赖皮", "江面", "江南", "江北", "江东", "江苏", "江西", "江山", "史前", "顾客", "顾忌", "顾全", "孟浪", "施工", "施展", "洪水", "汪洋", "康复", "健康", "毛巾", "毛病", "毛衣", "秦岭", "秦朝", "黎明", "易碎", "交易", "依赖", "熊猫", "陆续", "陆地", "陆军", "孔子", "孔雀", "丁香", "丁点", "杜鹃", "杜绝", "萧条", "于是", "董事", "严重", "严格", "严禁", "严肃", "莫名", "莫非", "罗列", "罗马", "桥梁", "杨柳", "朱红", "朱门", "徐徐", "孙子", "胡椒", "周到", "周报", "周边", "周游", "周旋", "周详", "周知", "高铁", "高峰", "高薪", "高档", "高额", "高估", "高见", "高调", "高中", "程度", "程控", "方圆", "方针", "范畴", "范式", "范本", "容积", "常用", "白酒", "白领", "白银", "白纸", "黄牌", "石雕", "夏装", "金色", "金属", "段位", "钱币", "主席", "主任", "部长", "总统", "经理", "先生", "女士", "老师", "教授", "博士", "医生", "记者", "作者", "专家", "同学", "队伍", "队长", "错误", "难题", "问题", "风景", "额度", "钟头", "田间", "任职", "任意", "石桥", "江边", "江河", "江湖", "史书", "顾问", "顾家", "龙舟", "汤水", "江水", "毛线", "秦腔", "易学", "常人", "武艺", "贺礼", "赖账", "文笔", "文献", "文采", "庞杂"]);
+const HAN_BEFORE = new Set("由向给跟与和请叫让找替帮对是有据说及或同派使令邀约");
+const HAN_BEFORE_WORDS = ["记者", "作者", "专家", "先生", "女士", "老师", "教授", "博士", "医生", "经理", "主任", "部长", "主席", "总统"];
+const HAN_AFTER = ["先生", "女士", "老师", "教授", "博士", "医生", "经理", "主任", "部长", "主席", "总统", "同学", "记者", "作者", "专家", "团队", "等人", "表示", "认为", "指出", "强调", "介绍", "解释", "回答", "透露", "回忆", "补充", "总结", "提醒", "建议", "宣布", "证实", "否认", "提出", "写道", "报道", "发言", "负责", "参加", "提交", "发现", "完成", "带领", "主持", "担任", "获得", "赢得", "说", "和", "与", "及", "或", "在", "将", "已", "曾", "也", "都", "不", "没", "是", "把", "被", "让", "向", "给", "对", "的", "等", "同", "跟"];
+function hanNames(text) {
+  const out = [];
+  for (const m of text.matchAll(/\p{Script=Han}+/gu)) {
+    const run = m[0];
+    for (let i = 0; i < run.length; i++) {
+      let compound = false;
+      for (const n of [4, 3, 2]) {
+        compound = n >= 3 && HAN_COMPOUND.has(run.slice(i, i + 2));
+        const single = HAN_SURNAMES.has(run[i]);
+        if (!(compound || single) || i + n > run.length) continue;
+        if (compound && n === 2) continue;
+        if (!compound && n === 4) continue;
+        const name = run.slice(i, i + n);
+        if ([...name].some((c) => HAN_STOP_CHARS.has(c)) || HAN_STOP_WORDS.has(name) || HAN_STOP_WORDS.has(name.slice(0, 2))) continue;
+        const before = run.slice(0, i), after = run.slice(i + n);
+        const beforeCue = !!before && (HAN_BEFORE.has(before.at(-1)) || HAN_BEFORE_WORDS.some((w) => before.endsWith(w)));
+        const afterCue = HAN_AFTER.some((cue) => after.startsWith(cue));
+        if (before && !beforeCue) continue;
+        if (after && !afterCue) continue;
+        if (run !== name && !beforeCue && !afterCue) continue;
+        out.push(name);
+        break;
+      }
+    }
+  }
+  return out;
+}
+// "World Health Organization (WHO)" or "世界卫生组织（WHO）": dropping the long form or the acronym keeps the same entity.
+function entityAliases(text) {
+  const out = [];
+  const re = /([\p{Script=Han}]{2,10}|(?:\p{Lu}[\p{L}\p{N}.&'’-]*(?:\s+(?:(?:of|the|and|for|de|di|dan|&)\s+)?[\p{Lu}][\p{L}\p{N}.&'’-]*)*))\s*[（(]\s*([A-Z][A-Z0-9-]{1,9})\s*[）)]/gu;
+  for (const m of text.matchAll(re)) {
+    const full = m[1].trim();
+    if (!/\p{Script=Han}/u.test(full) && !/\s/.test(full) && !/^[A-Z0-9-]{2,}$/.test(full)) continue;
+    out.push({ full, acronym: m[2] });
+  }
+  return out;
+}
 const CERTAINTY = {
   hedge: "may|might|could|can(?! be seen)|possibly|perhaps|probably|likely|unlikely|appears?|seems?|suggests?|suggested|indicates?|estimated|reportedly|allegedly|suspected|tends?|preliminary|mungkin|barangkali|bisa jadi|kemungkinan|diduga|diperkirakan|cenderung|tampaknya|sepertinya|kelihatannya|berpotensi|(?<!(?:diharapkan|berharap|harapan|semoga|agar|supaya)[^.!?\\n]{0,80})dapat(?! di(?:ketahui|lihat|simpulkan|katakan))|konon|disebut-sebut|mengindikasikan",
   absolute: "always|never|proves?|proven|guarantees?|guaranteed|certainly|definitely|undoubtedly|clearly shows|every|all|none|selalu|pasti|terbukti|membuktikan|menjamin|dijamin|jelas menunjukkan|semua|seluruh|setiap",
@@ -70,7 +137,11 @@ const CJK_CERTAINTY = {
   negation: /没有|不是|不会|不能|不要|不用|不得|未曾|并未|无法|并非|禁止|避免|缺乏|缺少|没(?!有|错)|不(?!过|错|少|断|仅|只|但|论|管|光|久|同|如|妨|愧)|未(?!来|必)|无(?!论|数|比|尽)|非(?!常|凡)/g,
 };
 
-// "1.250,5", "1,250.5" and "1250.5" all become 1250.5
+/**
+ * Read a number written with either thousands and decimal notation: "1.250,5", "1,250.5" and "1250.5" all become 1250.5.
+ * @param {string} raw
+ * @returns {number}
+ */
 export function toNumber(raw) {
   const s = raw.replace(/[\s\u00a0\u202f]/g, "");
   const last = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
@@ -90,7 +161,7 @@ const claims = (t) => t.replace(/\s+/g, " ").split(/(?<!\b(?:et al|dkk|vs|hlm|ha
 function take(state, regex, make = (m) => m[0]) {
   const found = [];
   state.text = state.text.replace(regex, (...m) => {
-    const v = make(m);
+    const v = make(m, m[m.length - 2], m[m.length - 1]);
     if (v == null) return m[0];
     found.push(v);
     return " ".repeat(m[0].length);
@@ -109,6 +180,12 @@ function qualifierAfter(after) {
   return /左右|上下/.test(m[1]) ? "about" : /以内|以下/.test(m[1]) ? "less than" : "more than";
 }
 
+/**
+ * Pull the comparable fact tokens out of one text: code, links, citations, quotes, dates, numbers, ranges, names,
+ * entity aliases, qualifiers, modality markers and certainty words.
+ * @param {string} source
+ * @returns {Record<string, any>}
+ */
 export function extract(source) {
   const state = { text: source.replace(/^\uFEFF/, "").replace(/\r/g, "") };
   const out = {};
@@ -120,7 +197,12 @@ export function extract(source) {
     ...take(state, /\((?:[^()]*?\p{Lu}[^()]*?,?\s)?(?:\d{4}[a-z]?|n\.d\.|t\.t\.)(?:,\s*(?:p|pp|hlm|hal)\.?\s*[\d–-]+)?(?:;[^()]*)?\)/gu, (m) => (/\p{Lu}[\p{L}'’-]+[^()]*\d{4}/u.test(m[0]) ? m[0].replace(/\s+/g, " ") : null)),
   ];
   out.quote = [...state.text.matchAll(/“([^”]{12,}?)”|"([^"\n]{12,}?)"/g)].map((m) => (m[1] ?? m[2]).replace(/\s+/g, " ").replace(/[.,]$/, "").trim()).filter((q) => q.split(" ").length >= 3);
-  out.date = take(state, DATE_WORDS, (m) => m[0].replace(/\s+/g, " ").trim().toLowerCase());
+  out.aliases = entityAliases(state.text);
+  out.date = take(state, DATE_WORDS, (m) => canonDate(m[0]));
+  for (const m of state.text.matchAll(DAY_WORDS)) {
+    const d = canonDate(m[0], state.text.slice(m.index + m[0].length, m.index + m[0].length + 16));
+    if (d) out.date.push(d);
+  }
 
   const version = take(state, /(?<![\p{L}\p{N}])v?\d+(?:\.\d+){2,}(?:-[\w.]+)?(?![\p{N}])/gu, (m) => (/^\d{1,3}(\.\d{3})+$/.test(m[0]) ? null : m[0]));
   version.push(...take(state, /(?<![\p{L}\p{N}])\p{Lu}[\p{L}\p{N}]*-\p{N}+(?:\.\p{N}+)*(?![\p{L}\p{N}])/gu)); // COVID-19, SHA-1
@@ -138,9 +220,14 @@ export function extract(source) {
       noun: (after.match(/^[\s-]*(?:(?:of|the|a|an|in|dari|para)\s+)*([\p{L}]{3,})/u)?.[1] ?? "").toLowerCase(),
     });
   }
+  out.range = [];
+  for (const m of state.text.matchAll(/(?<![\p{L}\p{N}])(\d+(?:[.,]\d+)?)\s*(?:[-–—]|to|sampai|hingga)\s*(\d+(?:[.,]\d+)?)(?![\p{L}\p{N}])/giu)) {
+    const from = toNumber(m[1]), to = toNumber(m[2]);
+    if (Number.isFinite(from) && Number.isFinite(to)) out.range.push({ from, to });
+  }
   state.text = state.text.replace(numberRe, (m) => " ".repeat(m.length));
-  // Names: capitalised in the middle of a sentence, or written in a way ordinary words are not (SATUSEHAT, GitHub, COVID-19)
-  const names = new Set(version), body = state.text.replace(/^#+ .*$/gm, (h) => `. ${h.replace(/^#+ /, "").replace(/(?<=\s)\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase())}`);
+  // Names: Han personal names with a person cue, capitalised Latin words, and tokens ordinary words are not (SATUSEHAT, GitHub, COVID-19)
+  const names = new Set([...version, ...hanNames(state.text)]), body = state.text.replace(/^#+ .*$/gm, (h) => `. ${h.replace(/^#+ /, "").replace(/(?<=\s)\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase())}`);
   const Word = "\\p{Lu}(?:[\\p{L}\\p{N}'’&-]|\\.(?=[\\p{L}\\p{N}]))*";
   for (const m of body.matchAll(new RegExp(`(?<=[\\p{L}\\p{N},;:)’'"”] ["“(]?|\\()${Word}(?: (?:of|and|de|bin|van|von)(?= \\p{Lu})| ${Word})*`, "gu"))) {
     const n = m[0].replace(/[.'’-]+$/, "").replace(/['’]s$/, "");
@@ -157,13 +244,24 @@ export function extract(source) {
 
 const flat = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ");
 
+/**
+ * Compare two texts for changed numbers, units, dates, names, quotes, links, citations, qualifiers, duties and hedges.
+ * Levels: changed means a value was altered or invented; check means a wording signal needs a person to confirm it.
+ * @param {string} before
+ * @param {string} after
+ * @returns {{ changed: number, check: number, items: Array<{ level: string, kind: string, message: string, from?: string, to?: string }> }}
+ */
 export function compare(before, after) {
   const a = extract(before), b = extract(after), textA = flat(before), textB = flat(after), items = [];
   const add = (level, kind, message, from, to) => items.push({ level, kind, message, ...(from !== undefined && { from }), ...(to !== undefined && { to }) });
 
+  // A month-less day ("the 12th", "tanggal 12", "12 日") is the same fact as a bare 12 and keeps its number.
+  const dayOnly = (s) => /^day (\d+)$/.exec(flat(s))?.[1] ?? null;
+  const hasNumber = (side, n) => side.number.some((x) => String(x.value) === n);
   for (const kind of ["code", "link", "citation", "quote", "date"]) {
-    for (const x of new Set(a[kind])) if (!b[kind].some((y) => flat(y) === flat(x)) && !(kind !== "code" && textB.includes(flat(x)))) add("changed", kind, `${kind} is gone or altered`, x);
-    for (const y of new Set(b[kind])) if (!a[kind].some((x) => flat(x) === flat(y)) && !textA.includes(flat(y))) add("changed", kind, `${kind} was not in the original`, undefined, y);
+    const sameFact = (token, otherText, otherSide) => (kind === "date" && dayOnly(token) !== null && hasNumber(otherSide, dayOnly(token))) || otherText.includes(flat(token));
+    for (const x of new Set(a[kind])) if (!b[kind].some((y) => flat(y) === flat(x)) && !(kind !== "code" && sameFact(x, textB, b))) add("changed", kind, `${kind} is gone or altered`, x);
+    for (const y of new Set(b[kind])) if (!a[kind].some((x) => flat(x) === flat(y)) && !sameFact(y, textA, a)) add("changed", kind, `${kind} was not in the original`, undefined, y);
   }
 
   const spelled = (t) => new Set([...flat(t).matchAll(/\p{L}+/gu)].map((m) => SPELLED[m[0]]).filter((v) => v !== undefined));
@@ -182,10 +280,21 @@ export function compare(before, after) {
     if (x.noun && same.every((y) => y.noun && y.noun !== x.noun && textA.includes(y.noun)) && a.number.some((z) => z.value !== x.value && same.some((y) => y.noun === z.noun))) add("check", "number", "number now stands with another thing", `${x.raw} ${x.noun}`, `${same[0].raw} ${same[0].noun}`);
   }
   for (const y of b.number) if (!a.number.some((x) => x.value === y.value) && !spelledA.has(y.value)) add("changed", "number", "number was not in the original", undefined, y.raw);
+  for (const r of a.range) {
+    if (b.range.some((s) => s.from === r.from && s.to === r.to)) continue;
+    if (b.range.some((s) => s.from === r.to && s.to === r.from)) add("check", "number", "a range was reversed", `${r.from}-${r.to}`, `${r.to}-${r.from}`);
+  }
 
-  const known = (n, text) => text.includes(flat(n)) || n.split(" ").every((w) => w.length < 3 || text.includes(flat(w)));
-  for (const n of a.name) if (!known(n, textB)) add("changed", "name", "name is gone or altered", n);
-  for (const n of b.name) if (!known(n, textA)) add("changed", "name", "name was not in the original", undefined, n);
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasToken = (text, token) => /^[A-Z0-9-]+$/.test(token)
+    ? new RegExp(`(?<![A-Za-z0-9])${escape(token)}(?![A-Za-z0-9])`).test(text)
+    : flat(text).includes(flat(token));
+  const aliasKnown = (name, own, otherText) => own.aliases.some(({ full, acronym }) =>
+    (flat(full) === flat(name) && hasToken(otherText, acronym)) || (flat(acronym) === flat(name) && hasToken(otherText, full)));
+  const han = (n) => /\p{Script=Han}/u.test(n);
+  const known = (n, text, own, raw) => text.includes(flat(n)) || (!han(n) && n.split(" ").every((w) => w.length < 3 || text.includes(flat(w)))) || aliasKnown(n, own, raw);
+  for (const n of a.name) if (!known(n, textB, a, after)) add("changed", "name", "name is gone or altered", n);
+  for (const n of b.name) if (!known(n, textA, b, before)) add("changed", "name", "name was not in the original", undefined, n);
 
   // A citation that stands in a sentence made of other claims now supports something its source may not say
   const [saidA, saidB] = [claims(before), claims(after)];
@@ -222,13 +331,14 @@ export function compare(before, after) {
 }
 
 if (isMain(import.meta.url)) {
-  const args = process.argv.slice(2), json = args.includes("--json"), files = args.filter((x) => !x.startsWith("--"));
-  if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json]"); process.exit(1); }
+  const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact"), files = args.filter((x) => !x.startsWith("--"));
+  if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json] [--redact]"); process.exit(1); }
   const r = compare(...files.map((f) => readFileSync(f, "utf8")));
-  if (json) console.log(JSON.stringify(r, null, 2));
+  const view = (s) => redactOn ? redactText(s) : s;
+  if (json) console.log(JSON.stringify(redactOn ? redactValue(r) : r, null, 2));
   else {
-    console.log(r.items.length ? `${r.changed} changed, ${r.check} to check` : "No fact changed.");
-    for (const x of r.items) console.log(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`);
+    console.log(view(r.items.length ? `${r.changed} changed, ${r.check} to check` : "No fact changed."));
+    for (const x of r.items) console.log(view(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`));
   }
   process.exitCode = r.items.length ? 2 : 0;
 }

@@ -15,16 +15,32 @@ import { isMain } from "./cli.mjs";
 export const REPO = "farrashaykar/not-just-x";
 export const SKILL_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+/**
+ * Parse a leading semver from a tag or version string.
+ * @param {unknown} value
+ * @returns {number[] | null}
+ */
 export function parseVersion(value) {
   const m = String(value ?? "").trim().match(/^v?(\d+)\.(\d+)\.(\d+)/);
   return m ? m.slice(1).map(Number) : null;
 }
+/**
+ * True when semantic version a is newer than b.
+ * @param {unknown} a
+ * @param {unknown} b
+ * @returns {boolean}
+ */
 export function newer(a, b) {
   const [x, y] = [parseVersion(a), parseVersion(b)];
   if (!x || !y) return false;
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
   return false;
 }
+/**
+ * Read the installed VERSION file for a skill folder.
+ * @param {string} [root]
+ * @returns {string}
+ */
 export function localVersion(root = SKILL_ROOT) {
   return readFileSync(join(root, "VERSION"), "utf8").trim();
 }
@@ -34,6 +50,10 @@ async function get(url, timeoutMs = 10000) {
   if (!res.ok) throw new Error(`GitHub returned ${res.status} for ${url}`);
   return res;
 }
+/**
+ * Read the latest release tag from GitHub, falling back to the VERSION file on main.
+ * @returns {Promise<{ version: string, tag: string }>}
+ */
 export async function latestVersion() {
   try {
     const j = JSON.parse(await (await get(`https://api.github.com/repos/${REPO}/releases/latest`)).text());
@@ -48,6 +68,11 @@ export async function latestVersion() {
 function git(cwd, args) {
   return spawnSync("git", args, { cwd, encoding: "utf8" });
 }
+/**
+ * Return the git top-level folder when it is a clone of this repository, otherwise null.
+ * @param {string} [root]
+ * @returns {string | null}
+ */
 export function gitRoot(root = SKILL_ROOT) {
   const top = git(root, ["rev-parse", "--show-toplevel"]);
   if (top.status !== 0) return null;
@@ -56,7 +81,12 @@ export function gitRoot(root = SKILL_ROOT) {
   return new RegExp(`${REPO.replace("/", "\\/")}(?:\\.git)?$`, "i").test(remote.stdout.trim()) ? dir : null;
 }
 
-// Copies every file from `from` into `to` and removes files in `to` that are no longer in `from`.
+/**
+ * Copy every file from `from` into `to` and remove files and empty folders in `to` that are no longer in `from`.
+ * @param {string} from
+ * @param {string} to
+ * @returns {void}
+ */
 export function syncDir(from, to) {
   const walk = (dir, base) => readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
@@ -80,7 +110,13 @@ export function syncDir(from, to) {
   }
 }
 
-async function download(tag) {
+/**
+ * Download a release tarball from GitHub, extract it, and return the temp folder and the skill folder inside it.
+ * The caller removes the temp folder after syncing.
+ * @param {string} tag
+ * @returns {Promise<{ tmp: string, skill: string }>}
+ */
+export async function download(tag) {
   const tmp = mkdtempSync(join(tmpdir(), "not-just-x-update-"));
   try {
     const res = await get(`https://codeload.github.com/${REPO}/tar.gz/refs/tags/${encodeURIComponent(tag)}`, 30000);

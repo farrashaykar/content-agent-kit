@@ -18,12 +18,14 @@ import { extname, join, resolve } from "node:path";
 import { compare } from "./facts.mjs";
 import { LANGUAGES, PRESETS, flagValue, loadConfig, parseSelectors, positionals } from "./config.mjs";
 import { CODE_FILES, MODES, inspect, report, resolveSelection, selectionNote } from "./slop.mjs";
+import { redactText } from "./redact.mjs";
 
-const usage = `Usage: node check.mjs [--start] draft.md | original.md edited.md | file.md [more.md ...] | --stdin [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--json] [--fail-on 0..100] [--fail-on-facts] [--allow-facts list] [--only ids] [--skip ids]`;
+const usage = `Usage: node check.mjs [--start] draft.md | original.md edited.md | file.md [more.md ...] | --stdin [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--json] [--redact] [--fail-on 0..100] [--fail-on-facts] [--allow-facts list] [--only ids] [--skip ids]`;
 const fail = (message) => { if (message) console.error(`not-just-x: ${message}`); console.error(usage); process.exit(1); };
 let config = { file: null };
 try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
-const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), start = args.includes("--start");
+const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), start = args.includes("--start"), redactOn = args.includes("--redact");
+const say = (...parts) => console.log(...parts.map((part) => (redactOn && typeof part === "string" ? redactText(part) : part)));
 const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
 const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), failFlag = flagValue(args, "--fail-on"), allowFlag = flagValue(args, "--allow-facts");
 const factsGateFlag = args.includes("--fail-on-facts");
@@ -65,11 +67,11 @@ if (batch) {
     const text = read(file), r = inspect(text, { file, mode: modeFor(file), lang, only, skip }), gaps = [...text.matchAll(/\[(?:fill in|isi):[^\]\n]+\]/gi)].map((m) => m[0]);
     return { file, r, gaps };
   });
-  if (json) console.log(JSON.stringify(rows.map(({ file, r, gaps }) => ({ file, language: r.language, mode: r.mode, ...(r.selection ? { selection: r.selection } : {}), words: r.words, score: r.score, findings: r.findings, features: r.features, ruleHits: r.ruleHits, gaps })), null, 2));
+  if (json) say(JSON.stringify(rows.map(({ file, r, gaps }) => ({ file, language: r.language, mode: r.mode, ...(r.selection ? { selection: r.selection } : {}), words: r.words, score: r.score, findings: r.findings, features: r.features, ruleHits: r.ruleHits, gaps })), null, 2));
   else for (const [i, { file, r, gaps }] of rows.entries()) {
     const lines = report(r).split("\n"); lines[0] = `${file}: ${lines[0]}`;
     if (gaps.length) lines.push(`Gaps the user has to fill: ${gaps.join(", ")}`);
-    console.log((i ? "\n" : "") + lines.join("\n"));
+    say((i ? "\n" : "") + lines.join("\n"));
   }
   if (failOn !== null && rows.some(({ r }) => r.score != null && r.score >= failOn)) process.exitCode = 2;
 } else {
@@ -80,8 +82,8 @@ const results = texts.map((t) => inspect(t, { file: inputFile, mode, lang, only,
 const brief = (r) => ({ language: r.language, mode: r.mode, ...(r.selection ? { selection: r.selection } : {}), words: r.words, score: r.score, findings: r.findings, features: r.features, ruleHits: r.ruleHits });
 if (texts.length === 1) {
   if (gateOn && !(keptText !== null && keptText === texts[0])) fail("--fail-on-facts needs two versions to compare: two files, or a kept original from --start");
-  if (json) console.log(JSON.stringify({ file: stdin ? "stdin" : files[0], ...brief(last), gaps }, null, 2));
-  else console.log(report(last));
+  if (json) say(JSON.stringify({ file: stdin ? "stdin" : files[0], ...brief(last), gaps }, null, 2));
+  else say(report(last));
 } else {
   const had = results[0].features, fresh = [...new Set(last.findings.map((f) => f.rule))].filter((r) => (last.features[r] ?? 0) > (had[r] ?? 0));
   const sentences = (t) => t.split(/(?<=[.!?…]["”')*]*)\s+|\n+/).map((s) => s.replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase()).filter((s) => s.split(" ").length >= 4);
@@ -89,20 +91,20 @@ if (texts.length === 1) {
   const facts = compare(texts[0], texts[1]);
   const gateBlocked = gateOn ? facts.items.filter((x) => x.level === "changed" && !allowFacts.some((needle) => `${x.kind} ${x.message} ${x.from ?? ""} ${x.to ?? ""}`.toLowerCase().includes(needle))) : [];
   const factsGate = { enabled: gateOn, allow: allowFacts, blocked: gateBlocked.length };
-  if (json) console.log(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, newPatterns: fresh, facts, ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
+  if (json) say(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, newPatterns: fresh, facts, ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
   else {
-    console.log(`${last.score == null ? `findings ${results[0].findings.length} -> ${last.findings.length}` : `slop score ${results[0].score} -> ${last.score}`}, words ${results[0].words} -> ${last.words}`);
-    if (last.selection) console.log(selectionNote(last.selection));
-    if (old.length >= 4 && mode !== "code") console.log(`${same} of ${old.length} sentences are unchanged. A repair leaves most of them alone, a retelling leaves few`);
-    if (fresh.length) console.log(`New in your version, or more often than before: ${fresh.join(", ")}`);
-    console.log(last.findings.length ? `\nStill there:\n${report(last, false)}` : "\nNo known pattern left.");
-    console.log(facts.items.length ? "\nFacts, each one needs a reason:" : "\nFacts: nothing changed.");
-    for (const x of facts.items) console.log(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`);
-    if (gateOn) console.log(gateBlocked.length ? `\nFact gate: blocked ${gateBlocked.length} changed fact${gateBlocked.length === 1 ? "" : "s"} outside the allow-facts list.` : "\nFact gate: passed (no changed fact outside the allow-facts list).");
+    say(`${last.score == null ? `findings ${results[0].findings.length} -> ${last.findings.length}` : `slop score ${results[0].score} -> ${last.score}`}, words ${results[0].words} -> ${last.words}`);
+    if (last.selection) say(selectionNote(last.selection));
+    if (old.length >= 4 && mode !== "code") say(`${same} of ${old.length} sentences are unchanged. A repair leaves most of them alone, a retelling leaves few`);
+    if (fresh.length) say(`New in your version, or more often than before: ${fresh.join(", ")}`);
+    say(last.findings.length ? `\nStill there:\n${report(last, false)}` : "\nNo known pattern left.");
+    say(facts.items.length ? "\nFacts, each one needs a reason:" : "\nFacts: nothing changed.");
+    for (const x of facts.items) say(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`);
+    if (gateOn) say(gateBlocked.length ? `\nFact gate: blocked ${gateBlocked.length} changed fact${gateBlocked.length === 1 ? "" : "s"} outside the allow-facts list.` : "\nFact gate: passed (no changed fact outside the allow-facts list).");
   }
   if (gateOn && gateBlocked.length) process.exitCode = 3;
 }
-if (!json && gaps.length) console.log(`\nGaps the user has to fill: ${gaps.join(", ")}`);
-if (!json && args.includes("--start")) console.log("\nThe original is kept. After your edit, run the same command without --start.");
+if (!json && gaps.length) say(`\nGaps the user has to fill: ${gaps.join(", ")}`);
+if (!json && args.includes("--start")) say("\nThe original is kept. After your edit, run the same command without --start.");
 if (process.exitCode !== 3 && failOn !== null && last.score != null && last.score >= failOn) process.exitCode = 2;
 }
