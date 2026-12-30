@@ -8,7 +8,7 @@ Audit date: 29 December 2026. Updated 30 December 2026 with P0/P1 execution and 
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
 - Evaluation surface: 54 practice cases (including all four format-pack formats, one Chinese article, and the rotated Cycle 2 to Cycle 4 official cases), 14 fresh Cycle 5 frozen official cases covering all 12 core formats and all 11 channels with lock, deterministic grader, five published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 5 results: practice 54/54, official 14/14, with six passing official outputs carrying advisory `not-just-x` findings outside case rules.
-- Vendored upstream `not-just-x`: manifest commit `513e978`; upstream main was `9bfe59a` at audit time and sync runs every 6 hours when GitHub delivers the schedule.
+- Vendored upstream `not-just-x`: manifest commit `bc345db` (77 files, synced 30 December 2026); at original audit time it was `513e978` while upstream main was `9bfe59a`. Sync runs every 6 hours and on manual dispatch.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
 ## Strengths
@@ -54,7 +54,7 @@ Proposals:
 - Workflows are pinned and least-privilege, but `main` previously had no branch protection or ruleset. Human pull requests could merge without green CI.
 - Created the active `main-protection` ruleset on `refs/heads/main`: it blocks deletion and non-fast-forward updates, requires the four `tests` matrix checks `test (ubuntu-latest, 20)`, `test (ubuntu-latest, 22)`, `test (ubuntu-latest, 26)`, and `test (windows-latest, 24)` with `integration_id` 15368, and keeps an always bypass for the repository admin role so maintainers can still push directly.
 - GitHub rejects the built-in GitHub Actions integration as a ruleset bypass actor on a personal repository (`HTTP 422: Actor GitHub Actions integration must be part of the ruleset source or owner organization`). The sync workflow was therefore changed: `test.yml` runs on every pull request including `automation/sync-not-just-x`, and `open-pr` opens the PR, approves the `action_required` `tests` run for the tested head commit, waits for the required checks, squash-merges pinned to the tested head commit, deletes the branch, and dispatches `tests` on merged `main`.
-- Verified end to end with sync run `52589108710`: the preparation job passed, PR #5 was opened, its `action_required` test run was approved, all four matrix checks passed, PR #5 merged vendored `not-just-x` at `9c96772`, and `tests` was dispatched on the merged commit. The workflow now performs that approval via `actions: write` for the exact tested head commit; the first sync attempt (`52588103323`) correctly refused to merge when one upstream performance test failed on a rerun-flaky threshold.
+- Verified end to end with sync run `52589108710`: the preparation job passed, PR #5 was opened, its `action_required` test run was approved, all four matrix checks passed, PR #5 merged vendored `not-just-x` at `9c96772`, and `tests` was dispatched on the merged commit. Automatic approval via `actions: write` was then verified without any manual action in sync run `52675399027`: PR #6 opened, its `action_required` test run was approved by the workflow, all four matrix checks passed, and PR #6 merged vendored `not-just-x` at `bc345db`. The first sync attempt (`52588103323`) correctly refused to merge when one upstream performance test failed on a rerun-flaky threshold.
 
 ### 5. Docs site was generated locally but not deployed (resolved during this audit)
 
@@ -89,7 +89,7 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 | P0 | Start Cycle 6 with 14 unexposed replacement cases before any new official claim | Cycle 5 official outputs are now published, so that set is no longer held out | Medium |
 | P0 | Update GitHub description/topics to 16 formats and current adapter list | Completed during this audit | Done |
 | P1 | Add `npx skills`-style install documentation or packaging | Skills CLI route verified and documented; skill-only scope is explicit | Done |
-| P1 | Add branch/ruleset protection with automation pass-through | Ruleset active; sync PR #5 merged at `9c96772` after required checks; auto-approval of `action_required` automation PR runs implemented with `actions: write` | Done |
+| P1 | Add branch/ruleset protection with automation pass-through | Ruleset active; PR #5 merged at `9c96772`; run `52675399027` auto-approved PR #6's checks and merged `bc345db` with no manual step | Done |
 | P1 | Deploy `docs/_site` with a pinned Pages workflow | Live at farrashaykar.github.io/content-agent-kit; run `52583923599` succeeded | Done |
 | P2 | Add format-pack and Chinese practice cases, then evaluate | Five practice cases added; all five passed in the Cycle 4 practice run after a wording alias fix | Done |
 | P2 | Run multi-run, multi-model practice comparisons | Turns one-run examples into evidence | Open |
