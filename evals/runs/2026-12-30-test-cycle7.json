@@ -1,0 +1,1071 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-30T12-34-30-299Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "1eb3ae93392c0078c19c0db7bcb9640e98a02da2",
+  "results": [
+    {
+      "id": "test-en-caption-threads-potato",
+      "run": 1,
+      "broken": null,
+      "output": "Seed potato day at Quarry Lane Allotments is Sunday, 7 March 2027, 10:00 to 14:00 at 6 Quarry Lane. 18 varieties, free entry, and 12 volunteer growers there to answer questions.\n\nSales are cash only, so bring a bag for your seed potatoes. No parking on site. If frost is forecast, the day moves to Quarry Lane Pavilion at the same time.",
+      "grade": {
+        "id": "test-en-caption-threads-potato",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 64,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00689903,
+        "steps": 1,
+        "durationMs": 24743
+      }
+    },
+    {
+      "id": "test-en-email-press",
+      "run": 1,
+      "broken": null,
+      "output": "Subject: Your ticket A-7319: Mira Sol talk moved to 23 May 2027\n\nHello,\n\nThe author talk with Mira Sol at Alder Press Hall has been rescheduled from 16 May 2027 at 18:30 to 23 May 2027 at 19:00, because the author's train was cancelled. We're sorry for the change.\n\nYour ticket A-7319 keeps the same seat in Row C.\n\nIf the new date does not work for you, please reply to this email by 18 May 2027 to request a full refund or one exchange for another talk. There is no exchange fee.\n\nIf you have questions, call the box office on 555 0192. The box office is open Monday to Friday, 10:00 to 16:00.\n\nAlder Press Events",
+      "grade": {
+        "id": "test-en-email-press",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "en",
+          "words": 122,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0065762799999999995,
+        "steps": 1,
+        "durationMs": 25343
+      }
+    },
+    {
+      "id": "test-en-newsletter-lido",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\n\nHarrowgate Lido will stay open daily from 1 May 2027\n\n## Preview\n\nOpen 06:30 to 20:00, lane booking opens 48 hours ahead, and the shower block now has 4 new showers.\n\n## Body\n\nFrom 1 May 2027, Harrowgate Lido will stay open every day, from 06:30 to 20:00. We are extending the season, and we want you to have the practical details before you plan a swim.\n\nThe outdoor pool is 25 metres long and has 6 lanes. 3 lifeguards are on duty during every session.\n\nAn adult swim costs $6.50. Children under 8 must be accompanied by an adult in the water, so if you are bringing a young swimmer, please plan to be in the water with them.\n\nLane booking opens 48 hours ahead on the lido website. Book your lane when the window opens for the day you want to swim.\n\nWe have also refurbished the shower block, which now has 4 new showers.\n\nWe installed 2 heat pumps, but we have not yet measured energy use after installing them. We do not have a figure to share on that yet.\n\nWe'll see you at the pool.",
+      "grade": {
+        "id": "test-en-newsletter-lido",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 191,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.012296030000000001,
+        "steps": 1,
+        "durationMs": 84752
+      }
+    },
+    {
+      "id": "test-en-one-pager-lift",
+      "run": 1,
+      "broken": null,
+      "output": "# Harlow Row Community Trust: fund a $16,800 staircase lift at Harlow Row Community Hall\n\n## Problem\nHarlow Row Community Hall has 2 floors and no lift. The upstairs hall is used by 6 regular groups, including a weekly craft club and a lunch club.\n\n## Proposal\nThe hall asks the Harlow Row Community Trust for $16,800 for a staircase lift and 2 handrails. A supplier quoted 5 weeks for installation. The hall has $4,200 pledged from a spring fair, and the $16,800 request covers the remaining cost.\n\n## Evidence\nA survey of 38 hall members found that 31 said stairs limit their visits. A supplier quoted 5 weeks for installation.\n\nTwo limits qualify the request. The hall has not obtained a second quote, so the $16,800 request has no comparison. It has also not estimated annual servicing costs, so the ongoing cost is unknown.\n\n## Next step\nThe Harlow Row Community Trust meets on 21 May 2027. The hall asks the Trust to approve the $16,800 request at that meeting. Before then, the hall should obtain a second quote and an estimate of annual servicing costs.",
+      "grade": {
+        "id": "test-en-one-pager-lift",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 168,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01008853,
+        "steps": 1,
+        "durationMs": 65236
+      }
+    },
+    {
+      "id": "test-en-pitch-deck-crates",
+      "run": 1,
+      "broken": null,
+      "output": "## CrateCircle seeks $150,000 to reach 30 breweries in 18 months\n\nCrateCircle is asking for $150,000 to fund an 18-month plan to grow from 7 pilot breweries to 30 breweries. The plan assumes break-even at 18 breweries.\n\n---\n\n## CrateCircle rents reusable crates to small breweries\n\nEach brewery pays $220 per month, and the service has been tested in a 7-brewery pilot.\n\n---\n\n## The pilot moved 4,200 crates across 7 breweries in 9 months\n\nCrateCircle ran the pilot with 7 breweries over 9 months. That pilot is the starting point for a plan to reach 30 breweries in 18 months.\n\n---\n\n## Each brewery covers its $140 cost to serve and leaves $80\n\nEach brewery pays $220 per month and costs $140 per month to serve. That leaves $80 per brewery per month before any costs not captured in the $140 figure. What that figure includes is not stated.\n\n---\n\n## Break-even at 18 breweries is an assumption, not a result\n\nThe plan assumes break-even at 18 breweries. Fixed costs and a date for reaching break-even are not stated.\n\n---\n\n## Reaching 30 breweries means adding 23 beyond the pilot\n\nThe plan targets 30 breweries in 18 months. With 7 breweries in the pilot, that leaves 23 breweries to add.\n\n---\n\n## 5 breweries have signed letters of intent, not contracts\n\nCrateCircle has 5 signed letters of intent, but no signed contracts with those breweries yet. No conversion date is given, and it is not stated whether these 5 are among the 23 to be added.\n\n---\n\n## 3 drivers and 1 dispatcher staff the current operation\n\nCrateCircle has 3 drivers and 1 dispatcher. The plan does not state how many breweries this team can serve or what additional hiring is required to reach 30.\n\n---\n\n## The $150,000 ask has no stated use-of-funds breakdown\n\nCrateCircle is asking for $150,000 to reach 30 breweries in 18 months. The plan provides no breakdown of how the money would be spent, no fixed-cost figure, and no current cash position.\n\n---\n\n## The ask is clear, but key evidence gaps remain\n\nCrateCircle seeks $150,000 to reach 30 breweries in 18 months. The gaps are a missing use-of-funds breakdown, a missing fixed-cost figure for the 18-brewery break-even assumption, and 5 letters of intent rather than signed contracts.",
+      "grade": {
+        "id": "test-en-pitch-deck-crates",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: reusable crate rental service|crate rental service"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 275,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.02175589,
+        "steps": 1,
+        "durationMs": 150113
+      }
+    },
+    {
+      "id": "test-en-report-reading",
+      "run": 1,
+      "broken": null,
+      "output": "# Rosewood Reading Buddies Pilot: 31 of 42 Students Attended at Least 8 Sessions\n\n## Executive summary\n\nThe Rosewood Reading Buddies pilot ran for 10 weeks, from 15 January to 26 March 2027. Of the 42 students in Years 3 and 4 who took part, 31 attended at least 8 sessions. In a survey of 20 parents, 17 wanted the program to continue. The pilot cost $3,200, including $1,100 for books and $600 for snacks, and it was the library's first one-to-one reading program. The board meets on 14 May 2027 to decide whether to continue.\n\nThose numbers support a claim about attendance and parent support. They do not show whether students' reading improved, because volunteers did not track reading scores, and they do not reflect families who left before the pilot ended, because the library did not survey them.\n\n## Findings\n\nRosewood Library ran Reading Buddies for 10 weeks, from 15 January to 26 March 2027. The pilot paired 28 volunteers with 42 students in Years 3 and 4. Before the pilot, the library offered no one-to-one reading program.\n\nAttendance was reported for 42 students: 31 attended at least 8 sessions. The record does not give a session-by-session attendance pattern or say how many sessions the remaining students attended.\n\nFor parent views, the library surveyed 20 parents, and 17 wanted the program to continue. The record does not give the survey questions, how the 20 parents were selected, or how many families were eligible to respond. So 17 of 20 is the result for the parents surveyed, not a count of all families in the pilot.\n\nThe pilot cost $3,200, including $1,100 for books and $600 for snacks. The record does not itemize the rest of the cost.\n\nThe record contains no reading-score data and no survey of families who left before the pilot ended.\n\n## Risks and limits\n\nThe main limitation is that the evidence covers participation and parent support, not reading progress. Volunteers did not track students' reading scores, so this report cannot say whether Reading Buddies improved reading or by how much.\n\nThe parent survey covers 20 parents. The record does not state how many families were eligible, how those 20 were chosen, or what questions they were asked, so 17 of 20 describes the parents surveyed and may not represent all 42 families. The library did not survey families who left before the pilot ended, so their experience is absent from the record.\n\nCost data is partial. The $3,200 total includes $1,100 for books and $600 for snacks, but the record does not itemize the rest or report volunteer hours and training. It provides no fuller cost picture for a continuation period.\n\nThe pilot covers one 10-week period, from 15 January to 26 March 2027, and the record contains no follow-up data after it ended. The board meets on 14 May 2027 to decide whether to continue, and these gaps belong in that decision.\n\n## Sources\n\nSupplied Rosewood Library notes on the Reading Buddies pilot.",
+      "grade": {
+        "id": "test-en-report-reading",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 481,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01171578,
+        "steps": 1,
+        "durationMs": 83335
+      }
+    },
+    {
+      "id": "test-en-script-bookbindery",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\n[Close-up of hands folding paper beside a book press]\nFold your own notebook at Old Mill Bookbindery on 18 April 2027.\n\n## Body\n[Wide shot across the bindery floor]\nThe open day runs from 10:00 to 15:00 at 4 Mill Race. The bindery has 6 book presses and 2 bookbinders. [Visitors folding paper] Visitors can fold 1 notebook, and the bindery provides the paper. [A demonstration in progress] Free 25-minute demonstrations run at 11:30 and 13:30. The open day is not suitable for children under 6. And if you were wondering how many notebooks visitors made at last year's fair, the bindery has not counted.\n\n## CTA\n[Visitors at the entrance]\nGroups of 6 or more must book, so book ahead if that's you. Otherwise, come to 4 Mill Race on 18 April 2027.",
+      "grade": {
+        "id": "test-en-script-bookbindery",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 134,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0073890299999999996,
+        "steps": 1,
+        "durationMs": 47230
+      }
+    },
+    {
+      "id": "test-en-thread-lighthouse",
+      "run": 1,
+      "broken": null,
+      "output": "Alderney Lighthouse opens its restored lamp room to the public on 24 April 2027. Tours run on Saturdays, 11:00 to 16:00.\n\n---\n\n3 conservators restored the lens and brass fittings at Alderney Lighthouse over 14 weeks.\n\n---\n\nThe lamp room at Alderney Lighthouse has 42 steps. Children under 8 cannot climb.\n\n---\n\nEvery lamp room tour at Alderney Lighthouse has 2 volunteer guides.\n\n---\n\nThe last lamp room tour at Alderney Lighthouse starts at 15:30, and tickets cost $9.\n\n---\n\nAlderney Lighthouse has not recorded how many visitors climb on rainy days.",
+      "grade": {
+        "id": "test-en-thread-lighthouse",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 90,
+          "notJustXScore": 40,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00696264,
+        "steps": 1,
+        "durationMs": 21261
+      }
+    },
+    {
+      "id": "test-id-article-batik",
+      "run": 1,
+      "broken": null,
+      "output": "# Batik Kuncup: 18 Anggota, 6 Meja, dan Pameran 20 Juni 2027\n\nKelompok Usaha Bersama Batik Kuncup berdiri pada 12 Maret 2027 di Desa Karangmekar. Kelompok ini memiliki 18 anggota dan 6 meja membatik. Catatan yang tersedia belum memberi gambaran utuh soal usaha ini, tetapi beberapa angka sudah cukup untuk melihat titik awalnya.\n\n## Batik Kuncup Berdiri 12 Maret 2027 dengan 18 Anggota dan 6 Meja\n\nCatatan kelompok menyebut dua harga kain: 1 kain batik tulis Rp185.000 dan kain batik cap Rp120.000. Harga itu tercatat terpisah, jadi tidak ada dasar untuk menyamakan keduanya. Catatan juga tidak menyertakan keterangan ukuran kain atau lama pengerjaan.\n\nPada bulan pertama, kelompok membeli pewarna dan kain bersama. Biayanya Rp2.100.000 untuk 20 kain. Catatan tidak memerinci jumlah pewarna dan tidak menyebut siapa pemasoknya. Catatan juga belum memisahkan biaya pewarna dan biaya kain. Yang tercatat hanya satu paket pembelian dengan jumlah dan nilai tersebut.\n\nAngka 20 kain itu berguna sebagai titik awal, bukan sebagai bukti hasil akhir. Catatan juga tidak menyebut berapa kain yang sudah selesai dibatik dari 20 kain tersebut, atau apakah masih ada sisa bahan. Belum ada keterangan apakah pembelian bahan berikutnya sudah dilakukan atau bagaimana stok dibagi di antara anggota. Pembagian kerja di antara 18 anggota juga tidak dijelaskan, termasuk apakah semua anggota ikut membatik atau ada yang mengurus pembelian dan penjualan.\n\n## Batik Kuncup Menjual 14 Kain Senilai Rp1.980.000 di Pameran 20 Juni 2027\n\nPada pameran 20 Juni 2027, Batik Kuncup menjual 14 kain dengan total Rp1.980.000. Angka itu menunjukkan ada penjualan, tetapi catatan tidak merinci berapa kain batik tulis dan berapa kain batik cap yang terjual. Karena itu, total tersebut belum bisa dipecah menurut harga Rp185.000 atau Rp120.000.\n\nKomposisi yang belum diketahui membuat total itu belum bisa dijelaskan sepenuhnya. Catatan tidak menyebut berapa banyak dari 14 kain yang merupakan batik tulis dan berapa yang batik cap. Tanpa rincian itu, pembaca belum bisa mengetahui bagaimana total Rp1.980.000 terbentuk. Tidak ada keterangan apakah ada penjualan lain selain 14 kain pada pameran 20 Juni 2027.\n\nCatatan juga tidak menyebut harga khusus di pameran, jumlah pengunjung, atau biaya penyelenggaraan. Yang bisa dikatakan dari data ini adalah 14 kain terjual dengan total Rp1.980.000 pada tanggal tersebut. Perbandingan dengan biaya bahan Rp2.100.000 untuk 20 kain tidak bisa langsung dibaca sebagai untung atau rugi karena upah anggota belum dihitung.\n\n## Belum Ada Hitungan Upah dan Catatan Pembeli yang Kembali\n\nBatas data paling jelas ada di dua hal. Kelompok belum menghitung upah anggota, dan belum mencatat jumlah pembeli yang datang kembali. Tanpa hitungan upah, angka penjualan Rp1.980.000 belum menunjukkan hasil bersih yang diterima anggota.\n\nTanpa catatan pembeli yang kembali, belum ada bukti apakah pembeli datang lagi. Jumlah pembeli baru, pembeli ulang, atau orang yang hanya melihat pameran juga tidak disebut. Pembaca tidak bisa mengisi kekosongan itu dengan asumsi.\n\nGambaran Batik Kuncup dalam catatan ini berhenti pada 12 Maret 2027 sebagai tanggal berdiri, 18 anggota, 6 meja, harga dua jenis kain, pembelian bahan Rp2.100.000 untuk 20 kain, dan penjualan 14 kain senilai Rp1.980.000 pada 20 Juni 2027. Data tentang upah, pembeli yang kembali, komposisi kain terjual, dan sisa bahan belum tercatat.",
+      "grade": {
+        "id": "test-id-article-batik",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 482,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.025903529999999998,
+        "steps": 1,
+        "durationMs": 214570
+      }
+    },
+    {
+      "id": "test-id-caption-facebook-tanjung",
+      "run": 1,
+      "broken": null,
+      "output": "Pekan Kuliner Kue Basah Kelurahan Tanjung berlangsung Minggu, 8 Agustus 2027, pukul 06.30 sampai 11.00 di Lapangan Tanjung, Jalan Tanjung 3. Ada 32 penjual kue basah dari 6 kelurahan, dan pengunjung tidak membayar tiket masuk. Panitia menyediakan 100 gelas teh gratis dan 2 area tempat duduk. Semua transaksi memakai uang tunai. Jika hujan deras, acara pindah ke Aula Kelurahan Tanjung pada jam yang sama. #kuebasah #kuliner #tanjung",
+      "grade": {
+        "id": "test-id-caption-facebook-tanjung",
+        "task": "edit",
+        "pass": false,
+        "score": 0.9,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": false,
+            "detail": "spelling: teh -> the"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 69,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00510478,
+        "steps": 1,
+        "durationMs": 13518
+      }
+    },
+    {
+      "id": "test-id-carousel-pembukuan",
+      "run": 1,
+      "broken": null,
+      "output": "Kelas Pembukuan Sederhana Komunitas Warung Ceria dibuka 2 Maret 2027. Gratis, untuk maksimal 24 pemilik warung. Pendaftaran ditutup 26 Februari 2027.\n---\nKelas berjalan 4 sesi, setiap Selasa pukul 19.00 sampai 21.00. Semua sesi di Balai Warga Manggis, Jalan Manggis 12.\n---\nPeserta belajar 3 jenis buku kas. Bawa 1 buku tulis sendiri untuk mencatat.\n---\nPanitia menyediakan 10 kalkulator. Selama kelas, kalkulator dipakai bergantian.\n---\nKelas diikuti maksimal 24 pemilik warung. Kelas gratis.\n---\nPendaftaran ditutup 26 Februari 2027. Daftar lewat warungceria.example/buku.\n---\nPanitia belum mengukur perubahan omzet peserta, jadi perubahan omzet belum bisa disampaikan.",
+      "grade": {
+        "id": "test-id-carousel-pembukuan",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format carousel passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "carousel",
+          "channel": "instagram",
+          "language": "id",
+          "words": 94,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.005467779999999999,
+        "steps": 1,
+        "durationMs": 15046
+      }
+    },
+    {
+      "id": "test-id-policy-brief-sumur",
+      "run": 1,
+      "broken": null,
+      "output": "# Lanjutkan 30 Sumur Resapan Sambil Mengukur Biaya Pembersihan dan Debit Air Tanah\n\n## Ringkasan\n\nPemerintah Kota Bintang sebaiknya melanjutkan 30 sumur resapan air hujan selama 1 tahun dengan anggaran Rp750 juta per tahun, sambil mencatat biaya pembersihan tahunan dan mengukur debit air tanah. Keputusan memperluas ke 60 sumur atau menghentikan program ditunda sampai kedua data tersedia. Selama 6 bulan uji coba pada 2026 di 3 kelurahan, laporan genangan warga turun dari 44 menjadi 27. Di 3 kelurahan pembanding, laporan turun 3. Penurunan itu belum dapat diatribusikan kepada sumur resapan. Dari 200 warga yang disurvei, 156 ingin program dilanjutkan.\n\n## Masalah\n\nKota Bintang sudah menjalankan uji coba 30 sumur resapan, tetapi belum memiliki dasar untuk menghitung biaya penuh dan menilai apakah penurunan laporan genangan berkaitan dengan program. Laporan genangan turun 17 selama 6 bulan, sedangkan di 3 kelurahan pembanding turun 3. Selisih 14 laporan, yaitu 17 dikurangi 3, belum cukup untuk membuktikan sebab-akibat. Debit air tanah belum diukur, biaya pembersihan belum dihitung, dan faktor lain seperti cuaca, drainase, atau perilaku pelapor tidak dijelaskan dalam catatan yang tersedia. Pemerintah menghadapi dua risiko: memperluas program berdasarkan bukti yang belum kuat, atau menghentikannya padahal 156 dari 200 warga survei ingin program dilanjutkan. Data yang paling mendesak adalah biaya pembersihan tahunan dan debit air tanah.\n\n## Bukti\n\nData yang tersedia menunjukkan tiga hal. Pertama, laporan genangan warga di 3 kelurahan uji coba turun dari 44 menjadi 27, atau 17 laporan, selama 6 bulan pada 2026. Kedua, di 3 kelurahan pembanding laporan turun 3 pada periode yang sama. Selisih penurunan antara keduanya 14 laporan. Ketiga, sebanyak 156 dari 200 warga yang disurvei ingin program dilanjutkan.\n\nDebit air tanah belum diukur, sehingga manfaat resapan belum dapat diverifikasi. Biaya uji coba tercatat Rp750 juta; karena biaya pembersihan tahunan belum dihitung, angka itu bukan biaya total pengelolaan sumur per tahun. Data 6 bulan belum menunjukkan biaya dan kinerja sepanjang tahun. Karena itu, penurunan 17 laporan belum dapat disebut sebagai akibat langsung sumur resapan, dan selisih 14 laporan belum cukup menjadi dasar tunggal untuk perluasan.\n\n## Opsi\n\nKetiga opsi dibandingkan dengan ukuran yang sama: biaya program per tahun, cakupan sumur, kekuatan bukti, dan risiko keputusan.\n\n1. **Lanjutkan 30 sumur.** Biaya Rp750 juta per tahun, cakupan tetap 30 sumur. Bukti: penurunan laporan 44 menjadi 27, selisih 14 laporan dari pembanding, dan dukungan 156 dari 200 warga survei. Risiko: biaya pembersihan dan debit air tanah belum diketahui.\n2. **Perluas ke 60 sumur.** Biaya Rp1,4 miliar per tahun, cakupan dua kali lipat. Bukti skala 60 sumur belum ada; data uji coba hanya dari 30 sumur. Risiko lebih besar karena tambahan Rp650 juta per tahun (Rp1,4 miliar dikurangi Rp750 juta) belum disertai perhitungan biaya pembersihan dan pengukuran debit.\n3. **Hentikan.** Biaya program per tahun tidak dikeluarkan, tetapi program yang didukung 156 dari 200 warga dihentikan dan data uji coba tidak berlanjut. Opsi ini juga tidak menutup kesenjangan data biaya pembersihan dan debit air tanah.\n\n## Rekomendasi\n\nPemerintah Kota Bintang sebaiknya menerima rekomendasi Dinas: melanjutkan 30 sumur dengan Rp750 juta per tahun, sambil mencatat biaya pembersihan tahunan dan mengukur debit air tanah selama 1 tahun. Keputusan memperluas ke 60 sumur atau menghentikan program ditunda sampai kedua data tersedia. Rp750 juta perlu disebut sebagai biaya program yang diketahui, bukan biaya total, sampai biaya pembersihan masuk perhitungan.\n\nLangkah ini mempertahankan program yang sudah berjalan dan sejalan dengan preferensi 156 dari 200 warga survei, tanpa mengunci anggaran Rp1,4 miliar per tahun untuk perluasan yang belum diuji. Setelah 1 tahun, Dinas dapat menilai biaya pembersihan, debit air tanah, dan laporan genangan dengan dasar yang lebih lengkap. Rekomendasi ini tidak menyimpulkan bahwa sumur resapan menyebabkan penurunan laporan genangan.\n\n## Sumber\n\n- Catatan program Pemerintah Kota Bintang: uji coba 30 sumur resapan air hujan selama 6 bulan pada 2026 di 3 kelurahan, 3 kelurahan pembanding, biaya Rp750 juta, dan opsi biaya tahunan.\n- Hasil survei 200 warga: 156 ingin program dilanjutkan.\n- Rekomendasi Dinas: lanjutkan 30 sumur sambil mencatat biaya pembersihan dan debit air tanah selama 1 tahun.",
+      "grade": {
+        "id": "test-id-policy-brief-sumur",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 633,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.02386928,
+        "steps": 1,
+        "durationMs": 176566
+      }
+    },
+    {
+      "id": "test-id-proposal-lab",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Laboratorium IPA SMA Cendekia Nusantara\n\n## Ringkasan\n\nKomite SMA Cendekia Nusantara mengusulkan pengadaan peralatan laboratorium IPA untuk 240 siswa dan 6 guru IPA. Biaya total Rp58.000.000. Kas komite menyediakan Rp38.000.000, sehingga komite meminta hibah Rp20.000.000 dari Yayasan Harapan Bangsa. Proposal ini meminta dukungan yayasan untuk menutup selisih tersebut. Usulan ini mencakup 5 meja laboratorium, 1 lemari bahan, 12 mikroskop, instalasi listrik, dan pelatihan untuk 6 guru. Komite akan mencatat jumlah siswa yang memakai laboratorium setiap minggu selama 10 minggu dan melaporkannya kepada yayasan.\n\n## Kebutuhan\n\nSMA Cendekia Nusantara memiliki 240 siswa dan 6 guru IPA. Komite mengusulkan 5 meja laboratorium, 1 lemari bahan, dan 12 mikroskop. Komite belum meminta penawaran pembanding untuk mikroskop dan belum menguji apakah 12 mikroskop cukup untuk 240 siswa. Kas komite menyediakan Rp38.000.000 dari total Rp58.000.000, sehingga masih ada selisih Rp20.000.000. Karena itu, dua hal tersebut perlu diselesaikan sebelum pengadaan mikroskop diputuskan.\n\n## Lingkup\n\nLingkup usulan meliputi pengadaan 5 meja laboratorium, 1 lemari bahan, dan 12 mikroskop, serta instalasi listrik. Instalasi listrik menjadi pos tersendiri dalam anggaran dan dikerjakan selama 4 hari pada 21 sampai 24 Juni 2027 oleh 3 teknisi. Setelah instalasi, 6 guru IPA mengikuti pelatihan 2 sesi pada 1 dan 2 Juli 2027. Komite akan mencatat jumlah siswa yang memakai laboratorium setiap minggu selama 10 minggu dan melaporkannya kepada yayasan. Di luar lingkup ini masih ada dua pekerjaan: meminta penawaran pembanding untuk mikroskop dan menguji apakah 12 mikroskop cukup untuk 240 siswa.\n\n## Jadwal\n\nJadwal yang sudah ditetapkan:\n\n- 21 sampai 24 Juni 2027: instalasi listrik selama 4 hari oleh 3 teknisi.\n- 1 dan 2 Juli 2027: pelatihan 6 guru IPA dalam 2 sesi.\n- Setelah pelatihan: pencatatan penggunaan laboratorium setiap minggu selama 10 minggu, lalu pelaporan kepada yayasan.\n\nInstalasi listrik selesai sebelum pelatihan dimulai. Pelaporan dilakukan setelah pencatatan 10 minggu berakhir.\n\n## Anggaran\n\nTotal biaya yang diusulkan adalah Rp58.000.000, dengan rincian:\n\n- 5 meja laboratorium: Rp17.500.000.\n- 1 lemari bahan: Rp8.500.000.\n- 12 mikroskop: Rp24.000.000.\n- Instalasi listrik: Rp8.000.000.\n\nKas komite menyediakan Rp38.000.000 dan hibah Rp20.000.000 yang diminta dari Yayasan Harapan Bangsa; jumlah keduanya sama dengan total biaya Rp58.000.000. Harga mikroskop belum dibandingkan dengan penawaran lain karena komite belum meminta penawaran pembanding.\n\n## Langkah berikutnya\n\nKomite meminta Yayasan Harapan Bangsa mempertimbangkan hibah Rp20.000.000 untuk menutup kekurangan biaya tersebut. Sebelum pengadaan mikroskop diputuskan, komite akan meminta penawaran pembanding untuk mikroskop dan menguji apakah 12 mikroskop cukup untuk 240 siswa. Komite juga akan mencatat jumlah siswa yang memakai laboratorium setiap minggu selama 10 minggu dan melaporkannya kepada yayasan.",
+      "grade": {
+        "id": "test-id-proposal-lab",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 21 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 420,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01614514,
+        "steps": 1,
+        "durationMs": 71406
+      }
+    },
+    {
+      "id": "test-id-script-tiktok-batik",
+      "run": 1,
+      "broken": null,
+      "output": "## Pembuka\n[Sejak detik pertama: tangan membentangkan 1 kaos putih di meja kerja.]\n\"Kaos putih ini bakal dibatik. Ada batik cap dan batik tulis, 2 teknik yang bisa kamu pelajari di kelas ini.\"\n\n## Isi\n[Alat cap ditekan ke kain, lalu tangan menggambar motif batik tulis.]\n\"Kelas membatik kaos ini berjalan 4 pertemuan, mulai 3 April 2027. Jadwalnya setiap Sabtu, pukul 13.00 sampai 15.00. Tempatnya di Sanggar Sekar Arum, Jalan Arum 5. Peserta membawa 1 kaos putih sendiri, sementara panitia menyediakan 4 alat cap dan 2 meja kerja. Biayanya Rp55.000 per pertemuan, dan kuotanya 12 peserta.\"\n\n## Penutup\n[Layar menampilkan \"sekararum.example/batik\" dan \"31 Maret 2027\".]\n\"Kuota 12 peserta, jadi daftar lewat sekararum.example/batik sampai 31 Maret 2027.\"",
+      "grade": {
+        "id": "test-id-script-tiktok-batik",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "tiktok",
+          "language": "id",
+          "words": 117,
+          "notJustXScore": 69,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01942514,
+        "steps": 1,
+        "durationMs": 108405
+      }
+    }
+  ]
+}

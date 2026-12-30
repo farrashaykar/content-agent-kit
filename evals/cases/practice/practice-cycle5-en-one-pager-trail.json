@@ -11,7 +11,7 @@
   "input": "Fictional notes. The Cedar Ridge Trail has 2 wooden footbridges built in 2008. The west bridge has 3 loose deck boards and a cracked support beam; the east bridge has 1 loose railing post. Inspectors closed the west bridge on 12 January 2027. Trail counters recorded 1,860 visits in 2026, including 420 on weekends. The Cedar Ridge Trails Association asks the Riverton County Parks Board for $14,500 to replace the west bridge deck and repair both bridges. A contractor estimated 5 working days for the work. The association has $3,000 pledged from local donors; the request covers the remaining cost. The trail has no detour around the west bridge, and the association has not surveyed how many visitors stopped using the trail after the closure. The board meets on 9 April 2027.",
   "must_include": [
     "Cedar Ridge Trail",
-    "2 wooden footbridges",
+    "2 wooden footbridges|both wooden footbridges",
     "2008",
     "3 loose deck boards",
     "west bridge",

@@ -16,10 +16,11 @@ test("flags known Indonesian and English spelling patterns and mechanics", () =>
 });
 
 test("leaves natural bilingual prose, code, URLs, and repeated words that are allowed alone", () => {
-  const good = "Kami menyimpan datanya di rumah sakit dan siapa pun boleh keluar masuk. Biayanya Rp40 juta atau 5%. Masing-masing bagian dicek lagi, lalu dikirim ke luar negeri. We checked an example that that team built; the link https://example.com/recieve stays a URL. `recieve teh` is code.\n#Blockchain #RekamMedis";
+  const good = "Kami menyimpan datanya di rumah sakit dan siapa pun boleh keluar masuk. Biayanya Rp40 juta atau 5%. Masing-masing bagian dicek lagi, lalu dikirim ke luar negeri. Panitia menyediakan 100 gelas teh gratis. We checked an example that that team built; the link https://example.com/recieve stays a URL. `recieve teh` is code.\n#Blockchain #RekamMedis";
   const result = checkSpelling(good);
   assert.deepEqual(result.findings, []);
   assert.deepEqual(result.hashtags.map((tag) => tag.words), ["Blockchain", "Rekam Medis"]);
+  assert.deepEqual(checkSpelling("Teh hangat untuk tamu.").findings, []);
 });
 
 test("hashtags are split for reading and misspellings inside hashtags are flagged", () => {
