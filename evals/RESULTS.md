@@ -180,7 +180,7 @@ Caveats: one run per case, one model, bare first, no statistical confidence; cas
 
 ## Cycle 3: fresh held-out set (2026-12-29/30)
 
-Cycle 2 published raw outputs for all 13 official cases, exposing every case. Before Cycle 3, all 13 moved to practice as `practice-cycle2-*` cases. Thirteen fresh official cases were written with new ids, scenarios, prompts, and inputs while keeping coverage of all 12 core formats, 11 channels, both languages, and edit/write tasks. The lock was re-frozen and practice ran before the single official run. No prompt, skill, template, format config, or test case changed after seeing Cycle 3 official outputs.
+Cycle 2 published raw outputs for all 13 official cases, exposing every case. Before Cycle 3, all 13 moved to practice as `practice-cycle2-*` cases. Thirteen fresh official cases were written with new ids, scenarios, prompts, and inputs while preserving the previous official set's format, channel, language, and edit/write coverage. The lock was re-frozen and practice ran before the single official run. No prompt, skill, template, format config, or test case changed after seeing Cycle 3 official outputs.
 
 ### Cycle 3 practice (2026-12-29T17:01:40.852Z)
 
@@ -319,11 +319,11 @@ Two passing outputs had advisory `not-just-x` findings outside their forbidden r
 
 ## Policy for future cycles
 
-The current official set is frozen at 13 cases in [`test-lock.json`](test-lock.json). If an official case becomes exposed, or a requirement or grader rule changes:
+The current official set is frozen at 14 cases in [`test-lock.json`](test-lock.json): the Cycle 5 set covers all 12 core formats and all 11 channels by itself. If an official case becomes exposed, or a requirement or grader rule changes:
 
 1. Move the exposed case to `evals/cases/practice/` and keep it for tuning only.
 2. Write a fresh replacement for the official set and check schema and coverage with tests.
 3. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
 4. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
 
-The Cycle 4 11/13 grader result (13/13 after manual review) stands as published. Because every Cycle 4 official case is now exposed by the published raw run, the next frozen official cycle must rotate all 13 cases to practice and write fresh replacements before publishing a new official score.
+The Cycle 4 11/13 grader result (13/13 after manual review) stands as published. All 13 Cycle 4 official cases moved to practice as `practice-cycle4-*`, and 14 fresh Cycle 5 cases are frozen; Cycle 5 practice and official results are added after their single runs. Cycle 5 official outputs will then be exposed, so Cycle 6 must rotate them before a new official score.

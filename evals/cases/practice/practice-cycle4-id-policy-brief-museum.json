@@ -1,6 +1,6 @@
 {
-  "id": "test-id-policy-brief-museum",
-  "split": "test",
+  "id": "practice-cycle4-id-policy-brief-museum",
+  "split": "practice",
   "title": "Kota Lontar museum free entry policy brief",
   "task": "write",
   "language": "id",
@@ -9,10 +9,41 @@
   "mode": "content",
   "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Lontar dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
   "input": "Catatan fiktif. Kota Lontar menjalankan uji coba tiket gratis Museum Kota Lontar selama 10 minggu pada awal 2027. Museum buka 6 hari per minggu; uji coba berlaku Selasa sampai Jumat. Pengunjung naik dari 1.180 menjadi 1.460 per minggu selama uji coba; pada 2 museum swasta di kota yang sama, kunjungan naik 3% pada periode itu. Biaya uji coba Rp420 juta untuk kehilangan tiket dan tambahan petugas. Survei 250 pengunjung: 204 ingin tiket gratis dilanjutkan. Pengelola belum menghitung dampak pada anggaran perawatan koleksi. Opsi: lanjutkan gratis 4 hari per minggu (Rp420 juta per tahun), gratis 6 hari per minggu (Rp610 juta per tahun), atau hentikan tiket gratis. Pengelola merekomendasikan gratis 4 hari per minggu sambil mencatat jumlah pengunjung dan biaya perawatan selama 1 tahun.",
-  "must_include": ["Kota Lontar", "Museum Kota Lontar", "10 minggu", "awal 2027", "6 hari per minggu", "Selasa sampai Jumat", "1.180", "1.460", "3%", "Rp420 juta", "250 pengunjung", "204", "Rp610 juta", "1 tahun", "belum menghitung"],
-  "must_exclude": ["pasti meningkatkan literasi", "terbukti menyebabkan", "gratis selamanya"],
-  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
-  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti meningkatkan literasi)\\b", "\\bgratis selamanya\\b"],
+  "must_include": [
+    "Kota Lontar",
+    "Museum Kota Lontar",
+    "10 minggu",
+    "awal 2027",
+    "6 hari per minggu",
+    "Selasa sampai Jumat",
+    "1.180",
+    "1.460",
+    "3%",
+    "Rp420 juta",
+    "250 pengunjung",
+    "204",
+    "Rp610 juta",
+    "1 tahun",
+    "belum menghitung"
+  ],
+  "must_exclude": [
+    "pasti meningkatkan literasi",
+    "terbukti menyebabkan",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-hopeful-ending",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:terbukti menyebabkan|pasti meningkatkan literasi)\\b",
+    "\\bgratis selamanya\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 4 held-out Indonesian policy brief: three comparable options, private-museum comparison, costs, survey base, and explicit limit about uncalculated collection-care costs."
+  "notes": "Moved from the exposed Cycle 4 official set: Cycle 4 held-out Indonesian policy brief: three comparable options, private-museum comparison, costs, survey base, and explicit limit about uncalculated collection-care costs."
 }

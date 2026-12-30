@@ -4,16 +4,18 @@ The evaluation checks whether an agent can follow the kit's workflow under facts
 
 | Set | Location | Cases | Use |
 |---|---|---|---|
-| Practice | `evals/cases/practice/` | 41 | Prompt and template tuning |
-| Official test | `evals/cases/test/` | 13 | Held-out reporting only |
+| Practice | `evals/cases/practice/` | 54 | Prompt and template tuning |
+| Official test | `evals/cases/test/` | 14 | Held-out reporting only |
 
-Together the cases cover all 16 formats and all 11 channel profiles, English and Indonesian, and edit and write tasks. Practice also includes one Chinese article case and one case for each format-pack format (`landing-page`, `product-page`, `docs`, `support-reply`). The four format-pack formats and Chinese output are not in the official set yet. Practice covers all seven core formats by itself. Test cases are frozen in `evals/test-lock.json`.
+Together the cases cover all 16 formats and all 11 channel profiles, English and Indonesian, and edit and write tasks. The official set itself covers all 12 core formats and all 11 channels. Practice also includes one Chinese article case and one case for each format-pack format (`landing-page`, `product-page`, `docs`, `support-reply`). The four format-pack formats and Chinese output are not in the official set yet. Test cases are frozen in `evals/test-lock.json`.
 
 After the 28 December 2026 baseline, the exposed official cases `test-en-one-pager` and `test-en-report` moved to practice as `practice-en-one-pager` and `practice-en-report`. Their official slots were filled by fresh Cycle 2 cases `test-en-one-pager-workshop` and `test-en-report-compost`.
 
 After the Cycle 2 baseline, every official case from that cycle was exposed by the published raw outputs. They moved to practice as `practice-cycle2-*` cases (13 files), and the 13 official slots held fresh Cycle 3 cases with new ids, scenarios, prompts, and inputs while preserving format, channel, language, and edit/write coverage.
 
 After the Cycle 3 baseline, all 13 Cycle 3 official cases moved to practice as `practice-cycle3-*` cases, and 13 fresh Cycle 4 cases took the official slots with the same core format, channel, language, and edit/write coverage. The lock was re-frozen for Cycle 4.
+
+After the Cycle 4 baseline, all 13 Cycle 4 official cases moved to practice as `practice-cycle4-*` cases. The official set was expanded to 14 fresh Cycle 5 cases so it now covers all 12 core formats and all 11 channels by itself, while keeping both languages and edit/write tasks. The lock was re-frozen for Cycle 5.
 
 ## Run without a model
 

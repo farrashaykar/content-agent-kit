@@ -52,9 +52,23 @@ const FACT_STOPWORDS = new Set(["a", "an", "the", "to", "of", "and", "in", "on",
 
 function stemFactToken(token) {
   if (!/^\p{L}+$/u.test(token) || token.length <= 3) return token;
-  if (/ies$/u.test(token)) return `${token.slice(0, -3)}y`;
-  if (/[^s]s$/u.test(token)) return token.slice(0, -1);
-  return token;
+  let stem = token;
+  if (/ies$/u.test(stem) && stem.length > 4) stem = `${stem.slice(0, -3)}y`;
+  else if (/[^s]s$/u.test(stem)) stem = stem.slice(0, -1);
+  // Normalize common Indonesian suffixes and active/passive prefixes so
+  // "belum menghitung" and "belum dihitung" or "membuka" and "dibuka" compare by root.
+  if (stem.endsWith("nya") && stem.length > 6) stem = stem.slice(0, -3);
+  else if (stem.endsWith("kan") && stem.length > 6) stem = stem.slice(0, -3);
+  if (stem.startsWith("di") && stem.length > 5) stem = stem.slice(2);
+  else if (stem.startsWith("meng") && stem.length > 6) stem = stem.slice(4);
+  else if (stem.startsWith("meny") && stem.length > 6) stem = `s${stem.slice(4)}`;
+  else if (stem.startsWith("menc") && stem.length > 6) stem = `c${stem.slice(4)}`;
+  else if (stem.startsWith("mem") && stem.length > 5) stem = stem.slice(3);
+  else if (stem.startsWith("men") && stem.length > 5) stem = stem.slice(3);
+  else if (stem.startsWith("ber") && stem.length > 5) stem = stem.slice(3);
+  else if (stem.startsWith("ter") && stem.length > 5) stem = stem.slice(3);
+  else if (stem.startsWith("me") && stem.length > 4) stem = stem.slice(2);
+  return stem;
 }
 
 function factTokens(value) {

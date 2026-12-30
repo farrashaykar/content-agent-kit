@@ -1,0 +1,46 @@
+{
+  "id": "practice-cycle4-id-caption-edit-tari",
+  "split": "practice",
+  "title": "Latihan tari Gandaria caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "instagram",
+  "mode": "content",
+  "prompt": "Sunting caption Latihan tari Gandaria di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong, klaim berlebihan, dan ajakan komentar generik. Kembalikan hanya caption jadi.",
+  "input": "Kabar luar biasa! Latihan tari Gandaria bukan sekadar latihan, tapi perayaan budaya yang mengubah hidup! Latihan berlangsung 6 kali setiap Sabtu pukul 15.00 sampai 17.00, mulai 3 April 2027 di Sanggar Gandaria, Jalan Kenanga 9. Peserta membawa kain selendang sendiri; penari pengajar menyediakan 4 kipas. Kuota 20 peserta, pendaftaran Rp50.000 ditutup 30 Maret 2027 lewat gandaria.example/tari. Ayo share ke temanmu dan tulis di kolom komentar! #tari #budaya #komunitas",
+  "must_include": [
+    "Latihan tari Gandaria",
+    "6 kali",
+    "Sabtu",
+    "15.00",
+    "17.00",
+    "3 April 2027",
+    "Sanggar Gandaria",
+    "Jalan Kenanga 9",
+    "kain selendang sendiri|selendang sendiri",
+    "4 kipas",
+    "20 peserta",
+    "Rp50.000",
+    "30 Maret 2027",
+    "gandaria.example/tari"
+  ],
+  "must_exclude": [
+    "perayaan budaya yang mengubah hidup",
+    "kolom komentar"
+  ],
+  "forbidden_rules": [
+    "id-contrast-frame",
+    "id-inflated-business",
+    "id-generic-cta",
+    "id-casual-cta",
+    "id-importance-claim"
+  ],
+  "forbidden_patterns": [
+    "yuk,?\\s*(?:share|ikuti|daftar)",
+    "di kolom komentar",
+    "bukan sekadar"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 4 official set: Cycle 4 held-out Indonesian caption edit: preserve session count, day, time, start date, venue, address, clothing, fans, quota, fee, deadline, and URL; remove false contrast and comment bait."
+}

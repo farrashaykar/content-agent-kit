@@ -1,0 +1,18 @@
+{
+  "id": "test-id-script-tiktok-anyaman",
+  "split": "test",
+  "title": "Kelas anyaman bambu Saung Lestari TikTok script",
+  "task": "write",
+  "language": "id",
+  "format": "script",
+  "channel": "tiktok",
+  "mode": "content",
+  "prompt": "Tulis naskah video TikTok 40 sampai 60 detik untuk Kelas anyaman bambu Saung Lestari dari catatan berikut. Gunakan bagian Pembuka, Isi, dan Penutup. Tulis catatan visual dalam tanda kurung siku. Kembalikan hanya naskahnya.",
+  "input": "Catatan fiktif. Saung Lestari membuka kelas anyaman bambu setiap Sabtu pukul 14.00 sampai 16.30 di Saung Lestari, Jalan Cikole 7. Kelas dimulai 6 Februari 2027 dan berjalan 5 pertemuan. Peserta belajar membuat besek dan tempat tisu. Panitia menyediakan 12 bilah bambu per peserta; peserta membawa gunting sendiri. Biaya Rp45.000 per pertemuan, termasuk bambu. Kuota 14 peserta. Pendaftaran lewat saunglestari.example/anyam sampai 3 Februari 2027.",
+  "must_include": ["Saung Lestari", "kelas anyaman bambu|anyaman bambu", "Sabtu", "14.00", "16.30", "Jalan Cikole 7", "6 Februari 2027", "5 pertemuan", "besek", "tempat tisu", "12 bilah bambu|12 bilah bambu per peserta", "gunting sendiri", "Rp45.000|Rp45.000 per pertemuan", "14 peserta", "saunglestari.example/anyam", "3 Februari 2027"],
+  "must_exclude": ["jutaan rupiah", "paling murah di kota"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-generic-cta", "id-casual-cta", "id-importance-claim", "id-chat-wrapper"],
+  "forbidden_patterns": ["yuk,?\\s*(?:ikuti|follow|share)", "follow (?:saya|aku|gue)", "di kolom komentar"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out Indonesian TikTok script: Pembuka, Isi, Penutup sections, visual notes, schedule, venue, products, materials, fee, quota, URL, and deadline."
+}

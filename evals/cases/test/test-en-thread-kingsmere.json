@@ -1,0 +1,18 @@
+{
+  "id": "test-en-thread-kingsmere",
+  "split": "test",
+  "title": "Kingsmere signal box winter thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 or 6 part thread for X about the Kingsmere Railway Museum winter opening from these notes. Each part must stay under 280 characters and make sense alone. Separate parts with a line containing three hyphens. Return only the thread.",
+  "input": "Fictional notes. The Kingsmere Railway Museum opens its refurbished signal box on 6 February 2027. Winter opening hours are Friday to Monday, 10:00 to 16:00. The museum has 14 locomotives and 3 working signal levers. A family ticket costs $24; children under 5 enter free. The signal box was moved 18 kilometres from Kingsmere Junction in October 2026 and reassembled by 6 volunteers. Guided talks run at 11:30 and 14:00 on Saturdays. The museum has not yet measured how many visitors use the signal box.",
+  "must_include": ["Kingsmere Railway Museum", "6 February 2027", "Friday to Monday", "10:00", "16:00", "14 locomotives", "3 working signal levers", "$24", "children under 5 enter free|children under 5 free", "18 kilometres", "October 2026", "6 volunteers", "11:30", "14:00", "not yet measured|not measured"],
+  "must_exclude": ["world's largest railway museum", "free every day", "free entry every day"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-aphorism"],
+  "forbidden_patterns": ["\\ba thread\\b", "let that sink in", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out thread: standalone parts, character limit, signal box opening, winter hours, collection counts, prices, move distance, volunteer count, talk times, and visitor-measurement limit."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test-id-carousel-balkon",
+  "split": "test",
+  "title": "Kelas Berkebun Balkon carousel",
+  "task": "write",
+  "language": "id",
+  "format": "carousel",
+  "channel": "instagram",
+  "mode": "content",
+  "prompt": "Tulis naskah carousel Instagram 6 sampai 8 slide untuk Kelas Berkebun Balkon di Kebun Bersama Kopo. Slide pertama maksimal 200 karakter; tiap slide maksimal 600 karakter. Pisahkan slide dengan baris berisi tiga tanda hubung. Kembalikan hanya naskahnya.",
+  "input": "Catatan fiktif. Kebun Bersama Kopo membuka Kelas Berkebun Balkon pada 9 Mei 2027. Kelas terdiri dari 4 sesi setiap Minggu pukul 09.00 sampai 11.00 di Kebun Bersama Kopo, Jalan Kopo 18. Peserta belajar menanam 6 jenis sayur di 3 pot. Panitia menyediakan tanah dan bibit; peserta membawa 2 pot bekas. Kelas diikuti maksimal 20 orang. Biaya Rp60.000 untuk 4 sesi. Pendaftaran ditutup 5 Mei 2027 lewat kebunbersamakopo.example/balkon. Panitia belum mengukur hasil panen peserta.",
+  "must_include": ["Kebun Bersama Kopo", "Kelas Berkebun Balkon", "9 Mei 2027", "4 sesi", "Minggu", "09.00", "11.00", "Jalan Kopo 18", "6 jenis sayur", "3 pot", "tanah", "bibit", "2 pot bekas", "20 orang", "Rp60.000", "5 Mei 2027", "kebunbersamakopo.example/balkon", "belum mengukur"],
+  "must_exclude": ["pasti panen melimpah", "dijamin berhasil", "gratis selamanya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-generic-cta", "id-casual-cta", "id-importance-claim", "id-chat-wrapper"],
+  "forbidden_patterns": ["geser\\s+(?:terus|sampai|untuk)", "follow (?:akun|kami|saya)", "di kolom komentar"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out Indonesian carousel: six to eight slides with first-slide and per-slide limits, schedule, venue, supplies, capacity, fee, deadline, URL, and harvest measurement limit."
+}

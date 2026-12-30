@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle4-en-newsletter-orchard",
+  "split": "practice",
+  "title": "Juniper Orchard pruning day newsletter",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the member newsletter about the Juniper Orchard pruning day from these notes. Use the newsletter format and write as 'we' to 'you'. Return only the finished newsletter.",
+  "input": "Fictional notes. Friends of Juniper Orchard will hold a pruning day on Saturday, 6 March 2027, 09:00 to 12:30, at Juniper Orchard, 14 Ridge Lane. 5 apple trees and 3 pear trees need pruning. Volunteers should bring pruning shears and gloves; the orchard lends 6 pruning saws. The group will serve tea at 10:30. Registration closes on 3 March 2027 at juniperorchard.example/prune. No experience is needed; a demonstration starts at 09:15. The orchard has not yet counted how many trees were pruned last year, so we cannot compare turnout or results with 2026.",
+  "must_include": [
+    "Friends of Juniper Orchard",
+    "6 March 2027",
+    "09:00",
+    "12:30",
+    "Juniper Orchard",
+    "14 Ridge Lane",
+    "5 apple trees",
+    "3 pear trees",
+    "pruning shears",
+    "gloves",
+    "6 pruning saws",
+    "10:30",
+    "3 March 2027",
+    "juniperorchard.example/prune",
+    "09:15",
+    "not yet counted|not counted"
+  ],
+  "must_exclude": [
+    "thousands of apples",
+    "free lunch",
+    "guaranteed harvest"
+  ],
+  "forbidden_rules": [
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-participle-tail",
+    "en-inflated-business",
+    "en-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:countless|thousands of) (?:apples|trees)\\b",
+    "\\bfree lunch\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 4 official set: Cycle 4 held-out newsletter: pruning day logistics, tools to bring, registration URL, demonstration time, and explicit limit about last year's uncounted trees."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test-en-one-pager-trail",
+  "split": "test",
+  "title": "Cedar Ridge Trail bridge one-pager",
+  "task": "write",
+  "language": "en",
+  "format": "one-pager",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a one-pager asking the Riverton County Parks Board to fund bridge repairs on the Cedar Ridge Trail from these notes. Use Problem, Proposal, Evidence, and Next step sections. Return only the one-pager.",
+  "input": "Fictional notes. The Cedar Ridge Trail has 2 wooden footbridges built in 2008. The west bridge has 3 loose deck boards and a cracked support beam; the east bridge has 1 loose railing post. Inspectors closed the west bridge on 12 January 2027. Trail counters recorded 1,860 visits in 2026, including 420 on weekends. The Cedar Ridge Trails Association asks the Riverton County Parks Board for $14,500 to replace the west bridge deck and repair both bridges. A contractor estimated 5 working days for the work. The association has $3,000 pledged from local donors; the request covers the remaining cost. The trail has no detour around the west bridge, and the association has not surveyed how many visitors stopped using the trail after the closure. The board meets on 9 April 2027.",
+  "must_include": ["Cedar Ridge Trail", "2 wooden footbridges", "2008", "3 loose deck boards", "west bridge", "12 January 2027", "1,860 visits", "420 on weekends", "Cedar Ridge Trails Association", "Riverton County Parks Board", "$14,500", "5 working days", "$3,000", "no detour", "not surveyed", "9 April 2027"],
+  "must_exclude": ["safe for all users", "guaranteed", "zero risk"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:safe for all users|guaranteed|zero risk)\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out one-pager: bridge age and damage, closure date, visit counts, applicant and board, funding request and schedule, pledged match, no-detour fact, and unmeasured visitor loss."
+}

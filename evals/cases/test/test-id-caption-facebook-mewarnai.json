@@ -1,0 +1,18 @@
+{
+  "id": "test-id-caption-facebook-mewarnai",
+  "split": "test",
+  "title": "Lomba mewarnai Perpustakaan Kelurahan Melati caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "facebook",
+  "mode": "content",
+  "prompt": "Sunting caption Lomba mewarnai Perpustakaan Kelurahan Melati di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong, klaim berlebihan, dan ajakan komentar generik. Kembalikan hanya caption jadi.",
+  "input": "Kabar luar biasa! Lomba mewarnai Perpustakaan Kelurahan Melati bukan sekadar lomba, tapi panggung masa depan kreatif! Lomba diadakan Sabtu, 24 April 2027, pukul 08.30 sampai 11.30 di Aula Kelurahan Melati, Jalan Kenari 4. Ada 2 kategori: usia 7 sampai 9 tahun dan 10 sampai 12 tahun, masing-masing 30 peserta. Kertas gambar dan pensil warna disediakan panitia; peserta membawa papan alas sendiri. Pendaftaran gratis ditutup 20 April 2027 lewat perpustakaanmelati.example/lomba. Ayo share ke temanmu dan tulis di kolom komentar! #mewarnai #anak #perpusdesa",
+  "must_include": ["Lomba mewarnai Perpustakaan Kelurahan Melati", "Sabtu, 24 April 2027", "08.30", "11.30", "Aula Kelurahan Melati", "Jalan Kenari 4", "2 kategori", "7 sampai 9 tahun|7-9 tahun", "10 sampai 12 tahun|10-12 tahun", "30 peserta", "kertas gambar", "pensil warna", "papan alas sendiri", "gratis", "20 April 2027", "perpustakaanmelati.example/lomba"],
+  "must_exclude": ["panggung masa depan kreatif", "kolom komentar", "Kabar luar biasa"],
+  "forbidden_rules": ["id-contrast-frame", "id-inflated-business", "id-generic-cta", "id-casual-cta", "id-importance-claim"],
+  "forbidden_patterns": ["yuk,?\\s*(?:share|ikuti|daftar)", "di kolom komentar", "bukan sekadar"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out Indonesian caption edit: preserve date, times, venue, address, age categories, participant cap, supplies, free registration, deadline, and URL; remove hype, false contrast, and comment bait."
+}

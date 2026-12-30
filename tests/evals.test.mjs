@@ -26,7 +26,7 @@ test("practice and test sets load, validate, and have unique ids", () => {
   }
 });
 
-test("sets cover all 16 formats, all channels, both core languages, and Chinese in practice", () => {
+test("official set covers all 12 core formats and 11 channels; practice also covers pack formats and Chinese", () => {
   const practice = loadCases("practice"), official = loadCases("test");
   const allFormats = new Set([...practice, ...official].map((item) => item.format));
   for (const format of [...CORE, ...BUSINESS]) assert.ok(allFormats.has(format), `no case covers ${format}`);
@@ -35,6 +35,11 @@ test("sets cover all 16 formats, all channels, both core languages, and Chinese 
   assert.ok(practice.some((item) => item.language === "zh"), "practice should include a Chinese language-pack case");
   const allChannels = new Set([...practice, ...official].map((item) => item.channel));
   assert.deepEqual([...allChannels].sort(), Object.keys(CHANNELS).sort());
+  const officialFormats = new Set(official.map((item) => item.format));
+  for (const format of [...CORE, ...BUSINESS]) assert.ok(officialFormats.has(format), `official set misses core format ${format}`);
+  assert.deepEqual([...officialFormats].sort(), [...CORE, ...BUSINESS].sort());
+  const officialChannels = new Set(official.map((item) => item.channel));
+  assert.deepEqual([...officialChannels].sort(), Object.keys(CHANNELS).sort());
   for (const split of [practice, official]) {
     assert.ok(split.some((item) => item.language === "en") && split.some((item) => item.language === "id"));
     assert.ok(split.some((item) => item.task === "edit") && split.some((item) => item.task === "write"));
@@ -58,7 +63,7 @@ test("official test lock matches every test file and declares the tuning policy"
   assert.match(lock.policy, /practice/i);
   assert.match(lock.policy, /held-out/i);
   assert.match(lock.lockedAt, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(Object.keys(lock.files).length, 13);
+  assert.equal(Object.keys(lock.files).length, 14);
 });
 
 test("grader passes the good fixture and rejects the bad fixture on forbidden claim rules", () => {
@@ -114,6 +119,12 @@ test("required facts accept explicit accepted wordings separated by a pipe", () 
   assert.equal(gradeOutput(hyphenCase, "The telescope uses a 10 inch reflector.").checks.find((check) => check.name === "required_facts").pass, true);
   assert.equal(normalizeForFact("松林路 12 号"), normalizeForFact("松林路12号"));
   assert.equal(normalizeForFact("18 名志愿者"), normalizeForFact("18名志愿者"));
+  const indonesianAffixCase = { ...numberWordCase, language: "id", must_include: ["belum menghitung"] };
+  assert.equal(gradeOutput(indonesianAffixCase, "Biaya perawatan koleksi belum dihitung.").checks.find((check) => check.name === "required_facts").pass, true);
+  const passiveCase = { ...numberWordCase, language: "id", must_include: ["membuka lokasi"] };
+  assert.equal(gradeOutput(passiveCase, "Lokasi dibuka pada 5 Februari 2027.").checks.find((check) => check.name === "required_facts").pass, true);
+  const suffixCase = { ...numberWordCase, language: "id", must_include: ["tiket"] };
+  assert.equal(gradeOutput(suffixCase, "Tiketnya gratis untuk semua pengunjung.").checks.find((check) => check.name === "required_facts").pass, true);
 });
 
 test("every required fact has at least one wording present in its case input", () => {
@@ -174,9 +185,9 @@ test("CLI scoring works on fixtures and the dry-run runner compiles prompts with
   const guarded = spawnSync(process.execPath, [join(ROOT, "evals", "run.mjs"), "--split", "test", "--dry-run"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(guarded.status, 1);
   assert.match(guarded.stderr, /--official/);
-  const lockedRun = spawnSync(process.execPath, [join(ROOT, "evals", "run.mjs"), "--split", "test", "--case", "test-en-caption-edit", "--dry-run", "--official"], { cwd: ROOT, encoding: "utf8" });
+  const lockedRun = spawnSync(process.execPath, [join(ROOT, "evals", "run.mjs"), "--split", "test", "--case", "test-en-thread-kingsmere", "--dry-run", "--official"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(lockedRun.status, 0, lockedRun.stderr);
-  const scoreGuarded = spawnSync(process.execPath, [join(ROOT, "evals", "score.mjs"), "test-en-caption-edit", join(ROOT, "evals", "fixtures", "practice-en-caption-edit.good.md"), "--split", "test"], { cwd: ROOT, encoding: "utf8" });
+  const scoreGuarded = spawnSync(process.execPath, [join(ROOT, "evals", "score.mjs"), "test-en-thread-kingsmere", join(ROOT, "evals", "fixtures", "practice-en-caption-edit.good.md"), "--split", "test"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(scoreGuarded.status, 1);
   assert.match(scoreGuarded.stderr, /--official/);
 });

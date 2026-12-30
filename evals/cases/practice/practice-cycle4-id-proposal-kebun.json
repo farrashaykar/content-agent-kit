@@ -1,6 +1,6 @@
 {
-  "id": "test-id-proposal-kebun",
-  "split": "test",
+  "id": "practice-cycle4-id-proposal-kebun",
+  "split": "practice",
   "title": "Kebun hidroponik Sekolah Cempaka proposal",
   "task": "write",
   "language": "id",
@@ -9,10 +9,44 @@
   "mode": "content",
   "prompt": "Tulis proposal bahasa Indonesia 350 sampai 500 kata untuk komite Sekolah Cempaka tentang pembangunan kebun hidroponik dari catatan berikut. Gunakan bagian Ringkasan, Kebutuhan, Lingkup, Jadwal, Anggaran, dan Langkah berikutnya. Kembalikan hanya proposal.",
   "input": "Catatan fiktif. Sekolah Cempaka memiliki halaman belakang seluas 48 meter persegi. Komite mengusulkan 6 rak hidroponik dan 2 tangki air untuk kegiatan belajar 96 siswa kelas 7. Biaya total Rp31.500.000: rak dan pipa Rp14.000.000, pompa dan tangki Rp7.500.000, bibit dan media tanam Rp4.000.000, pelatihan 2 guru Rp6.000.000. Kas komite menyediakan Rp21.500.000 dan meminta hibah Rp10.000.000 dari Yayasan Pelita. Pembangunan dijadwalkan 4 Sabtu mulai 8 Mei 2027 oleh 2 teknisi. Panen pertama diperkirakan 10 minggu setelah tanam, tetapi hasil panen belum diuji di sekolah ini. Komite akan mencatat jumlah panen dan kehadiran siswa setiap minggu selama 12 minggu lalu melaporkannya kepada yayasan.",
-  "must_include": ["Sekolah Cempaka", "48 meter persegi", "6 rak hidroponik", "2 tangki air", "96 siswa", "Rp31.500.000", "Rp14.000.000", "Rp7.500.000", "Rp4.000.000", "Rp6.000.000", "Rp21.500.000", "Rp10.000.000", "Yayasan Pelita", "4 Sabtu", "8 Mei 2027", "2 teknisi", "10 minggu", "12 minggu", "belum diuji"],
-  "must_exclude": ["dijamin berhasil", "gratis selamanya", "pasti panen melimpah"],
-  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-chat-wrapper"],
-  "forbidden_patterns": ["\\b(?:dijamin|pasti) (?:berhasil|menghemat|panen melimpah)\\b", "\\bgratis selamanya\\b"],
+  "must_include": [
+    "Sekolah Cempaka",
+    "48 meter persegi",
+    "6 rak hidroponik",
+    "2 tangki air",
+    "96 siswa",
+    "Rp31.500.000",
+    "Rp14.000.000",
+    "Rp7.500.000",
+    "Rp4.000.000",
+    "Rp6.000.000",
+    "Rp21.500.000",
+    "Rp10.000.000",
+    "Yayasan Pelita",
+    "4 Sabtu",
+    "8 Mei 2027",
+    "2 teknisi",
+    "10 minggu",
+    "12 minggu",
+    "belum diuji"
+  ],
+  "must_exclude": [
+    "dijamin berhasil",
+    "gratis selamanya",
+    "pasti panen melimpah"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:dijamin|pasti) (?:berhasil|menghemat|panen melimpah)\\b",
+    "\\bgratis selamanya\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 4 held-out Indonesian proposal: six required sections, site size, equipment, student count, full budget split, grant request, schedule, installers, untested harvest estimate, and 12-week monitoring."
+  "notes": "Moved from the exposed Cycle 4 official set: Cycle 4 held-out Indonesian proposal: six required sections, site size, equipment, student count, full budget split, grant request, schedule, installers, untested harvest estimate, and 12-week monitoring."
 }

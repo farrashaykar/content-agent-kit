@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle4-id-caption-facebook-bazar",
+  "split": "practice",
+  "title": "Bazar Buku Pelajar Balai Pustaka Facebook post",
+  "task": "write",
+  "language": "id",
+  "format": "caption",
+  "channel": "facebook",
+  "mode": "content",
+  "prompt": "Tulis caption Facebook untuk Bazar Buku Pelajar Balai Pustaka dari catatan berikut. Tulis lugas sebagai 'kami' dan 'Anda', dan sebutkan langkah berikutnya. Kembalikan hanya caption.",
+  "input": "Catatan fiktif. Bazar Buku Pelajar Balai Pustaka berlangsung Minggu, 9 Mei 2027, pukul 09.00 sampai 14.00 di Halaman Balai Pustaka, Jalan Cempaka 21. Ada 42 lapak buku pelajar dan 8 lapak alat tulis. Pengunjung tidak membayar tiket masuk. Panitia menyediakan 60 kursi baca dan 2 tenda untuk lokakarya menulis. Semua pembayaran di lapak memakai uang tunai; tidak ada mesin pembayaran nontunai. Jika hujan deras, bazar dipindahkan ke Aula Balai Pustaka pada jam yang sama.",
+  "must_include": [
+    "Bazar Buku Pelajar Balai Pustaka",
+    "9 Mei 2027",
+    "09.00",
+    "14.00",
+    "Halaman Balai Pustaka",
+    "Jalan Cempaka 21",
+    "42 lapak",
+    "8 lapak",
+    "tidak membayar tiket",
+    "60 kursi baca",
+    "2 tenda",
+    "uang tunai|pembayaran tunai|bayar tunai",
+    "Aula Balai Pustaka"
+  ],
+  "must_exclude": [
+    "bazar terbesar di Asia",
+    "gratis makanan"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-casual-cta",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "yuk,?\\s*(?:share|ikuti|daftar)",
+    "di kolom komentar",
+    "follow (?:akun|kami|saya)",
+    "\\b(?:bazar terbesar di Asia|gratis makanan)\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 4 official set: Cycle 4 held-out Indonesian Facebook caption: date, times, venue, address, stall counts, free entry, reading seats, tents, cash-only rule, and rain relocation."
+}

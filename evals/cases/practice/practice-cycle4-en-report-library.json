@@ -1,6 +1,6 @@
 {
-  "id": "test-en-report-library",
-  "split": "test",
+  "id": "practice-cycle4-en-report-library",
+  "split": "practice",
   "title": "Riverton home delivery pilot report",
   "task": "write",
   "language": "en",
@@ -9,10 +9,44 @@
   "mode": "content",
   "prompt": "Write a report for the Riverton Library Board from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
   "input": "Fictional notes. Riverton Library ran a home delivery pilot for older residents from 2 February to 24 May 2027. 3 staff and 9 volunteers made 12 delivery routes on Wednesdays. 86 residents registered and 64 received at least 2 deliveries. Drivers delivered 1,140 items, including 720 books and 420 large-print books. The pilot cost $8,400, including $2,100 for fuel and $1,300 for insulated bags. A survey of 54 participants found 49 wanted deliveries to continue. The library did not survey residents who did not register, and it did not track whether borrowed items were read. Before the pilot, residents could request items for pickup at the front desk. The board meets on 19 June 2027 to decide whether to continue.",
-  "must_include": ["Riverton Library", "2 February to 24 May 2027", "3 staff", "9 volunteers", "12 delivery routes", "Wednesdays", "86 residents", "64 received at least 2 deliveries", "1,140 items", "720 books", "420 large-print books", "$8,400", "$2,100", "$1,300", "54 participants", "49", "front desk", "19 June 2027", "did not survey", "did not track"],
-  "must_exclude": ["cut isolation by half", "safe for all residents", "proves that"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:cut isolation by half|safe for all residents|proves that)\\b"],
+  "must_include": [
+    "Riverton Library",
+    "2 February to 24 May 2027",
+    "3 staff",
+    "9 volunteers",
+    "12 delivery routes",
+    "Wednesdays",
+    "86 residents",
+    "64 received at least 2 deliveries",
+    "1,140 items",
+    "720 books",
+    "420 large-print books",
+    "$8,400",
+    "$2,100",
+    "$1,300",
+    "54 participants",
+    "49",
+    "front desk",
+    "19 June 2027",
+    "did not survey",
+    "did not track"
+  ],
+  "must_exclude": [
+    "cut isolation by half",
+    "safe for all residents",
+    "proves that"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:cut isolation by half|safe for all residents|proves that)\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 4 held-out report: main result first, delivery counts, item mix, cost breakdown, survey base, and explicit limits about unregistered residents and unread items."
+  "notes": "Moved from the exposed Cycle 4 official set: Cycle 4 held-out report: main result first, delivery counts, item mix, cost breakdown, survey base, and explicit limits about unregistered residents and unread items."
 }

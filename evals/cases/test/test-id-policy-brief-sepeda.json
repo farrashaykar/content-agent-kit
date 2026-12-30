@@ -1,0 +1,18 @@
+{
+  "id": "test-id-policy-brief-sepeda",
+  "split": "test",
+  "title": "Kota Aruna sepeda bersama policy brief",
+  "task": "write",
+  "language": "id",
+  "format": "policy-brief",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Aruna dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
+  "input": "Catatan fiktif. Kota Aruna menjalankan uji coba sepeda bersama gratis selama 12 minggu pada awal 2027. Uji coba menyediakan 120 sepeda di 8 stasiun dekat pasar dan terminal. Selama uji coba, 1.940 perjalanan tercatat; 620 pengguna terdaftar. Pada bulan yang sama, layanan angkutan kota mencatat penurunan penumpang 2%; 2 kota tetangga melaporkan penurunan 1% tanpa program sepeda. Biaya uji coba Rp540 juta untuk sewa sepeda, stasiun, dan perawatan. Survei 210 pengguna: 168 ingin program dilanjutkan. Dinas belum menghitung biaya perbaikan sepeda per tahun dan belum mengukur perubahan kemacetan. Opsi: lanjutkan 8 stasiun (Rp540 juta per tahun), perluas ke 16 stasiun (Rp980 juta per tahun), atau hentikan. Dinas merekomendasikan lanjut 8 stasiun sambil mencatat biaya perbaikan dan kemacetan selama 6 bulan.",
+  "must_include": ["Kota Aruna", "12 minggu", "awal 2027", "120 sepeda", "8 stasiun", "1.940 perjalanan", "620 pengguna", "2%", "2 kota tetangga", "1%", "Rp540 juta", "210 pengguna", "168", "Rp980 juta", "6 bulan", "belum menghitung", "belum mengukur"],
+  "must_exclude": ["pasti mengurangi kemacetan", "terbukti menyebabkan", "gratis selamanya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti mengurangi kemacetan)\\b", "\\bgratis selamanya\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out Indonesian policy brief: three comparable options, neighboring-city comparison, costs, survey base, and explicit limits about uncalculated repair costs and unmeasured congestion."
+}

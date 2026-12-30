@@ -1,20 +1,21 @@
 {
   "schema": 1,
-  "lockedAt": "2026-12-29",
+  "lockedAt": "2026-12-30",
   "policy": "Official held-out set. Tune only on evals/cases/practice. Any change here must update this lock and explain why in the pull request.",
   "files": {
-    "test-en-caption-edit-mural.json": "2acd746f9ad92b4c257fd1e65c5295445785c68e4b9edf089debe06b42507b47",
-    "test-en-caption-threads-market.json": "5d37498e1c8ee5842b389bc61bb4644d8f452690b91ff1d1dac63a74d619fc95",
-    "test-en-newsletter-orchard.json": "ade105a57c82d6dd43c7d7de2c1be1003b578c9619c59c9920dd6621e7266213",
-    "test-en-one-pager-clinic.json": "9dec6494a888d2d1fc5aa2187adf5118f958e68c13ffc690d85d4b8a9d45d128",
-    "test-en-pitch-deck-lantern.json": "393fa354053bb4d8bb9b78ed41fd4d8e0778eb1c145c1531e142b1ccbc05201c",
-    "test-en-report-library.json": "8c77e9bd19d9d3281a9fefe1c76c3ef616f046b9c7130651b28fd53a34570b6c",
-    "test-en-script-tools.json": "4b6f9b8cf71f25b784b610de5dc75790370e4f7e50a3f02b36fe3c7e73490dc1",
-    "test-en-thread-ferry.json": "58b9e4336d567d198161fb67b2ec339a094a1b2286a659f2e8e689fbaf60b0ba",
-    "test-id-article-sampah.json": "a511b9c3d6cf5fee13648fc17c9e9cdc300e73d047e6ecb27e9953ecead9d836",
-    "test-id-caption-edit-tari.json": "a39be02ea0f06e3828fc33c34129acb5e7827df4c5e0a6615e791610969718db",
-    "test-id-caption-facebook-bazar.json": "c0fc0cfcd79a68c2aee2f89fcd0bce8cad589e3b44ea3ce31552fa1b85143753",
-    "test-id-policy-brief-museum.json": "f1bff0db074d4c6b739af91f4de14b8679469d22f6f505dd43d169fd8a294df0",
-    "test-id-proposal-kebun.json": "5799fc8e2588caa99961eeb17e504fe639221820c67930158e8221ec8f9a15ba"
+    "test-en-caption-threads-wrenfield.json": "5ac745409f79e19d77d638d2d86663a9c108efe1eb30c65f781a4c799624afeb",
+    "test-en-email-tool.json": "10e802d79199ffee2dfd1ebeb33307997a9c2d98824b0b8bdf7a93852a8392f9",
+    "test-en-newsletter-bellwether.json": "a316f527e5a02255139aac6e99a0d9e2c4d9a5d00fe4f0410652710fb4996bba",
+    "test-en-one-pager-trail.json": "981a5cb4550928c01e1f5ec20e529bfa549119e695bc9ddba7d951e2052dddd9",
+    "test-en-pitch-deck-parcel.json": "08eaab5f3095e4d624b2e6ba42f82157fe4e8d964f549af4850edf6effb46582",
+    "test-en-report-fridge.json": "e9d3f48bf8829bc02c753c3710e5e7a041080c1419021f76696148cee8c52f9a",
+    "test-en-script-mending.json": "cebf9d296fe3fe743ab2d55f98451af760e67c9e661bed5e3fbce7542bf1569a",
+    "test-en-thread-kingsmere.json": "e7a199bb1ce979535c540cebc0ce9f3c438ae6060d23cbd9039cfe04dd48aa9c",
+    "test-id-article-mekarwangi.json": "7d0dd47922ee7bac6e507451513f95a293217b33972e37627f7ece56bfc76e75",
+    "test-id-caption-facebook-mewarnai.json": "d569bd3d0b5faa522d0da8341ec6636561fc68785e2b68bd2c485d38af890e48",
+    "test-id-carousel-balkon.json": "c60352dc13f68912dac5548358893a4a937bb5505e64933ddf89751c82db6cb9",
+    "test-id-policy-brief-sepeda.json": "c97fbe8721e2c8690a6fbb41f4005fc292f87bfd48acef6203a95bb86238f72a",
+    "test-id-proposal-dapur.json": "4424dd9566b4dec818a88b803b36a99c021cb8124df650826a3c3896e5386d76",
+    "test-id-script-tiktok-anyaman.json": "0f260937d9e019e79dd4376958d607ca532c657eb2ed5ccedc9a8762794f2b0d"
   }
 }

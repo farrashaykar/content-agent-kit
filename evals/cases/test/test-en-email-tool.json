@@ -1,0 +1,18 @@
+{
+  "id": "test-en-email-tool",
+  "split": "test",
+  "title": "Fairfield Tool Library drill return email",
+  "task": "write",
+  "language": "en",
+  "format": "email",
+  "channel": "email",
+  "mode": "content",
+  "prompt": "Write an email from the Fairfield Tool Library to member F-2207 about returning the borrowed cordless drill. Use a plain Subject line and no Markdown headings. Make one clear request and ask the member to reply by the deadline. Return only the finished email.",
+  "input": "Fictional notes. Member number F-2207 borrowed a cordless drill from Fairfield Tool Library on 30 April 2027. It is due back on 14 May 2027. The member can return it at the front desk during opening hours, Tuesday to Saturday, 09:00 to 17:00, or renew it once online if no one is waiting. The late fee is $2 per day, capped at $20. The member should reply by 12 May 2027 to confirm which option they want. The library does not accept returns in the after-hours drop box for battery tools.",
+  "must_include": ["F-2207", "cordless drill", "30 April 2027", "14 May 2027", "front desk", "Tuesday to Saturday", "09:00", "17:00", "renew it once|renew once|renew it one time", "$2 per day|$2 a day|$2 daily", "capped at $20|maximum of $20|up to $20", "12 May 2027", "after-hours drop box"],
+  "must_exclude": ["free replacement", "no late fee", "we will waive all fees"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-inflated-business"],
+  "forbidden_patterns": ["\\bhope this helps\\b", "\\bno late fees?\\b", "\\bfree replacement\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 5 held-out email: plain Subject line, one request, member number, borrow and due dates, return hours, renewal option, late fee and cap, reply deadline, and battery-tool drop-box limit."
+}
