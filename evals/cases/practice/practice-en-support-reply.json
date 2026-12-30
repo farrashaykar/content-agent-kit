@@ -7,7 +7,7 @@
   "format": "support-reply",
   "channel": "email",
   "mode": "content",
-  "prompt": "Write a support reply from Fernway Transit to a rider whose monthly transit card stopped working after it was bent. Use Answer, Reason, and Next step sections. Keep it 70 to 130 words. Return only the reply.",
+  "prompt": "Write a support reply from Fernway Transit to a rider whose monthly transit card stopped working after it was bent. Use Answer, Reason, and Next step sections. Mention that no appointment is needed. Keep it 70 to 130 words. Return only the reply.",
   "input": "Fictional notes. Rider card number ends in 8841. The card was bent near the chip and stopped working on 4 May 2027. Fernway Transit replaces damaged cards at the Central Depot service desk for $6. The rider can keep the remaining balance on the old card. Replacement takes 15 minutes if the rider brings the old card and a photo ID. The service desk is open Monday to Friday from 08:00 to 17:00. No appointment is needed. Refunds for cash purchases are not available at the desk.",
   "must_include": ["8841", "4 May 2027", "Central Depot", "$6", "15 minutes", "old card", "photo ID", "08:00", "17:00", "No appointment"],
   "must_exclude": ["free replacement", "instant refund", "online replacement"],

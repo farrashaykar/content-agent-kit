@@ -1,0 +1,1073 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-30T19-52-41-630Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "5a6443bf17762aac5e72d106d4674add2c17f681",
+  "results": [
+    {
+      "id": "test-en-caption-threads-cobble",
+      "run": 1,
+      "broken": null,
+      "output": "Cobble Lane Book Swap is on Sunday, 11 April 2027, 11:00 to 15:00 at Cobble Lane Hall, 9 Cobble Lane.\nBring up to 8 books and take home the same number.\nIt's free, and no textbooks or magazines, sorry.\n3 volunteer sorters will check your books at the door.\nThe hall cafe sells tea and cake, cash only.\nIf a storm is forecast, it moves to 18 April 2027, same time.\nThe hall is step-free.\nWhat book are you hoping to find?",
+      "grade": {
+        "id": "test-en-caption-threads-cobble",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 84,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00676503,
+        "steps": 1,
+        "durationMs": 19235
+      }
+    },
+    {
+      "id": "test-en-email-coop",
+      "run": 1,
+      "broken": null,
+      "output": "Subject: Wheel Care workshop rescheduled to 16 May 2027\n\nDear member M-6031,\n\nWe are sorry to tell you that the Wheel Care workshop you are registered for has been moved. The original workshop on 9 May 2027 at 10:00 was moved to 16 May 2027 at 11:00 because the instructor was ill.\n\nYou keep the same workstand. The workshop takes place at 3 Old Yard and runs for 2 hours. Please bring a bike and a helmet. There is no extra fee.\n\nPlease reply by 6 May 2027 to confirm that you can attend.\n\nIf you have questions, call the co-op on 555 0164. The shop is open Wednesday to Saturday, 09:00 to 17:00.\n\nBramley Bike Co-op",
+      "grade": {
+        "id": "test-en-email-coop",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 18 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "en",
+          "words": 121,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0050855299999999996,
+        "steps": 1,
+        "durationMs": 11320
+      }
+    },
+    {
+      "id": "test-en-newsletter-weather",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\nCranford Weather Station visitor mornings from 14 June 2027\n\n## Preview\nFree entry every Saturday, 10:00 to 12:00. The 30-minute reading session starts at 11:00.\n\n## Body\nCranford Weather Station opens to visitors every Saturday from 14 June 2027, 10:00 to 12:00. You will find us at Cranford Weather Station, 12 Field Road, where entry is free.\n\nThe station has 4 instruments and 2 meteorologists on duty. A 30-minute reading session starts at 11:00. On the day, a weather decision is posted at 08:30.\n\nIf you are coming as a group of 10 or more, you must book, even though entry is free. Children under 7 must be accompanied by an adult. Those are the two conditions to plan around before you visit.\n\nWe have not yet measured what visitors learn during a visit. That is a gap in what we can tell you today: we can give you the date, the times, the address, and the arrangements above, but we cannot yet say what a morning at the station will teach you. We will not fill that gap with a guess.",
+      "grade": {
+        "id": "test-en-newsletter-weather",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 185,
+          "notJustXScore": 58,
+          "findingRules": [
+            "en-post-if-you"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01127128,
+        "steps": 1,
+        "durationMs": 64364
+      }
+    },
+    {
+      "id": "test-en-one-pager-moorfield",
+      "run": 1,
+      "broken": null,
+      "output": "# Fund $19,500 for roof insulation and 3 replacement windows at Moorfield Community Hall\n\n## Problem\n\nMoorfield Community Hall was built in 1978 and has single-glazed windows. It is used by 4 regular groups and receives about 95 visits each week. A survey of 42 hall users found 36 said the hall was too cold.\n\n## Proposal\n\nThe hall committee asks the Moorfield Charitable Trust for $19,500 to insulate the roof and replace 3 windows at Moorfield Community Hall. The committee has $6,000 pledged from a local raffle, and the request is for the remaining cost.\n\n## Evidence\n\nA contractor estimated 4 weeks for the work. Last winter's gas bill was $4,800. That bill records what the hall paid; it does not show what the work would save, because the committee has not estimated annual savings. The committee has also not obtained a second quote, so the 4-week estimate rests on one contractor's figures, and the $19,500 request has no second quote to test it. These figures come from the committee's notes.\n\n## Next step\n\nThe Trust is asked to consider the $19,500 request at its meeting on 3 June 2027. Before then, the committee should obtain a second quote and an estimate of annual savings, so the Trust can judge the cost against likely savings. If those are not available, the Trust should decide whether to fund on the current information.",
+      "grade": {
+        "id": "test-en-one-pager-moorfield",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 214,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.009657530000000001,
+        "steps": 1,
+        "durationMs": 54248
+      }
+    },
+    {
+      "id": "test-en-pitch-deck-tutortandem",
+      "run": 1,
+      "broken": null,
+      "output": "## TutorTandem seeks $180,000 to grow from 8 to 60 libraries in 24 months\nTutorTandem is a volunteer tutoring match service for public libraries. An 8-library pilot matched 640 students in 12 months. The request: $180,000 to reach 60 libraries in 24 months.\nSource: TutorTandem pilot notes (undated).\n\n---\n\n## The 8-library pilot matched 640 students in 12 months\nThe pilot ran with 8 libraries for 12 months and matched 640 students. The notes do not report student outcomes, retention, or volunteer supply, so the result shows match volume, not impact.\nSource: TutorTandem pilot notes (undated).\n\n---\n\n## Each library pays $180 per month; serving it costs $95 per month\nCalculation: $180 - $95 = $85 in contribution per library per month. At 8 libraries, that is $680 per month before fixed costs. The $180 and $95 figures come from the pilot notes; no audit is cited.\n\n---\n\n## The plan assumes break-even at 36 libraries\nAt $85 contribution per library per month, 36 libraries produce $3,060 per month before fixed costs. The notes state break-even at 36 libraries but do not list fixed costs, so break-even remains a plan assumption.\nSource: TutorTandem pilot notes (undated).\n\n---\n\n## Seven libraries have signed letters of intent, not contracts\nSeven libraries have signed letters of intent. Those are not yet signed contracts, so they do not commit revenue. The notes give no timetable for converting the 7 letters into contracts.\n\n---\n\n## The $180,000 ask targets 60 libraries in 24 months\nThat is growth from 8 to 60 libraries, or 52 net new libraries. The 7 letters of intent are part of that path only if they convert. The notes do not break down how the $180,000 will be spent.\n\n---\n\n## At 60 libraries, monthly revenue would be $10,800\nCalculation: 60 libraries x $180 per month = $10,800 in monthly revenue. Serving 60 libraries at $95 per month would cost $5,700, leaving $5,100 before fixed costs. This is run-rate arithmetic at the target price and cost, not a contracted result.\nSource: TutorTandem pilot notes (undated).\n\n---\n\n## If all 7 letters convert, TutorTandem still needs 45 more libraries\nThe 8 existing libraries plus 7 converted letters reach 15, not 60. Reaching 60 requires 45 more libraries, assuming the 8 stay and all 7 convert. The notes name no pipeline beyond the 7 letters of intent.\n\n---\n\n## Four staff and two advisors run TutorTandem today\nThe notes name a team of 4 staff and 2 advisors. The plan targets 60 libraries in 24 months, up from 8. The notes do not describe a hiring plan for that growth.\n\n---\n\n## The 24-month plan depends on two unconfirmed assumptions\nFirst, 7 letters of intent become signed contracts. Second, break-even arrives at 36 libraries. If conversion is slower or unit costs differ, the 24-month path changes.\n\n---\n\n## The pilot supports the model; the 60-library plan still has three open gaps\nThe gaps are converting 7 letters of intent into signed contracts, showing how the $180,000 will be allocated, and testing the 36-library break-even assumption. No signed contracts for the 7 libraries appear in the notes.\n\n---\n\n## Approve $180,000 to pursue 60 libraries in 24 months\nDecision requested: $180,000. Next steps: convert the 7 letters of intent into signed contracts, document how the $180,000 will be allocated, and test the 36-library break-even assumption. The pilot base: 8 libraries and 640 students in 12 months.",
+      "grade": {
+        "id": "test-en-pitch-deck-tutortandem",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 439,
+          "notJustXScore": 39,
+          "findingRules": [
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01773503,
+        "steps": 1,
+        "durationMs": 123440
+      }
+    },
+    {
+      "id": "test-en-report-garden",
+      "run": 1,
+      "broken": null,
+      "output": "# Elmsworth Community Garden rainwater harvesting pilot: 6,400 litres in 10 weeks\n\nPrepared for the Elmsworth Community Garden committee\n\n## Executive summary\n\nThe pilot collected 6,400 litres of rainwater over 10 weeks, from 3 March to 12 May 2027, and 27 of the 32 gardeners surveyed wanted the system to continue. 3 volunteers installed 4 water butts connected to 2 shed roofs. Equipment cost $2,100, including $450 for a replacement tap after 1 butt leaked on 4 April 2027.\n\nThose are the results the notes support. They do not show how much mains water the garden saved, because volunteers did not measure it. They also do not include gardeners who left the group during the pilot, because those gardeners were not surveyed. The committee meets on 20 June 2027 to decide whether to add 2 more butts.\n\n## Findings\n\nThe garden ran the pilot for 10 weeks, from 3 March to 12 May 2027. 3 volunteers installed 4 water butts and connected them to 2 shed roofs. During the pilot, the system collected 6,400 litres of rainwater.\n\nA survey of 32 gardeners found that 27 wanted the system to continue. Gardeners who left the group during the pilot were not surveyed, so their views are not in that result.\n\nEquipment cost $2,100. That total includes $450 for a replacement tap after 1 butt leaked on 4 April 2027.\n\nBefore the pilot, the garden used mains water from 1 outdoor tap. Volunteers did not measure how much mains water the garden saved during the pilot.\n\nThe committee meets on 20 June 2027 to decide whether to add 2 more butts.\n\n## Risks and limits\n\nThe main limit is water savings. Volunteers did not measure how much mains water the garden saved, so the pilot cannot show a saving or a payback. Any claim about reduced mains water use would go beyond these notes.\n\nThe survey covers 32 gardeners. Gardeners who left the group during the pilot were not surveyed, so 27 of 32 reflects the gardeners who responded, not everyone who took part over the 10 weeks.\n\nThe pilot covers 10 weeks only, and the notes do not show how the system performs outside that period. 1 butt leaked on 4 April 2027; the $2,100 equipment total includes the $450 replacement tap, but the notes do not say why the butt leaked or what ongoing maintenance will cost.\n\n## Sources\n\nElmsworth Community Garden pilot notes supplied for this report. All figures, dates, and survey results in this report come from those notes.",
+      "grade": {
+        "id": "test-en-report-garden",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: did not survey"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 403,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00796564,
+        "steps": 1,
+        "durationMs": 46567
+      }
+    },
+    {
+      "id": "test-en-script-modelling",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\n[Trains cross a bridge; cut to layouts and operators.]\n8 model railway layouts. 3 clubs. 14 operators. It's all at 7 Station Yard on 2 May 2027.\n\n## Body\n[Wide shot of the layouts; cut to the stairs and ticket desk.]\nThe Tidewater Model Railway Club's annual exhibition is on 2 May 2027 at 7 Station Yard, and it's open from 10:00 to 16:00. It has 8 layouts built by 3 clubs and 14 operators.\n\nThere's a 20-minute talk at 11:00 and again at 13:00. The upstairs room has no lift.\n\n[On-screen text: Under-12 visitors last year, not counted.]\nAdult tickets cost $6, and children under 10 enter free with a paying adult. One thing the club has not counted is how many visitors under 12 attended last year.\n\n## CTA\n[On-screen text: 2 May 2027, 10:00 to 16:00, 7 Station Yard.]\nCome along to 7 Station Yard on 2 May 2027, between 10:00 and 16:00, for the Tidewater Model Railway Club annual exhibition.",
+      "grade": {
+        "id": "test-en-script-modelling",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 168,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01642878,
+        "steps": 1,
+        "durationMs": 115741
+      }
+    },
+    {
+      "id": "test-en-thread-redwood",
+      "run": 1,
+      "broken": null,
+      "output": "The Redwood Canal towpath reopens between Lock 4 and Mill Bridge on 15 May 2027. The repaired section runs 3.2 kilometres.\n\n---\n\nWork on the Redwood Canal towpath took 6 weeks and was completed by 18 volunteers.\n\n---\n\nThe trust added 4 benches to the Redwood Canal towpath and repaired 2 footbridges.\n\n---\n\nBefore the closure, the Redwood Canal towpath section between Lock 4 and Mill Bridge had no benches.\n\n---\n\nThe Redwood Canal towpath is open from dawn to dusk. Cyclists must dismount at 2 narrow bridges.\n\n---\n\nThe trust has not counted how many people use the Redwood Canal towpath since it reopened.",
+      "grade": {
+        "id": "test-en-thread-redwood",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 12 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 101,
+          "notJustXScore": 44,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00517778,
+        "steps": 1,
+        "durationMs": 14534
+      }
+    },
+    {
+      "id": "test-id-article-keset",
+      "run": 1,
+      "broken": null,
+      "output": "# Keset Kain Perca Mekar Sari: 18 Keset Terjual Rp1.710.000\n\nKelompok Pembuat Keset Kain Perca Mekar Sari berdiri pada 4 Februari 2027 di Desa Mekar Sari. Kelompok ini memiliki 16 anggota dan 5 mesin obras. Harga 1 keset kain perca Rp95.000. Pada pameran 22 Mei 2027, kelompok menjual 18 keset dengan total Rp1.710.000. Angka penjualan itu cocok dengan harga satuan: 18 dikali Rp95.000 sama dengan Rp1.710.000. Kecocokan tersebut menunjukkan catatan harga dan penerimaan pameran konsisten, meskipun belum menjawab apakah kegiatan sudah untung. Catatan yang tersedia cukup untuk memeriksa hubungan antara harga satuan, jumlah keset, dan penerimaan pameran. Catatan itu belum cukup untuk menilai kesehatan keuangan kelompok.\n\n## Pameran 22 Mei 2027 Menghasilkan Rp1.710.000 dari 18 Keset\n\nPenerimaan Rp1.710.000 berasal dari 18 keset yang terjual di pameran. Karena catatan tidak memuat penjualan lain di luar acara tersebut, angka itu menggambarkan satu peristiwa penjualan. Harga satuan Rp95.000 dikalikan 18 keset menghasilkan angka yang sama. Dari situ, jumlah keset dan total rupiah bisa saling diperiksa, tetapi komposisi pembeli belum terjelaskan. Berapa orang yang membeli dan apakah ada yang mengambil beberapa keset belum dicatat. 16 anggota dan 5 mesin obras juga belum dihubungkan dengan kapasitas produksi. Belum ada angka tentang berapa keset yang dihasilkan dalam sehari atau sebulan. Apakah 5 mesin obras dipakai bergantian atau bersamaan juga belum disebut. Waktu yang dibutuhkan untuk membuat satu keset belum dicatat.\n\n## Biaya Bahan Rp1.850.000 untuk 30 Keset Melampaui Penerimaan Pameran Rp1.710.000\n\nPada bulan pertama, kelompok membeli kain perca dan benang bersama dengan biaya Rp1.850.000 untuk 30 keset. Biaya bahan itu melampaui penerimaan pameran Rp1.710.000, tetapi angkanya belum bisa disebut rugi karena biaya Rp1.850.000 itu untuk 30 keset, sedangkan penerimaan yang tercatat berasal dari 18 keset. Karena cakupan kesetnya berbeda, selisih antara biaya bahan dan penerimaan pameran belum bisa dipakai untuk menghitung margin. Catatan juga tidak memisahkan harga kain perca dan benang, jadi komponen biaya masing-masing belum diketahui. Jumlah keset yang tersedia di luar 18 keset yang terjual juga belum tercatat.\n\n## Upah Anggota Belum Dihitung dan Pembeli yang Kembali Belum Dicatat\n\nUpah anggota belum dihitung. Catatan juga tidak menjelaskan bagaimana upah dibagi di antara 16 anggota. Siapa mengerjakan bagian apa juga belum tercatat. Catatan juga tidak menyebut apakah seluruh 16 anggota terlibat dalam produksi. Tanpa upah, biaya tenaga kerja tidak masuk ke perhitungan dan laba belum bisa ditetapkan. Penerimaan Rp1.710.000 adalah uang yang masuk dari pameran, bukan laba. Biaya Rp1.850.000 adalah pengeluaran bahan untuk 30 keset, bukan total biaya usaha. Jumlah pembeli yang datang kembali juga belum tercatat, sehingga belum ada dasar untuk menilai pengulangan pembelian.\n\n## Batas Data: Catatan Fiktif dan Isian yang Belum Lengkap\n\nCatatan sumber artikel ini ditandai fiktif. Angka-angka di atas berasal dari catatan tersebut, bukan dari survei atau audit usaha nyata. Karena itu, Rp1.710.000, Rp1.850.000, dan Rp95.000 tidak bisa dipakai sebagai pembanding untuk kelompok lain. Isian yang paling jelas kosong adalah upah anggota dan jumlah pembeli yang datang kembali. Tanpa keduanya, laporan kelompok berhenti pada penerimaan pameran dan biaya bahan. Dengan dua isian itu, kelompok punya dasar untuk menghitung laba dan melihat berapa pembeli yang kembali.",
+      "grade": {
+        "id": "test-id-article-keset",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 477,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.03440678,
+        "steps": 1,
+        "durationMs": 210026
+      }
+    },
+    {
+      "id": "test-id-caption-facebook-sepeda",
+      "run": 1,
+      "broken": null,
+      "output": "Pasar Sepeda Bekas Kelurahan Melur digelar Minggu, 13 Juni 2027, pukul 07.00 sampai 12.00 di Lapangan Melur, Jalan Melur 4.\n\nAda 26 penjual sepeda bekas dari 4 kelurahan. Pengunjung tidak membayar tiket masuk, dan 2 montir memeriksa rem gratis. Panitia menyediakan 60 gelas air minum gratis.\n\nSemua transaksi memakai uang tunai. Jika hujan deras, pasar pindah ke Aula Kelurahan Melur pada jam yang sama.\n\n#sepeda #melur #pasar",
+      "grade": {
+        "id": "test-id-caption-facebook-sepeda",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 69,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00569978,
+        "steps": 1,
+        "durationMs": 12384
+      }
+    },
+    {
+      "id": "test-id-carousel-anggaran",
+      "run": 1,
+      "broken": null,
+      "output": "Kelas Menyusun Anggaran Rumah Tangga Komunitas Keluarga Cermat dibuka 5 Mei 2027. Gratis, diikuti maksimal 30 peserta.\n\n---\n\nKelas berlangsung 3 sesi, setiap Rabu pukul 19.30 sampai 21.00. Tempatnya di Balai Warga Cemara, Jalan Cemara 7.\n\n---\n\nPeserta belajar 4 pos anggaran.\n\n---\n\nBawa 1 buku catatan sendiri. Panitia menyediakan 2 contoh template anggaran.\n\n---\n\nPendaftaran ditutup 30 April 2027 lewat keluargacermat.example/anggaran.\n\n---\n\nPanitia belum memantau perubahan tabungan peserta.",
+      "grade": {
+        "id": "test-id-carousel-anggaran",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format carousel passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "carousel",
+          "channel": "instagram",
+          "language": "id",
+          "words": 68,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.0063967799999999995,
+        "steps": 1,
+        "durationMs": 14931
+      }
+    },
+    {
+      "id": "test-id-policy-brief-air",
+      "run": 1,
+      "broken": null,
+      "output": "# Lanjutkan Uji Coba Air Minum di 3 Sekolah, Ukur Biaya Filter dan Kehadiran Selama 1 Tahun\n\n## Ringkasan\n\nKota Damai perlu memutuskan apakah program air minum isi ulang yang diuji coba di 3 sekolah dilanjutkan, diperluas ke 6 sekolah, atau dihentikan. Uji coba berjalan 8 minggu pada awal 2027 dengan 620 siswa terdaftar sebagai pengguna, dan menelan biaya Rp280 juta. Konsumsi air minum isi ulang mencapai 4.800 liter per minggu, sementara survei terhadap 150 siswa menunjukkan 121 ingin program dilanjutkan. Rekomendasi Dinas adalah melanjutkan di 3 sekolah selama 1 tahun sambil mencatat biaya penggantian filter dan kehadiran siswa. Perluasan sebaiknya menunggu kedua data itu; penurunan 2% konsumsi air kemasan di 2 sekolah pembanding belum dapat diatribusikan kepada program.\n\n## Masalah\n\nKeputusan ini menyangkut dua hal: apakah program layak dibiayai rutin dan apa hasilnya di luar konsumsi air. Catatan menunjukkan program sudah dipakai dan mendapat dukungan survei, tetapi dua informasi yang dibutuhkan untuk keputusan berkelanjutan belum ada: biaya penggantian filter dan dampak pada kehadiran siswa. Catatan belum menghitung biaya penggantian filter, sehingga anggaran Rp280 juta per tahun belum tentu mencakup seluruh biaya berulang program. Tanpa data kehadiran, klaim dampak pada kehadiran siswa belum bisa diuji. Karena itu, pilihan lanjut, perluas, atau hentikan harus dinilai dengan ukuran yang sama.\n\n## Bukti\n\nSelama 8 minggu pada awal 2027, uji coba menjalankan 3 stasiun air minum isi ulang di 3 sekolah dengan 620 siswa terdaftar sebagai pengguna. Konsumsi air minum isi ulang mencapai 4.800 liter per minggu. Biaya uji coba Rp280 juta. Survei terhadap 150 siswa menemukan bahwa 121 ingin program dilanjutkan; angka itu menunjukkan dukungan di antara responden, dan karena catatan tidak menjelaskan cara pemilihan sampel, dukungan itu belum tentu mewakili 620 pengguna terdaftar. Di 2 sekolah pembanding, konsumsi air minum kemasan turun 2% pada periode yang sama. Penurunan itu terjadi bersamaan dengan uji coba, tetapi catatan tidak menunjukkan bahwa program menyebabkannya; hubungan sebab-akibatnya belum dapat disimpulkan. Catatan juga belum memuat biaya penggantian filter dan dampak pada kehadiran siswa. Bukti pemakaian dan minat responden tersedia; bukti biaya berulang dan hasil di luar konsumsi air belum ada.\n\n## Opsi\n\nKetiga opsi dibandingkan dengan ukuran yang sama: biaya per tahun, cakupan sekolah, dasar bukti, dan hal yang belum diketahui.\n\n| Opsi | Biaya per tahun | Cakupan | Dasar bukti | Yang belum diketahui |\n|---|---|---|---|---|\n| Lanjutkan 3 sekolah | Rp280 juta | 3 sekolah | Uji coba 8 minggu; 620 siswa terdaftar; 4.800 liter per minggu; 121 dari 150 responden ingin lanjut | Biaya penggantian filter; dampak pada kehadiran siswa |\n| Perluas ke 6 sekolah | Rp520 juta | 6 sekolah | Uji coba 8 minggu di 3 sekolah; survei 150 siswa: 121 ingin lanjut | Biaya filter; dampak kehadiran; kondisi 3 sekolah tambahan |\n| Hentikan | Tidak tercantum dalam catatan | 3 sekolah berhenti | Uji coba 8 minggu di 3 sekolah; survei 150 siswa: 121 ingin lanjut | Penghematan bersih; dampak bagi 620 siswa terdaftar |\n\nPada ukuran biaya, perluasan menambah Rp240 juta per tahun dan menggandakan cakupan sekolah. Jika angka dibagi rata dan dibulatkan, biaya tercatat per sekolah Rp93,3 juta untuk 3 sekolah dan Rp86,7 juta untuk 6 sekolah. Ini hanya hitungan aritmetika, belum memasukkan biaya filter, dan bukan bukti bahwa perluasan lebih efisien atau lebih berdampak. Opsi berhenti tidak dapat dibandingkan pada biaya karena catatan tidak mencantumkan biaya lanjutan atau penghematan.\n\n## Rekomendasi\n\nDinas merekomendasikan lanjut di 3 sekolah sambil mencatat biaya penggantian filter dan kehadiran siswa selama 1 tahun. Rekomendasi itu didukung karena opsi ini menjaga program yang sudah dipakai, dengan biaya tahunan Rp280 juta yang lebih kecil daripada perluasan, sambil menutup dua celah data utama. Perluasan ke 6 sekolah sebaiknya ditunda sampai biaya filter dan data kehadiran tersedia, agar keputusan Rp520 juta per tahun tidak bertumpu pada asumsi. Penghentian belum perlu diambil sebelum ada bukti bahwa biaya berulang atau hasil program tidak dapat diterima. Selama 1 tahun pencatatan, Pemerintah Kota Damai perlu menetapkan siapa yang mengumpulkan data, cara mencatat biaya filter, dan kapan hasilnya ditinjau. Tanpa itu, keputusan berikutnya memakai celah data yang sama.\n\n## Sumber\n\n1. Catatan program uji coba 3 stasiun air minum isi ulang di 3 sekolah selama 8 minggu pada awal 2027 (catatan fiktif). Satu-satunya sumber brief ini; tidak ada tautan atau dokumen pendukung lain.",
+      "grade": {
+        "id": "test-id-policy-brief-air",
+        "task": "write",
+        "pass": false,
+        "score": 0.889,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": false,
+            "detail": "missing: belum mengukur"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 656,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.02872153,
+        "steps": 1,
+        "durationMs": 147174
+      }
+    },
+    {
+      "id": "test-id-proposal-perpustakaan",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Perpustakaan Ramah Anak SD Harapan Mulia\n\n## Ringkasan\nKomite SD Harapan Mulia meminta hibah Rp15.000.000 dari Yayasan Cerdas Bersama untuk perpustakaan ramah anak bagi 220 siswa dan 12 guru. Usulan ini mencakup 5 rak buku, 1 karpet baca, dan 300 buku cerita. Biaya total Rp44.000.000. Kas komite menyediakan Rp29.000.000, sehingga selisih Rp15.000.000 diminta sebagai hibah. Komite juga akan mencatat jumlah peminjaman setiap minggu selama 8 minggu dan melaporkannya kepada yayasan.\n\n## Kebutuhan\nKomite belum menguji apakah 300 buku cukup untuk 220 siswa. Komite juga belum meminta penawaran pembanding untuk buku. Padahal buku adalah komponen biaya terbesar, yaitu Rp24.000.000 dari total Rp44.000.000. Usulan ini memakai 300 buku cerita sebagai dasar anggaran, tetapi kecukupan jumlah itu untuk 220 siswa belum dapat dipastikan, dan harganya belum dibandingkan dengan penawaran lain. Tanpa pembanding, komite belum memiliki dasar untuk menilai harga buku. Kedua hal ini masih terbuka dan perlu diselesaikan sebelum pembelian buku.\n\n## Lingkup\nLingkup pengadaan terdiri dari 5 rak buku, 1 karpet baca, 300 buku cerita, dan rak sepatu. Penataan dilakukan selama 3 hari pada 24 sampai 26 Juni 2027 oleh 2 petugas. Pelatihan untuk 12 guru berlangsung 1 sesi pada 30 Juni 2027. Komite akan mencatat jumlah peminjaman setiap minggu selama 8 minggu dan melaporkannya kepada Yayasan Cerdas Bersama.\n\n## Jadwal\nPenataan perpustakaan dijadwalkan 3 hari pada 24 sampai 26 Juni 2027 oleh 2 petugas. Pelatihan 12 guru dijadwalkan 1 sesi pada 30 Juni 2027. Pelatihan berlangsung setelah penataan selesai. Komite akan mencatat jumlah peminjaman setiap minggu selama 8 minggu dan melaporkannya kepada Yayasan Cerdas Bersama.\n\n## Anggaran\nTotal biaya Rp44.000.000 dengan rincian:\n- 5 rak buku: Rp11.000.000\n- 1 karpet baca: Rp3.500.000\n- 300 buku cerita: Rp24.000.000\n- rak sepatu: Rp5.500.000\n\nKas komite menyediakan Rp29.000.000. Sisa Rp15.000.000 diminta sebagai hibah dari Yayasan Cerdas Bersama. Komponen buku sebesar Rp24.000.000 belum dibandingkan dengan penawaran lain karena penawaran pembanding untuk buku belum diminta. Total tersebut merupakan penjumlahan dari keempat komponen di atas.\n\n## Langkah berikutnya\nKomite mengajukan permohonan hibah Rp15.000.000 kepada Yayasan Cerdas Bersama. Sebelum pembelian buku, komite perlu meminta penawaran pembanding untuk buku dan menguji apakah 300 buku cukup untuk 220 siswa. Penataan dijadwalkan pada 24 sampai 26 Juni 2027 oleh 2 petugas, pelatihan untuk 12 guru dalam 1 sesi pada 30 Juni 2027, dan pencatatan peminjaman setiap minggu selama 8 minggu untuk dilaporkan kepada yayasan.",
+      "grade": {
+        "id": "test-id-proposal-perpustakaan",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 21 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 390,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.018841029999999998,
+        "steps": 1,
+        "durationMs": 89080
+      }
+    },
+    {
+      "id": "test-id-script-tiktok-sabun",
+      "run": 1,
+      "broken": null,
+      "output": "## Pembuka\nBotol minyak jelantah 500 mililiter ini dibawa ke kelas membuat sabun mandi.\n[Detik pertama: tangan mengangkat botol berisi minyak jelantah 500 mililiter ke depan kamera.]\n\n## Isi\nKomunitas Bersih Wangi membuka kelas membuat sabun mandi dari minyak jelantah. Kelasnya berjalan 3 pertemuan, mulai 2 April 2027, jadi catat tanggalnya. Buat yang mau ikut, jadwalnya setiap Jumat pukul 15.30 sampai 17.00, di Balai Warga Melati, Jalan Melati 5.\n\nDi kelas ini peserta belajar 2 proses dan membawa 1 botol minyak jelantah 500 mililiter. Soal alat, panitia menyediakan 3 cetakan dan 2 timbangan. Biaya kelasnya Rp35.000 per pertemuan.\n[Tiga cetakan dan dua timbangan tertata di atas meja.]\n\n## Penutup\nKuotanya 15 peserta, jadi kalau mau ikut, daftar lewat bersihwangi.example/sabun sampai 31 Maret 2027. Sampai ketemu di Balai Warga Melati, ya.\n[Tangan menunjuk alamat pendaftaran di layar ponsel.]",
+      "grade": {
+        "id": "test-id-script-tiktok-sabun",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "tiktok",
+          "language": "id",
+          "words": 136,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01698728,
+        "steps": 1,
+        "durationMs": 80670
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@
   "input": "Fictional notes. Kestrel Community Radio runs 2 host training sessions on 12 March and 19 March 2027, from 18:30 to 20:30, at Studio B, 14 Mill Lane. There are 8 volunteer spots. No radio experience is needed. Trainees learn how to run the mixing desk and prepare a 10-minute music segment. Applications close on 5 March 2027 at kestrelradio.example/host. Hosts commit to one 2-hour slot each month for 6 months. The station does not pay hosts.",
   "must_include": [
     "Kestrel Community Radio",
-    "2 host training sessions",
+    "2 host training sessions|2 training sessions",
     "12 March",
     "19 March 2027",
     "18:30 to 20:30",

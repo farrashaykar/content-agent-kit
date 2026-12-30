@@ -7,7 +7,7 @@
   "format": "email",
   "channel": "email",
   "mode": "content",
-  "prompt": "Write an email from Harborlight Theatre to ticket holder T-4812 about the rescheduled Saturday matinee. Use a plain Subject line and no Markdown headings. Make one clear request and ask the ticket holder to reply by the deadline. Return only the finished email.",
+  "prompt": "Write an email from Harborlight Theatre to ticket holder T-4812 about the rescheduled Saturday matinee. Use a plain Subject line and no Markdown headings. Include the ticket number T-4812 in the body. Make one clear request and ask the ticket holder to reply by the deadline. Return only the finished email.",
   "input": "Fictional notes. Ticket T-4812 is for the Saturday matinee of The Glass Harbor at Harborlight Theatre. The original performance on 2 May 2027 at 14:30 was moved to 9 May 2027 at 15:00 because of a heating fault. The ticket holder keeps the same seat in Row F. If the new time does not work, the holder can request a full refund, or exchange once for another performance, by replying by 4 May 2027. The box office phone number is 555 0148 and is open Tuesday to Saturday, 10:00 to 16:00. There is no exchange fee.",
   "must_include": [
     "T-4812",

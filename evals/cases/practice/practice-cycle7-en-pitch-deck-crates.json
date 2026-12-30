@@ -11,7 +11,7 @@
   "input": "Fictional notes. CrateCircle is a reusable crate rental service for small breweries. A pilot with 7 breweries moved 4,200 crates in 9 months. Each brewery pays $220 per month. The cost to serve one brewery is $140 per month. CrateCircle has 3 drivers and 1 dispatcher. It is asking for $150,000 to reach 30 breweries in 18 months. 5 breweries have signed letters of intent. The plan assumes break-even at 18 breweries. CrateCircle has not yet signed contracts with the 5 breweries, only letters of intent.",
   "must_include": [
     "CrateCircle",
-    "reusable crate rental service|crate rental service",
+    "reusable crate rental service|crate rental service|rents reusable crates|reusable crate service",
     "small breweries",
     "7 breweries",
     "4,200 crates",
