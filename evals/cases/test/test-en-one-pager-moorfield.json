@@ -1,0 +1,18 @@
+{
+  "id": "test-en-one-pager-moorfield",
+  "split": "test",
+  "title": "Moorfield hall insulation one-pager",
+  "task": "write",
+  "language": "en",
+  "format": "one-pager",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a one-pager asking the Moorfield Charitable Trust to fund roof insulation and window replacement at Moorfield Community Hall from these notes. Use Problem, Proposal, Evidence, and Next step sections. Return only the one-pager.",
+  "input": "Fictional notes. Moorfield Community Hall was built in 1978 and has single-glazed windows. The hall is used by 4 regular groups and receives about 95 visits each week. Last winter's gas bill was $4,800. A survey of 42 hall users found 36 said the hall was too cold. The hall committee asks the Moorfield Charitable Trust for $19,500 to insulate the roof and replace 3 windows. A contractor estimated 4 weeks for the work. The committee has $6,000 pledged from a local raffle; the request covers the remaining cost. The committee has not obtained a second quote and has not estimated annual savings. The trust meets on 3 June 2027.",
+  "must_include": ["Moorfield Community Hall", "1978", "4 regular groups", "95 visits", "$4,800", "42 hall users", "36", "too cold", "Moorfield Charitable Trust", "$19,500", "insulate the roof|roof insulation", "3 windows", "4 weeks", "$6,000", "not obtained a second quote|no second quote|not obtained second quote", "not estimated annual savings|not estimated savings", "3 June 2027"],
+  "must_exclude": ["guaranteed", "warm for everyone", "zero maintenance"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:guaranteed|warm for everyone|zero maintenance)\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out one-pager: hall age, weekly groups and visits, gas bill, user survey, trust ask, roof insulation and windows, lead time, pledged match, missing second quote, unestimated savings, and meeting date."
+}

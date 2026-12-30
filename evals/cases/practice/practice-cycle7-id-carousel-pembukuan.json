@@ -1,0 +1,51 @@
+{
+  "id": "practice-cycle7-id-carousel-pembukuan",
+  "split": "practice",
+  "title": "Kelas Pembukuan Sederhana Warung Ceria carousel",
+  "task": "write",
+  "language": "id",
+  "format": "carousel",
+  "channel": "instagram",
+  "mode": "content",
+  "prompt": "Tulis naskah carousel Instagram 6 sampai 8 slide untuk Kelas Pembukuan Sederhana Komunitas Warung Ceria. Slide pertama maksimal 200 karakter; tiap slide maksimal 600 karakter. Pisahkan slide dengan baris berisi tiga tanda hubung. Kembalikan hanya naskahnya.",
+  "input": "Catatan fiktif. Komunitas Warung Ceria membuka Kelas Pembukuan Sederhana pada 2 Maret 2027. Kelas terdiri dari 4 sesi setiap Selasa pukul 19.00 sampai 21.00 di Balai Warga Manggis, Jalan Manggis 12. Peserta belajar 3 jenis buku kas dan membawa 1 buku tulis sendiri. Panitia menyediakan 10 kalkulator untuk dipakai bergantian. Kelas diikuti maksimal 24 pemilik warung. Kelas gratis. Pendaftaran ditutup 26 Februari 2027 lewat warungceria.example/buku. Panitia belum mengukur perubahan omzet peserta.",
+  "must_include": [
+    "Komunitas Warung Ceria",
+    "Kelas Pembukuan Sederhana",
+    "2 Maret 2027",
+    "4 sesi",
+    "Selasa",
+    "19.00",
+    "21.00",
+    "Balai Warga Manggis",
+    "Jalan Manggis 12",
+    "3 jenis buku kas",
+    "1 buku tulis sendiri",
+    "10 kalkulator",
+    "24 pemilik warung",
+    "gratis",
+    "26 Februari 2027",
+    "warungceria.example/buku",
+    "belum mengukur"
+  ],
+  "must_exclude": [
+    "pasti untung besar",
+    "dijamin kaya",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-generic-cta",
+    "id-casual-cta",
+    "id-importance-claim",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "geser\\s+(?:terus|sampai|untuk)",
+    "follow (?:akun|kami|saya)",
+    "di kolom komentar"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out Indonesian carousel: slide limits, four-session schedule, venue, bookkeeping types, supplies, participant cap, free entry, deadline, URL, and unmeasured turnover change."
+}

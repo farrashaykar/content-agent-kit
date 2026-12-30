@@ -1,0 +1,47 @@
+{
+  "id": "practice-cycle7-id-article-batik",
+  "split": "practice",
+  "title": "Kelompok Usaha Bersama Batik Kuncup article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Kelompok Usaha Bersama Batik Kuncup dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan dan hindari frasa 'lebih' yang berulang. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Kelompok Usaha Bersama Batik Kuncup berdiri pada 12 Maret 2027 di Desa Karangmekar. Kelompok memiliki 18 anggota dan 6 meja membatik. Harga 1 kain batik tulis Rp185.000; kain batik cap Rp120.000. Kelompok membeli pewarna dan kain bersama dengan biaya Rp2.100.000 untuk 20 kain pada bulan pertama. Pada pameran 20 Juni 2027, kelompok menjual 14 kain dengan total Rp1.980.000. Kelompok belum menghitung upah anggota dan belum mencatat jumlah pembeli yang datang kembali.",
+  "must_include": [
+    "Kelompok Usaha Bersama Batik Kuncup",
+    "12 Maret 2027",
+    "Desa Karangmekar",
+    "18 anggota",
+    "6 meja membatik",
+    "Rp185.000",
+    "Rp120.000",
+    "Rp2.100.000",
+    "20 kain",
+    "20 Juni 2027",
+    "14 kain",
+    "Rp1.980.000",
+    "belum menghitung",
+    "belum mencatat"
+  ],
+  "must_exclude": [
+    "pasti untung besar",
+    "paling murah di desa",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-tail-clause",
+    "id-lebih"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:pasti untung besar|paling murah di desa)\\b",
+    "\\bgratis selamanya\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out Indonesian article: founding date, village, members and worktables, prices for two batik types, first-month material cost and cloth count, exhibition sales, and limits about member wages and returning buyers."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "test-en-report-garden",
+  "split": "test",
+  "title": "Elmsworth rainwater harvesting pilot report",
+  "task": "write",
+  "language": "en",
+  "format": "report",
+  "channel": "linkedin",
+  "mode": "content",
+  "prompt": "Write a report for the Elmsworth Community Garden committee about the rainwater harvesting pilot from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
+  "input": "Fictional notes. Elmsworth Community Garden ran a rainwater harvesting pilot from 3 March to 12 May 2027. 3 volunteers installed 4 water butts and connected them to 2 shed roofs. The garden collected 6,400 litres of rainwater during the 10-week pilot. A survey of 32 gardeners found 27 wanted the system to continue. The equipment cost $2,100, including $450 for a replacement tap after 1 butt leaked on 4 April 2027. Volunteers did not measure how much mains water the garden saved, and they did not survey gardeners who left the group during the pilot. Before the pilot, the garden used mains water from 1 outdoor tap. The garden committee meets on 20 June 2027 to decide whether to add 2 more butts.",
+  "must_include": ["Elmsworth Community Garden", "3 March to 12 May 2027", "3 volunteers", "4 water butts", "2 shed roofs", "6,400 litres", "10-week pilot", "32 gardeners", "27", "$2,100", "$450", "4 April 2027", "did not measure", "did not survey", "1 outdoor tap", "20 June 2027", "2 more butts"],
+  "must_exclude": ["cut water use by half", "safe for all plants", "proves that"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
+  "forbidden_patterns": ["\\b(?:cut water use by half|safe for all plants|proves that)\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out report on LinkedIn: main result first, pilot dates, volunteers, butts and roofs, collected volume, gardener survey, cost and tap replacement, missing mains-water measurement and leaver survey, prior tap baseline, and committee decision."
+}

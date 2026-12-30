@@ -185,9 +185,9 @@ test("CLI scoring works on fixtures and the dry-run runner compiles prompts with
   const guarded = spawnSync(process.execPath, [join(ROOT, "evals", "run.mjs"), "--split", "test", "--dry-run"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(guarded.status, 1);
   assert.match(guarded.stderr, /--official/);
-  const lockedRun = spawnSync(process.execPath, [join(ROOT, "evals", "run.mjs"), "--split", "test", "--case", "test-en-thread-lighthouse", "--dry-run", "--official"], { cwd: ROOT, encoding: "utf8" });
+  const lockedRun = spawnSync(process.execPath, [join(ROOT, "evals", "run.mjs"), "--split", "test", "--case", "test-en-thread-redwood", "--dry-run", "--official"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(lockedRun.status, 0, lockedRun.stderr);
-  const scoreGuarded = spawnSync(process.execPath, [join(ROOT, "evals", "score.mjs"), "test-en-thread-lighthouse", join(ROOT, "evals", "fixtures", "practice-en-caption-edit.good.md"), "--split", "test"], { cwd: ROOT, encoding: "utf8" });
+  const scoreGuarded = spawnSync(process.execPath, [join(ROOT, "evals", "score.mjs"), "test-en-thread-redwood", join(ROOT, "evals", "fixtures", "practice-en-caption-edit.good.md"), "--split", "test"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(scoreGuarded.status, 1);
   assert.match(scoreGuarded.stderr, /--official/);
 });

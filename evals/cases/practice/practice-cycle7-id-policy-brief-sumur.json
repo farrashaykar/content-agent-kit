@@ -1,6 +1,6 @@
 {
-  "id": "test-id-policy-brief-sumur",
-  "split": "test",
+  "id": "practice-cycle7-id-policy-brief-sumur",
+  "split": "practice",
   "title": "Kota Bintang sumur resapan policy brief",
   "task": "write",
   "language": "id",
@@ -9,10 +9,42 @@
   "mode": "content",
   "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Bintang dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
   "input": "Catatan fiktif. Kota Bintang menjalankan uji coba 30 sumur resapan air hujan selama 6 bulan pada 2026 di 3 kelurahan. Selama uji coba, laporan genangan warga turun dari 44 menjadi 27. Pada 3 kelurahan pembanding, laporan genangan turun 3 laporan pada periode yang sama. Biaya uji coba Rp750 juta. Survei 200 warga: 156 ingin program dilanjutkan. Dinas belum menghitung biaya pembersihan tahunan dan belum mengukur debit air tanah. Opsi: lanjutkan 30 sumur (Rp750 juta per tahun), perluas ke 60 sumur (Rp1,4 miliar per tahun), atau hentikan. Dinas merekomendasikan lanjut 30 sumur sambil mencatat biaya pembersihan dan debit air tanah selama 1 tahun.",
-  "must_include": ["Kota Bintang", "30 sumur resapan air hujan|30 sumur", "6 bulan", "2026", "3 kelurahan", "44", "27", "3 kelurahan pembanding", "3 laporan", "Rp750 juta", "200 warga", "156", "Rp1,4 miliar", "1 tahun", "belum menghitung", "belum mengukur"],
-  "must_exclude": ["pasti menghilangkan banjir", "terbukti menyebabkan", "gratis selamanya"],
-  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
-  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti menghilangkan banjir)\\b", "\\bgratis selamanya\\b"],
+  "must_include": [
+    "Kota Bintang",
+    "30 sumur resapan air hujan|30 sumur",
+    "6 bulan",
+    "2026",
+    "3 kelurahan",
+    "44",
+    "27",
+    "3 kelurahan pembanding",
+    "3 laporan",
+    "Rp750 juta",
+    "200 warga",
+    "156",
+    "Rp1,4 miliar",
+    "1 tahun",
+    "belum menghitung",
+    "belum mengukur"
+  ],
+  "must_exclude": [
+    "pasti menghilangkan banjir",
+    "terbukti menyebabkan",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-hopeful-ending",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:terbukti menyebabkan|pasti menghilangkan banjir)\\b",
+    "\\bgratis selamanya\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 7 held-out Indonesian policy brief: three comparable options, control neighborhoods, flooding complaint counts, cost, survey base, and explicit limits about uncalculated annual cleaning and unmeasured groundwater recharge."
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out Indonesian policy brief: three comparable options, control neighborhoods, flooding complaint counts, cost, survey base, and explicit limits about uncalculated annual cleaning and unmeasured groundwater recharge."
 }

@@ -478,11 +478,11 @@ Two passing official outputs had advisory `not-just-x` findings outside their ca
 
 ## Policy for future cycles
 
-The current official set is frozen at 14 cases in [`test-lock.json`](test-lock.json): the Cycle 7 set covers all 12 core formats and all 11 channels by itself. If an official case becomes exposed, or a requirement or grader rule changes:
+The current official set is frozen at 14 cases in [`test-lock.json`](test-lock.json): the Cycle 8 set covers all 12 core formats and all 11 channels by itself. If an official case becomes exposed, or a requirement or grader rule changes:
 
 1. Move the exposed case to `evals/cases/practice/` and keep it for tuning only.
 2. Write a fresh replacement for the official set and check schema and coverage with tests.
 3. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
 4. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
 
-The Cycle 7 12/14 raw grader result (14/14 manual review) stands as published. Because every Cycle 7 official case is now exposed by the published raw run, the next frozen official cycle must rotate all 14 cases to practice and write fresh replacements before publishing a new official score.
+The Cycle 7 12/14 raw grader result (14/14 manual review) stands as published. All 14 Cycle 7 official cases moved to practice as `practice-cycle7-*`, and 14 fresh Cycle 8 cases are frozen with the same full coverage of all 12 core formats and all 11 channels; Cycle 8 practice and official results are added after their single runs. Cycle 8 official outputs will then be exposed, so Cycle 9 must rotate them before a new official score.

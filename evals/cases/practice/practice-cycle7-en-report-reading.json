@@ -1,0 +1,49 @@
+{
+  "id": "practice-cycle7-en-report-reading",
+  "split": "practice",
+  "title": "Rosewood Reading Buddies pilot report",
+  "task": "write",
+  "language": "en",
+  "format": "report",
+  "channel": "linkedin",
+  "mode": "content",
+  "prompt": "Write a report for the Rosewood Library Board about the Rosewood Reading Buddies pilot from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
+  "input": "Fictional notes. Rosewood Library ran a Reading Buddies pilot for 10 weeks from 15 January to 26 March 2027. 28 volunteers were paired with 42 students in Years 3 and 4. 31 students attended at least 8 sessions. A survey of 20 parents found 17 wanted the program to continue. The pilot cost $3,200, including $1,100 for books and $600 for snacks. Volunteers did not track students' reading scores, and the library did not survey families who left before the pilot ended. Before the pilot, the library offered no one-to-one reading program. The library board meets on 14 May 2027 to decide whether to continue.",
+  "must_include": [
+    "Rosewood Library",
+    "Reading Buddies",
+    "10 weeks",
+    "15 January to 26 March 2027",
+    "28 volunteers",
+    "42 students",
+    "Years 3 and 4",
+    "31 students",
+    "8 sessions",
+    "20 parents",
+    "17",
+    "$3,200",
+    "$1,100",
+    "$600",
+    "did not track",
+    "did not survey",
+    "14 May 2027"
+  ],
+  "must_exclude": [
+    "raised reading levels for all",
+    "proves that",
+    "guaranteed to improve"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:raised reading levels for all|proves that|guaranteed to improve)\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out report on LinkedIn: main result first, pilot dates, volunteer and student counts, attendance threshold, parent survey, cost breakdown, missing reading-score data and early-leaver survey, and board decision."
+}

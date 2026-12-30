@@ -1,0 +1,18 @@
+{
+  "id": "test-en-script-modelling",
+  "split": "test",
+  "title": "Tidewater model railway exhibition Shorts script",
+  "task": "write",
+  "language": "en",
+  "format": "script",
+  "channel": "youtube-shorts",
+  "mode": "content",
+  "prompt": "Write a 45 to 60 second YouTube Shorts script about the Tidewater Model Railway Club annual exhibition from these notes. Use Hook, Body, and CTA sections. Put visual notes in square brackets. Return only the script.",
+  "input": "Fictional notes. Tidewater Model Railway Club holds its annual exhibition on 2 May 2027, 10:00 to 16:00, at 7 Station Yard. The exhibition has 8 layouts built by 3 clubs and 14 operators. Adult tickets cost $6; children under 10 enter free with a paying adult. A 20-minute talk runs at 11:00 and 13:00. The upstairs room has no lift. The club has not counted how many visitors under 12 attended last year.",
+  "must_include": ["Tidewater Model Railway Club", "2 May 2027", "10:00", "16:00", "7 Station Yard", "8 layouts", "3 clubs", "14 operators", "$6", "children under 10", "20-minute talk", "11:00", "13:00", "no lift", "not counted"],
+  "must_exclude": ["hundreds of trains", "biggest model show in the country"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-generic-cta", "en-chat-wrapper", "en-aphorism", "en-product-cliche"],
+  "forbidden_patterns": ["smash that (?:like|subscribe)", "follow for more", "like and subscribe"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out script: Hook, Body, CTA sections, visual notes, exhibition date and hours, venue, layouts, clubs and operators, ticket price, child rule, talk times, upstairs access limit, and missing under-12 count."
+}

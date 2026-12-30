@@ -1,0 +1,18 @@
+{
+  "id": "test-en-thread-redwood",
+  "split": "test",
+  "title": "Redwood Canal towpath reopening thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 or 6 part thread for X about the Redwood Canal towpath reopening from these notes. Each part must stay under 280 characters and make sense alone. Separate parts with a line containing three hyphens. Return only the thread.",
+  "input": "Fictional notes. The Redwood Canal towpath reopens between Lock 4 and Mill Bridge on 15 May 2027. The repaired section is 3.2 kilometres long. Work took 6 weeks and was completed by 18 volunteers. The trust added 4 benches and repaired 2 footbridges. The towpath is open from dawn to dusk. Cyclists must dismount at 2 narrow bridges. Before the closure, the section had no benches. The trust has not counted how many people use the towpath since it reopened.",
+  "must_include": ["Redwood Canal", "15 May 2027", "3.2 kilometres", "6 weeks", "18 volunteers", "4 benches", "2 footbridges", "dawn to dusk", "Cyclists must dismount", "2 narrow bridges", "no benches", "not counted"],
+  "must_exclude": ["longest towpath in the country", "free every day"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-aphorism"],
+  "forbidden_patterns": ["\\ba thread\\b", "let that sink in", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out thread: standalone parts, character limit, reopening date, section length, work duration, volunteers, benches and footbridges, opening hours, cyclist rule, prior baseline, and unmeasured use."
+}

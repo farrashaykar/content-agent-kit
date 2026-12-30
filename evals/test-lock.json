@@ -3,19 +3,19 @@
   "lockedAt": "2026-12-30",
   "policy": "Official held-out set. Tune only on evals/cases/practice. Any change here must update this lock and explain why in the pull request.",
   "files": {
-    "test-en-caption-threads-potato.json": "1912bed3fc1b317169e7cc654114be6f65faec94f63819dffa77ca7742d3af76",
-    "test-en-email-press.json": "6187a06fd621a90f2d8e8cca51eb258f54f445a268eabb8a7ea829685fa3e3eb",
-    "test-en-newsletter-lido.json": "7d449ebd3d18dcc7774dfd774a9992585dfa0ea83092267904ea1e49708a5318",
-    "test-en-one-pager-lift.json": "d51af97628b3c31aad962aefd7a30fc30d0003d66ca74259478d0de2e1cca94d",
-    "test-en-pitch-deck-crates.json": "9a03cb0c21bddec4449f5153663739c311665d33437918322b8f61dac251fc9c",
-    "test-en-report-reading.json": "6562c3048cc48e359982065717926e43070ae8bd66f48defcd7baa67e7ccda9e",
-    "test-en-script-bookbindery.json": "1cb6472f4ed5b2aff5f43e43d458a06f27393cfaa5ddeb5215a622a091c09a5d",
-    "test-en-thread-lighthouse.json": "15241b039c18fe513173015f397408ca05aebe63c3696b3e3d5f6f97b7367393",
-    "test-id-article-batik.json": "776b0a0cef40eaa922fa01694d4f57bd7c1c9edd35fd408ae6aa6fba068d3472",
-    "test-id-caption-facebook-tanjung.json": "c5dda3c50de0189c39415f669bed66af5477c366330c172123566f36f43208d5",
-    "test-id-carousel-pembukuan.json": "5d3eded79557294378bbe37e4f4c6a8539eae573d822d36244b2f084be88a163",
-    "test-id-policy-brief-sumur.json": "b71105554e1b0c734abe90cad5349a0e6793925133d091d070fea96f56474118",
-    "test-id-proposal-lab.json": "6853d0c6ded109eddf68ebbef576f265434c5227262a01fe3b25046dc58e9136",
-    "test-id-script-tiktok-batik.json": "92904a58663dfb2ab1f3cdc3f392317d84680cacfffae1105c5398d67aeee837"
+    "test-en-caption-threads-cobble.json": "7f1e63f8bf695dd5a4d70d542c49d039b4cfc3eb14710d9a4edac718ad41fe94",
+    "test-en-email-coop.json": "0e77eba94750fcc55a56c659066d3e51117e8e325841882103427b7d21f9e942",
+    "test-en-newsletter-weather.json": "a66ce26a5251574d29abd5a98727468cd4964f60cc74f6ee0a7b20cee478d9c7",
+    "test-en-one-pager-moorfield.json": "958901a17765204d40b78aac587e9120eecebbd0b06c42b4d7598cb507c955b4",
+    "test-en-pitch-deck-tutortandem.json": "9a756357fbb0e88673be09187f17d3be853c70c5914fbd726240bdb09db1ba95",
+    "test-en-report-garden.json": "c77c3f48fc70440c5deb6ef7be6c9327fdf536f674aa5af804fe681e242d1873",
+    "test-en-script-modelling.json": "288d480ca9139a2245a393867b764f3b4b215e3999196b9c8f0346c703f7f55b",
+    "test-en-thread-redwood.json": "17b3e51f3444f8ed941f035c74ea03419b8149c473e9bca157186e346906e061",
+    "test-id-article-keset.json": "01ba522141709c22966e5cd959a4185fea7fb759373420cccc79cba214f89807",
+    "test-id-caption-facebook-sepeda.json": "b01626745e5ee2ed5a47270e825397f57d13faeccc182efc4d3b0eac5c409408",
+    "test-id-carousel-anggaran.json": "65d0620f2ea2898c7dc4b17d2589e5cc3be10ee57d999e7a70e5b0dc7bcf2b73",
+    "test-id-policy-brief-air.json": "b8fb108b7c57fe3d6753deb0f6247ef8917c49a6e0a2a02ab42206f9265ec69d",
+    "test-id-proposal-perpustakaan.json": "952b8352361201f9593c3df609adf885b2c6c6522a55a556ab7e05694fee3c6a",
+    "test-id-script-tiktok-sabun.json": "300ce9b42c01c21bb0170c7c54bfa364f3819df993c41ed75188ddb935cf2c04"
   }
 }

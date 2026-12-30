@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle7-en-script-bookbindery",
+  "split": "practice",
+  "title": "Old Mill Bookbindery open day Shorts script",
+  "task": "write",
+  "language": "en",
+  "format": "script",
+  "channel": "youtube-shorts",
+  "mode": "content",
+  "prompt": "Write a 45 to 60 second YouTube Shorts script about the Old Mill Bookbindery open day from these notes. Use Hook, Body, and CTA sections. Put visual notes in square brackets. Return only the script.",
+  "input": "Fictional notes. Old Mill Bookbindery holds an open day on 18 April 2027, 10:00 to 15:00, at 4 Mill Race. The bindery has 6 book presses and 2 bookbinders. Free 25-minute demonstrations run at 11:30 and 13:30. Visitors can fold 1 notebook, and the bindery provides the paper. The open day is not suitable for children under 6. Groups of 6 or more must book. The bindery has not counted how many notebooks visitors made at last year's fair.",
+  "must_include": [
+    "Old Mill Bookbindery",
+    "18 April 2027",
+    "10:00",
+    "15:00",
+    "4 Mill Race",
+    "6 book presses",
+    "2 bookbinders",
+    "25-minute demonstrations",
+    "11:30",
+    "13:30",
+    "1 notebook",
+    "paper",
+    "children under 6",
+    "groups of 6 or more must book|groups of 6",
+    "not counted"
+  ],
+  "must_exclude": [
+    "hundreds of books",
+    "oldest bindery in the country"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-aphorism",
+    "en-product-cliche"
+  ],
+  "forbidden_patterns": [
+    "smash that (?:like|subscribe)",
+    "follow for more",
+    "like and subscribe"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out script: Hook, Body, CTA structure, visual notes, open-day hours, address, presses and binders, demo times, notebook activity, paper, age limit, group booking, and missing notebook count."
+}

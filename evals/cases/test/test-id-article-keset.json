@@ -1,0 +1,18 @@
+{
+  "id": "test-id-article-keset",
+  "split": "test",
+  "title": "Kelompok Pembuat Keset Kain Perca Mekar Sari article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Kelompok Pembuat Keset Kain Perca Mekar Sari dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan dan hindari frasa 'lebih' yang berulang. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Kelompok Pembuat Keset Kain Perca Mekar Sari berdiri pada 4 Februari 2027 di Desa Mekar Sari. Kelompok memiliki 16 anggota dan 5 mesin obras. Harga 1 keset kain perca Rp95.000. Kelompok membeli kain perca dan benang bersama dengan biaya Rp1.850.000 untuk 30 keset pada bulan pertama. Pada pameran 22 Mei 2027, kelompok menjual 18 keset dengan total Rp1.710.000. Kelompok belum menghitung upah anggota dan belum mencatat jumlah pembeli yang datang kembali.",
+  "must_include": ["Kelompok Pembuat Keset Kain Perca Mekar Sari", "4 Februari 2027", "Desa Mekar Sari", "16 anggota", "5 mesin obras", "Rp95.000", "Rp1.850.000", "30 keset", "22 Mei 2027", "18 keset", "Rp1.710.000", "belum menghitung", "belum mencatat"],
+  "must_exclude": ["pasti untung besar", "paling murah di desa", "gratis selamanya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-lebih"],
+  "forbidden_patterns": ["\\b(?:pasti untung besar|paling murah di desa)\\b", "\\bgratis selamanya\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out Indonesian article: founding date, village, members and sewing machines, unit price, first-month materials and output, exhibition sales, and limits about member wages and returning buyers."
+}

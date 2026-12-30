@@ -1,0 +1,18 @@
+{
+  "id": "test-en-newsletter-weather",
+  "split": "test",
+  "title": "Cranford Weather Station visitor mornings newsletter",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the member newsletter about Cranford Weather Station visitor mornings from these notes. Use the newsletter format and write as 'we' to 'you'. Return only the finished newsletter.",
+  "input": "Fictional notes. Cranford Weather Station opens to visitors every Saturday from 14 June 2027, 10:00 to 12:00, at Cranford Weather Station, 12 Field Road. The station has 4 instruments and 2 meteorologists on duty. Entry is free, and groups of 10 or more must book. Children under 7 must be accompanied by an adult. A 30-minute reading session starts at 11:00. A weather decision is posted at 08:30 on the day. The station has not yet measured what visitors learn during a visit.",
+  "must_include": ["Cranford Weather Station", "every Saturday", "14 June 2027", "10:00", "12:00", "12 Field Road", "4 instruments", "2 meteorologists", "Entry is free|free entry", "groups of 10 or more must book|groups of 10", "children under 7", "accompanied by an adult", "30-minute reading session", "11:00", "08:30", "weather decision|weather update", "not yet measured|not measured"],
+  "must_exclude": ["free lunch", "thousands of visitors"],
+  "forbidden_rules": ["en-contrast-frame", "en-generic-cta", "en-participle-tail", "en-inflated-business", "en-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:free lunch)\\b", "\\bthousands of visitors\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out newsletter: visitor start, weekly schedule, address, instruments and meteorologists, free entry with group booking, child supervision rule, reading session time, weather posting time, and unmeasured visitor learning."
+}

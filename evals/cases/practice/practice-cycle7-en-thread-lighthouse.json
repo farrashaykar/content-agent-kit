@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle7-en-thread-lighthouse",
+  "split": "practice",
+  "title": "Alderney Lighthouse lamp room thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 or 6 part thread for X about the Alderney Lighthouse lamp room restoration from these notes. Each part must stay under 280 characters and make sense alone. Separate parts with a line containing three hyphens. Return only the thread.",
+  "input": "Fictional notes. Alderney Lighthouse opens its restored lamp room to the public on 24 April 2027. Tours run on Saturdays, 11:00 to 16:00, and the last tour starts at 15:30. The lamp room has 42 steps and 2 volunteer guides per tour. Tickets cost $9; children under 8 cannot climb. 3 conservators restored the lens and brass fittings over 14 weeks. The lighthouse has not recorded how many visitors climb on rainy days.",
+  "must_include": [
+    "Alderney Lighthouse",
+    "24 April 2027",
+    "Saturdays",
+    "11:00",
+    "16:00",
+    "15:30",
+    "42 steps",
+    "2 volunteer guides",
+    "$9",
+    "children under 8",
+    "3 conservators",
+    "14 weeks",
+    "not recorded",
+    "rainy days"
+  ],
+  "must_exclude": [
+    "tallest lighthouse in the country",
+    "free every day",
+    "free entry every day"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-aphorism"
+  ],
+  "forbidden_patterns": [
+    "\\ba thread\\b",
+    "let that sink in",
+    "follow (?:us|me) for more"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out thread: standalone parts, character limit, lamp room opening, Saturday hours, last tour, steps, guides, ticket and age rules, restoration team, and missing rainy-day counts."
+}

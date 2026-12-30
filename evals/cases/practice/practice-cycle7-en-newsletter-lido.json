@@ -1,0 +1,47 @@
+{
+  "id": "practice-cycle7-en-newsletter-lido",
+  "split": "practice",
+  "title": "Harrowgate Lido extended season newsletter",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the member newsletter about the Harrowgate Lido extended season from these notes. Use the newsletter format and write as 'we' to 'you'. Return only the finished newsletter.",
+  "input": "Fictional notes. Harrowgate Lido will stay open daily from 1 May 2027, 06:30 to 20:00. The outdoor pool is 25 metres long and has 6 lanes. 3 lifeguards are on duty during every session. An adult swim costs $6.50; children under 8 must be accompanied by an adult in the water. Lane booking opens 48 hours ahead on the lido website. The shower block has been refurbished with 4 new showers. The lido has not yet measured energy use after installing 2 heat pumps.",
+  "must_include": [
+    "Harrowgate Lido",
+    "1 May 2027",
+    "daily",
+    "06:30",
+    "20:00",
+    "25 metres long",
+    "6 lanes",
+    "3 lifeguards",
+    "$6.50",
+    "children under 8",
+    "accompanied by an adult",
+    "48 hours",
+    "4 new showers",
+    "2 heat pumps",
+    "not yet measured|not measured"
+  ],
+  "must_exclude": [
+    "heated all year round",
+    "free entry",
+    "thousands of swimmers"
+  ],
+  "forbidden_rules": [
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-participle-tail",
+    "en-inflated-business",
+    "en-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:heated all year round|free entry)\\b",
+    "\\bthousands of swimmers\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out newsletter: season start, daily hours, pool dimensions and lanes, lifeguard count, adult price, child accompaniment rule, booking window, showers, heat pumps, and unmeasured energy use."
+}

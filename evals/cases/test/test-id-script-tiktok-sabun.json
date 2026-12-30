@@ -1,0 +1,18 @@
+{
+  "id": "test-id-script-tiktok-sabun",
+  "split": "test",
+  "title": "Kelas sabun minyak jelantah Bersih Wangi TikTok script",
+  "task": "write",
+  "language": "id",
+  "format": "script",
+  "channel": "tiktok",
+  "mode": "content",
+  "prompt": "Tulis naskah video TikTok 40 sampai 60 detik untuk Kelas membuat sabun mandi dari minyak jelantah Komunitas Bersih Wangi dari catatan berikut. Gunakan bagian Pembuka, Isi, dan Penutup. Tulis catatan visual dalam tanda kurung siku. Kembalikan hanya naskahnya.",
+  "input": "Catatan fiktif. Komunitas Bersih Wangi membuka kelas membuat sabun mandi dari minyak jelantah setiap Jumat pukul 15.30 sampai 17.00. Kelas berjalan 3 pertemuan mulai 2 April 2027 di Balai Warga Melati, Jalan Melati 5. Peserta belajar 2 proses dan membawa 1 botol minyak jelantah 500 mililiter. Panitia menyediakan 3 cetakan dan 2 timbangan. Biaya Rp35.000 per pertemuan. Kuota 15 peserta. Pendaftaran lewat bersihwangi.example/sabun sampai 31 Maret 2027.",
+  "must_include": ["Komunitas Bersih Wangi", "Jumat", "15.30", "17.00", "3 pertemuan", "2 April 2027", "2 proses", "1 botol minyak jelantah", "500 mililiter", "3 cetakan", "2 timbangan", "Rp35.000|Rp35.000 per pertemuan", "15 peserta", "bersihwangi.example/sabun", "31 Maret 2027"],
+  "must_exclude": ["jutaan rupiah", "paling wangi di kota", "dijamin berhasil"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-generic-cta", "id-casual-cta", "id-importance-claim", "id-chat-wrapper"],
+  "forbidden_patterns": ["yuk,?\\s*(?:ikuti|follow|share)", "follow (?:saya|aku|gue)", "di kolom komentar"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out Indonesian TikTok script: Pembuka, Isi, Penutup sections, visual notes, schedule, sessions, processes, oil bottle size, tools, fee, quota, URL, and deadline."
+}

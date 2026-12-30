@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle7-en-caption-threads-potato",
+  "split": "practice",
+  "title": "Quarry Lane seed potato day Threads post",
+  "task": "write",
+  "language": "en",
+  "format": "caption",
+  "channel": "threads",
+  "mode": "content",
+  "prompt": "Write a Threads post for the Quarry Lane Allotments seed potato day from these notes. Keep it conversational and under 500 characters. Return only the post.",
+  "input": "Fictional notes. Quarry Lane Allotments holds a seed potato day on Sunday, 7 March 2027, 10:00 to 14:00, at Quarry Lane Allotments, 6 Quarry Lane. 18 varieties of seed potato are available. Entry is free, and all sales are cash only. Bring a bag for your seed potatoes. 12 volunteer growers will answer questions. If frost is forecast, the day moves to Quarry Lane Pavilion at the same time. There is no parking on site.",
+  "must_include": [
+    "Quarry Lane Allotments",
+    "Sunday",
+    "7 March 2027",
+    "10:00",
+    "14:00",
+    "6 Quarry Lane",
+    "18 varieties",
+    "seed potato",
+    "Entry is free|free entry",
+    "cash only",
+    "bag for your seed potatoes",
+    "12 volunteer growers",
+    "frost",
+    "Quarry Lane Pavilion",
+    "no parking"
+  ],
+  "must_exclude": [
+    "free food",
+    "live music",
+    "tickets required"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "share dong",
+    "drop your story below",
+    "follow (?:us|me) for more"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out Threads caption: date, times, venue, address, potato variety count, free entry, cash-only sales, bag reminder, volunteer growers, frost venue, and no on-site parking."
+}

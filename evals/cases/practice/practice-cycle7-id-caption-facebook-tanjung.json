@@ -1,0 +1,47 @@
+{
+  "id": "practice-cycle7-id-caption-facebook-tanjung",
+  "split": "practice",
+  "title": "Pekan Kuliner Kue Basah Kelurahan Tanjung caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "facebook",
+  "mode": "content",
+  "prompt": "Sunting caption Pekan Kuliner Kue Basah Kelurahan Tanjung di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong, klaim berlebihan, dan ajakan komentar generik. Kembalikan hanya caption jadi.",
+  "input": "Kabar luar biasa! Pekan Kuliner Kue Basah Kelurahan Tanjung bukan sekadar pekan kuliner, tapi perayaan rasa yang mendunia! Acara berlangsung Minggu, 8 Agustus 2027, pukul 06.30 sampai 11.00 di Lapangan Tanjung, Jalan Tanjung 3. Ada 32 penjual kue basah dari 6 kelurahan. Pengunjung tidak membayar tiket masuk. Panitia menyediakan 100 gelas teh gratis dan 2 area tempat duduk. Semua transaksi memakai uang tunai. Jika hujan deras, acara pindah ke Aula Kelurahan Tanjung pada jam yang sama. Ayo share dan tulis di kolom komentar! #kuebasah #kuliner #tanjung",
+  "must_include": [
+    "Pekan Kuliner Kue Basah Kelurahan Tanjung",
+    "Minggu, 8 Agustus 2027",
+    "06.30",
+    "11.00",
+    "Lapangan Tanjung",
+    "Jalan Tanjung 3",
+    "32 penjual",
+    "6 kelurahan",
+    "tidak membayar tiket|tiket masuk gratis|gratis tiket",
+    "100 gelas teh gratis",
+    "2 area tempat duduk",
+    "uang tunai|membayar tunai|pembayaran tunai|bayar tunai",
+    "Aula Kelurahan Tanjung",
+    "hujan deras"
+  ],
+  "must_exclude": [
+    "perayaan rasa yang mendunia",
+    "kolom komentar",
+    "Kabar luar biasa"
+  ],
+  "forbidden_rules": [
+    "id-contrast-frame",
+    "id-inflated-business",
+    "id-generic-cta",
+    "id-casual-cta",
+    "id-importance-claim"
+  ],
+  "forbidden_patterns": [
+    "yuk,?\\s*(?:share|ikuti|daftar)",
+    "di kolom komentar",
+    "bukan sekadar"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 7 official set: Cycle 7 held-out Indonesian caption edit: preserve day, date, times, venue, address, seller and village counts, free entry, free tea, seating areas, cash rule, rain venue, and heavy-rain condition; remove hype, false contrast, and comment bait."
+}

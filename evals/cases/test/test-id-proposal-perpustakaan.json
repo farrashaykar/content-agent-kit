@@ -1,0 +1,18 @@
+{
+  "id": "test-id-proposal-perpustakaan",
+  "split": "test",
+  "title": "Perpustakaan ramah anak SD Harapan Mulia proposal",
+  "task": "write",
+  "language": "id",
+  "format": "proposal",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Tulis proposal bahasa Indonesia 350 sampai 500 kata untuk komite SD Harapan Mulia tentang perpustakaan ramah anak dari catatan berikut. Gunakan bagian Ringkasan, Kebutuhan, Lingkup, Jadwal, Anggaran, dan Langkah berikutnya. Kembalikan hanya proposal.",
+  "input": "Catatan fiktif. SD Harapan Mulia memiliki 220 siswa dan 12 guru. Komite mengusulkan perpustakaan ramah anak dengan 5 rak buku, 1 karpet baca, dan 300 buku cerita. Biaya total Rp44.000.000: 5 rak buku Rp11.000.000, 1 karpet baca Rp3.500.000, 300 buku cerita Rp24.000.000, dan rak sepatu Rp5.500.000. Kas komite menyediakan Rp29.000.000 dan meminta hibah Rp15.000.000 dari Yayasan Cerdas Bersama. Penataan dijadwalkan 3 hari pada 24 sampai 26 Juni 2027 oleh 2 petugas. Pelatihan 12 guru berlangsung 1 sesi pada 30 Juni 2027. Komite belum meminta penawaran pembanding untuk buku dan belum menguji apakah 300 buku cukup untuk 220 siswa. Komite akan mencatat jumlah peminjaman setiap minggu selama 8 minggu dan melaporkannya kepada yayasan.",
+  "must_include": ["SD Harapan Mulia", "220 siswa", "12 guru", "5 rak buku", "1 karpet baca", "300 buku cerita", "Rp44.000.000", "Rp11.000.000", "Rp3.500.000", "Rp24.000.000", "Rp5.500.000", "Rp29.000.000", "Rp15.000.000", "Yayasan Cerdas Bersama", "3 hari", "24 sampai 26 Juni 2027|24-26 Juni 2027", "2 petugas", "30 Juni 2027", "belum meminta penawaran pembanding|belum ada penawaran pembanding", "belum menguji", "8 minggu"],
+  "must_exclude": ["dijamin berhasil", "gratis selamanya", "pasti semua siswa suka membaca"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:dijamin|pasti) (?:berhasil|semua siswa suka membaca)\\b", "\\bgratis selamanya\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out Indonesian proposal: six required sections, student and teacher counts, furniture and book list, full budget split, grant request, setup dates, teacher training, missing comparison quotes, untested book ratio, and eight-week borrowing monitoring."
+}

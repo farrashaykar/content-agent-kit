@@ -1,0 +1,18 @@
+{
+  "id": "test-id-caption-facebook-sepeda",
+  "split": "test",
+  "title": "Pasar Sepeda Bekas Kelurahan Melur caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "facebook",
+  "mode": "content",
+  "prompt": "Sunting caption Pasar Sepeda Bekas Kelurahan Melur di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong, klaim berlebihan, dan ajakan komentar generik. Kembalikan hanya caption jadi.",
+  "input": "Kabar luar biasa! Pasar Sepeda Bekas Kelurahan Melur bukan sekadar pasar, tapi gerbang gaya hidup sehat! Pasar digelar Minggu, 13 Juni 2027, pukul 07.00 sampai 12.00 di Lapangan Melur, Jalan Melur 4. Ada 26 penjual sepeda bekas dari 4 kelurahan. Pengunjung tidak membayar tiket masuk. Sebanyak 2 montir memeriksa rem gratis, dan panitia menyediakan 60 gelas air minum gratis. Semua transaksi memakai uang tunai. Jika hujan deras, pasar pindah ke Aula Kelurahan Melur pada jam yang sama. Ayo share dan tulis di kolom komentar! #sepeda #melur #pasar",
+  "must_include": ["Pasar Sepeda Bekas Kelurahan Melur", "Minggu, 13 Juni 2027", "07.00", "12.00", "Lapangan Melur", "Jalan Melur 4", "26 penjual", "4 kelurahan", "tidak membayar tiket|tiket masuk gratis|gratis tiket", "2 montir", "rem gratis", "60 gelas air minum gratis", "uang tunai|membayar tunai|pembayaran tunai|bayar tunai", "Aula Kelurahan Melur", "hujan deras"],
+  "must_exclude": ["gerbang gaya hidup sehat", "kolom komentar", "Kabar luar biasa"],
+  "forbidden_rules": ["id-contrast-frame", "id-inflated-business", "id-generic-cta", "id-casual-cta", "id-importance-claim"],
+  "forbidden_patterns": ["yuk,?\\s*(?:share|ikuti|daftar)", "di kolom komentar", "bukan sekadar"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out Indonesian caption edit: preserve day, date, times, venue, address, seller and village counts, free entry, free brake checks, free water, cash rule, rain venue, and heavy-rain condition; remove hype, false contrast, and comment bait."
+}

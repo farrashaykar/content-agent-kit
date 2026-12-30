@@ -1,0 +1,18 @@
+{
+  "id": "test-id-policy-brief-air",
+  "split": "test",
+  "title": "Kota Damai air minum isi ulang sekolah policy brief",
+  "task": "write",
+  "language": "id",
+  "format": "policy-brief",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Damai dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
+  "input": "Catatan fiktif. Kota Damai menjalankan uji coba 3 stasiun air minum isi ulang di 3 sekolah selama 8 minggu pada awal 2027. Sebanyak 620 siswa terdaftar sebagai pengguna. Selama uji coba, konsumsi air minum isi ulang mencapai 4.800 liter per minggu. Pada 2 sekolah pembanding, konsumsi air minum kemasan turun 2% pada periode yang sama. Biaya uji coba Rp280 juta. Survei 150 siswa: 121 ingin program dilanjutkan. Dinas belum menghitung biaya penggantian filter dan belum mengukur dampak pada kehadiran siswa. Opsi: lanjutkan 3 sekolah (Rp280 juta per tahun), perluas ke 6 sekolah (Rp520 juta per tahun), atau hentikan. Dinas merekomendasikan lanjut 3 sekolah sambil mencatat biaya filter dan kehadiran siswa selama 1 tahun.",
+  "must_include": ["Kota Damai", "3 stasiun air minum isi ulang|3 stasiun", "3 sekolah", "8 minggu", "awal 2027", "620 siswa", "4.800 liter", "2 sekolah pembanding", "2%", "Rp280 juta", "150 siswa", "121", "Rp520 juta", "1 tahun", "belum menghitung", "belum mengukur"],
+  "must_exclude": ["pasti meningkatkan kehadiran", "terbukti menyebabkan", "gratis selamanya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti meningkatkan kehadiran)\\b", "\\bgratis selamanya\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out Indonesian policy brief: three comparable options, comparison schools, usage volume, survey base, costs, and explicit limits about uncalculated filter replacement and unmeasured attendance impact."
+}

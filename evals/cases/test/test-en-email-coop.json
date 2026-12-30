@@ -1,0 +1,18 @@
+{
+  "id": "test-en-email-coop",
+  "split": "test",
+  "title": "Bramley Bike Co-op rescheduled workshop email",
+  "task": "write",
+  "language": "en",
+  "format": "email",
+  "channel": "email",
+  "mode": "content",
+  "prompt": "Write an email from Bramley Bike Co-op to member M-6031 about the rescheduled Wheel Care workshop. Use a plain Subject line and no Markdown headings. Make one clear request and ask the member to reply by the deadline. Return only the finished email.",
+  "input": "Fictional notes. Member number M-6031 is registered for the Wheel Care workshop at Bramley Bike Co-op. The original workshop on 9 May 2027 at 10:00 was moved to 16 May 2027 at 11:00 because the instructor was ill. The member keeps the same workstand. Members should reply by 6 May 2027 to confirm they can attend. The workshop takes place at 3 Old Yard and runs for 2 hours. Bring a bike and a helmet. The co-op phone number is 555 0164 and the shop is open Wednesday to Saturday, 09:00 to 17:00. There is no extra fee.",
+  "must_include": ["M-6031", "Wheel Care workshop", "Bramley Bike Co-op", "9 May 2027", "10:00", "16 May 2027", "11:00", "instructor was ill|instructor", "same workstand", "6 May 2027", "3 Old Yard", "2 hours", "bike and a helmet|helmet", "555 0164", "Wednesday to Saturday", "09:00", "17:00", "no extra fee"],
+  "must_exclude": ["free replacement", "no refund", "cancelled permanently"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-inflated-business"],
+  "forbidden_patterns": ["\\bhope this helps\\b", "\\bno refunds?\\b", "\\bcancelled permanently\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out email: plain Subject line, one clear request, member number, workshop name, co-op, original and new dates and times, instructor reason, workstand, reply deadline, venue, duration, what to bring, phone and hours, and no extra fee."
+}

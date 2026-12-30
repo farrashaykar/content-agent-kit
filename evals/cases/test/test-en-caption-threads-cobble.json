@@ -1,0 +1,18 @@
+{
+  "id": "test-en-caption-threads-cobble",
+  "split": "test",
+  "title": "Cobble Lane Book Swap Threads post",
+  "task": "write",
+  "language": "en",
+  "format": "caption",
+  "channel": "threads",
+  "mode": "content",
+  "prompt": "Write a Threads post for the Cobble Lane Book Swap from these notes. Keep it conversational and under 500 characters. Return only the post.",
+  "input": "Fictional notes. Cobble Lane Book Swap runs on Sunday, 11 April 2027, 11:00 to 15:00, at Cobble Lane Hall, 9 Cobble Lane. Bring up to 8 books and take home the same number. The swap is free, and no textbooks or magazines are accepted. 3 volunteer sorters will check books at the door. The hall cafe sells tea and cake, cash only. If a storm is forecast, the swap moves to 18 April 2027 at the same time. The hall is step-free.",
+  "must_include": ["Cobble Lane Book Swap", "Sunday", "11 April 2027", "11:00", "15:00", "9 Cobble Lane", "up to 8 books", "same number", "free", "no textbooks or magazines|no textbooks|no magazines", "3 volunteer sorters", "tea and cake", "cash only", "18 April 2027", "storm", "step-free"],
+  "must_exclude": ["free food", "live music", "tickets required"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper"],
+  "forbidden_patterns": ["share dong", "drop your story below", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Cycle 8 held-out Threads caption: date, times, venue, address, book limit and exchange rule, free entry, excluded genres, volunteer sorters, cafe cash rule, storm date, and step-free access."
+}
