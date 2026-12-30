@@ -15,10 +15,24 @@ const FULL_FORM = /\b(?:do not|does not|did not|is not|are not|was not|cannot|ca
 const COMMON_ID = /(?<!\p{L})(yang|dan|di|ini|itu|dengan|untuk|dari|ada|tidak|nggak|bisa|juga|karena|kalau|sudah|akan|pada|ke|saya|gue|aku)(?!\p{L})/giu;
 const COMMON_EN = /\b(the|and|of|to|is|in|that|it|for|was|with|as|on|are|this|have|be|not|but|from|they|we|you|i)\b/gi;
 
+/**
+ * Strip front matter, code fences, headings, link targets and bare URLs, leaving running prose.
+ * @param {string} t
+ * @returns {string}
+ */
 export const prose = (t) => t.replace(/^\uFEFF/, "").replace(/\r/g, "").replace(/^---\n[\s\S]*?\n---\n/, "").replace(/```[\s\S]*?```/g, "").replace(/^#+ .*$/gm, "").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/https?:\/\/\S+/g, "").trim();
+/**
+ * Split prose into sentences across Latin, Indonesian and Chinese punctuation.
+ * @param {string} t
+ * @returns {string[]}
+ */
 export const sentences = (t) => t.split(/(?<=[.!?…]["”')]?)\s+(?=["“'(]?[\p{Lu}\p{N}\p{Extended_Pictographic}])|(?<=[。！？])|\n+/u).map((s) => s.trim()).filter((s) => /\p{L}/u.test(s));
-// The languages a text is written in, main one first. Very short texts give no clue, so both are returned
 const HAN = /\p{Script=Han}/gu;
+/**
+ * The languages a text is written in, main one first. Very short texts give no clue, so both are returned.
+ * @param {string} t
+ * @returns {string[]}
+ */
 export function languages(t) {
   const zh = t.match(HAN)?.length ?? 0, id = t.match(COMMON_ID)?.length ?? 0, en = t.match(COMMON_EN)?.length ?? 0;
   if (zh >= 4 && zh >= Math.max(id, en)) {
@@ -30,11 +44,21 @@ export function languages(t) {
   const order = id > en ? ["id", "en"] : ["en", "id"];
   return id + en < 4 || Math.min(id, en) / (id + en) >= 0.2 ? order : [order[0]];
 }
+/**
+ * The main language code (en, id or zh) of a text.
+ * @param {string} t
+ * @returns {string}
+ */
 export const language = (t) => languages(t)[0];
 const count = (t, r) => (t.match(r) ?? []).length;
 const mean = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 const quantile = (a, q) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(q * a.length))] ?? 0;
 
+/**
+ * Measure the writing habits of a set of sample texts.
+ * @param {string[]} texts
+ * @returns {Record<string, any>}
+ */
 export function profile(texts) {
   const t = texts.map(prose).join("\n\n"), all = sentences(t), lengths = all.map((s) => s.split(/\s+/).length);
   const words = t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [], per = (n, unit = 100) => Number(((n / (words.length || 1)) * unit).toFixed(2));
@@ -65,6 +89,12 @@ const HABITS = [
   ["casualWords", "casual words per 100 words", 1, 0.5], ["formalWords", "formal words per 100 words", 1, 0.5], ["contractions", "share of contractions", 0.25, 0.3], ["lowercaseStarts", "sentences starting in lower case", 0.15, 0.5],
 ];
 
+/**
+ * List the habits where a draft differs from a person's sample profile by more than the useful gap.
+ * @param {Record<string, any>} sample
+ * @param {Record<string, any>} draft
+ * @returns {Array<Record<string, any>>}
+ */
 export function differences(sample, draft) {
   const out = [];
   if (sample.language !== draft.language) return [{ habit: "language", sample: sample.language, draft: draft.language, note: "Samples and draft are in different languages, so only compare tone and structure by reading." }];

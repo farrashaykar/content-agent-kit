@@ -13,6 +13,7 @@ import { isMain } from "./cli.mjs";
 import { LANGUAGES, PRESETS, flagValue, loadConfig, positionals } from "./config.mjs";
 import { compare } from "./facts.mjs";
 import { CODE_FILES, MODES, inspect, resolveSelection, verdict } from "./slop.mjs";
+import { redactText, redactValue } from "./redact.mjs";
 
 const VERSION = (() => { try { return readFileSync(join(import.meta.dirname, "../VERSION"), "utf8").trim(); } catch { return "unknown"; } })();
 const round = (ms) => Math.round(ms * 10) / 10;
@@ -24,6 +25,11 @@ const unchanged = (before, after) => {
   return { same: old.filter((s) => now.has(s)).length, of: old.length };
 };
 
+/**
+ * Run one reproducible report: score a text, or score and compare two versions, with fact changes and timings.
+ * @param {{ before: string, after?: string, beforeName?: string, afterName?: string, mode?: string, preset?: string | null, lang?: string, only?: string | string[], skip?: string | string[], now?: Date }} input
+ * @returns {Record<string, any>}
+ */
 export function repro({ before, after, beforeName = "before", afterName = "after", mode, preset = null, lang, only, skip, now = new Date() }) {
   const started = performance.now(), fixedMode = mode ?? (preset ? PRESETS[preset]?.mode : undefined);
   const fileMode = (name) => fixedMode ?? (CODE_FILES.has(extname(name).toLowerCase()) ? "code" : "general");
@@ -71,11 +77,11 @@ function human(result, preset) {
 }
 
 if (isMain(import.meta.url)) {
-  const usage = `Usage: node repro.mjs <file|-> | <before> <after> [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--only ids] [--skip ids] [--json] [--out file]`;
+  const usage = `Usage: node repro.mjs <file|-> | <before> <after> [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--only ids] [--skip ids] [--json] [--redact] [--out file]`;
   const fail = (message) => { if (message) console.error(`not-just-x: ${message}`); console.error(usage); process.exit(1); };
   let config = { file: null };
   try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
-  const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin");
+  const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), redactOn = args.includes("--redact");
   const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
   const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), outFlag = flagValue(args, "--out");
   if (cliMode === null) fail("Missing value for --mode");
@@ -99,7 +105,8 @@ if (isMain(import.meta.url)) {
   if (files.length === 2 && files.includes("-")) fail("Read one text from stdin, or pass two file paths.");
   const read = (name) => { try { return name === "-" ? readFileSync(0, "utf8") : readFileSync(name, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${name}: ${e.code ?? e.message}`); process.exit(1); } };
   const texts = files.map(read), result = repro({ before: texts[0], after: texts[1], beforeName: files[0], afterName: files[1] ?? "after", mode, preset, lang, only, skip });
-  if (outFlag !== undefined) { try { writeFileSync(outFlag, JSON.stringify(result, null, 2) + "\n"); } catch (e) { console.error(`not-just-x: cannot write ${outFlag}: ${e.code ?? e.message}`); process.exit(1); } }
-  if (json) console.log(JSON.stringify(result, null, 2));
-  else console.log(human(result, preset));
+  const shown = redactOn ? redactValue(result) : result;
+  if (outFlag !== undefined) { try { writeFileSync(outFlag, JSON.stringify(shown, null, 2) + "\n"); } catch (e) { console.error(`not-just-x: cannot write ${outFlag}: ${e.code ?? e.message}`); process.exit(1); } }
+  if (json) console.log(JSON.stringify(shown, null, 2));
+  else { const text = human(result, preset); console.log(redactOn ? redactText(text) : text); }
 }

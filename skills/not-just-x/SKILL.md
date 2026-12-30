@@ -230,7 +230,9 @@ This skill improves text in every medium it covers. It does not promise that a t
 where a school, publisher or employer asks for it to be declared. Offer honest editing and a truthful disclosure, as described in
 `references/mediums/academic/core.md`. Never remove a note that says AI was used.
 
-The fact guard compares a draft with its edit, or two texts you pass to it. It does not know whether the original is correct. For Mandarin it
-tracks numbers, degree bounds such as 最高, 最多 and 至多, month and day dates, negation, and names written in Latin script; Han-character
-personal names and dates without a month still need a human read. Scores on short texts (under about 80 words, or 80 characters in Mandarin)
-are flagged as unreliable, so read the findings instead of trusting the number.
+The fact guard compares a draft with its edit, or two texts you pass to it. It does not know whether the original is correct. It compares
+ranges by endpoint and order, keeps an entity when a defined acronym stands in for its full name, and keeps month-less days separate from
+numeric months. For Mandarin it tracks numbers, degree bounds such as 最高, 最多 and 至多, month and day dates, negation, Latin-script
+names and common Han-character names framed by a person cue; unusual names, names with no cue and free-form details still need a human
+read. Scores on short texts (under about 80 words, or 80 characters in Mandarin) are flagged as unreliable, so read the findings instead
+of trusting the number.
