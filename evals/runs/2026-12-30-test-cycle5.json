@@ -1,0 +1,1079 @@
+{
+  "schema": 1,
+  "split": "test",
+  "official": true,
+  "model": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "runner": "opencode",
+  "timestamp": "2026-12-30T03-47-39-725Z",
+  "kitVersion": "0.1.0",
+  "notJustXCommit": "9c96772c7a3ef379929551bd8080f222b278d11b",
+  "results": [
+    {
+      "id": "test-en-caption-threads-wrenfield",
+      "run": 1,
+      "broken": null,
+      "output": "Wrenfield Seed Library's spring seed swap is Saturday, 3 April 2027, 10:00 to 13:00, at Wrenfield Community Hall, 7 Orchard Street. Bring up to 15 labelled seed packets or seedlings. No money changes hands, and the hall is step-free. We'll have 40 small pots and a potting bench. If snow is forecast, it moves to 10 April 2027 at the same time.\n\nWhat are you bringing — seeds or seedlings?",
+      "grade": {
+        "id": "test-en-caption-threads-wrenfield",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "threads",
+          "language": "en",
+          "words": 71,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.006118279999999999,
+        "steps": 1,
+        "durationMs": 16413
+      }
+    },
+    {
+      "id": "test-en-email-tool",
+      "run": 1,
+      "broken": null,
+      "output": "Subject: Cordless drill F-2207 due 14 May: reply by 12 May 2027\n\nHello F-2207,\n\nPlease reply by 12 May 2027 to confirm whether you will return the cordless drill you borrowed on 30 April 2027 or renew it. The drill is due back at Fairfield Tool Library on 14 May 2027.\n\nYou can return it at the front desk during opening hours, Tuesday to Saturday, 09:00 to 17:00. We do not accept battery tools in the after-hours drop box.\n\nYou can renew the drill once online if no one is waiting for it. If it comes back late, the fee is $2 per day, capped at $20.\n\nReply to this email with your choice by 12 May 2027, and ask us if anything is unclear.\n\nThank you,\nFairfield Tool Library",
+      "grade": {
+        "id": "test-en-email-tool",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format email passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 13 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "email",
+          "channel": "email",
+          "language": "en",
+          "words": 132,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00580264,
+        "steps": 1,
+        "durationMs": 12685
+      }
+    },
+    {
+      "id": "test-en-newsletter-bellwether",
+      "run": 1,
+      "broken": null,
+      "output": "## Subject\n\nLate openings at the Bellwether Museum from 25 February 2027\n\n## Preview\n\nWe open from 18:00 to 21:00 on the last Thursday of each month, with last entry at 20:30.\n\n## Body\n\nStarting on 25 February 2027, we will open the Bellwether Museum late on the last Thursday of every month, and you can join us from 18:00 to 21:00. Last entry is at 20:30, so you have until then to come in.\n\nThe first late night is on 25 February 2027. At 19:00, we are holding a 30-minute talk on the museum's clock collection. Our cafe will serve soup and bread. During the late nights, 3 galleries will be open for you to visit.\n\nEntry is $8 for adults. If you are a member, you enter free, and children under 12 also enter free.\n\nThe late nights are new for us. We have not yet tested whether late hours attract visitors who do not visit during the day. So we cannot tell you yet whether these evenings will bring in people who do not visit us in daylight. That question is still open for us.",
+      "grade": {
+        "id": "test-en-newsletter-bellwether",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format newsletter passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "newsletter",
+          "channel": "newsletter",
+          "language": "en",
+          "words": 189,
+          "notJustXScore": 56,
+          "findingRules": [
+            "en-post-if-you"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01918128,
+        "steps": 1,
+        "durationMs": 93433
+      }
+    },
+    {
+      "id": "test-en-one-pager-trail",
+      "run": 1,
+      "broken": null,
+      "output": "# Fund $14,500 to Replace the Cedar Ridge West Bridge Deck and Repair Both Bridges\n\n## Problem\n\nThe west footbridge on Cedar Ridge Trail is closed, and the trail has no detour around the west bridge. Inspectors closed the west bridge on 12 January 2027. The bridge has 3 loose deck boards and a cracked support beam, and the east bridge has 1 loose railing post.\n\n## Proposal\n\nThe Cedar Ridge Trails Association asks the Riverton County Parks Board for $14,500 to replace the west bridge deck and repair both bridges. The association has $3,000 pledged from local donors, and the request covers the remaining cost.\n\n## Evidence\n\nCedar Ridge Trail has 2 wooden footbridges, both built in 2008. Trail counters recorded 1,860 visits in 2026, including 420 on weekends. A contractor estimated 5 working days for the work. The association has not surveyed how many visitors stopped using the trail after the closure, so that number is unknown.\n\n## Next step\n\nThe Riverton County Parks Board meets on 9 April 2027. At that meeting, the Cedar Ridge Trails Association asks the board to approve the $14,500 request to replace the west bridge deck and repair both bridges.",
+      "grade": {
+        "id": "test-en-one-pager-trail",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format one-pager passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "one-pager",
+          "channel": "documents",
+          "language": "en",
+          "words": 178,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00772539,
+        "steps": 1,
+        "durationMs": 24095
+      }
+    },
+    {
+      "id": "test-en-pitch-deck-parcel",
+      "run": 1,
+      "broken": null,
+      "output": "## ParcelPedal asks for $180,000 to grow from 5 bookshops to 35 in 18 months\n\nParcelPedal provides cargo-bike delivery for independent bookshops. A pilot with 5 bookshops completed 2,400 deliveries in 9 months. The company is asking for $180,000 to expand to 35 bookshops in 18 months.\n\n---\n\n## Independent bookshops are ParcelPedal's customer\n\nParcelPedal provides cargo-bike delivery for independent bookshops. The pilot worked with 5 of those shops, and the expansion plan targets 35 bookshops.\n\n---\n\n## A 5-shop pilot completed 2,400 deliveries in 9 months\n\nThe pilot covered 5 bookshops and completed 2,400 deliveries in 9 months. The team was 4 riders and 1 dispatcher.\n\n---\n\n## Each bookshop pays $310 per month and costs $185 to serve\n\nEach bookshop pays $310 per month. The cost to serve one shop is $185 per month. The difference is $125 per shop per month. That unit difference does not show company profit on its own.\n\n---\n\n## 4 riders and 1 dispatcher run the pilot\n\nThe current team is 4 riders and 1 dispatcher. The expansion plan targets 35 bookshops. The plan does not show how many riders or dispatchers that network would need.\n\n---\n\n## The plan targets 35 bookshops in 18 months, up from 5 in the pilot\n\nThe pilot covered 5 bookshops. By subtraction, reaching 35 means adding 30 bookshops. The plan does not show the pace of those additions.\n\n---\n\n## Break-even at 24 bookshops is a plan assumption\n\nThe plan assumes break-even at 24 bookshops. At $310 per month in revenue and $185 per month to serve, the difference is $125 per shop per month. At 24 bookshops that is $3,000 per month. The plan does not show the cost base behind break-even.\n\n---\n\n## 6 bookshops have signed letters of intent, not contracts\n\nNone of the 6 shops has signed a contract yet. The expansion pipeline is therefore not locked in.\n\n---\n\n## The pilot shows delivery volume, not whether the $125 difference holds at 35 bookshops\n\nAcross 5 bookshops, 2,400 deliveries were completed in 9 months. That shows the service ran at pilot scale. It does not show whether the $125 per shop per month difference holds at 35 bookshops.\n\n---\n\n## The $180,000 ask needs a spending plan\n\nParcelPedal is asking for $180,000 to expand to 35 bookshops in 18 months. The request gives the amount and target, but no budget breakdown. Without one, the ask cannot be fully judged.",
+      "grade": {
+        "id": "test-en-pitch-deck-parcel",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format pitch-deck passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "pitch-deck",
+          "channel": "documents",
+          "language": "en",
+          "words": 296,
+          "notJustXScore": 12,
+          "findingRules": [
+            "en-negation-list"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.020506029999999998,
+        "steps": 1,
+        "durationMs": 104945
+      }
+    },
+    {
+      "id": "test-en-report-fridge",
+      "run": 1,
+      "broken": null,
+      "output": "# Fairhaven Community Fridge Pilot Report: 51 Households Used It at Least Once a Week\n\n## Executive summary\n\nThe Fairhaven Community Fridge opened on 4 February 2027 in a converted bus shelter on Fairfax Street. In its first 12 weeks, 64 households registered and 51 used the fridge at least once a week. A survey of 38 users found that 33 wanted it to continue. The pilot cost $5,600, including $1,800 for a new refrigerator and $900 for shelving. The Fairhaven Neighbourhood Trust meets on 21 May 2027 to decide whether to continue.\n\nThese results cover weekly use by 51 households and the views of 38 surveyed users, 33 of whom wanted the fridge to continue. They do not show how much food was consumed or whether the fridge reached households on lower incomes, because volunteers did not weigh discarded food or ask users about household income. The survey covered 38 users, and the notes do not describe how they were selected.\n\n## Findings\n\nThe fridge opened on 4 February 2027 in a converted bus shelter on Fairfax Street. In the first 12 weeks, 64 households registered and 51 used the fridge at least once a week. 11 volunteers cleaned and restocked it daily.\n\nThe fridge received 2,840 items, including 1,320 loaves of bread and 860 cartons of milk. These are counts of items received, not a measure of consumption. Volunteers did not weigh discarded food.\n\nA survey of 38 users found that 33 wanted the fridge to continue.\n\nThe pilot cost $5,600, including $1,800 for a new refrigerator and $900 for shelving. The notes do not itemise the remaining cost.\n\nBefore the fridge opened, the nearest food pantry opened 3 days a week. The notes do not say whether the fridge changed how often households used the pantry.\n\nThe trust meets on 21 May 2027 to decide whether to continue.\n\n## Risks and limits\n\nItem counts show what the fridge received, not how much was consumed or wasted. Volunteers did not weigh discarded food, so the notes cannot show how much of the 2,840 items was wasted. Because volunteers did not ask users about household income, the pilot cannot show which income groups used the fridge or whether it reached households on lower incomes.\n\nThe user survey covered 38 people and found that 33 wanted the fridge to continue. The notes do not describe how those 38 were selected, so their views may not represent all users, all 64 registered households or residents who did not use the fridge. The notes also do not explain what separated the 51 households that used the fridge at least once a week from those that used it less often or not at all.\n\nVolunteer input is recorded only as 11 volunteers cleaning and restocking daily. The notes give no hours, rota or retention figures. The pilot cost $5,600, but the notes itemise only $1,800 for a new refrigerator and $900 for shelving. They do not show whether volunteer time or ongoing running costs are included.\n\nOn access, the notes record that before the fridge opened, the nearest food pantry opened 3 days a week. They do not establish whether the fridge changed how often households could get food or how often they used the pantry.\n\n## Sources\n\nFairhaven Community Fridge pilot notes, supplied for this report. All figures, dates, names and cost details in this report come from those notes. No other source is cited.",
+      "grade": {
+        "id": "test-en-report-fridge",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format report passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 19 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "report",
+          "channel": "linkedin",
+          "language": "en",
+          "words": 556,
+          "notJustXScore": 25,
+          "findingRules": [
+            "en-contrast-tail"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01100439,
+        "steps": 1,
+        "durationMs": 40387
+      }
+    },
+    {
+      "id": "test-en-script-mending",
+      "run": 1,
+      "broken": null,
+      "output": "## Hook\n[Hands holding a hem and a zipper] Got a hem that needs fixing, or a zipper that needs replacing? Stitch House runs a free repair cafe at 3 Mill Lane, on the first Sunday of every month.\n\n## Body\n[Calendar: 7 March 2027, 13:00 to 16:00] The next session is 7 March 2027, from 13:00 to 16:00. Volunteers can mend 2 garments per visitor, from hems to zipper replacements. [Pan across 9 sewing machines and 4 overlockers] The cafe has 9 sewing machines and 4 overlockers. [Stack of repaired garments] Last year, it repaired 318 garments and kept an estimated 190 kilograms of textiles out of landfill. Stitch House has not kept records of how long each repair took.\n\n## CTA\n[Stitch House sign] The cafe is free. Bring clean clothing and any spare buttons to 3 Mill Lane on 7 March 2027, from 13:00 to 16:00.",
+      "grade": {
+        "id": "test-en-script-mending",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 14 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "youtube-shorts",
+          "language": "en",
+          "words": 149,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.010328889999999999,
+        "steps": 1,
+        "durationMs": 36498
+      }
+    },
+    {
+      "id": "test-en-thread-kingsmere",
+      "run": 1,
+      "broken": null,
+      "output": "The refurbished signal box at Kingsmere Railway Museum opens on 6 February 2027. Winter opening hours are Friday to Monday, 10:00 to 16:00.\n\n---\n\nThe signal box was moved 18 kilometres from Kingsmere Junction in October 2026 and reassembled by 6 volunteers.\n\n---\n\nKingsmere Railway Museum has 14 locomotives and 3 working signal levers.\n\n---\n\nGuided talks at Kingsmere Railway Museum run at 11:30 and 14:00 on Saturdays.\n\n---\n\nAt Kingsmere Railway Museum, a family ticket costs $24 and children under 5 enter free.\n\n---\n\nKingsmere Railway Museum has not yet measured how many visitors use the signal box.",
+      "grade": {
+        "id": "test-en-thread-kingsmere",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format thread passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected en, detected en"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 15 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "thread",
+          "channel": "x",
+          "language": "en",
+          "words": 98,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00667489,
+        "steps": 1,
+        "durationMs": 18691
+      }
+    },
+    {
+      "id": "test-id-article-mekarwangi",
+      "run": 1,
+      "broken": null,
+      "output": "# Koperasi Tani Mekarwangi: 86 Anggota, 154 Pembeli pada Bulan Pertama\n\nKoperasi Tani Mekarwangi berdiri pada 14 Januari 2027 di Balai Desa Mekarwangi. Koperasi ini memiliki 86 anggota dari 3 dusun dan menjual 4 jenis pupuk organik serta 2 jenis bibit sayur. Toko koperasi buka Senin, Rabu, dan Jumat pukul 08.00 sampai 12.00. Pada bulan pertama, toko mencatat 154 pembeli. Catatan yang tersedia belum memuat jumlah anggota yang membeli lebih dari sekali dan belum membandingkan harga koperasi dengan harga pasar desa.\n\n## Koperasi berdiri 14 Januari 2027 dengan 86 anggota dari 3 dusun\n\nKoperasi Tani Mekarwangi berdiri pada 14 Januari 2027 di Balai Desa Mekarwangi. Anggotanya berjumlah 86 orang dari 3 dusun. Jumlah itu adalah data keanggotaan yang tercatat, tetapi rincian per dusun belum ada. Catatan juga belum merinci apakah 86 anggota itu tersebar merata di ketiga dusun.\n\n## Toko menjual 4 jenis pupuk organik dan 2 jenis bibit sayur\n\nPupuk organik yang dijual terdiri dari 4 jenis, sedangkan bibit sayur terdiri dari 2 jenis. Harga pupuk organik tercatat Rp28.000 per karung 10 kilogram. Harga bibit sayur Rp12.000 per bungkus.\n\nCatatan belum menyebut merek, kandungan, atau varietas tiap produk. Karena itu, daftar jenis tersebut baru menunjukkan jumlah pilihan, belum menunjukkan mutu atau isi produk.\n\n## 154 pembeli tercatat, tetapi pembelian berulang belum diketahui\n\nPada bulan pertama, toko koperasi mencatat 154 pembeli. Angka itu menunjukkan toko memiliki pembeli, tetapi belum menjawab berapa anggota yang membeli lebih dari sekali.\n\nPanitia belum mencatat berapa anggota yang membeli lebih dari sekali. Catatan juga tidak menyebut rentang tanggal yang dimaksud dengan bulan pertama. Selain itu, catatan tidak menyebut apakah seluruh 154 pembeli adalah anggota. Karena itu, 154 pembeli tidak bisa langsung disamakan dengan 86 anggota, dan angka itu belum bisa dipakai untuk menghitung pembelian berulang.\n\n## Harga koperasi belum dibandingkan dengan harga pasar desa\n\nPanitia juga belum membandingkan harga koperasi dengan harga pasar desa. Karena belum ada perbandingan, belum ada dasar untuk menyebut harga koperasi lebih murah, lebih mahal, atau setara dengan harga pasar desa.\n\nAngka yang diketahui hanya harga pupuk organik Rp28.000 per karung 10 kilogram dan bibit sayur Rp12.000 per bungkus. Kedua harga itu berasal dari catatan koperasi, bukan dari hasil perbandingan dengan pasar desa. Catatan juga belum menyebut pasar mana atau tanggal berapa yang akan dijadikan pembanding.\n\n## Toko buka Senin, Rabu, dan Jumat pukul 08.00 sampai 12.00\n\nJadwal buka toko adalah Senin, Rabu, dan Jumat pukul 08.00 sampai 12.00. Jadwal itu memberi batas waktu kunjungan yang jelas, tetapi catatan belum memuat jumlah pembeli per hari atau per jam. Karena itu, belum diketahui hari mana yang paling ramai dan jam mana yang paling banyak dikunjungi. Data kunjungan harian diperlukan untuk menjawab pertanyaan tersebut.\n\n## Data pembelian berulang dan harga pasar desa masih kosong\n\nGambaran koperasi saat ini terbatas pada jumlah anggota, jenis barang, harga, jadwal buka, dan 154 pembeli pada bulan pertama. Dua data yang belum ada adalah pembelian berulang anggota dan perbandingan harga dengan pasar desa. Tanpa keduanya, belum bisa diketahui berapa anggota yang kembali berbelanja atau bagaimana harga koperasi dibanding pasar desa.",
+      "grade": {
+        "id": "test-id-article-mekarwangi",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format article passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "article",
+          "channel": "blog",
+          "language": "id",
+          "words": 436,
+          "notJustXScore": 25,
+          "findingRules": [
+            "even-rhythm"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01597478,
+        "steps": 1,
+        "durationMs": 68420
+      }
+    },
+    {
+      "id": "test-id-caption-facebook-mewarnai",
+      "run": 1,
+      "broken": null,
+      "output": "Perpustakaan Kelurahan Melati mengadakan lomba mewarnai pada Sabtu, 24 April 2027, pukul 08.30 sampai 11.30 di Aula Kelurahan Melati, Jalan Kenari 4.\n\nAda 2 kategori: usia 7 sampai 9 tahun dan 10 sampai 12 tahun, masing-masing 30 peserta. Kertas gambar dan pensil warna disediakan panitia, sedangkan peserta membawa papan alas sendiri.\n\nPendaftaran gratis lewat perpustakaanmelati.example/lomba dan ditutup 20 April 2027.\n\n#mewarnai #anak #perpusdesa",
+      "grade": {
+        "id": "test-id-caption-facebook-mewarnai",
+        "task": "edit",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format caption passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          },
+          {
+            "name": "facts_unchanged",
+            "pass": true,
+            "detail": "0 changed facts, 1 to check"
+          }
+        ],
+        "stats": {
+          "format": "caption",
+          "channel": "facebook",
+          "language": "id",
+          "words": 67,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": 0,
+          "factCheck": 1,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.00574653,
+        "steps": 1,
+        "durationMs": 11206
+      }
+    },
+    {
+      "id": "test-id-carousel-balkon",
+      "run": 1,
+      "broken": null,
+      "output": "Belajar menanam 6 jenis sayur di 3 pot. Kelas Berkebun Balkon di Kebun Bersama Kopo mulai 9 Mei 2027.\n\n---\n\nKelas berlangsung 4 sesi, setiap Minggu pukul 09.00 sampai 11.00, di Kebun Bersama Kopo, Jalan Kopo 18.\n\n---\n\nPeserta belajar menanam 6 jenis sayur di 3 pot. Panitia menyediakan tanah dan bibit. Peserta membawa 2 pot bekas.\n\n---\n\nKelas diikuti maksimal 20 orang.\n\n---\n\nBiaya Rp60.000 untuk 4 sesi.\n\n---\n\nPanitia belum mengukur hasil panen peserta, jadi belum ada data hasil panen yang bisa ditunjukkan.\n\n---\n\nKalau mau ikut, daftar lewat kebunbersamakopo.example/balkon. Pendaftaran ditutup 5 Mei 2027.",
+      "grade": {
+        "id": "test-id-carousel-balkon",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format carousel passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 18 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "carousel",
+          "channel": "instagram",
+          "language": "id",
+          "words": 96,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.008250889999999999,
+        "steps": 1,
+        "durationMs": 27028
+      }
+    },
+    {
+      "id": "test-id-policy-brief-sepeda",
+      "run": 1,
+      "broken": null,
+      "output": "# Lanjutkan 8 Stasiun Sepeda Bersama, Ukur Biaya Perbaikan dan Kemacetan\n\n## Ringkasan\nPemerintah Kota Aruna sebaiknya melanjutkan sepeda bersama gratis di 8 stasiun dengan biaya Rp540 juta per tahun, sambil mewajibkan Dinas mencatat biaya perbaikan sepeda per tahun dan mengukur perubahan kemacetan selama 6 bulan. Uji coba 12 minggu pada awal 2027 mencatat 1.940 perjalanan dan 620 pengguna terdaftar, sedangkan 168 dari 210 pengguna yang disurvei ingin program dilanjutkan. Data biaya perbaikan tahunan dan perubahan kemacetan belum tersedia, jadi perluasan ke 16 stasiun belum dapat dinilai secara utuh. Opsi yang dipilih sebaiknya menjaga layanan yang sudah berjalan tanpa menambah pengeluaran sebelum data itu lengkap.\n\n## Masalah\nKota Aruna harus memutuskan apakah program sepeda bersama gratis dilanjutkan, diperluas, atau dihentikan setelah uji coba 12 minggu pada awal 2027. Uji coba menyediakan 120 sepeda di 8 stasiun dekat pasar dan terminal. Program itu dipakai, tetapi dua pertanyaan dasar belum terjawab: berapa biaya perbaikan sepeda per tahun dan apakah program mengubah kemacetan. Tanpa jawaban atas keduanya, pemerintah tidak dapat membandingkan manfaat dan biaya lanjutan secara penuh. Menghentikan program juga tidak menghilangkan ketidakpastian itu, karena data yang sama tetap belum terkumpul.\n\n## Bukti\nSelama 12 minggu, 120 sepeda di 8 stasiun melayani 1.940 perjalanan dan 620 pengguna terdaftar. Pada bulan yang sama, layanan angkutan kota mencatat penurunan penumpang 2%. Dua kota tetangga melaporkan penurunan 1% tanpa program sepeda. Perbandingan ini tidak membuktikan bahwa sepeda bersama menyebabkan penurunan penumpang angkutan kota; data itu hanya menunjukkan penurunan juga terjadi di luar program. Dengan dua kota pembanding, data belum cukup untuk menarik kesimpulan sebab-akibat.\n\nSurvei terhadap 210 pengguna menemukan 168 ingin program dilanjutkan. Temuan ini menunjukkan dukungan di antara pengguna yang disurvei, tetapi tidak menunjukkan pandangan warga yang tidak memakai sepeda. Survei ini mengukur keinginan melanjutkan, bukan manfaat atau biaya program.\n\nBiaya uji coba Rp540 juta mencakup sewa sepeda, stasiun, dan perawatan. Catatan menyebut biaya uji coba 12 minggu Rp540 juta dan opsi lanjutan 8 stasiun Rp540 juta per tahun sebagai dua angka terpisah. Dinas belum menghitung biaya perbaikan sepeda per tahun dan belum mengukur perubahan kemacetan. Karena itu, biaya tahunan penuh dan perubahan kemacetan belum dapat dimasukkan ke dalam penilaian.\n\n## Opsi\nKetiga opsi dinilai dengan ukuran yang sama: biaya tahunan, cakupan stasiun, bukti pemakaian dan manfaat, data yang belum tersedia, dan risiko keputusan.\n\n1. **Lanjutkan 8 stasiun.** Biaya Rp540 juta per tahun; cakupan tetap 8 stasiun; bukti pemakaian dan dukungan pengguna sudah ada; biaya perbaikan tahunan dan perubahan kemacetan belum diketahui; risiko menanggung biaya berulang sebelum biaya penuh terukur.\n2. **Perluas ke 16 stasiun.** Biaya Rp980 juta per tahun, Rp440 juta lebih tinggi daripada opsi 8 stasiun; cakupan dua kali lipat; bukti pemakaian di stasiun baru belum ada; data biaya dan kemacetan tetap belum tersedia; risiko pengeluaran lebih besar sebelum hasil perluasan terukur.\n3. **Hentikan.** Tidak ada anggaran lanjutan untuk program; cakupan berakhir; bukti pemakaian jangka panjang belum tersedia; data perbaikan dan kemacetan tetap tidak terkumpul; risiko kehilangan layanan yang mencatat 1.940 perjalanan dan dukungan 168 dari 210 responden.\n\n## Rekomendasi\nPemerintah Kota Aruna sebaiknya mengadopsi rekomendasi Dinas: melanjutkan 8 stasiun dengan biaya Rp540 juta per tahun, sambil mencatat biaya perbaikan sepeda per tahun dan mengukur perubahan kemacetan selama 6 bulan. Opsi ini menjaga layanan yang sudah digunakan dalam uji coba tanpa memperluas layanan ke 16 stasiun sebelum data biaya dan kemacetan tersedia. Perluasan atau penghentian sebaiknya ditinjau setelah 6 bulan. Rekomendasi ini bukan penilaian akhir tentang manfaat program: keputusan lanjutan bergantung pada dua data yang belum tersedia itu.\n\n## Sumber\nCatatan uji coba sepeda bersama gratis Kota Aruna, awal 2027 (bahan internal; catatan fiktif). Catatan yang sama memuat data 120 sepeda, 8 stasiun, 1.940 perjalanan, 620 pengguna terdaftar, biaya Rp540 juta, survei 210 pengguna dengan 168 yang ingin melanjutkan, data dua kota tetangga, opsi biaya, dan rekomendasi Dinas. Tidak ada tautan atau dokumen sumber terpisah yang dicantumkan.",
+      "grade": {
+        "id": "test-id-policy-brief-sepeda",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format policy-brief passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 17 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "policy-brief",
+          "channel": "documents",
+          "language": "id",
+          "words": 615,
+          "notJustXScore": 9,
+          "findingRules": [
+            "id-noun-pile"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01839689,
+        "steps": 1,
+        "durationMs": 93922
+      }
+    },
+    {
+      "id": "test-id-proposal-dapur",
+      "run": 1,
+      "broken": null,
+      "output": "# Proposal Perbaikan Dapur SMP Tunas Harapan\n\n## Ringkasan\nKomite mengusulkan perbaikan dapur SMP Tunas Harapan dengan total anggaran Rp42.000.000. Kas komite menyediakan Rp30.000.000, sedangkan Rp12.000.000 diminta sebagai hibah dari Yayasan Nusantara. Pekerjaan mencakup perbaikan pipa dan keramik, penggantian 2 meja stainless, dan pemasangan 3 wastafel baru. Semua pekerjaan dijadwalkan 6 hari pada libur sekolah, 21 sampai 26 Juni 2027, dan dapur ditutup selama periode itu. Dua hal belum dipastikan: biaya belum dibandingkan dengan penawaran lain, dan kecukupan 3 wastafel untuk 420 siswa belum diuji. Proposal ini meminta persetujuan komite atas lingkup, jadwal, dan anggaran tersebut.\n\n## Kebutuhan\nDapur memasak untuk 420 siswa setiap hari. Pipa air bocor di 2 titik dan 1 meja stainless rusak. Kebocoran dan meja rusak perlu ditangani karena dapur dipakai setiap hari. Komite belum menguji apakah 3 wastafel baru cukup untuk 420 siswa, sehingga kecukupannya belum bisa dipastikan. Proposal ini tidak menyimpulkan bahwa 3 wastafel sudah memadai.\n\n## Lingkup\nLingkup pekerjaan terdiri dari perbaikan pipa dan keramik, penggantian 2 meja stainless, serta pemasangan 3 wastafel baru. Upah 2 tukang termasuk dalam biaya pekerjaan ini. Selama pekerjaan berlangsung, dapur ditutup dan siswa membawa bekal pada 2 hari pertama. Ada dua keterbatasan yang perlu diketahui komite. Pertama, saat ini 1 meja stainless rusak, tetapi penggantian yang diusulkan 2 meja, dan alasan penggantian meja kedua belum dijelaskan. Kedua, komite belum meminta penawaran pembanding, sehingga harga dan lingkup belum dibandingkan dengan penawaran lain.\n\n## Jadwal\nPekerjaan berlangsung 6 hari, dari 21 sampai 26 Juni 2027, saat libur sekolah. Dapur ditutup selama 6 hari tersebut. Siswa membawa bekal pada 2 hari pertama. Urutan pekerjaan harian belum diuraikan dalam proposal ini.\n\n## Anggaran\nTotal biaya yang diusulkan Rp42.000.000, dengan rincian pipa dan keramik Rp12.500.000, 2 meja stainless Rp15.000.000, 3 wastafel Rp8.500.000, dan upah 2 tukang Rp6.000.000. Rincian itu berjumlah Rp42.000.000. Kas komite menyediakan Rp30.000.000, dan sisa Rp12.000.000 diusulkan sebagai hibah dari Yayasan Nusantara. Angka ini belum berdasarkan penawaran pembanding karena komite belum memintanya. Hibah Rp12.000.000 masih berupa permintaan.\n\n## Langkah berikutnya\nKomite diminta menyetujui proposal ini, lalu mengajukan permohonan hibah Rp12.000.000 kepada Yayasan Nusantara. Persetujuan komite menjadi dasar pengajuan permohonan hibah. Sebelum pekerjaan dimulai, komite perlu meminta penawaran pembanding dan mengklarifikasi alasan penggantian 2 meja stainless. Setelah perbaikan, komite akan mencatat waktu antrean siswa selama 4 minggu dan melaporkannya kepada yayasan. Kecukupan 3 wastafel untuk 420 siswa belum diuji.",
+      "grade": {
+        "id": "test-id-proposal-dapur",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format proposal passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 20 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "proposal",
+          "channel": "documents",
+          "language": "id",
+          "words": 394,
+          "notJustXScore": 11,
+          "findingRules": [
+            "id-filler"
+          ],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.01373178,
+        "steps": 1,
+        "durationMs": 55316
+      }
+    },
+    {
+      "id": "test-id-script-tiktok-anyaman",
+      "run": 1,
+      "broken": null,
+      "output": "## Pembuka\n[Tangan mengangkat 12 bilah bambu di atas meja anyaman.]\n\nBawa gunting sendiri, dapat 12 bilah bambu, lalu belajar bikin besek dan tempat tisu.\n\n## Isi\n[Tampak Saung Lestari di Jalan Cikole 7, lalu close-up meja anyaman.]\n\nKelas anyaman bambu Saung Lestari digelar setiap Sabtu pukul 14.00 sampai 16.30 di Jalan Cikole 7. Kelasnya mulai 6 Februari 2027 dan berjalan 5 pertemuan. Di tiap pertemuan, peserta belajar membuat besek dan tempat tisu. Panitia menyediakan 12 bilah bambu per peserta, dan kamu bawa gunting sendiri. Biaya Rp45.000 per pertemuan, sudah termasuk bambu.\n\n## Penutup\n[Layar menampilkan saunglestari.example/anyam dengan tulisan \"daftar sampai 3 Februari 2027\".]\n\nKuota 14 peserta. Kalau mau ikut, daftar lewat saunglestari.example/anyam sampai 3 Februari 2027.",
+      "grade": {
+        "id": "test-id-script-tiktok-anyaman",
+        "task": "write",
+        "pass": true,
+        "score": 1,
+        "checks": [
+          {
+            "name": "format_contract",
+            "pass": true,
+            "detail": "format script passes"
+          },
+          {
+            "name": "no_blockers",
+            "pass": true,
+            "detail": "no leftover chat or placeholder rules"
+          },
+          {
+            "name": "no_gaps",
+            "pass": true,
+            "detail": "no unresolved gaps"
+          },
+          {
+            "name": "spelling",
+            "pass": true,
+            "detail": "no pattern spelling findings"
+          },
+          {
+            "name": "language",
+            "pass": true,
+            "detail": "expected id, detected id"
+          },
+          {
+            "name": "required_facts",
+            "pass": true,
+            "detail": "all 16 required facts present"
+          },
+          {
+            "name": "excluded_claims",
+            "pass": true,
+            "detail": "no active excluded claim present"
+          },
+          {
+            "name": "forbidden_patterns",
+            "pass": true,
+            "detail": "no active forbidden pattern matched"
+          },
+          {
+            "name": "forbidden_rules",
+            "pass": true,
+            "detail": "none of the forbidden not-just-x rules fired"
+          }
+        ],
+        "stats": {
+          "format": "script",
+          "channel": "tiktok",
+          "language": "id",
+          "words": 118,
+          "notJustXScore": 0,
+          "findingRules": [],
+          "factChanged": null,
+          "factCheck": null,
+          "ignoredNameBoundaries": 0
+        }
+      },
+      "stats": {
+        "cost": 0.010221889999999999,
+        "steps": 1,
+        "durationMs": 40573
+      }
+    }
+  ]
+}
