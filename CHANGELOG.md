@@ -66,6 +66,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Auto-sync merged vendored `not-just-x` at `50c450c` (78 files) through PR #7 on 30 December 2026; sync run `52694046224` auto-approved the PR test run and merged after all four required checks passed.
 - Auto-sync merged vendored `not-just-x` at `1eb3ae9` (78 files) through PR #8 on 30 December 2026; sync run `52733131378` auto-approved the PR test run and merged after all four required checks passed.
 - Auto-sync merged vendored `not-just-x` at `5a6443b` (95 files) through PR #9 on 31 December 2026; sync run `52819484522` auto-approved the PR test run and merged after all four required checks passed.
+- Auto-sync merged vendored `not-just-x` at `a3fda37` (95 files) through PR #10 on 31 December 2026; the scheduled sync auto-approved the PR test run and merged after all four required checks passed.
 
 ### Changed
 
