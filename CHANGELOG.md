@@ -61,6 +61,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - GitHub Pages deployment: `.github/workflows/pages.yml` builds `docs/_site` with pinned full-SHA Actions and deploys it with `pages: write` and `id-token: write`. Repository Pages uses `build_type: workflow`; run `52583923599` succeeded and [farrashaykar.github.io/content-agent-kit](https://farrashaykar.github.io/content-agent-kit/) serves the generated docs home.
 - Auto-sync updated vendored `not-just-x` to 0.7.0 (`5e76db0`, 70 files) through PR #3 with no manual step.
 - Auto-sync merged vendored `not-just-x` at `bc345db` (77 files) through PR #6 on 30 December 2026; sync run `52675399027` auto-approved the PR test run and merged after all four required checks passed.
+- Auto-sync merged vendored `not-just-x` at `50c450c` (78 files) through PR #7 on 30 December 2026; sync run `52694046224` auto-approved the PR test run and merged after all four required checks passed.
 
 ### Changed
 
