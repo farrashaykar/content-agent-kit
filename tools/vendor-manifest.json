@@ -3,12 +3,12 @@
   "name": "not-just-x",
   "repository": "https://github.com/farrashaykar/not-just-x",
   "source": "skills/not-just-x",
-  "commit": "9c96772c7a3ef379929551bd8080f222b278d11b",
+  "commit": "bc345dbbaaa4ebaeb574419d29fee8727c98c28a",
   "branch": "main",
   "dirty": false,
-  "syncedAt": "2026-12-29",
+  "syncedAt": "2026-12-30",
   "fileCount": 77,
-  "treeSha256": "d427927ff2ca4a6ead417a67dc72d3ae21372a142ce5bfd6e23d776d8e19a657",
+  "treeSha256": "e735bb37183f7b0cdfa11b690a5544bc5999f5369da095d36666f2134a9d05b8",
   "files": {
     "LICENSE": "027f3e3b22ffbae112342f6918021efd63287dacf2cf8cc0f68816f51e29f814",
     "references/core.md": "7327cd718218e48a7f46960413c171c16af000e3629eb3d990ca82fc75569f86",
@@ -86,6 +86,6 @@
     "scripts/update.mjs": "0eec6a59b1c6b21b27908f9a1b2f6bfab29fd47cb9d7e019a619a81980c1477f",
     "scripts/voice.mjs": "1b1298fb11fc24aff0681340463efe7d9f981ac6cf022d26c7ab751996c154a4",
     "SKILL.md": "599847f2678a1b785f0ba6f22c47c1a315f024a27bf1183a82bde9804862b606",
-    "VERSION": "d1994e4942b06ec398ed7d9fa91ecce4079cd3f85ffe9e04588866291263149c"
+    "VERSION": "d5a935787e35a015a6d612dea57c2bfd60e30de562b72e88bd08f91c67860926"
   }
 }
