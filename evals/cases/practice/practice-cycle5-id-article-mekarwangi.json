@@ -1,0 +1,50 @@
+{
+  "id": "practice-cycle5-id-article-mekarwangi",
+  "split": "practice",
+  "title": "Koperasi Tani Mekarwangi article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Koperasi Tani Mekarwangi dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Koperasi Tani Mekarwangi berdiri pada 14 Januari 2027 di Balai Desa Mekarwangi. Koperasi memiliki 86 anggota dari 3 dusun. Koperasi menjual 4 jenis pupuk organik dan 2 jenis bibit sayur. Harga pupuk organik Rp28.000 per karung 10 kilogram; bibit sayur Rp12.000 per bungkus. Koperasi buka Senin, Rabu, dan Jumat pukul 08.00 sampai 12.00. Toko koperasi mencatat 154 pembeli pada bulan pertama, tetapi panitia belum mencatat berapa anggota yang membeli lebih dari sekali. Panitia juga belum membandingkan harga koperasi dengan harga pasar desa.",
+  "must_include": [
+    "Koperasi Tani Mekarwangi",
+    "14 Januari 2027",
+    "Balai Desa Mekarwangi",
+    "86 anggota",
+    "3 dusun",
+    "4 jenis pupuk organik",
+    "2 jenis bibit sayur",
+    "Rp28.000",
+    "10 kilogram",
+    "Rp12.000",
+    "Senin, Rabu, dan Jumat",
+    "08.00",
+    "12.00",
+    "154 pembeli",
+    "bulan pertama",
+    "belum mencatat",
+    "belum membandingkan"
+  ],
+  "must_exclude": [
+    "paling murah di desa",
+    "pasti meningkatkan panen",
+    "gratis selamanya"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-tail-clause",
+    "id-lebih"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:paling murah di desa|pasti meningkatkan panen)\\b",
+    "\\bgratis selamanya\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 5 official set: Cycle 5 held-out Indonesian article: founding date, location, membership and village counts, product counts and prices, opening days and hours, first-month buyers, and limits about repeat buyers and price comparison."
+}

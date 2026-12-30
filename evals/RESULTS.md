@@ -370,4 +370,4 @@ The current official set is frozen at 14 cases in [`test-lock.json`](test-lock.j
 3. Re-freeze with `node evals/freeze.mjs` and explain the change in the pull request.
 4. Run practice first. Run the new official set once, report all outcomes, and never tune prompts or rules against it.
 
-The Cycle 5 14/14 grader result stands as published. Because every Cycle 5 official case is now exposed by the published raw run, the next frozen official cycle must rotate all 14 cases to practice and write fresh replacements before publishing a new official score.
+The Cycle 5 14/14 grader result stands as published. All 14 Cycle 5 official cases moved to practice as `practice-cycle5-*`, and 14 fresh Cycle 6 cases are frozen with the same full coverage of all 12 core formats and all 11 channels; Cycle 6 practice and official results are added after their single runs. Cycle 6 official outputs will then be exposed, so Cycle 7 must rotate them before a new official score.

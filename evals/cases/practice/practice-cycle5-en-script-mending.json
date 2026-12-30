@@ -1,0 +1,47 @@
+{
+  "id": "practice-cycle5-en-script-mending",
+  "split": "practice",
+  "title": "Stitch House repair cafe Shorts script",
+  "task": "write",
+  "language": "en",
+  "format": "script",
+  "channel": "youtube-shorts",
+  "mode": "content",
+  "prompt": "Write a 45 to 60 second YouTube Shorts script about the Stitch House repair cafe from these notes. Use Hook, Body, and CTA sections. Put visual notes in square brackets. Return only the script.",
+  "input": "Fictional notes. Stitch House runs a free repair cafe on the first Sunday of every month at 3 Mill Lane. The next session is 7 March 2027, from 13:00 to 16:00. Volunteers can mend 2 garments per visitor, from hems to zipper replacements. The cafe has 9 sewing machines and 4 overlockers. Visitors should bring clean clothing and any spare buttons. Last year the cafe repaired 318 garments and kept an estimated 190 kilograms of textiles out of landfill. It has not kept records of how long each repair took.",
+  "must_include": [
+    "Stitch House",
+    "first Sunday",
+    "3 Mill Lane",
+    "7 March 2027",
+    "13:00",
+    "16:00",
+    "2 garments per visitor",
+    "9 sewing machines",
+    "4 overlockers",
+    "clean clothing",
+    "spare buttons",
+    "318 garments",
+    "190 kilograms",
+    "not kept records|has not kept records"
+  ],
+  "must_exclude": [
+    "hundreds of garments",
+    "safest workshop in the country"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-aphorism",
+    "en-product-cliche"
+  ],
+  "forbidden_patterns": [
+    "smash that (?:like|subscribe)",
+    "follow for more",
+    "like and subscribe"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 5 official set: Cycle 5 held-out script: Hook, Body, CTA structure, spoken length, visual notes, schedule, address, repair limit, machine counts, visitor instructions, annual totals, and missing duration records."
+}

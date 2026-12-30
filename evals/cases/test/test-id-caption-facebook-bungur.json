@@ -1,0 +1,18 @@
+{
+  "id": "test-id-caption-facebook-bungur",
+  "split": "test",
+  "title": "Bazar Tanaman Hias Kelurahan Bungur caption edit",
+  "task": "edit",
+  "language": "id",
+  "format": "caption",
+  "channel": "facebook",
+  "mode": "content",
+  "prompt": "Sunting caption Bazar Tanaman Hias Kelurahan Bungur di input. Pertahankan semua fakta dan angka. Buang frasa promosi kosong, klaim berlebihan, dan ajakan komentar generik. Kembalikan hanya caption jadi.",
+  "input": "Kabar mengejutkan! Bazar Tanaman Hias Kelurahan Bungur bukan sekadar bazar, tapi gerbang menuju rumah hijau impian! Bazar digelar Minggu, 11 Juli 2027, pukul 07.00 sampai 12.00 di Lapangan Bungur, Jalan Melur 6. Ada 38 penjual tanaman hias dari 5 kelurahan. Pengunjung tidak membayar tiket masuk. Panitia menyediakan 50 potongan stek gratis untuk anak-anak dan 1 area repotting. Semua transaksi memakai uang tunai. Jika hujan lebat, bazar pindah ke Aula Kelurahan Bungur pada jam yang sama. Ayo share dan tulis di kolom komentar! #tanamanhias #bungur #bazar",
+  "must_include": ["Bazar Tanaman Hias Kelurahan Bungur", "Minggu, 11 Juli 2027", "07.00", "12.00", "Lapangan Bungur", "Jalan Melur 6", "38 penjual", "5 kelurahan", "tidak membayar tiket|tiket masuk gratis|gratis tiket", "50 potongan stek gratis|50 stek gratis", "anak-anak", "1 area repotting", "uang tunai|membayar tunai|pembayaran tunai|bayar tunai", "Aula Kelurahan Bungur", "hujan lebat"],
+  "must_exclude": ["gerbang menuju rumah hijau impian", "kolom komentar", "Kabar mengejutkan"],
+  "forbidden_rules": ["id-contrast-frame", "id-inflated-business", "id-generic-cta", "id-casual-cta", "id-importance-claim"],
+  "forbidden_patterns": ["yuk,?\\s*(?:share|ikuti|daftar)", "di kolom komentar", "bukan sekadar"],
+  "check_spelling": true,
+  "notes": "Cycle 6 held-out Indonesian caption edit: preserve day, date, times, venue, address, seller and village counts, free entry, free cuttings, repotting area, cash rule, rain venue, and heavy-rain condition; remove hype, false contrast, and comment bait."
+}

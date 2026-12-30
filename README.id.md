@@ -252,7 +252,7 @@ Installer menulis manifest berisi SHA-256 dan menyalin updater mandiri di sampin
 
 | Set | Fungsi | Kebijakan |
 |---|---|---|
-| [`evals/cases/practice`](evals/cases/practice) | 54 kasus latihan untuk menyetel prompt dan template, mencakup 16 format plus satu artikel Mandarin | Bebas dipakai untuk tuning |
+| [`evals/cases/practice`](evals/cases/practice) | 68 kasus latihan untuk menyetel prompt dan template, mencakup 16 format plus satu artikel Mandarin | Bebas dipakai untuk tuning |
 | [`evals/cases/test`](evals/cases/test) | 14 kasus resmi held-out yang mencakup 12 format inti dan 11 kanal | Dikunci dengan SHA-256 di [`evals/test-lock.json`](evals/test-lock.json); tidak pernah dipakai untuk tuning |
 
 Grader deterministik memeriksa kontrak format, fakta wajib, klaim karangan yang dilarang, pola terlarang, aturan `not-just-x` terlarang, bahasa, ejaan, blocker, gap, dan fakta yang berubah pada tugas edit. Tes tanpa model menguji grader dengan fixture. Runner opsional memanggil model default yang dikonfigurasi di OpenCode, bukan Claude Code:

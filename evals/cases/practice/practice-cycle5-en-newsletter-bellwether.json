@@ -1,0 +1,47 @@
+{
+  "id": "practice-cycle5-en-newsletter-bellwether",
+  "split": "practice",
+  "title": "Bellwether Museum late openings newsletter",
+  "task": "write",
+  "language": "en",
+  "format": "newsletter",
+  "channel": "newsletter",
+  "mode": "content",
+  "prompt": "Write the member newsletter about the Bellwether Museum late openings from these notes. Use the newsletter format and write as 'we' to 'you'. Return only the finished newsletter.",
+  "input": "Fictional notes. The Bellwether Museum will open late on the last Thursday of each month from 25 February 2027. Late hours are 18:00 to 21:00, with last entry at 20:30. The first late night includes a 30-minute talk on the museum's clock collection at 19:00. The cafe will serve soup and bread, and entry is $8 for adults; members and children under 12 enter free. The museum has 3 galleries open during late nights. It has not yet tested whether late hours attract visitors who do not visit during the day.",
+  "must_include": [
+    "Bellwether Museum",
+    "last Thursday",
+    "25 February 2027",
+    "18:00",
+    "21:00",
+    "20:30",
+    "30-minute talk",
+    "clock collection",
+    "19:00",
+    "soup and bread",
+    "$8 for adults|$8 adults",
+    "members",
+    "children under 12",
+    "free",
+    "3 galleries",
+    "not yet tested"
+  ],
+  "must_exclude": [
+    "thousands of visitors",
+    "free dinner"
+  ],
+  "forbidden_rules": [
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-participle-tail",
+    "en-inflated-business",
+    "en-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:countless|thousands of) visitors\\b",
+    "\\bfree dinner\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 5 official set: Cycle 5 held-out newsletter: late-opening schedule, last entry, first talk, cafe, prices and free groups, gallery count, and explicit limit about untested daytime non-visitors."
+}

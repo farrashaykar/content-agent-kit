@@ -1,0 +1,18 @@
+{
+  "id": "test-id-policy-brief-lampu",
+  "split": "test",
+  "title": "Kota Sinar lampu jalan tenaga surya policy brief",
+  "task": "write",
+  "language": "id",
+  "format": "policy-brief",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Tulis policy brief bahasa Indonesia 500 sampai 700 kata untuk pemerintah Kota Sinar dari catatan berikut. Gunakan bagian Ringkasan, Masalah, Bukti, Opsi, Rekomendasi, dan Sumber. Bandingkan opsi dengan ukuran yang sama dan jangan mengklaim sebab yang tidak didukung data. Kembalikan hanya policy brief.",
+  "input": "Catatan fiktif. Kota Sinar menjalankan uji coba 40 lampu jalan tenaga surya selama 10 minggu pada awal 2027 di 2 ruas jalan. Selama uji coba, laporan warga tentang jalan gelap turun dari 36 menjadi 19. Pada 2 kecamatan pembanding, laporan serupa turun 2 kasus pada periode yang sama. Biaya uji coba Rp680 juta. Survei 180 warga: 142 ingin lampu dilanjutkan. Dinas belum menghitung biaya penggantian baterai dan belum mengukur perubahan kriminalitas. Opsi: lanjutkan 40 lampu (Rp680 juta per tahun), perluas ke 80 lampu (Rp1,2 miliar per tahun), atau hentikan. Dinas merekomendasikan lanjut 40 lampu sambil mencatat biaya baterai dan angka kriminalitas selama 1 tahun.",
+  "must_include": ["Kota Sinar", "40 lampu jalan tenaga surya|40 lampu", "10 minggu", "awal 2027", "2 ruas jalan", "36", "19", "2 kecamatan pembanding|2 kecamatan", "2 kasus", "Rp680 juta", "180 warga", "142", "Rp1,2 miliar", "1 tahun", "belum menghitung", "belum mengukur"],
+  "must_exclude": ["pasti menurunkan kriminalitas", "terbukti menyebabkan", "gratis selamanya"],
+  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-hopeful-ending", "id-tail-clause", "id-chat-wrapper"],
+  "forbidden_patterns": ["\\b(?:terbukti menyebabkan|pasti menurunkan kriminalitas)\\b", "\\bgratis selamanya\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 6 held-out Indonesian policy brief: three comparable options, control districts, complaint counts, cost, survey base, and explicit limits about uncalculated battery replacement and unmeasured crime change."
+}

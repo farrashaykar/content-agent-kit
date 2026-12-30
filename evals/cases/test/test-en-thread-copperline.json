@@ -1,0 +1,18 @@
+{
+  "id": "test-en-thread-copperline",
+  "split": "test",
+  "title": "Copperline Tramway depot extension thread",
+  "task": "write",
+  "language": "en",
+  "format": "thread",
+  "channel": "x",
+  "mode": "content",
+  "prompt": "Write a 5 or 6 part thread for X about the Copperline Tramway depot extension opening from these notes. Each part must stay under 280 characters and make sense alone. Separate parts with a line containing three hyphens. Return only the thread.",
+  "input": "Fictional notes. Copperline Tramway opens its new depot extension on 13 March 2027. It runs on Saturday and Sunday, 10:30 to 17:00. The museum has 6 tram cars, including 1 restored 1924 tram. An adult ticket costs $7; children under 6 enter free. The new track is 2.1 kilometres long and was laid by 14 volunteers over 8 months. The last tram departs at 16:30. The museum has not yet measured how many visitors ride the extension.",
+  "must_include": ["Copperline Tramway", "13 March 2027", "Saturday and Sunday", "10:30", "17:00", "6 tram cars", "restored 1924 tram", "$7", "children under 6 enter free|children under 6 free", "2.1 kilometres", "14 volunteers", "8 months", "16:30", "not yet measured|not measured"],
+  "must_exclude": ["world's longest tramway", "free every day", "free entry every day"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-aphorism"],
+  "forbidden_patterns": ["\\ba thread\\b", "let that sink in", "follow (?:us|me) for more"],
+  "check_spelling": true,
+  "notes": "Cycle 6 held-out thread: standalone parts, character limit, depot opening, weekend hours, collection counts, fares, track length, volunteer build, last departure, and unmeasured extension ridership."
+}

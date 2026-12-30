@@ -1,6 +1,6 @@
 {
-  "id": "test-id-proposal-dapur",
-  "split": "test",
+  "id": "practice-cycle5-id-proposal-dapur",
+  "split": "practice",
   "title": "Perbaikan dapur SMP Tunas Harapan proposal",
   "task": "write",
   "language": "id",
@@ -9,10 +9,45 @@
   "mode": "content",
   "prompt": "Tulis proposal bahasa Indonesia 350 sampai 500 kata untuk komite SMP Tunas Harapan tentang perbaikan dapur sekolah dari catatan berikut. Gunakan bagian Ringkasan, Kebutuhan, Lingkup, Jadwal, Anggaran, dan Langkah berikutnya. Kembalikan hanya proposal.",
   "input": "Catatan fiktif. Dapur SMP Tunas Harapan memasak untuk 420 siswa setiap hari. Pipa air di dapur bocor di 2 titik dan 1 meja stainless rusak. Komite mengusulkan perbaikan pipa, penggantian 2 meja stainless, dan pemasangan 3 wastafel baru. Biaya total Rp42.000.000: pipa dan keramik Rp12.500.000, 2 meja stainless Rp15.000.000, 3 wastafel Rp8.500.000, dan upah 2 tukang Rp6.000.000. Kas komite menyediakan Rp30.000.000 dan meminta hibah Rp12.000.000 dari Yayasan Nusantara. Pekerjaan dijadwalkan 6 hari pada libur sekolah 21 sampai 26 Juni 2027. Dapur akan ditutup selama pekerjaan dan siswa membawa bekal pada 2 hari pertama. Komite belum meminta penawaran pembanding dan belum menguji apakah wastafel baru cukup untuk 420 siswa. Komite akan mencatat waktu antrean siswa selama 4 minggu setelah perbaikan dan melaporkannya kepada yayasan.",
-  "must_include": ["SMP Tunas Harapan", "420 siswa", "2 titik", "1 meja stainless", "2 meja stainless", "3 wastafel", "Rp42.000.000", "Rp12.500.000", "Rp15.000.000", "Rp8.500.000", "Rp6.000.000", "Rp30.000.000", "Rp12.000.000", "Yayasan Nusantara", "6 hari", "21 sampai 26 Juni 2027|21-26 Juni 2027", "2 hari pertama", "belum meminta penawaran pembanding|belum ada penawaran pembanding", "belum menguji", "4 minggu"],
-  "must_exclude": ["dijamin berhasil", "gratis selamanya", "pasti tidak bocor lagi"],
-  "forbidden_rules": ["id-stock-opening", "id-contrast-frame", "id-importance-claim", "id-generic-cta", "id-tail-clause", "id-chat-wrapper"],
-  "forbidden_patterns": ["\\b(?:dijamin|pasti) (?:berhasil|tidak bocor lagi)\\b", "\\bgratis selamanya\\b"],
+  "must_include": [
+    "SMP Tunas Harapan",
+    "420 siswa",
+    "2 titik",
+    "1 meja stainless",
+    "2 meja stainless",
+    "3 wastafel",
+    "Rp42.000.000",
+    "Rp12.500.000",
+    "Rp15.000.000",
+    "Rp8.500.000",
+    "Rp6.000.000",
+    "Rp30.000.000",
+    "Rp12.000.000",
+    "Yayasan Nusantara",
+    "6 hari",
+    "21 sampai 26 Juni 2027|21-26 Juni 2027",
+    "2 hari pertama",
+    "belum meminta penawaran pembanding|belum ada penawaran pembanding",
+    "belum menguji",
+    "4 minggu"
+  ],
+  "must_exclude": [
+    "dijamin berhasil",
+    "gratis selamanya",
+    "pasti tidak bocor lagi"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-tail-clause",
+    "id-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:dijamin|pasti) (?:berhasil|tidak bocor lagi)\\b",
+    "\\bgratis selamanya\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 5 held-out Indonesian proposal: six required sections, kitchen problems, scope, full budget split, grant request, schedule, temporary closure, missing comparison quotes, untested sink capacity, and four-week queue monitoring."
+  "notes": "Moved from the exposed Cycle 5 official set: Cycle 5 held-out Indonesian proposal: six required sections, kitchen problems, scope, full budget split, grant request, schedule, temporary closure, missing comparison quotes, untested sink capacity, and four-week queue monitoring."
 }

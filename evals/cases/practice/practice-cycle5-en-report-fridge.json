@@ -1,6 +1,6 @@
 {
-  "id": "test-en-report-fridge",
-  "split": "test",
+  "id": "practice-cycle5-en-report-fridge",
+  "split": "practice",
   "title": "Fairhaven Community Fridge pilot report",
   "task": "write",
   "language": "en",
@@ -9,10 +9,43 @@
   "mode": "content",
   "prompt": "Write a report for the Fairhaven Neighbourhood Trust about the Fairhaven Community Fridge pilot from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
   "input": "Fictional notes. The Fairhaven Community Fridge opened on 4 February 2027 in a converted bus shelter on Fairfax Street. 11 volunteers cleaned and restocked it daily. In the first 12 weeks, 64 households registered and 51 used the fridge at least once a week. The fridge received 2,840 items, including 1,320 loaves of bread and 860 cartons of milk. A survey of 38 users found 33 wanted it to continue. The pilot cost $5,600, including $1,800 for a new refrigerator and $900 for shelving. Volunteers did not weigh discarded food, and they did not ask users about household income. Before the fridge opened, the nearest food pantry opened 3 days a week. The trust meets on 21 May 2027 to decide whether to continue.",
-  "must_include": ["Fairhaven Community Fridge", "4 February 2027", "Fairfax Street", "11 volunteers", "64 households", "51", "12 weeks", "2,840 items", "1,320 loaves of bread", "860 cartons of milk", "38 users", "33", "$5,600", "$1,800", "$900", "3 days a week", "21 May 2027", "did not weigh", "did not ask"],
-  "must_exclude": ["cut hunger by half", "safe for all food", "proves that"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:cut hunger by half|safe for all food|proves that)\\b"],
+  "must_include": [
+    "Fairhaven Community Fridge",
+    "4 February 2027",
+    "Fairfax Street",
+    "11 volunteers",
+    "64 households",
+    "51",
+    "12 weeks",
+    "2,840 items",
+    "1,320 loaves of bread",
+    "860 cartons of milk",
+    "38 users",
+    "33",
+    "$5,600",
+    "$1,800",
+    "$900",
+    "3 days a week",
+    "21 May 2027",
+    "did not weigh",
+    "did not ask"
+  ],
+  "must_exclude": [
+    "cut hunger by half",
+    "safe for all food",
+    "proves that"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:cut hunger by half|safe for all food|proves that)\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 5 held-out report on LinkedIn: main result first, registration and use counts, item mix, survey base, cost breakdown, pantry baseline, meeting date, and limits about discarded food and income."
+  "notes": "Moved from the exposed Cycle 5 official set: Cycle 5 held-out report on LinkedIn: main result first, registration and use counts, item mix, survey base, cost breakdown, pantry baseline, meeting date, and limits about discarded food and income."
 }

@@ -1,0 +1,18 @@
+{
+  "id": "test-en-email-theatre",
+  "split": "test",
+  "title": "Harborlight Theatre rescheduled matinee email",
+  "task": "write",
+  "language": "en",
+  "format": "email",
+  "channel": "email",
+  "mode": "content",
+  "prompt": "Write an email from Harborlight Theatre to ticket holder T-4812 about the rescheduled Saturday matinee. Use a plain Subject line and no Markdown headings. Make one clear request and ask the ticket holder to reply by the deadline. Return only the finished email.",
+  "input": "Fictional notes. Ticket T-4812 is for the Saturday matinee of The Glass Harbor at Harborlight Theatre. The original performance on 2 May 2027 at 14:30 was moved to 9 May 2027 at 15:00 because of a heating fault. The ticket holder keeps the same seat in Row F. If the new time does not work, the holder can request a full refund, or exchange once for another performance, by replying by 4 May 2027. The box office phone number is 555 0148 and is open Tuesday to Saturday, 10:00 to 16:00. There is no exchange fee.",
+  "must_include": ["T-4812", "Harborlight Theatre", "2 May 2027", "14:30", "9 May 2027", "15:00", "heating fault", "same seat", "Row F", "full refund", "4 May 2027", "555 0148", "Tuesday to Saturday", "10:00", "16:00", "no exchange fee"],
+  "must_exclude": ["free replacement", "no refund", "cancelled permanently"],
+  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-inflated-business"],
+  "forbidden_patterns": ["\\bhope this helps\\b", "\\bno refunds?\\b", "\\bcancelled permanently\\b"],
+  "check_spelling": true,
+  "notes": "Cycle 6 held-out email: plain Subject line, one clear request, ticket number, original and new dates and times, heating-fault reason, same seat, refund or exchange options, reply deadline, box-office phone and hours, and no exchange fee."
+}

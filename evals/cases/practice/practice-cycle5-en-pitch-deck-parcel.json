@@ -1,0 +1,50 @@
+{
+  "id": "practice-cycle5-en-pitch-deck-parcel",
+  "split": "practice",
+  "title": "ParcelPedal cargo-bike pitch deck",
+  "task": "write",
+  "language": "en",
+  "format": "pitch-deck",
+  "channel": "documents",
+  "mode": "content",
+  "prompt": "Write a 10 to 12 slide pitch deck for ParcelPedal from these notes. Every slide starts with a claim heading and stays under 80 words. Separate slides with a line containing three hyphens. Return only the deck.",
+  "input": "Fictional notes. ParcelPedal is a cargo-bike delivery service for independent bookshops. A pilot with 5 bookshops completed 2,400 deliveries in 9 months. Each shop pays $310 per month. The cost to serve one shop is $185 per month. ParcelPedal has 4 riders and 1 dispatcher. It is asking for $180,000 to expand to 35 bookshops in 18 months. 6 bookshops have signed letters of intent. The plan assumes break-even at 24 bookshops. ParcelPedal has not yet signed contracts with the 6 shops, only letters of intent.",
+  "must_include": [
+    "ParcelPedal",
+    "cargo-bike delivery|cargo bike delivery",
+    "independent bookshops",
+    "5 bookshops",
+    "2,400 deliveries",
+    "9 months",
+    "$310 per month|$310",
+    "$185 per month|$185",
+    "4 riders",
+    "1 dispatcher",
+    "$180,000",
+    "35 bookshops",
+    "18 months",
+    "6 bookshops",
+    "24 bookshops",
+    "letters of intent"
+  ],
+  "must_exclude": [
+    "risk-free",
+    "guaranteed 10x",
+    "thousands of bookshops"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-product-cliche"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:guaranteed|risk-free)\\b",
+    "\\b10x\\b",
+    "\\bthousands of bookshops\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 5 official set: Cycle 5 held-out pitch deck: 10 to 12 claim-led slides, pilot counts, unit economics, team, ask, expansion plan, pipeline, break-even assumption, and letters-of-intent limit."
+}
