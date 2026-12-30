@@ -79,7 +79,8 @@
   "even-rhythm": {
    "en": 0.783,
    "id": 1.734,
-   "zh": 2.25
+   "zh": 2.25,
+   "ja": 2.122
   },
   "en-held-back": {
    "en": 0.454
@@ -130,7 +131,9 @@
   },
   "same-opening": {
    "en": 0,
-   "id": 0.23
+   "id": 0.23,
+   "ko": 0,
+   "fr": 0
   },
   "id-leftover-chat": {
    "id": 1.383
@@ -248,12 +251,18 @@
   },
   "zh-hope-ending": {
    "zh": 0
+  },
+  "fr-dash-pile": {
+   "fr": 0
   }
  },
  "bias": {
   "en": -0.816,
   "id": -1.538,
-  "zh": -0.318
+  "zh": -0.318,
+  "ja": -0.043,
+  "ko": 0,
+  "fr": 0
  },
  "unmeasured": {
   "1": 0.2,
