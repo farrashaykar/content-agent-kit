@@ -1,0 +1,48 @@
+{
+  "id": "practice-cycle6-en-script-northfield",
+  "split": "practice",
+  "title": "Northfield Loom Studio open day Shorts script",
+  "task": "write",
+  "language": "en",
+  "format": "script",
+  "channel": "youtube-shorts",
+  "mode": "content",
+  "prompt": "Write a 45 to 60 second YouTube Shorts script about the Northfield Loom Studio open day from these notes. Use Hook, Body, and CTA sections. Put visual notes in square brackets. Return only the script.",
+  "input": "Fictional notes. Northfield Loom Studio holds an open day on 10 April 2027, 11:00 to 16:00, at 5 Tannery Yard. The studio has 12 working looms and 4 weavers. Free 20-minute demonstrations run at 12:00 and 14:00. Beginners can weave 1 small coaster, and the studio provides the yarn. The open day is not suitable for children under 7, and no booking is needed. The studio has not counted visitor numbers from last year's open day.",
+  "must_include": [
+    "Northfield Loom Studio",
+    "10 April 2027",
+    "11:00",
+    "16:00",
+    "5 Tannery Yard",
+    "12 working looms",
+    "4 weavers",
+    "20-minute demonstrations",
+    "12:00",
+    "14:00",
+    "1 small coaster",
+    "yarn",
+    "children under 7",
+    "no booking|no booking is needed",
+    "not counted|has not counted"
+  ],
+  "must_exclude": [
+    "hundreds of looms",
+    "biggest studio in the country"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-aphorism",
+    "en-product-cliche"
+  ],
+  "forbidden_patterns": [
+    "smash that (?:like|subscribe)",
+    "follow for more",
+    "like and subscribe"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 6 official set: Cycle 6 held-out script: Hook, Body, CTA sections, visual notes, open-day hours, address, looms and weavers, demo times, beginner coaster, yarn, age limit, no booking, and missing visitor count."
+}

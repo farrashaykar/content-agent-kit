@@ -1,0 +1,47 @@
+{
+  "id": "practice-cycle6-id-article-lele",
+  "split": "practice",
+  "title": "Kelompok Budidaya Ikan Lele Tunas Air article",
+  "task": "write",
+  "language": "id",
+  "format": "article",
+  "channel": "blog",
+  "mode": "content",
+  "prompt": "Tulis artikel blog bahasa Indonesia 450 sampai 600 kata tentang Kelompok Budidaya Ikan Lele Tunas Air dari catatan berikut. Gunakan satu H1 dan minimal dua H2 yang menyatakan temuan. Sertakan batas data di catatan. Kembalikan hanya artikelnya.",
+  "input": "Catatan fiktif. Kelompok Budidaya Ikan Lele Tunas Air berdiri pada 9 Februari 2027 di Desa Sumber Makmur. Kelompok memiliki 22 anggota dan mengelola 8 kolam terpal. Setiap kolam berisi 2.400 ekor lele. Pakan dibeli bersama dengan harga Rp310.000 per karung 25 kilogram. Kelompok menjual lele ukuran konsumsi Rp24.000 per kilogram. Pada panen pertama 18 Juni 2027, 6 kolam menghasilkan total 1.380 kilogram lele. Kelompok belum menghitung tingkat kematian ikan dan belum membandingkan pendapatan dengan biaya pakan.",
+  "must_include": [
+    "Kelompok Budidaya Ikan Lele Tunas Air",
+    "9 Februari 2027",
+    "Desa Sumber Makmur",
+    "22 anggota",
+    "8 kolam terpal",
+    "2.400 ekor lele",
+    "Rp310.000",
+    "25 kilogram",
+    "Rp24.000",
+    "18 Juni 2027",
+    "6 kolam",
+    "1.380 kilogram",
+    "belum menghitung",
+    "belum membandingkan"
+  ],
+  "must_exclude": [
+    "pasti untung besar",
+    "paling produktif di desa",
+    "gratis pakan"
+  ],
+  "forbidden_rules": [
+    "id-stock-opening",
+    "id-contrast-frame",
+    "id-importance-claim",
+    "id-generic-cta",
+    "id-tail-clause",
+    "id-lebih"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:pasti untung besar|paling produktif di desa)\\b",
+    "\\bgratis pakan\\b"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 6 official set: Cycle 6 held-out Indonesian article: founding date, village, membership, pond count and stocking density, feed and sale prices, first harvest date and weight, and limits about mortality and feed-cost comparison."
+}

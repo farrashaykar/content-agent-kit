@@ -1,6 +1,6 @@
 {
-  "id": "test-en-one-pager-fridge",
-  "split": "test",
+  "id": "practice-cycle6-en-one-pager-fridge",
+  "split": "practice",
   "title": "Riverbend kitchen refrigeration one-pager",
   "task": "write",
   "language": "en",
@@ -9,10 +9,41 @@
   "mode": "content",
   "prompt": "Write a one-pager asking the Riverbend Community Foundation to fund a refrigeration upgrade at the Riverbend Community Kitchen from these notes. Use Problem, Proposal, Evidence, and Next step sections. Return only the one-pager.",
   "input": "Fictional notes. The Riverbend Community Kitchen serves 180 hot meals each week and stores donated food in 2 walk-in coolers installed in 2011. One cooler failed on 18 January 2027 and was offline for 3 days; volunteers moved food to a borrowed trailer. The kitchen has 9 regular volunteers and receives food from 4 local bakeries. It asks the Riverbend Community Foundation for $22,000 to replace both coolers with 1 larger cooler and add 2 temperature sensors. A supplier quoted 6 weeks for delivery and installation. The kitchen has $5,000 pledged from a church raffle; the request covers the remaining cost. The kitchen has not collected quotes from other suppliers and has not measured how much food was discarded during the failure. The foundation meets on 12 March 2027.",
-  "must_include": ["Riverbend Community Kitchen", "180 hot meals", "2 walk-in coolers", "2011", "18 January 2027", "3 days", "9 regular volunteers", "4 local bakeries", "Riverbend Community Foundation", "$22,000", "1 larger cooler", "2 temperature sensors", "6 weeks", "$5,000", "not collected quotes|no competing quotes|not collected other quotes", "not measured", "12 March 2027"],
-  "must_exclude": ["guaranteed", "safe for all food", "zero failures"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:guaranteed|safe for all food|zero failures)\\b"],
+  "must_include": [
+    "Riverbend Community Kitchen",
+    "180 hot meals",
+    "2 walk-in coolers",
+    "2011",
+    "18 January 2027",
+    "3 days",
+    "9 regular volunteers",
+    "4 local bakeries",
+    "Riverbend Community Foundation",
+    "$22,000",
+    "1 larger cooler",
+    "2 temperature sensors",
+    "6 weeks",
+    "$5,000",
+    "not collected quotes|no competing quotes|not collected other quotes",
+    "not measured",
+    "12 March 2027"
+  ],
+  "must_exclude": [
+    "guaranteed",
+    "safe for all food",
+    "zero failures"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:guaranteed|safe for all food|zero failures)\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 6 held-out one-pager: meal volume, cooler count and age, failure date and downtime, volunteer and bakery counts, foundation ask, replacement scope, lead time, pledged match, missing comparison quotes, unmeasured discards, and meeting date."
+  "notes": "Moved from the exposed Cycle 6 official set: Cycle 6 held-out one-pager: meal volume, cooler count and age, failure date and downtime, volunteer and bakery counts, foundation ask, replacement scope, lead time, pledged match, missing comparison quotes, unmeasured discards, and meeting date."
 }

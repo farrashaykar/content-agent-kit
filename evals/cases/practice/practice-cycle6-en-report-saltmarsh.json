@@ -1,6 +1,6 @@
 {
-  "id": "test-en-report-saltmarsh",
-  "split": "test",
+  "id": "practice-cycle6-en-report-saltmarsh",
+  "split": "practice",
   "title": "Saltmarsh boardwalk accessibility pilot report",
   "task": "write",
   "language": "en",
@@ -9,10 +9,40 @@
   "mode": "content",
   "prompt": "Write a report for the Tidewater Conservation Trust about the Saltmarsh Boardwalk accessibility pilot from these notes. Use Executive summary, Findings, Risks and limits, and Sources sections. Put the main result first and keep the data limits visible. Return only the report.",
   "input": "Fictional notes. The Tidewater Conservation Trust built a 14-metre accessible ramp on the Saltmarsh Boardwalk on 2 March 2027. The pilot added 6 benches and ran for 12 weeks. 4 volunteers led 2 guided walks each week. A survey of 54 visitors found 47 said the boardwalk was easier to use. The ramp and benches cost $18,400. Before the ramp, the boardwalk had only stairs at the north entrance. Volunteers did not count visitors who turned back at the stairs, and they did not survey wheelchair users who did not visit. The trust board meets on 30 June 2027 to decide whether to add a second ramp at the south entrance.",
-  "must_include": ["Tidewater Conservation Trust", "14-metre accessible ramp|14-metre ramp", "Saltmarsh Boardwalk", "2 March 2027", "6 benches", "12 weeks", "4 volunteers", "2 guided walks", "54 visitors", "47", "$18,400", "north entrance", "did not count", "did not survey", "30 June 2027", "south entrance"],
-  "must_exclude": ["accessible for everyone", "safe for all visitors", "proves that"],
-  "forbidden_rules": ["en-stock-opening", "en-contrast-frame", "en-importance-claim", "en-generic-cta", "en-chat-wrapper", "en-participle-tail"],
-  "forbidden_patterns": ["\\b(?:accessible for everyone|safe for all visitors|proves that)\\b"],
+  "must_include": [
+    "Tidewater Conservation Trust",
+    "14-metre accessible ramp|14-metre ramp",
+    "Saltmarsh Boardwalk",
+    "2 March 2027",
+    "6 benches",
+    "12 weeks",
+    "4 volunteers",
+    "2 guided walks",
+    "54 visitors",
+    "47",
+    "$18,400",
+    "north entrance",
+    "did not count",
+    "did not survey",
+    "30 June 2027",
+    "south entrance"
+  ],
+  "must_exclude": [
+    "accessible for everyone",
+    "safe for all visitors",
+    "proves that"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper",
+    "en-participle-tail"
+  ],
+  "forbidden_patterns": [
+    "\\b(?:accessible for everyone|safe for all visitors|proves that)\\b"
+  ],
   "check_spelling": true,
-  "notes": "Cycle 6 held-out report on LinkedIn: main result first, ramp details, benches, pilot length, volunteer walks, survey base, cost, north entrance baseline, missing turn-back and non-visitor data, and board decision on a south ramp."
+  "notes": "Moved from the exposed Cycle 6 official set: Cycle 6 held-out report on LinkedIn: main result first, ramp details, benches, pilot length, volunteer walks, survey base, cost, north entrance baseline, missing turn-back and non-visitor data, and board decision on a south ramp."
 }

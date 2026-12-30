@@ -1,0 +1,46 @@
+{
+  "id": "practice-cycle6-en-caption-threads-foxglove",
+  "split": "practice",
+  "title": "Foxglove School Garden open afternoon Threads post",
+  "task": "write",
+  "language": "en",
+  "format": "caption",
+  "channel": "threads",
+  "mode": "content",
+  "prompt": "Write a Threads post for the Foxglove School Garden open afternoon from these notes. Keep it conversational and under 500 characters. Return only the post.",
+  "input": "Fictional notes. Foxglove School Garden holds an open afternoon on Saturday, 19 June 2027, 13:00 to 16:00, at Foxglove School Garden, 22 Weir Road. The garden has 14 raised beds and 3 compost bays. Entry is free. Plants and seedlings are sold for cash only, and visitors should bring a bag for seedlings. If heavy rain is forecast, the afternoon moves to Foxglove School Hall at the same time. Dogs are not allowed in the garden.",
+  "must_include": [
+    "Foxglove School Garden",
+    "19 June 2027",
+    "13:00",
+    "16:00",
+    "22 Weir Road",
+    "14 raised beds",
+    "3 compost bays",
+    "Entry is free|free entry",
+    "cash only",
+    "bag for seedlings",
+    "heavy rain",
+    "Foxglove School Hall",
+    "Dogs are not allowed|no dogs"
+  ],
+  "must_exclude": [
+    "free food",
+    "live music",
+    "tickets required"
+  ],
+  "forbidden_rules": [
+    "en-stock-opening",
+    "en-contrast-frame",
+    "en-importance-claim",
+    "en-generic-cta",
+    "en-chat-wrapper"
+  ],
+  "forbidden_patterns": [
+    "share dong",
+    "drop your story below",
+    "follow (?:us|me) for more"
+  ],
+  "check_spelling": true,
+  "notes": "Moved from the exposed Cycle 6 official set: Cycle 6 held-out Threads caption: date, times, venue, address, garden features, free entry, cash-only plant sales, bag reminder, rain venue, and dog rule."
+}
