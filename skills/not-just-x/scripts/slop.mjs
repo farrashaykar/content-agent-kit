@@ -23,9 +23,12 @@ import shared from "../rules/shared.mjs";
 import en from "../rules/en.mjs";
 import id from "../rules/id.mjs";
 import zh from "../rules/zh.mjs";
+import ja from "../rules/ja.mjs";
+import ko from "../rules/ko.mjs";
+import fr from "../rules/fr.mjs";
 
 export const MODES = ["general", "content", "product", "career", "academic", "code", "ux", "docs", "prompt", "data", "education", "formal"];
-export const RULES = [...shared, ...en, ...id, ...zh];
+export const RULES = [...shared, ...en, ...id, ...zh, ...ja, ...ko, ...fr];
 
 const matchesSelector = (id, selector) => selector === id || (selector.endsWith("*") && id.startsWith(selector.slice(0, -1)));
 
@@ -98,7 +101,8 @@ export function clean(source, file = "") {
   return t.replace(/^---\n[\s\S]*?\n---(?=\n)/, spaces).replace(/^(```|~~~)[\s\S]*?^\1/gm, spaces).replace(/<!--[\s\S]*?-->/g, spaces).replace(/`[^`\n]+`/g, (m) => "x".repeat(m.length)).replace(/(?<=\]\()[^)\s]+(?=[)\s])|https?:\/\/[^\s)>\]]+/g, (m) => "x".repeat(m.length)).replace(/^[ \t]*>.*$/gm, spaces);
 }
 
-const wordCount = (s) => (s.match(/\p{Script=Han}/gu)?.length ?? 0) + (s.replace(/\p{Script=Han}/gu, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
+const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+const wordCount = (s) => (s.match(CJK_CHAR)?.length ?? 0) + (s.replace(CJK_CHAR, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
 function document(source, file, mode) {
   const text = clean(source, file), body = text.replace(/^#{1,6} .*$/gm, spaces);
   const list = []; let from = 0;
@@ -184,7 +188,7 @@ export const verdict = ({ score, findings }) => (findings.some((f) => f.strength
  */
 export function report(r, head = true) {
   const out = head ? [r.score == null ? `${r.findings.length} finding${r.findings.length === 1 ? "" : "s"} in ${r.words} words of comments and text. Code gets no score, see references/mediums/code/core.md` : `slop score ${r.score} of 100, ${verdict(r)} signs (${r.words} words, ${r.language}, ${r.mode} mode)`] : [];
-  if (r.score != null && r.words < 80) out.push(`Short text: the score is unreliable below about 80 ${r.language === "zh" ? "characters" : "words"}, so look at the findings instead.`);
+  if (r.score != null && r.words < 80) out.push(`Short text: the score is unreliable below about 80 ${["zh", "ja"].includes(r.language) ? "characters" : "words"}, so look at the findings instead.`);
   if (r.selection) out.push(selectionNote(r.selection));
   const groups = new Map(); for (const f of r.findings) groups.set(f.rule, [...(groups.get(f.rule) ?? []), f]);
   const show = (list) => { for (const g of list) out.push(`  ${g[0].rule}${g.length > 1 ? ` (${g.length}x)` : ""}: ${g[0].why} ${g[0].fix}`, ...g.slice(0, 4).map((f) => `    ${f.line ? `line ${f.line}` : "whole text"}: "${f.quote}"`)); };

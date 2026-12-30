@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-export const LANGUAGES = ["en", "id", "zh"];
+export const LANGUAGES = ["en", "id", "zh", "ja", "ko", "fr"];
 export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "only", "skip"];
 
 // Friendly names for common jobs. A preset picks a mode; the mode controls which rules apply.
@@ -15,7 +15,7 @@ export const PRESETS = {
   cv: { mode: "career", label: "CVs, profiles and cover letters" },
   paper: { mode: "academic", label: "papers, theses and abstracts" },
   "code-comment": { mode: "code", label: "code comments, commits and READMEs" },
-  ux: { mode: "ux", label: "UI microcopy and error messages" },
+  ux: { mode: "ux", label: "UI microcopy, errors and alt text" },
   docs: { mode: "docs", label: "technical docs, guides and changelogs" },
   prompt: { mode: "prompt", label: "prompts, tool descriptions and RAG answers" },
   data: { mode: "data", label: "dashboards, charts and metrics" },
