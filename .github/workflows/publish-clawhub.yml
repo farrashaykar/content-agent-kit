@@ -1,0 +1,56 @@
+name: Publish to ClawHub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "tools/build-clawhub.mjs"
+      - "tools/kit.mjs"
+      - "tools/install-skills.mjs"
+      - "tools/spelling.mjs"
+      - "tools/lib/**"
+      - "templates/**"
+      - "docs/UPDATING.md"
+      - "LICENSE"
+      - ".github/workflows/publish-clawhub.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clawhub-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Configure ClawHub auth
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+        run: |
+          if [ -z "$CLAWHUB_TOKEN" ]; then echo "CLAWHUB_TOKEN secret is missing" >&2; exit 1; fi
+          CONFIG="$RUNNER_TEMP/clawhub-config.json"
+          printf '{"registry":"https://clawhub.ai","token":"%s"}\n' "$CLAWHUB_TOKEN" > "$CONFIG"
+          chmod 600 "$CONFIG"
+          echo "CLAWHUB_CONFIG_PATH=$CONFIG" >> "$GITHUB_ENV"
+      - name: Build standalone ClawHub package
+        run: node tools/build-clawhub.mjs
+      - name: Publish skill
+        run: |
+          npx --yes clawhub@0.28.3 --no-input publish dist/clawhub/content-agent-kit \
+            --slug content-agent-kit \
+            --name "content-agent-kit" \
+            --changelog "Sync from repository ${GITHUB_SHA::7}" \
+            --source-repo "https://github.com/farrashaykar/content-agent-kit" \
+            --source-commit "$GITHUB_SHA" \
+            --source-ref main \
+            --json
