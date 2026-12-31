@@ -15,6 +15,7 @@
   <a href="https://farrashaykar.github.io/content-agent-kit/"><img src="https://img.shields.io/badge/docs-site-0f172a.svg" alt="Documentation site"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/content-agent-kit"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/content-agent-kit/"><img src="https://toolindex.org/badges/content-agent-kit.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
+  <a href="https://skills.sh/farrashaykar/content-agent-kit"><img src="https://skills.sh/b/farrashaykar/content-agent-kit" alt="skills.sh installs" height="20"></a>
 </p>
 
 <p align="center">
