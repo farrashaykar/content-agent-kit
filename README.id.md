@@ -135,7 +135,7 @@ node tools/kit.mjs validate examples/id/balai-perbaikan
 
 Paket bahasa `zh` menambahkan template workspace, heading brief, dan label prompt berbahasa Mandarin Sederhana: `node tools/kit.mjs init ./kampanye --lang zh --format article --channel blog --title "社区维修日"`. Empat format tambahan memperluas linter, kanal, dan template yang sama: landing page, product page, documentation (`docs`), dan support reply. Template format Inggris dan Indonesia tersedia. Baca [`docs/LANGUAGE_PACKS.md`](docs/LANGUAGE_PACKS.md) dan [`docs/FORMAT_PACKS.md`](docs/FORMAT_PACKS.md).
 
-Untuk pull request, [`action.yml`](action.yml) di root adalah GitHub Action composite yang memeriksa file konten Markdown yang berubah atau file eksplisit dengan pemeriksaan format dan gaya yang sama. Tidak butuh izin tulis. Baca [`docs/ACTION.md`](docs/ACTION.md).
+Untuk pull request, [`action.yml`](action.yml) di root adalah GitHub Action composite yang memeriksa file konten Markdown yang berubah atau file eksplisit dengan pemeriksaan format dan gaya yang sama. Tidak butuh izin tulis. Metadata action siap untuk GitHub Marketplace, tetapi pencantuman di Marketplace mengharuskan maintainer membuat rilis di UI web GitHub dan mencentang kotak Marketplace; repositori ini tidak mengklaim sudah tercantum sampai halaman listingnya aktif. Baca [`docs/ACTION.md`](docs/ACTION.md).
 
 ## Ekspor visual dan design lint
 

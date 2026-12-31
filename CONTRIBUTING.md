@@ -81,7 +81,7 @@ The project uses **English canonical instructions plus a complete Indonesian lay
 
 - Keep pull requests focused. Explain test-set changes and user-update changes clearly.
 - Commits are short and specific: what changed and why.
-- Releases and tags are created by maintainers only after checks and the changelog are ready. Merging a pull request does not create a release.
+- Releases and tags are created by maintainers only after checks and the changelog are ready. Merging a pull request does not create a release. If publishing the GitHub Action to Marketplace, tick the Marketplace checkbox in the GitHub release UI and verify the listing page before claiming it; otherwise describe the action as usable by repository reference only.
 - Before a release, run `gh workflow run sync-not-just-x.yml --ref main` and confirm the vendored `not-just-x` manifest matches upstream. Refresh the dated metrics, links, licenses, and scope statements in `docs/PEERS.md` and `README.md`; do not reuse an exposed official evaluation set for a new official claim. Check that CI and the `pages` workflow are green on `main`, update `CHANGELOG.md` and any version references, and have a maintainer create the tag and release explicitly.
 
 ## Licensing

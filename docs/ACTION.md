@@ -60,9 +60,15 @@ node tools/action.mjs --format article --paths content/ --base-sha origin/main -
 
 Without `--files`, pass `--base-sha` and `--head-sha` or run in a pull request context so `git diff` can list changed Markdown files.
 
+## Marketplace metadata and listing
+
+`action.yml` keeps GitHub Marketplace-compatible metadata: the description stays within the 125-character limit, the name stays within the 255-character limit, and `branding` uses a valid Feather icon name and an allowed color (`white`, `yellow`, `blue`, `green`, `orange`, `red`, `purple`, or `gray-dark`). `tests/action.test.mjs` checks these limits so a metadata regression fails CI.
+
+Preparing the metadata does not list the action. A maintainer must create a release in the GitHub web UI and tick **Publish this Action to the GitHub Marketplace** there. Do not claim a Marketplace listing until that release is published and the listing page is live. Until then, reference the action directly with `uses: farrashaykar/content-agent-kit@main` or a commit SHA.
+
 ## Safety and limits
 
 - The action does not download content, call external services, commit, comment on pull requests, or require write permissions. It reads files and exits with status 1 on failure.
 - One invocation checks one format. If a pull request changes files in different formats, add separate steps with different `format` and `paths` values.
 - The action checks shape and style, not factual accuracy. Keep `tools/kit.mjs validate` and human QA for source-ledger and claim checks.
-- `tests/action.test.mjs` covers `action.yml` structure, explicit file checks, failure on format errors, changed-file detection in a temporary git repository, path filters, and environment-variable inputs.
+- `tests/action.test.mjs` covers `action.yml` structure, Marketplace metadata limits (name length, description length, branding icon and color), explicit file checks, failure on format errors, changed-file detection in a temporary git repository, path filters, and environment-variable inputs.

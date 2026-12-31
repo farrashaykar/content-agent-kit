@@ -7,7 +7,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 ### Added
 
 - Core skill `skills/content-agent-kit` with English references for workflow, research, editorial work, formats, channels, QA, data claims, repurposing, and Indonesian editorial checks.
-- Vendored `skills/not-just-x` (27 upstream files plus its MIT license), with `tools/sync-skill.mjs`, a SHA-256 manifest, drift checks, and a scheduled GitHub Actions workflow that opens and auto-merges a tested update PR.
+- Vendored `skills/not-just-x` (upstream skill files plus its MIT license; `tools/vendor-manifest.json` records the current snapshot), with `tools/sync-skill.mjs`, a SHA-256 manifest, drift checks, and a scheduled GitHub Actions workflow that tests upstream, opens a PR, and merges the tested snapshot automatically.
 - Seven agent roles: content director, research analyst, outline architect, draft writer, humanizer editor, QA editor, and repurposer.
 - Five workflows: full pipeline, quick edit, QA only, repurpose pack, and campaign planning.
 - Seven prompt stages: brief, research, outline, draft, edit, QA, and repurpose.
@@ -19,7 +19,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Practice and held-out test evaluation sets, deterministic grader, optional OpenCode default-model runner, and a SHA-256 lock for the official test set.
 - CI across Linux (Node 20, 22, and 26) and Windows (Node 24), link and visual checks, README language switcher, banner, and a terminal demo rendered from real command output.
 - Project files: MIT license, CONTRIBUTING, SECURITY, CITATION, CREDITS, ARCHITECTURE, ROADMAP, FORMATS, CHANNELS, and MIGRATION.
-- Public repository at [farrashaykar/content-agent-kit](https://github.com/farrashaykar/content-agent-kit), with auto-merge enabled, workflow PR creation allowed, workflow badges, and sync runs that keep the previous date and produce no commit when upstream is unchanged.
+- Public repository at [farrashaykar/content-agent-kit](https://github.com/farrashaykar/content-agent-kit), with workflow PR creation allowed, workflow badges, and sync runs that keep the previous date and produce no commit when upstream is unchanged. Auto-merge is optional and not used; the sync workflow merges tested PRs directly.
 - Self-contained core skill layout: `agents/`, `workflows/`, `prompts/`, and `config/` now live inside `skills/content-agent-kit/`. Root has eight areas: `skills`, `templates`, `tools`, `evals`, `examples`, `tests`, `docs`, `.github`.
 - User update system: `tools/install-skills.mjs` installs both skills with a SHA-256 manifest and copies a standalone `.content-agent-kit-update.mjs`; `node tools/kit.mjs update [--check] [--install <skills-dir>]` fast-forwards a clean clone and refreshes managed installs. Local edits in managed folders need `--force`.
 - Zero-dependency `tools/lint.mjs` checks JavaScript syntax, JSON, UTF-8, CRLF, final newlines, and trailing whitespace. CI runs it on every job.
@@ -67,6 +67,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Auto-sync merged vendored `not-just-x` at `1eb3ae9` (78 files) through PR #8 on 30 December 2026; sync run `52733131378` auto-approved the PR test run and merged after all four required checks passed.
 - Auto-sync merged vendored `not-just-x` at `5a6443b` (95 files) through PR #9 on 31 December 2026; sync run `52819484522` auto-approved the PR test run and merged after all four required checks passed.
 - Auto-sync merged vendored `not-just-x` at `a3fda37` (95 files) through PR #10 on 31 December 2026; the scheduled sync auto-approved the PR test run and merged after all four required checks passed.
+- GitHub Action Marketplace metadata in `action.yml` now fits GitHub Marketplace limits (description under 125 characters, valid branding color). `docs/ACTION.md`, `README.md`, `README.id.md`, and `CONTRIBUTING.md` state that listing requires a maintainer to create a release in the GitHub web UI and tick the Marketplace checkbox; no Marketplace listing is claimed.
 
 ### Changed
 
@@ -79,6 +80,8 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - README, AGENTS.md, CONTRIBUTING.md, SECURITY.md, docs, and tests now describe the self-contained skill, update commands, and the two-language documentation layer.
 - Evaluation runner spawns OpenCode without `shell: true` and writes results incrementally after every case. Results include the vendor commit and per-case cost.
 - Evaluation runner reads both upstream reference layouts: flat files (`references/english.md`, `references/content.md`) and the 0.4.0 layout (`references/core.md`, `references/language/`, `references/mediums/content/`). Kit editorial notes and prompts point to `not-just-x/SKILL.md` instead of hard-coding old reference paths, so the scheduled sync does not break when upstream reorganizes references.
+- `pages` workflow permissions are scoped per job (`build`: `contents: read` and `pages: read`; `deploy`: `pages: write` and `id-token: write`), and the `tests` workflow checkout disables credential persistence.
+- Documentation corrections: `docs/id/README.md` evaluation counts (96 practice, 14 official) and phase status, `docs/ARCHITECTURE.md` evaluation baseline, legacy mapping, workflow, and network-path notes, `SECURITY.md` network paths and lint claims, `docs/MIGRATION.md` phase notes, `docs/ROADMAP.md` auto-merge history, `docs/SITE.md` Pages permissions, and `docs/AUDIT.md` snapshot and follow-up fixes.
 
 ### Fixed
 
@@ -91,6 +94,10 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - The evaluation runner no longer emits Node DEP0190 on Windows and kills timed-out process trees.
 - The evaluation runner collects stdout and stderr as Buffers and decodes UTF-8 once at the end, so multi-byte characters such as `€` and `×` stay intact even when a stream chunk splits them. The local vendor drift test now skips a sibling upstream checkout that has uncommitted edits or is ahead of the recorded manifest, because the GitHub sync workflow only merges clean upstream `main` after tests.
 - The grader compares number words and digits by value (`4 nurses` accepts `Four nurses`) and accepts simple plural or word-order variants when every token of a required fact appears in one short output window. Missing or changed numbers still fail.
+- `action.yml` description shortened from 131 to 121 characters to meet the GitHub Marketplace 125-character limit, and invalid `branding.color: teal` replaced with `blue`; `tests/action.test.mjs` now fails if name length, description length, icon format, or branding color leaves the Marketplace constraints.
+- `.github/ISSUE_TEMPLATE/bug_report.yml` now references `node tools/links.mjs` instead of the nonexistent `tools/link.mjs`.
+- Stale vendor file count in the changelog and the old auto-merge statement were corrected; the sync workflow merges tested pull requests directly and leaves auto-merge optional.
+- `tools/render.mjs` now retries temporary browser-profile cleanup on Windows `EPERM`/`EBUSY`/`ENOTEMPTY` locks instead of failing an otherwise successful render or audit, and raises the default headless browser timeout from 45 to 90 seconds to reduce parallel-test flakiness.
 
 ### Migrated and archived
 

@@ -17,7 +17,7 @@ const USAGE = `Usage:
   node tools/render.mjs <input.html> --out <output.pdf|output.png> [--width 1200] [--height 1600] [--scale 1] [--browser <path>] [--no-check] [--json]
   node tools/render.mjs <input.html> --check [--width 1200] [--height 1600] [--format png|pdf] [--browser <path>] [--json]`;
 
-function runBrowser(browser, args, timeout = 45000) {
+function runBrowser(browser, args, timeout = 90000) {
   const result = spawnSync(browser, args, { encoding: "utf8", timeout, windowsHide: true, maxBuffer: 20 * 1024 * 1024 });
   if (result.error) throw new Error(`Browser failed: ${result.error.message}`);
   if (result.status !== 0) {
@@ -25,6 +25,20 @@ function runBrowser(browser, args, timeout = 45000) {
     throw new Error(`Browser exited with status ${result.status}${detail ? `: ${detail}` : ""}`);
   }
   return { stdout: result.stdout ?? "", stderr: result.stderr ?? "" };
+}
+
+function removeTempDir(dir) {
+  // On Windows a Chrome child can briefly keep profile files open after spawnSync returns.
+  for (let attempt = 0; attempt < 12; attempt++) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+      return;
+    } catch (error) {
+      if (!["EPERM", "EBUSY", "ENOTEMPTY", "EACCES"].includes(error.code)) throw error;
+      if (attempt === 11) return;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50 * (attempt + 1));
+    }
+  }
 }
 
 function pngSize(buffer) {
@@ -257,7 +271,7 @@ function auditHtml({ input, width = DEFAULT_WIDTH, height = DEFAULT_HEIGHT, mode
     ];
     return { ok: checks.every((check) => check.pass), width, height, mode, checks, findings: { overflow: raw.overflow, clipped: raw.clipped, contrast: raw.contrast, touchTargets: raw.touchTargets } };
   } finally {
-    rmSync(temp, { recursive: true, force: true });
+    removeTempDir(temp);
   }
 }
 
@@ -295,7 +309,7 @@ function renderHtml({ input, out, format, width = DEFAULT_WIDTH, height = DEFAUL
       bytes = data.length;
     }
   } finally {
-    rmSync(temp, { recursive: true, force: true });
+    removeTempDir(temp);
   }
   const audit = check ? auditHtml({ input: inputPath, width, height, mode: auditMode ?? (formatName === "pdf" ? "pdf" : "png"), browser: executable }) : null;
   return { ok: audit ? audit.ok : true, input: inputPath, output: outPath, format: formatName, bytes, pixelSize, width, height, scale, browser: executable, audit };

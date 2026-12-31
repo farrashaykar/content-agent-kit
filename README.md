@@ -135,7 +135,7 @@ node tools/kit.mjs validate examples/id/balai-perbaikan
 
 The `zh` language pack adds Simplified Chinese workspace templates, brief headings, and a prompt label: `node tools/kit.mjs init ./kampanye --lang zh --format article --channel blog --title "社区维修日"`. Four extra formats extend the same linter, channels, and templates: landing page, product page, documentation (`docs`), and support reply. English and Indonesian format templates are included. Read [`docs/LANGUAGE_PACKS.md`](docs/LANGUAGE_PACKS.md) and [`docs/FORMAT_PACKS.md`](docs/FORMAT_PACKS.md).
 
-For pull requests, root [`action.yml`](action.yml) is a composite GitHub Action that checks changed Markdown content files or explicit files with the same format and style checks. It needs no write permissions. Read [`docs/ACTION.md`](docs/ACTION.md).
+For pull requests, root [`action.yml`](action.yml) is a composite GitHub Action that checks changed Markdown content files or explicit files with the same format and style checks. It needs no write permissions. The action metadata is ready for GitHub Marketplace, but a listing requires a maintainer to create a release in the GitHub web UI and tick the Marketplace checkbox; this repository does not claim a Marketplace listing until that page is live. Read [`docs/ACTION.md`](docs/ACTION.md).
 
 ## Visual export and design lint
 

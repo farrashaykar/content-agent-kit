@@ -133,6 +133,7 @@ test("CI workflow runs lint, tests, links, and visuals on Linux and Windows with
   assert.match(yml, /node tools\/visuals\.mjs --check/);
   assert.match(yml, /pull_request:/);
   assert.doesNotMatch(yml, /automation\/sync-not-just-x/);
+  assert.match(yml, /uses: actions\/checkout@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+persist-credentials: false/);
   const uses = [...yml.matchAll(/uses:\s*([^\s]+)/g)].map((match) => match[1]);
   assert.ok(uses.length >= 2);
   for (const action of uses) assert.match(action, /^actions\/[\w-]+@[0-9a-f]{40}$/, `unpinned action: ${action}`);
@@ -142,7 +143,11 @@ test("pages workflow builds the docs site and deploys it with Pages permissions 
   const yml = read(".github/workflows/pages.yml");
   assert.match(yml, /push:\n    branches: \[main\]/);
   assert.match(yml, /workflow_dispatch:/);
-  assert.match(yml, /permissions:\n  contents: read\n  pages: write\n  id-token: write/);
+  assert.match(yml, /^permissions:\n  contents: read\n/m);
+  const topLevel = yml.split(/^jobs:/m)[0];
+  assert.doesNotMatch(topLevel, /pages: write|id-token: write/);
+  assert.match(yml, /  build:\n[\s\S]*?    permissions:\n      contents: read\n      pages: read/);
+  assert.match(yml, /  deploy:\n    needs: build\n    permissions:\n      pages: write\n      id-token: write/);
   assert.match(yml, /node tools\/docs-site\.mjs build --out docs\/_site --force/);
   assert.match(yml, /actions\/upload-pages-artifact@[0-9a-f]{40}/);
   assert.match(yml, /path: docs\/_site/);
@@ -187,6 +192,7 @@ test("community and OSS files are present and sensible", () => {
   assert.match(conduct, /Enforcement/);
   assert.equal(read(".github/CODEOWNERS").trim(), "* @farrashaykar");
   for (const template of ["bug_report.yml", "false_positive.yml", "format_or_rule_proposal.yml", "config.yml"]) assert.ok(read(`.github/ISSUE_TEMPLATE/${template}`).length > 80, template);
+  assert.match(read(".github/ISSUE_TEMPLATE/bug_report.yml"), /node tools\/links\.mjs/);
   assert.match(read(".github/ISSUE_TEMPLATE/config.yml"), /security\/advisories\/new/);
   assert.match(read("SECURITY.md"), /security\/advisories\/new/);
   assert.match(read("SECURITY.md"), /prepare` job has `contents: read`/);
@@ -222,6 +228,11 @@ test("docs cover every format and channel and document the self-contained skill 
   assert.match(updating, /\.content-agent-kit-update\.mjs/);
   assert.match(docsIndex, /\(id\/README\.md\)/);
   assert.match(idGuide, /\(\.\.\/README\.md\)/);
+  assert.match(idGuide, /\| Practice \|[^\n]*\| 96 \|/);
+  assert.match(idGuide, /\| Test resmi \|[^\n]*\| 14 \|/);
+  assert.doesNotMatch(idGuide, /belum dimigrasikan|Adapter visual, audio\/video, dan publish belum ada/);
+  assert.match(read("docs/ACTION.md"), /Publish this Action to the GitHub Marketplace/);
+  for (const readme of ["README.md", "README.id.md"]) assert.match(read(readme), /Marketplace/);
   assert.ok(!existsSync(join(ROOT, "docs", "assets", "demo.png")), "unexpected binary asset");
 });
 

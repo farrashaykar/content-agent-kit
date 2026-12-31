@@ -1,6 +1,6 @@
 # Repository audit and proposals
 
-Audit date: 29 December 2026. Updated 30 December 2026 with P0/P1 execution and Cycle 4 results. Scope: public repository structure, documentation accuracy, evaluation evidence, automation, security boundaries, and market position. This is a self-audit, not an independent security assessment.
+Audit date: 29 December 2026. Updated 31 December 2026 with P0/P1 execution, Cycles 4 to 8 results, and follow-up metadata and documentation fixes. Scope: public repository structure, documentation accuracy, evaluation evidence, automation, security boundaries, and market position. This is a self-audit, not an independent security assessment.
 
 ## Snapshot
 
@@ -8,7 +8,7 @@ Audit date: 29 December 2026. Updated 30 December 2026 with P0/P1 execution and 
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
 - Evaluation surface: 96 practice cases (including all four format-pack formats, one Chinese article, and the rotated Cycle 2 to Cycle 7 official cases), 14 fresh Cycle 8 frozen official cases covering all 12 core formats and all 11 channels with lock, deterministic grader, eight published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 8 results: practice 90/96 first pass after one retried broken call, 94/96 after four practice aliases plus two prompt-clarification retests passing; official 12/14 raw (14/14 manual review, both misses confirmed exact-phrase false negatives); three passing official outputs had advisory `not-just-x` findings.
-- Vendored upstream `not-just-x`: manifest commit `a3fda37` (95 files, synced 31 December 2026); at original audit time it was `513e978` while upstream main was `9bfe59a`. Sync runs every 6 hours and on manual dispatch.
+- Vendored upstream `not-just-x`: manifest commit `a3fda37` (95 files; manifest `syncedAt` 30 December 2026, merged 31 December 2026); at original audit time it was `513e978` while upstream main was `9bfe59a`. Sync runs every 6 hours and on manual dispatch.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
 ## Strengths
@@ -83,6 +83,12 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 - Browser-backed design, render, template, and timeline tests are valuable and skip when no browser exists, but they make the CI matrix slower.
 - Current tests are deterministic and zero-dependency. Keep them in CI; if runtime becomes painful, split static and browser jobs rather than deleting checks.
 
+### 9. GitHub Action Marketplace metadata was invalid (resolved during follow-up audit)
+
+- `action.yml` described the action in 131 characters, over the 125-character GitHub Marketplace limit, and used `branding.color: teal`, which is not an allowed Marketplace branding color.
+- Fixed the description to 121 characters and set the branding color to `blue`. `tests/action.test.mjs` now enforces the name and description limits, a valid Feather icon name, and the allowed branding colors.
+- Repository docs do not claim a GitHub Marketplace listing. `docs/ACTION.md` and both READMEs state that listing requires a maintainer to create a release in the GitHub web UI and tick the Marketplace checkbox; the listing is not real until that release is published and the page is live.
+
 ## Prioritized proposals
 
 | Priority | Proposal | Why | Effort |
@@ -117,3 +123,12 @@ Proposal: keep the scheduled sync plus manual dispatch; add a short maintainer n
 - Ran Cycle 6: rotated all 14 Cycle 5 official cases to practice (68 practice cases total), wrote 14 fresh official cases with full core format and channel coverage, re-froze the lock on vendor `50c450c`. Practice first pass: 65/68; three targeted retests passed after practice prompt clarifications. Official: 12/14; both failures genuine (missing record limit and forbidden `id-tail-clause`). Raw runs: `evals/runs/2026-12-30-practice-cycle6.json` and `evals/runs/2026-12-30-test-cycle6.json`.
 - Ran Cycle 7: rotated all 14 Cycle 6 official cases to practice (82 practice cases total), wrote 14 fresh official cases with full core format and channel coverage, re-froze the lock on vendor `1eb3ae9`. Practice first pass: 80/82; two moved-practice paraphrase aliases make the same outputs regrade to 82/82. Official: 12/14 raw, 14/14 manual review; both raw misses were grader false negatives (crate-rental paraphrase and `teh` spelling false positive), and the spelling checker was fixed generically. Raw runs: `evals/runs/2026-12-30-practice-cycle7.json` and `evals/runs/2026-12-30-test-cycle7.json`.
 - Ran Cycle 8: rotated all 14 Cycle 7 official cases to practice (96 practice cases total), wrote 14 fresh official cases with full core format and channel coverage, re-froze the lock on vendor `5a6443b`. Practice first pass: 90/96 after one retried broken call; four practice aliases regrade to 94/96 and two prompt-clarification retests pass. Official: 12/14 raw, 14/14 manual review; both raw misses were exact-phrase false negatives. Raw runs: `evals/runs/2026-12-30-practice-cycle8.json` and `evals/runs/2026-12-30-test-cycle8.json`.
+
+## Follow-up audit (31 December 2026)
+
+- Fixed `action.yml` Marketplace metadata (description under the 125-character limit, valid `blue` branding color) and added metadata-limit tests.
+- Added honest Marketplace listing wording to `docs/ACTION.md`, `README.md`, `README.id.md`, and `CONTRIBUTING.md`; no Marketplace listing is claimed.
+- Fixed the stale `tools/link.mjs` command in `.github/ISSUE_TEMPLATE/bug_report.yml`.
+- Scoped `.github/workflows/pages.yml` permissions per job (`build`: `contents: read` and `pages: read`; `deploy`: `pages: write` and `id-token: write`) and disabled credential persistence in the `tests` checkout.
+- Corrected stale documentation: `docs/id/README.md` practice and official counts plus phase status, `docs/ARCHITECTURE.md` baseline, legacy mapping, workflow, and network-path notes, `SECURITY.md` network and lint claims, `docs/MIGRATION.md` phase notes, `docs/ROADMAP.md` auto-merge history, `docs/SITE.md` Pages permissions, `CHANGELOG.md` vendor file count and auto-merge statement, and this snapshot.
+- Hardened `tools/render.mjs` temporary browser-profile cleanup against Windows `EPERM`/`EBUSY`/`ENOTEMPTY` locks and widened its default headless browser timeout to 90 seconds to reduce parallel-test flakiness.

@@ -41,7 +41,7 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I ran `npm test` and `node tools/link.mjs` or explained why I could not.
+        - label: I ran `npm test` and `node tools/links.mjs` or explained why I could not.
           required: false
         - label: I removed secrets and personal data from this report.
           required: true

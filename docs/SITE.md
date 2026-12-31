@@ -42,7 +42,7 @@ It does not support nested lists, footnotes, syntax highlighting, MDX, or raw HT
 
 ## Deployment
 
-The site is live at [farrashaykar.github.io/content-agent-kit](https://farrashaykar.github.io/content-agent-kit/). The `pages` workflow in `.github/workflows/pages.yml` builds `docs/_site` on every push to `main` or manual dispatch, uploads the artifact with pinned Actions, and deploys it with GitHub Pages. Repository Pages settings use `build_type: workflow`; the Markdown files in `docs/` remain the source of truth. The workflow requires Pages enabled for the repository and `pages: write` plus `id-token: write` permissions.
+The site is live at [farrashaykar.github.io/content-agent-kit](https://farrashaykar.github.io/content-agent-kit/). The `pages` workflow in `.github/workflows/pages.yml` builds `docs/_site` on every push to `main` or manual dispatch, uploads the artifact with pinned Actions, and deploys it with GitHub Pages. Repository Pages settings use `build_type: workflow`; the Markdown files in `docs/` remain the source of truth. The workflow requires Pages enabled for the repository. Permissions are scoped per job: the build job has `contents: read` and `pages: read`, and the deploy job has `pages: write` and `id-token: write`.
 
 The output is plain static files, so another host can serve it with a build command of `node tools/docs-site.mjs build --out site` and a publish directory of `site/`.
 

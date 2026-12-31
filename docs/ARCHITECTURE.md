@@ -56,7 +56,7 @@ The core skill is self-contained. Copying `skills/content-agent-kit` and `skills
 
 | Layer | In this release | Later |
 |---|---|---|
-| Core Content OS | Self-contained skill, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling and lint checks, CLI, installer and updater, static QA, evaluation | Additional languages and formats |
+| Core Content OS | Self-contained skill, agents, workflows, prompts, templates, source ledger, format contracts, channel profiles, spelling and lint checks, CLI, installer and updater, static QA, evaluation | Delivered in Phase 5: Chinese workspace pack and four format-pack formats; more languages and formats remain later work |
 | Production adapters | Static design lint, HTML to PDF/PNG export with browser checks, licensed asset search and manifest verification, shared HTML visual templates, Figma frame spec and editable layer script handoff | Audio/video recording workflows |
 | Audio and video adapters | Neutral voiceover tags with SSML, Azure, ElevenLabs, and OpenAI converters; SRT/WebVTT reading-speed checker and converter; teleprompter text and voice/training manifest validation; video scene plan and credit sheet validation; optional HTML video timeline template | Rendering and audio mixing adapters are out of scope for this phase |
 | Publishing and analytics adapters | Draft-only local payloads for Buffer, newsletter, CMS, and YouTube with a per-post approval gate for scheduling; aggregate analytics import, clear-data rejection, similar-post review, performance review and channel policy templates; no network, credentials, scraping, or auto-send | Direct API publishing and account integrations stay outside the kit |
@@ -162,7 +162,7 @@ No code from the upstream checkout or artifact runs in the write job. If upstrea
 
 The `main-protection` ruleset requires the four `tests` matrix checks on pull requests, blocks branch deletion and non-fast-forward updates, and keeps an admin-role bypass for direct maintainer pushes. GitHub Actions cannot be a ruleset bypass actor on a personal repository, so automation PRs satisfy the required checks instead of bypassing them.
 
-All Actions in both workflows are pinned to full commit SHAs, and `.github/dependabot.yml` updates them weekly. Required repository settings are **Allow GitHub Actions to create and approve pull requests**. **Allow auto-merge** is optional and not used by the workflow. The default workflow token permission can stay read-only.
+All Actions in every workflow are pinned to full commit SHAs, and `.github/dependabot.yml` updates them weekly. Required repository settings are **Allow GitHub Actions to create and approve pull requests**. **Allow auto-merge** is optional and not used by the workflow. The default workflow token permission stays read-only; `pages` scopes `pages: read` to its build job and `pages: write` plus `id-token: write` to its deploy job.
 
 Why vendoring instead of a Git submodule: users can clone or download this kit without separately fetching upstream, CI has a byte-exact snapshot, and a manifest makes every change reviewable.
 
@@ -194,7 +194,7 @@ This kit removes that divergence:
 | copywriting, content-writing, storytelling | `references/editorial.md` |
 | riset, strategi, review, analisis data | research, QA, data-claims, workflow references and prompts |
 | format-specific skills | format contracts, format guides, channel profiles, templates |
-| production design, video, voice, asset scripts | Not migrated in Phase 1; roadmap adapters |
+| production design, video, voice, asset scripts | Not migrated in Phase 1; generalized adapters live in `tools/render.mjs`, `tools/design-lint.mjs`, `tools/assets.mjs`, `tools/figma.mjs`, `tools/voice.mjs`, `tools/subtitles.mjs`, `tools/recording.mjs`, and `tools/video.mjs` |
 
 ## Evaluation architecture
 
@@ -214,7 +214,7 @@ evals/cases/test/*.json     ──► official held-out set, locked by SHA-256 i
 - The grader uses `compareFacts` for edit tasks, so connector-only name boundary changes do not count as changed facts while real name changes do.
 - Model calls are never made in tests or CI. The optional runner reads the default model from OpenCode config, spawns OpenCode without `shell: true`, and does not use Claude Code.
 - Practice results tune prompts. Official test results are reported, never tuned against. Baseline runs are saved under `evals/runs/` and summarized in `evals/RESULTS.md`.
-- The runner resolves both `not-just-x` reference layouts: flat files and the 0.4.0 `references/core.md`, `references/language/`, and `references/mediums/` layout. The synced 0.4.0 skill passes all model-free tests; the published model baseline was measured on the earlier flat layout and was not rerun.
+- The runner resolves both `not-just-x` reference layouts: flat files and the newer `references/core.md`, `references/language/`, and `references/mediums/` layout. The current vendored snapshot passes all model-free tests. The Cycle 8 published baseline was measured on vendored `not-just-x` `5a6443b`; the later sync to `a3fda37` is covered by model-free tests only (`evals/RESULTS.md` records the baseline vendor).
 
 ## Zero-dependency rule
 
@@ -223,7 +223,7 @@ Runtime tools import only Node built-ins. `tools/kit.mjs` also imports the vendo
 ## Security and privacy boundaries
 
 - Scripts run locally with user permissions.
-- No network calls in the CLI validation, tests, or normal checks. Network paths are explicit: `kit update`, the installed updater, `install-skills.mjs` without `--from`, the sync workflow, the optional evaluation runner, and `not-just-x` `paper.mjs --lookup`.
-- The public repo contains no personal recordings, voice weights, private analytics, client content, or tokens. Tests, lint, and link checks enforce major parts of this boundary.
+- No network calls in the CLI validation, tests, or normal checks. Network paths are explicit: `tools/assets.mjs search` (Openverse API), `kit update`, the installed updater, `install-skills.mjs` without `--from`, the sync workflow, the optional evaluation runner, and `not-just-x` `paper.mjs --lookup`.
+- The public repo contains no personal recordings, voice weights, private analytics, client content, or tokens. Repository tests reject common secret patterns, media/model artifacts, and personal context folders; link and lint checks cover encoding, links, and repository structure.
 - Human approval gates apply to any future publishing or scheduling adapter.
 - The sync workflow isolates write access from upstream code, pins Actions to commit SHAs, and uses Dependabot for action updates.

@@ -9,7 +9,7 @@
 | Anti-slop | `cek-slop.mjs` and the `humanize` skill duplicated part of `not-just-x` with different rules | Replaced with vendored `not-just-x` and a sync workflow |
 | Channel focus | 12 of 21 skill files mentioned LinkedIn; three skills were named for LinkedIn; templates and brand rules were personal | Generalized into 11 channel profiles and 16 format contracts (12 core plus 4 format-pack formats) |
 | Private data | The private workspace tracked voice archives, LoRA voice weights, recordings, analytics rules, personal context, and personal content | Not migrated; stays private |
-| Production tools | Asset search, HTML export, Figma, Colab, recording, voice training, video render, and 32 marketing guides | Not migrated in Phase 1; listed as later adapters or kept private |
+| Production tools | Asset search, HTML export, Figma, Colab, recording, voice training, video render, and 32 marketing guides | Not migrated in Phase 1; later phases added generalized adapters for asset search, HTML export, Figma, voiceover, and video planning/credits, while the 32 marketing guides and remaining production scripts stay private |
 | Engineering | No `package.json`, no `node --test`, no CI, Windows-only PowerShell health check, no open-source docs | Rebuilt with Node 20+, zero dependencies, model-free tests, CI, and project docs |
 | Branding | Personal name and handles in templates, rules, and checklists | Neutral public templates; credit in `CREDITS.md` and `CITATION.cff` |
 
@@ -17,14 +17,14 @@
 
 | Old `konten` area | New location | Notes |
 |---|---|---|
-| Workflow model: brief, research, angle, script, production, review, record | `skills/content-agent-kit/references/workflow.md`, `skills/content-agent-kit/workflows/`, `skills/content-agent-kit/prompts/` | Production stages are placeholders until Phase 2 and 3 |
+| Workflow model: brief, research, angle, script, production, review, record | `skills/content-agent-kit/references/workflow.md`, `skills/content-agent-kit/workflows/`, `skills/content-agent-kit/prompts/` | Production stages moved into the Phase 2 and 3 adapters |
 | `riset-linkedin`, strategy notes | `skills/content-agent-kit/references/research.md`, `skills/content-agent-kit/workflows/campaign-plan.md`, `skills/content-agent-kit/config/channels.json` | Generalized to any channel; LinkedIn-specific lessons became one profile |
 | `copywriting`, `content-writing`, `storytelling`, `linkedin-post` | `skills/content-agent-kit/references/editorial.md`, `references/formats-*.md`, `references/channels.md` | Personal examples and performance numbers removed |
 | `review-konten`, `analisis-data` | `skills/content-agent-kit/references/qa.md`, `references/data-claims.md`, `skills/content-agent-kit/workflows/qa-only.md`, `evals/` | Data checks made deterministic where possible |
 | `ejaan` | `tools/spelling.mjs`, `skills/content-agent-kit/references/indonesian-editorial.md` | Original pattern checker generalized; uncertain dictionary entries removed |
 | `humanize`, `cek-slop.mjs` | `skills/not-just-x/` | Single source of truth, vendored and auto-synced |
 | `carousel`, `report`, `pitch-deck`, `naskah-video` structure guidance | `skills/content-agent-kit/references/formats-social.md`, `formats-business.md`, `formats-longform.md`, `skills/content-agent-kit/config/formats.json`, templates | Text structure only; HTML/video templates not migrated |
-| `desain`, `motion-graphic`, `suara-ekspresif`, `personal-branding`, `isi-konteks`, `analitik-linkedin`, `marketing/pustaka` | Not migrated in Phase 1 | Some become Phase 2 to 4 adapters; personal versions stay private |
+| `desain`, `motion-graphic`, `suara-ekspresif`, `personal-branding`, `isi-konteks`, `analitik-linkedin`, `marketing/pustaka` | Not migrated in Phase 1 | Generalized versions became Phase 2 to 4 adapters; personal versions stay private |
 
 ## What stayed private
 

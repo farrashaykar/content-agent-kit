@@ -8,7 +8,7 @@ Halaman ini merangkum cara memakai, memperbarui, dan menilai `content-agent-kit`
 
 `content-agent-kit` adalah playbook dan lapisan kualitas untuk agen konten. Satu brief dapat diolah menjadi banyak format dengan bukti yang terlacak, kontrak format yang bisa diuji, dan pemeriksaan anti-slop lewat skill `not-just-x`.
 
-Posisi Fase 1: inti teks dan CLI tanpa dependensi. Produksi visual, audio/video, serta publish dan analytics belum dimigrasikan dan tetap berada di roadmap.
+Status: inti teks Fase 1 dan CLI tanpa dependensi sudah berjalan. Fase 2 sampai 5 menambahkan adapter visual, audio/video, publishing dan analytics, paket bahasa Mandarin, empat paket format, GitHub Action, MCP, serta situs dokumentasi statis.
 
 ## Mulai cepat
 
@@ -167,8 +167,8 @@ Installer menyalin updater mandiri ke folder target. Salinan yang disunting loka
 
 | Set | Lokasi | Jumlah | Fungsi |
 |---|---|---|---|
-| Practice | `evals/cases/practice/` | 10 | Tuning prompt dan template |
-| Test resmi | `evals/cases/test/` | 13 | Hanya untuk pelaporan held-out; dikunci SHA-256 |
+| Practice | `evals/cases/practice/` | 96 | Tuning prompt dan template |
+| Test resmi | `evals/cases/test/` | 14 | Hanya untuk pelaporan held-out; dikunci SHA-256 |
 
 Jangan pernah melakukan tuning pada test resmi. Grader deterministik memeriksa format, fakta wajib, klaim terlarang, pola terlarang, aturan `not-just-x`, bahasa, ejaan, blocker, gap, dan fakta berubah. Pemeriksaan klaim dan pola terlarang kini mengabaikan frasa yang muncul di klausa bernegasi, misalnya "tidak ada bukti bahwa ... mengurangi kunjungan darurat". Runner model memakai model default OpenCode, bukan Claude Code. Hasil practice dan test dicatat terpisah di [`evals/RESULTS.md`](../../evals/RESULTS.md).
 
@@ -188,7 +188,7 @@ Repo ini adalah migrasi berhistori bersih dari workspace privat `konten`. Rekama
 
 ## Batas
 
-- Fase 1 hanya inti teks. Adapter visual, audio/video, dan publish belum ada.
+- Inti teks Fase 1 tetap menjadi pusat kit. Adapter visual, audio/video, publishing, dan analytics bersifat opsional dan berjalan lokal.
 - Lint format memeriksa bentuk, bukan kebenaran klaim.
 - Skor `not-just-x` bukan bukti siapa penulis teks.
 - Konten berisiko tinggi tetap membutuhkan tinjauan ahli manusia.

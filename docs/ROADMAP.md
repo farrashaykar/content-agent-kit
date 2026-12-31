@@ -27,14 +27,14 @@
 - [x] Pattern-based English and Indonesian spelling checker.
 - [x] Practice set, frozen official test set covering all 12 core formats, deterministic grader, optional OpenCode default-model runner.
 - [x] CI on Linux and Windows (hosted macOS runners were unavailable, so macOS is not in the required matrix); README switcher; link and visual checks; banner and real terminal demo.
-- [x] Publish public repository at `farrashaykar/content-agent-kit`, enable auto-merge, and allow GitHub Actions to create update pull requests. Tag and GitHub release `v0.1.0` were published by the maintainer.
+- [x] Publish public repository at `farrashaykar/content-agent-kit` and allow GitHub Actions to create update pull requests. Auto-merge is optional and unused; the sync workflow merges tested pull requests directly. Tag and GitHub release `v0.1.0` were published by the maintainer.
 
 ### Phase 1.1 hardening
 
 - [x] Move agents, workflows, prompts, and config inside `skills/content-agent-kit/` so the core skill is self-contained. Root now has eight areas: `skills`, `templates`, `tools`, `evals`, `examples`, `tests`, `docs`, `.github`.
 - [x] Add `compareFacts` name-boundary normalization so connector-only merges and splits of the same names are not treated as changed facts, while real name changes still fail.
 - [x] Spawn the evaluation runner without `shell: true`; on Windows invoke `cmd.exe` explicitly. Remove Node DEP0190 and shell argument risk.
-- [x] Split `sync-not-just-x` into a read-only `prepare` job and a write-only `open-pr` job that copies only the skill folder and manifest from an artifact. The write job requests auto-merge and merges the tested PR directly with squash when branch protection rules are absent, so no manual click is needed. Verified end to end with a restored older snapshot: PR #2 opened and merged automatically, then a no-op dispatch skipped the write job.
+- [x] Split `sync-not-just-x` into a read-only `prepare` job and a write-only `open-pr` job that copies only the skill folder and manifest from an artifact. The job opens a PR and squash-merges the tested snapshot; under the later `main-protection` ruleset it also approves the `action_required` test run and waits for the required checks (see the P1 item below). Verified end to end with a restored older snapshot: PR #2 opened and merged automatically, then a no-op dispatch skipped the write job.
 - [x] Pin GitHub Actions to full commit SHAs and add Dependabot for `github-actions`.
 - [x] Add managed skill installer, standalone `.content-agent-kit-update.mjs`, `kit update`, manifest hashes, and local-edit protection so users keep clones and installed copies current.
 - [x] Add `tools/lint.mjs`, `CODE_OF_CONDUCT.md`, issue templates, `CODEOWNERS`, private vulnerability reporting, GitHub topics/homepage, and `CITATION.cff` credit for Farras Haykar.

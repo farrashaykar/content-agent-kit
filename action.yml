@@ -1,9 +1,9 @@
 name: content-agent-kit content check
-description: Check changed Markdown content files in a pull request with format contracts, spelling, blockers, gaps, and not-just-x style rules.
+description: Check changed Markdown files in pull requests for format contracts, spelling, blockers, gaps, and not-just-x style rules.
 author: content-agent-kit contributors
 branding:
   icon: check-circle
-  color: teal
+  color: blue
 inputs:
   format:
     description: Format key from skills/content-agent-kit/config/formats.json, such as article, caption, landing-page, or support-reply.

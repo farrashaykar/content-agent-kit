@@ -4,6 +4,7 @@
 
 `content-agent-kit` runs locally. The runtime tools have no dependencies and make no network calls during validation, linting, tests, or normal content checks. Network access happens only in explicit commands and workflows:
 
+- `node tools/assets.mjs search`, which sends the search query to the public Openverse API
 - `node skills/not-just-x/scripts/paper.mjs --lookup`, which sends only DOI strings to public registries
 - `node evals/run.mjs`, which calls the default OpenCode model configured on your machine
 - `node tools/kit.mjs update`, `node tools/install-skills.mjs` without `--from`, and the installed `.content-agent-kit-update.mjs`, which fetch from GitHub over Git
@@ -20,7 +21,7 @@ Do not open a public issue for a vulnerability. Use [GitHub private vulnerabilit
 - Scripts run with your user permissions. Do not run forks of this kit with secrets in the environment.
 - The prompt files and workflows instruct agents not to publish, schedule, or send content without explicit human approval. Host permissions and platform rules remain your responsibility.
 - Prompt injection is tested in evaluation cases, but a crafted source can still try to steer an agent. Keep a human in the loop for high-stakes, legal, medical, financial, or reputational work.
-- Never commit API keys, tokens, private analytics, voice recordings, voice model weights, or personal data. Repository tests and `tools/lint.mjs` reject common secret patterns, audio/video artifacts, and personal context folders.
+- Never commit API keys, tokens, private analytics, voice recordings, voice model weights, or personal data. Repository tests reject common secret patterns, audio/video artifacts, and personal context folders; `tools/lint.mjs` checks JavaScript syntax, JSON validity, encoding, line endings, final newlines, and trailing whitespace.
 - The vendored `not-just-x` copy is synced from upstream. Do not edit it locally; report or fix issues upstream, then run the sync workflow.
 
 ## Auto-sync workflow

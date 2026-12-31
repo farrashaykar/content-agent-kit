@@ -24,6 +24,18 @@ test("action.yml is a composite action that runs the local content checker", () 
   assert.doesNotMatch(text, /uses:\s*actions\//);
 });
 
+test("action.yml metadata fits GitHub Marketplace limits", () => {
+  const text = readFileSync(join(ROOT, "action.yml"), "utf8");
+  const name = text.match(/^name:\s*(.+)$/m)?.[1]?.trim() ?? "";
+  const description = text.match(/^description:\s*(.+)$/m)?.[1]?.trim() ?? "";
+  const icon = text.match(/^\s+icon:\s*([a-z0-9-]+)\s*$/m)?.[1] ?? "";
+  const color = text.match(/^\s+color:\s*([a-z-]+)\s*$/m)?.[1] ?? "";
+  assert.ok(name.length > 0 && name.length <= 255, `name must be 1-255 characters, got ${name.length}`);
+  assert.ok(description.length > 0 && description.length <= 125, `description must be 1-125 characters, got ${description.length}`);
+  assert.match(icon, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, "branding.icon must be a Feather icon name");
+  assert.ok(["white", "yellow", "blue", "green", "orange", "red", "purple", "gray-dark"].includes(color), `branding.color must be an allowed Marketplace color, got ${color}`);
+});
+
 test("action CLI checks explicit files and fails on format errors", () => {
   const pass = spawnSync(process.execPath, [CLI, "--files", "examples/en/community-repair/final.md", "--format", "article", "--channel", "blog", "--json"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(pass.status, 0, pass.stderr);
