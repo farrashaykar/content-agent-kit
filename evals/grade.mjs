@@ -48,13 +48,24 @@ export function normalizeForFact(text) {
   return expanded.replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas)\b/gi, (word) => NUMBER_WORDS[word.toLowerCase()]);
 }
 
-const FACT_STOPWORDS = new Set(["a", "an", "the", "to", "of", "and", "in", "on", "for", "at", "from", "by", "with", "or", "di", "ke", "dari", "yang", "dan", "untuk", "pada", "dengan", "atau"]);
+const FACT_STOPWORDS = new Set(["a", "an", "the", "to", "of", "and", "in", "on", "for", "at", "from", "by", "with", "or", "am", "is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "di", "ke", "dari", "yang", "dan", "untuk", "pada", "dengan", "atau"]);
 
 function stemFactToken(token) {
   if (!/^\p{L}+$/u.test(token) || token.length <= 3) return token;
   let stem = token;
   if (/ies$/u.test(stem) && stem.length > 4) stem = `${stem.slice(0, -3)}y`;
   else if (/[^s]s$/u.test(stem)) stem = stem.slice(0, -1);
+  // Normalize common English inflections so active and passive wording over the same
+  // fact compare by root: "did not survey" matches "were not surveyed".
+  if (stem.endsWith("eed") && stem.length > 4) stem = stem.slice(0, -1);
+  else if (stem.endsWith("ied") && stem.length > 4) stem = `${stem.slice(0, -3)}y`;
+  else if (stem.endsWith("ed") && stem.length > 4) {
+    stem = stem.slice(0, -2);
+    if (/([b-df-hj-np-tv-z])\1$/.test(stem)) stem = stem.slice(0, -1);
+  } else if (stem.endsWith("ing") && stem.length > 5) {
+    stem = stem.slice(0, -3);
+    if (/([b-df-hj-np-tv-z])\1$/.test(stem)) stem = stem.slice(0, -1);
+  }
   // Normalize common Indonesian suffixes and active/passive prefixes so
   // "belum menghitung" and "belum dihitung" or "membuka" and "dibuka" compare by root.
   if (stem.endsWith("nya") && stem.length > 6) stem = stem.slice(0, -3);

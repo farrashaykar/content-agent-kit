@@ -125,6 +125,10 @@ test("required facts accept explicit accepted wordings separated by a pipe", () 
   assert.equal(gradeOutput(passiveCase, "Lokasi dibuka pada 5 Februari 2027.").checks.find((check) => check.name === "required_facts").pass, true);
   const suffixCase = { ...numberWordCase, language: "id", must_include: ["tiket"] };
   assert.equal(gradeOutput(suffixCase, "Tiketnya gratis untuk semua pengunjung.").checks.find((check) => check.name === "required_facts").pass, true);
+  const passiveVoiceCase = { ...numberWordCase, must_include: ["did not survey"] };
+  assert.equal(gradeOutput(passiveVoiceCase, "Residents who did not register were not surveyed.").checks.find((check) => check.name === "required_facts").pass, true);
+  const guaranteeCase = { ...numberWordCase, must_include: ["does not guarantee savings"] };
+  assert.equal(gradeOutput(guaranteeCase, "Savings are not guaranteed.").checks.find((check) => check.name === "required_facts").pass, true);
 });
 
 test("every required fact has at least one wording present in its case input", () => {

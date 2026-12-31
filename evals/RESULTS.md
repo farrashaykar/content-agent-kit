@@ -536,6 +536,10 @@ Three passing official outputs had advisory `not-just-x` findings outside their 
 - The four format-pack formats and Chinese output remain practice-only, not in the official set.
 - The Cycle 8 official cases are exposed by the published raw run. Before any Cycle 9 official run, move all 14 to practice and write fresh replacements.
 
+### Cycle 8 post-cycle matcher improvement
+
+After publishing the raw 12/14 result, required-fact token normalization was improved generically for English: auxiliary verbs (`do/does/did/be` forms) are ignored and common `-ed`/`-ing` inflections are stemmed before loose fact matching. As a result, `did not survey` matches `were not surveyed` and `does not guarantee savings` matches `Savings are not guaranteed`. The published `test-en-report-garden` output now regrades to pass without any case edit; the raw run remains 12/14 and the manual-review result remains 14/14. `test-id-policy-brief-air` still needs an explicit accepted-wording alias because `belum mengukur` and `belum menghitung` have different roots; future official cases should list such aliases before freezing. Unit tests cover the new English normalization.
+
 ## Policy for future cycles
 
 The current official set is frozen at 14 cases in [`test-lock.json`](test-lock.json): the Cycle 8 set covers all 12 core formats and all 11 channels by itself. If an official case becomes exposed, or a requirement or grader rule changes:
