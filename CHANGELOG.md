@@ -67,6 +67,7 @@ All notable changes to `content-agent-kit` are recorded here. The format follows
 - Auto-sync merged vendored `not-just-x` at `1eb3ae9` (78 files) through PR #8 on 30 December 2026; sync run `52733131378` auto-approved the PR test run and merged after all four required checks passed.
 - Auto-sync merged vendored `not-just-x` at `5a6443b` (95 files) through PR #9 on 31 December 2026; sync run `52819484522` auto-approved the PR test run and merged after all four required checks passed.
 - Auto-sync merged vendored `not-just-x` at `a3fda37` (95 files) through PR #10 on 31 December 2026; the scheduled sync auto-approved the PR test run and merged after all four required checks passed.
+- Auto-sync merged vendored `not-just-x` at `840945d` (95 files) through PR #11 on 31 December 2026; the scheduled sync auto-approved the PR test run and merged after all four required checks passed.
 - GitHub Action Marketplace metadata in `action.yml` now fits GitHub Marketplace limits (description under 125 characters, valid branding color). `docs/ACTION.md`, `README.md`, `README.id.md`, and `CONTRIBUTING.md` state that listing requires a maintainer to create a release in the GitHub web UI and tick the Marketplace checkbox; no Marketplace listing is claimed.
 
 ### Changed

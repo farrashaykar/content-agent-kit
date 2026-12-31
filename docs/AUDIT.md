@@ -8,7 +8,7 @@ Audit date: 29 December 2026. Updated 31 December 2026 with P0/P1 execution, Cyc
 - Public release/tag: `v0.1.0` exists; package version is `0.1.0`.
 - Core surface: 16 format contracts (12 core plus 4 format-pack formats), 11 channel profiles, English and Indonesian core, Chinese workspace language pack, zero runtime dependencies.
 - Evaluation surface: 96 practice cases (including all four format-pack formats, one Chinese article, and the rotated Cycle 2 to Cycle 7 official cases), 14 fresh Cycle 8 frozen official cases covering all 12 core formats and all 11 channels with lock, deterministic grader, eight published baseline cycles, raw runs, and an illustrative with-kit/without-kit practice comparison. Cycle 8 results: practice 90/96 first pass after one retried broken call, 94/96 after four practice aliases plus two prompt-clarification retests passing; official 12/14 raw (14/14 manual review, both misses confirmed exact-phrase false negatives); three passing official outputs had advisory `not-just-x` findings.
-- Vendored upstream `not-just-x`: manifest commit `a3fda37` (95 files; manifest `syncedAt` 30 December 2026, merged 31 December 2026); at original audit time it was `513e978` while upstream main was `9bfe59a`. Sync runs every 6 hours and on manual dispatch.
+- Vendored upstream `not-just-x`: manifest commit `840945d` (95 files; manifest `syncedAt` 30 December 2026, merged 31 December 2026); at original audit time it was `513e978` while upstream main was `9bfe59a`. Sync runs every 6 hours and on manual dispatch.
 - Market research: [`PEERS.md`](PEERS.md) records peer scope and a dated metric snapshot.
 
 ## Strengths
