@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { performance } from "node:perf_hooks";
 import { isMain } from "./cli.mjs";
-import { LANGUAGES, PRESETS, flagValue, loadConfig, positionals } from "./config.mjs";
+import { LANGUAGES, PRESETS, assertFlags, flagValue, loadConfig, positionals } from "./config.mjs";
 import { compare } from "./facts.mjs";
 import { CODE_FILES, MODES, inspect, resolveSelection, verdict } from "./slop.mjs";
 import { redactText, redactValue } from "./redact.mjs";
@@ -82,6 +82,7 @@ if (isMain(import.meta.url)) {
   let config = { file: null };
   try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), redactOn = args.includes("--redact");
+  try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--only", "--rules", "--skip", "--out"], flags: ["--stdin", "--json", "--redact"] }); } catch (e) { fail(e.message); }
   const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
   const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), outFlag = flagValue(args, "--out");
   if (cliMode === null) fail("Missing value for --mode");

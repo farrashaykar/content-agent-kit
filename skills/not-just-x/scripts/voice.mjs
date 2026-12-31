@@ -6,6 +6,7 @@
 // The numbers only describe habits. What the person cares about and how they argue has to be read, not counted.
 import { readFileSync } from "node:fs";
 import { isMain } from "./cli.mjs";
+import { assertFlags } from "./config.mjs";
 
 const PRONOUNS = {
   id: ["gue", "gua", "gw", "lo", "lu", "aku", "kamu", "saya", "anda", "kami", "kita"],
@@ -77,13 +78,25 @@ const quantile = (a, q) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, M
  * @returns {Record<string, any>}
  */
 export function profile(texts) {
-  const t = texts.map(prose).join("\n\n"), all = sentences(t), lengths = all.map((s) => s.split(/\s+/).length);
-  const words = t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [], per = (n, unit = 100) => Number(((n / (words.length || 1)) * unit).toFixed(2));
-  const lang = language(t), paragraphs = t.split(/\n\s*\n/).filter((p) => /\p{L}/u.test(p)), m = mean(lengths);
-  const pronouns = PRONOUNS[lang].map((p) => [p, words.filter((w) => w === p).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  const t = texts.map(prose).join("\n\n"), all = sentences(t), lang = language(t), cjk = lang === "zh" || lang === "ja";
+  const cjkWords = (s) => (s.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ?? 0) + (s.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, " ").match(/[\p{L}\p{N}'’]+/gu) ?? []).length;
+  const lengths = all.map((s) => (cjk ? cjkWords(s) : s.split(/\s+/).length));
+  const tokens = t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [], wordTotal = cjk ? cjkWords(t) : tokens.length;
+  const per = (n, unit = 100) => Number(((n / (wordTotal || 1)) * unit).toFixed(2));
+  const paragraphs = t.split(/\n\s*\n/).filter((p) => /\p{L}/u.test(p)), m = mean(lengths);
+  const pronounCounts = new Map();
+  if (cjk) {
+    let rest = t;
+    for (const p of [...PRONOUNS[lang]].sort((a, b) => b.length - a.length)) {
+      const re = new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gu"), hits = rest.match(re)?.length ?? 0;
+      if (hits) pronounCounts.set(p, hits);
+      rest = rest.replace(re, " ");
+    }
+  } else for (const w of tokens) pronounCounts.set(w, (pronounCounts.get(w) ?? 0) + 1);
+  const pronouns = PRONOUNS[lang].map((p) => [p, pronounCounts.get(p) ?? 0]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const contractions = count(t, CONTRACTION), full = count(t, FULL_FORM);
   return {
-    language: lang, words: words.length, sentences: all.length,
+    language: lang, words: wordTotal, sentences: all.length,
     sentenceLength: Number(m.toFixed(1)), shortest: quantile(lengths, 0.1), longest: quantile(lengths, 0.9),
     variation: Number((Math.sqrt(mean(lengths.map((x) => (x - m) ** 2))) / (m || 1)).toFixed(2)),
     sentencesPerParagraph: Number((all.length / (paragraphs.length || 1)).toFixed(1)),
@@ -127,11 +140,13 @@ export function differences(sample, draft) {
 
 if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--draft"), draftFile = at < 0 ? null : args[at + 1];
+  try { assertFlags(args, { value: ["--draft"], flags: ["--json"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1));
   if (!files.length || (at >= 0 && !draftFile)) { console.error("Usage: node voice.mjs sample.md [more samples] [--draft draft.md] [--json]"); process.exit(1); }
-  const read = (f) => readFileSync(f, "utf8"), sample = profile(files.map(read)), result = { sample };
+  const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+  const sample = profile(files.map(read)), result = { sample };
   if (draftFile) { result.draft = profile([read(draftFile)]); result.differences = differences(sample, result.draft); }
-  if (sample.words < 300) result.warning = `Only ${sample.words} words of samples. Below about 300 the numbers are unreliable, so trust your reading more.`;
+  if (sample.words < 300) result.warning = `Only ${sample.words} ${["zh", "ja"].includes(sample.language) ? "characters" : "words"} of samples. Below about 300 the numbers are unreliable, so trust your reading more.`;
   if (json) console.log(JSON.stringify(result, null, 2));
   else {
     if (result.warning) console.log(result.warning);

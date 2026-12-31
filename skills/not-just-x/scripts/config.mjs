@@ -57,6 +57,25 @@ export function positionals(args, valueFlags = VALUE_FLAGS) {
 }
 
 /**
+ * Throw on unknown --flags and on value flags that have no value after them.
+ * @param {string[]} args
+ * @param {{ value?: string[], flags?: string[] }} [spec]
+ * @returns {void}
+ */
+export function assertFlags(args, { value = [], flags = [] } = {}) {
+  const values = new Set(value), known = new Set([...value, ...flags]);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (!arg.startsWith("--")) continue;
+    if (!known.has(arg)) throw new Error(arg.includes("=") ? `Unknown flag ${arg}; pass the value as a separate argument` : `Unknown flag: ${arg}`);
+    if (values.has(arg)) {
+      if (i + 1 >= args.length) throw new Error(`Missing value for ${arg}`);
+      i++;
+    }
+  }
+}
+
+/**
  * Turn a comma-separated string or an array of strings into a clean selector list.
  * @param {string | string[] | undefined | null} value
  * @returns {string[]}

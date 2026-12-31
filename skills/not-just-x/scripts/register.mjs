@@ -5,6 +5,7 @@
 // The written guidance is in references/language/register.md.
 import { existsSync, readFileSync } from "node:fs";
 import { isMain } from "./cli.mjs";
+import { assertFlags } from "./config.mjs";
 import { language, prose } from "./voice.mjs";
 
 const ID_CASUAL = /(?<!\p{L})(nggak|enggak|gak|ga|banget|sih|dong|deh|kok|nih|tuh|kayak|gimana|udah|aja|cuma|bikin|emang|kalo|biar|ngerti|pake|gpp|gapapa|gabut|mager|bgt|yg|gmn|gitu|gini|kek|hehe|wkwk|ngopi|nginep|td|skrg|blm|udh|dgn|krn|jg|tp|knp)(?!\p{L})/giu;
@@ -85,6 +86,7 @@ const detail = (f) => (Array.isArray(f.terms) ? f.terms.join(", ") : f.from && f
 
 if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), json = args.includes("--json"), fail = args.includes("--fail");
+  try { assertFlags(args, { flags: ["--json", "--fail"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const files = args.filter((x) => !x.startsWith("--"));
   if (files.length !== 2) {
     console.error("Usage: node register.mjs before.md after.md [--json] [--fail]");

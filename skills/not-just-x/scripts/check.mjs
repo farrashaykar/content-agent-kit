@@ -4,7 +4,7 @@
 //   node check.mjs draft.md --mode content                 after you edit: compares the file with that copy
 //   node check.mjs original.md edited.md --mode content    the same for two files
 //   node check.mjs docs/a.md docs/b.md docs/c.md           three or more files: one report per file, code files get code mode
-//   cat draft.md | node check.mjs --stdin --lang id         force en, id or zh and read standard input
+//   cat draft.md | node check.mjs --stdin --lang id         force en, id, zh, ja, ko or fr and read standard input
 //   node check.mjs draft.md --preset caption                pick a mode by job name
 //   node check.mjs original.md edited.md --fail-on-facts --allow-facts "approved text"   hard gate: exit 3 on a changed fact outside the whitelist
 //   node check.mjs draft.md --only en-* --skip en-triads    run only a subset of rules (--rules is an alias for --only)
@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { compare } from "./facts.mjs";
-import { LANGUAGES, PRESETS, flagValue, loadConfig, parseSelectors, positionals } from "./config.mjs";
+import { LANGUAGES, PRESETS, assertFlags, flagValue, loadConfig, parseSelectors, positionals } from "./config.mjs";
 import { CODE_FILES, MODES, inspect, report, resolveSelection, selectionNote } from "./slop.mjs";
 import { redactText } from "./redact.mjs";
 
@@ -25,6 +25,7 @@ const fail = (message) => { if (message) console.error(`not-just-x: ${message}`)
 let config = { file: null };
 try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
 const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), start = args.includes("--start"), redactOn = args.includes("--redact");
+try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts"], flags: ["--start", "--stdin", "--json", "--redact", "--fail-on-facts"] }); } catch (e) { fail(e.message); }
 const say = (...parts) => console.log(...parts.map((part) => (redactOn && typeof part === "string" ? redactText(part) : part)));
 const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
 const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), failFlag = flagValue(args, "--fail-on"), allowFlag = flagValue(args, "--allow-facts");

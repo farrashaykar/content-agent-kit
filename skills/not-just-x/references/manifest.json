@@ -61,22 +61,33 @@
             "email updates"
           ]
         },
+        "newsletter": {
+          "file": "mediums/content/newsletter.md",
+          "when": "recurring newsletter issues, subject lines and reader updates",
+          "aliases": [
+            "newsletter",
+            "newsletters",
+            "buletin",
+            "newsletter warga",
+            "email newsletter",
+            "newsletter email",
+            "mailing list",
+            "substack"
+          ]
+        },
         "long-form": {
           "file": "mediums/content/long-form.md",
-          "when": "articles, newsletters, essays",
+          "when": "articles, essays and press releases",
           "aliases": [
             "article",
             "artikel",
-            "newsletter",
-            "buletin",
             "blog",
             "essay",
             "esai",
             "press release",
             "rilis pers",
             "siaran pers",
-            "long form",
-            "newsletter warga"
+            "long form"
           ]
         },
         "ads": {
@@ -357,18 +368,55 @@
             "changelog commit"
           ]
         },
+        "api-reference": {
+          "file": "mediums/code/api-reference.md",
+          "when": "API reference pages, endpoint docs, SDK docs, CLI help and config reference",
+          "aliases": [
+            "api reference",
+            "api docs",
+            "api documentation",
+            "referensi api",
+            "dokumentasi api",
+            "cli help",
+            "cli reference",
+            "command reference",
+            "config reference",
+            "referensi konfigurasi",
+            "sdk docs",
+            "endpoint docs"
+          ]
+        },
         "readme-docs": {
           "file": "mediums/code/readme-docs.md",
-          "when": "repo READMEs, CLI help and changelogs inside a codebase (not product docs or developer release notes)",
+          "when": "repo READMEs and changelogs inside a codebase (not API references or product docs)",
           "aliases": [
             "readme",
-            "cli help",
-            "api reference",
             "changelog",
             "kode",
             "codebase readme",
             "repo readme",
             "repo Readme"
+          ]
+        },
+        "quality": {
+          "file": "mediums/code/quality.md",
+          "when": "code quality reports, review checklists, static analysis summaries, technical debt and standards guidance",
+          "aliases": [
+            "code quality",
+            "code quality report",
+            "quality review",
+            "code audit",
+            "kualitas kode",
+            "audit kode",
+            "laporan kualitas kode",
+            "technical debt",
+            "utang teknis",
+            "standar kode",
+            "coding standards",
+            "secure coding",
+            "static analysis report",
+            "code review checklist",
+            "checklist review kode"
           ]
         },
         "errors-logs": {
