@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { extname } from "node:path";
 import { isMain } from "./cli.mjs";
+import { assertFlags } from "./config.mjs";
 import { redactText, redactValue } from "./redact.mjs";
 
 const SUPPORTED = new Set([".html", ".htm"]);
@@ -101,6 +102,7 @@ function report(result, redactOn) {
 
 if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact"), fail = args.includes("--fail");
+  try { assertFlags(args, { flags: ["--json", "--redact", "--fail"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const files = args.filter((x) => !x.startsWith("--"));
   if (!files.length) {
     console.error("Usage: node seo.mjs <file.html> [more.html] [--json] [--redact] [--fail]");

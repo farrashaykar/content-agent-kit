@@ -128,6 +128,8 @@ The only comment left gives a reason. Nobody said why it sleeps, so ask the user
 
 ## API reference, CLI help and test names
 
+For endpoint, SDK, CLI help and config reference entries, use `api-reference.md`. The rules below still apply to code-adjacent names and review text.
+
 - An API entry says what the function does, arguments and types, return value, errors thrown or returned, and side effects (writes, network, retries). Do not narrate the implementation line by line. Say what the caller must know.
 - CLI help says what the command does in the first line, then usage, flags with defaults, one example that runs. Keep exit codes and error strings that scripts match.
 - A test name says the behaviour and the condition: "rejects an expired token", not "test token 1" or "works". Keep the runner's naming style; do not rename tests or fixture strings unless asked.
@@ -137,6 +139,10 @@ The only comment left gives a reason. Nobody said why it sleeps, so ask the user
 ## Migration notes and deprecations
 
 A migration note says what changed, who is affected, what to do (with a command or code example), the deadline or version, and what happens if nothing changes. Put breaking changes first. Do not call a breaking change "seamless".
+
+## Code quality reviews
+
+For code quality reports, review checklists, static-analysis summaries, technical-debt notes and standards crosswalks, use `quality.md` and the checked global standards list in [docs/CODE-QUALITY.md](../../../../../docs/CODE-QUALITY.md). Quote the file, symbol and evidence; use a plain severity scale; separate facts from risks and preferences; and name a standard edition or requirement only when it is verified. A mapping to ISO/IEC 25010, ISO/IEC 5055, OWASP ASVS, CWE, SEI CERT or NIST SSDF is a review pointer, not a compliance claim. Ask for the smallest testable fix.
 
 ## Second pass for this medium
 

@@ -78,7 +78,10 @@ export function gitRoot(root = SKILL_ROOT) {
   if (top.status !== 0) return null;
   const dir = top.stdout.trim(), remote = git(dir, ["remote", "get-url", "origin"]);
   if (remote.status !== 0) return null;
-  return new RegExp(`${REPO.replace("/", "\\/")}(?:\\.git)?$`, "i").test(remote.stdout.trim()) ? dir : null;
+  const url = remote.stdout.trim().replace(/\/$/, "");
+  const repo = REPO.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const github = new RegExp(`^(?:https://github\\.com/|git@github\\.com:|ssh://git@github\\.com/)${repo}(?:\\.git)?$`, "i");
+  return github.test(url) ? dir : null;
 }
 
 /**
@@ -138,6 +141,7 @@ export async function download(tag) {
  * @returns {Promise<number>}
  */
 export async function main(argv = process.argv.slice(2), deps = {}) {
+  for (const a of argv) if (!["--apply", "--json", "--version"].includes(a)) throw new Error(`Unknown flag: ${a}`);
   const root = deps.root ?? SKILL_ROOT, log = deps.log ?? console.log, error = deps.error ?? console.error;
   const check = deps.check ?? latestVersion, findGit = deps.findGit ?? gitRoot, pull = deps.pull ?? ((cwd) => git(cwd, ["pull", "--ff-only"])), fetchRelease = deps.fetchRelease ?? download, version = deps.version ?? localVersion;
   const installed = version(root);

@@ -7,6 +7,7 @@
 // and many real sources, most of all Indonesian books, theses and regulations, have no DOI.
 import { readFileSync } from "node:fs";
 import { isMain } from "./cli.mjs";
+import { assertFlags } from "./config.mjs";
 import { toNumber } from "./facts.mjs";
 
 // --- p-values -----------------------------------------------------------------------------------------------------------------
@@ -187,8 +188,10 @@ export async function lookup(doi, entry = "", get = fetch) {
 
 if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), files = args.filter((x) => !x.startsWith("--"));
+  try { assertFlags(args, { flags: ["--lookup", "--json"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   if (files.length !== 1) { console.error("Usage: node paper.mjs draft.md [--lookup] [--json]"); process.exit(1); }
-  const r = check(readFileSync(files[0], "utf8"));
+  const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+  const r = check(read(files[0]));
   if (args.includes("--lookup")) { r.lookup = []; for (const d of r.dois) { try { r.lookup.push(await lookup(d, r.references.find((e) => e.text.includes(d))?.text)); } catch (e) { r.lookup.push({ doi: d, level: "check", message: `not checked: ${e.message}` }); } await wait(250); } }
   if (args.includes("--json")) console.log(JSON.stringify(r, null, 2));
   else {

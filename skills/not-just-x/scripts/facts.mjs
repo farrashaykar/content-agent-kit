@@ -9,6 +9,7 @@
 // "must" became "should", "12%" became "about 12%"), or a number now counts something else.
 import { readFileSync } from "node:fs";
 import { isMain } from "./cli.mjs";
+import { assertFlags } from "./config.mjs";
 import { redactText, redactValue } from "./redact.mjs";
 
 const words = (s) => s.split("|");
@@ -443,9 +444,12 @@ export function compare(before, after) {
 }
 
 if (isMain(import.meta.url)) {
-  const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact"), files = args.filter((x) => !x.startsWith("--"));
+  const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact");
+  try { assertFlags(args, { flags: ["--json", "--redact"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); console.error("Usage: node facts.mjs before.md after.md [--json] [--redact]"); process.exit(1); }
+  const files = args.filter((x) => !x.startsWith("--"));
   if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json] [--redact]"); process.exit(1); }
-  const r = compare(...files.map((f) => readFileSync(f, "utf8")));
+  const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+  const r = compare(...files.map(read));
   const view = (s) => redactOn ? redactText(s) : s;
   if (json) console.log(JSON.stringify(redactOn ? redactValue(r) : r, null, 2));
   else {

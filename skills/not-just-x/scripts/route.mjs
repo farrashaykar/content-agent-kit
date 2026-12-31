@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isMain } from "./cli.mjs";
+import { assertFlags } from "./config.mjs";
 
 const SKILL_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_REFS = join(SKILL_ROOT, "references");
@@ -164,12 +165,13 @@ export function routeQuery(text, { drafts = [], refsDir = DEFAULT_REFS, top = 3 
 
 function main() {
   const argv = process.argv.slice(2); let top = 3, refsDir = DEFAULT_REFS, json = false; const drafts = [], words = [];
+  try { assertFlags(argv, { value: ["--top", "--refs", "--draft"], flags: ["--json"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--json") json = true;
-    else if (a === "--top") top = Math.max(1, Number(argv[++i]) || 3);
+    else if (a === "--top") { const n = Number(argv[++i]); if (!Number.isFinite(n) || n < 1) { console.error("not-just-x: --top must be a positive number"); process.exit(1); } top = Math.floor(n); }
     else if (a === "--refs") refsDir = argv[++i];
-    else if (a === "--draft") drafts.push(readFileSync(argv[++i], "utf8"));
+    else if (a === "--draft") { const f = argv[++i]; try { drafts.push(readFileSync(f, "utf8")); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } }
     else words.push(a);
   }
   const query = words.join(" ").trim();
