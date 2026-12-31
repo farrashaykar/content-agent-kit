@@ -131,37 +131,45 @@ export async function download(tag) {
   } catch (e) { rmSync(tmp, { recursive: true, force: true }); throw e; }
 }
 
-async function main() {
-  const argv = process.argv.slice(2);
-  const installed = localVersion();
-  if (argv.includes("--version")) { console.log(installed); return; }
+/**
+ * Run the update CLI or one of its modes.
+ * @param {string[]} [argv]
+ * @param {{ root?: string, log?: (line: string) => void, error?: (line: string) => void, check?: () => Promise<{ version: string, tag: string }>, findGit?: (root: string) => string | null, pull?: (cwd: string) => { status: number | null, stdout?: string, stderr?: string }, fetchRelease?: (tag: string) => Promise<{ tmp: string, skill: string }>, version?: (root: string) => string }} [deps]
+ * @returns {Promise<number>}
+ */
+export async function main(argv = process.argv.slice(2), deps = {}) {
+  const root = deps.root ?? SKILL_ROOT, log = deps.log ?? console.log, error = deps.error ?? console.error;
+  const check = deps.check ?? latestVersion, findGit = deps.findGit ?? gitRoot, pull = deps.pull ?? ((cwd) => git(cwd, ["pull", "--ff-only"])), fetchRelease = deps.fetchRelease ?? download, version = deps.version ?? localVersion;
+  const installed = version(root);
+  if (argv.includes("--version")) { log(installed); return 0; }
   let latest;
-  try { latest = await latestVersion(); } catch (e) { console.error(`Could not check GitHub: ${e.message}`); process.exitCode = 1; return; }
+  try { latest = await check(); } catch (e) { error(`Could not check GitHub: ${e.message}`); return 1; }
   const available = newer(latest.version, installed), ahead = newer(installed, latest.version);
-  if (argv.includes("--json")) { console.log(JSON.stringify({ installed, latest: latest.version, updateAvailable: available, localAhead: ahead, repo: REPO })); return; }
+  if (argv.includes("--json")) { log(JSON.stringify({ installed, latest: latest.version, updateAvailable: available, localAhead: ahead, repo: REPO })); return 0; }
   if (!available) {
-    console.log(ahead ? `not-just-x ${installed} is ahead of the latest release ${latest.version}.` : `not-just-x ${installed} is up to date.`);
-    return;
+    log(ahead ? `not-just-x ${installed} is ahead of the latest release ${latest.version}.` : `not-just-x ${installed} is up to date.`);
+    return 0;
   }
   if (!argv.includes("--apply")) {
-    console.log(`not-just-x ${latest.version} is available (installed ${installed}). Update with: node "${join(SKILL_ROOT, "scripts", "update.mjs")}" --apply`);
-    return;
+    log(`not-just-x ${latest.version} is available (installed ${installed}). Update with: node "${join(root, "scripts", "update.mjs")}" --apply`);
+    return 0;
   }
-  const repo = gitRoot();
+  const repo = findGit(root);
   if (repo) {
-    const r = git(repo, ["pull", "--ff-only"]);
+    const r = pull(repo);
     if (r.status !== 0) throw new Error(`git pull failed: ${(r.stderr || r.stdout || "").trim()}`);
-    console.log(`Updated not-just-x ${installed} -> ${localVersion()} in ${repo}.`);
-    return;
+    log(`Updated not-just-x ${installed} -> ${version(root)} in ${repo}.`);
+    return 0;
   }
-  const { tmp, skill } = await download(latest.tag);
+  const { tmp, skill } = await fetchRelease(latest.tag);
   try {
     if (!existsSync(join(skill, "VERSION")) || parseVersion(readFileSync(join(skill, "VERSION"), "utf8"))?.join(".") !== latest.version) throw new Error(`release ${latest.tag} does not contain version ${latest.version}`);
-    syncDir(skill, SKILL_ROOT);
-    console.log(`Updated not-just-x ${installed} -> ${latest.version} in ${SKILL_ROOT}.`);
+    syncDir(skill, root);
+    log(`Updated not-just-x ${installed} -> ${latest.version} in ${root}.`);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
+  return 0;
 }
 
 if (isMain(import.meta.url)) {
-  try { await main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
+  try { const code = await main(); if (code) process.exitCode = code; } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
