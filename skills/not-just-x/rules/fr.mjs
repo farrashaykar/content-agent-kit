@@ -45,10 +45,17 @@ const rules = [
   },
   {
     id: "fr-formal-pile", strength: 2,
-    why: "Report-style phrases take many words to say one thing.", fix: "Use the plain verb, or say who does what by when.",
-    find: /il est important de (?:noter|souligner|rappeler|préciser)|il convient de (?:noter|souligner|préciser)|force est de constater|il va sans dire|nous vous prions de bien vouloir|nous vous remercions par avance|dans le cadre de (?:notre|ce|vos)[^.\n]{0,30}|au niveau de la[^.\n]{0,20}/giu,
-    examples: [["Il est important de noter que, dans le cadre de notre démarche, il convient de souligner les bénéfices de ce dispositif.", "Le dispositif raccourcit le délai de remboursement de 5 à 2 jours."], ["Nous vous prions de bien vouloir nous confirmer votre présence avant vendredi.", "Confirmez votre présence avant vendredi."]],
-    fine: ["Il faut apporter la facture pour être remboursé.", "Le train part de la voie 4."],
+    why: "Report-style phrases, or stacked politeness, take many words to say one thing; one ordinary polite sentence is normal French.", fix: "Use the plain verb, or say who does what by when; keep ordinary courtesy when the register needs it.",
+    measure: (doc) => {
+      const hard = [], polite = [];
+      for (const s of doc.sentences) {
+        for (const m of s.text.matchAll(/il est important de (?:noter|souligner|rappeler|préciser)|il convient de (?:noter|souligner|préciser)|force est de constater|il va sans dire|dans le cadre de (?:notre|ce|vos)[^.\n]{0,30}|au niveau de la[^.\n]{0,20}/giu)) hard.push({ index: s.index + m.index, quote: m[0] });
+        for (const m of s.text.matchAll(/nous vous prions de bien vouloir|nous vous remercions par avance/giu)) polite.push({ index: s.index + m.index, quote: m[0] });
+      }
+      return hard.length ? hard : polite.length >= 2 ? polite : [];
+    },
+    examples: [["Il est important de noter que, dans le cadre de notre démarche, il convient de souligner les bénéfices de ce dispositif.", "Le dispositif raccourcit le délai de remboursement de 5 à 2 jours."], ["Nous vous prions de bien vouloir nous confirmer votre présence avant vendredi. Nous vous remercions par avance.", "Confirmez votre présence avant vendredi."]],
+    fine: ["Il faut apporter la facture pour être remboursé.", "Le train part de la voie 4.", "Nous vous remercions par avance.", "Nous vous prions de bien vouloir confirmer votre présence."],
   },
   {
     id: "fr-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],
@@ -59,10 +66,10 @@ const rules = [
   },
   {
     id: "fr-hope-ending", strength: 2,
-    why: "The text ends on a hope or a cheer for everyone.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /j['’]espère que (?:cela|ceci|ces)[^.]{0,30}(?:aidera|servira)|n['’]hésitez pas à (?:partager|commenter|diffuser)|ensemble (?:nous|on) (?:pouvons|allons)|(?:bonne|excellente) (?:continuation|route|journée)[^.]*[.!]?$/iu.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
-    examples: [["Les fichiers seront partagés vendredi. J'espère que cela vous aidera, et n'hésitez pas à partager !", "Les fichiers seront partagés vendredi."], ["Le dossier est prêt. Bonne continuation à toutes et à tous !", "Le dossier est prêt."]],
-    fine: ["Le train part à 8 h 10.", "Le fichier sera partagé vendredi."],
+    why: "The text ends on a cheer or a generic hope rather than a fact or next step; simple courtesy stays.", fix: "End on the last fact, or what happens next and when; keep ordinary courtesy when the register needs it.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /j['’]espère que (?:cela|ceci|ces)[^.]{0,30}(?:aidera|servira)|n['’]hésitez pas à (?:partager|commenter|diffuser)|ensemble[ ,]+(?:nous|on) (?:pouvons|allons)/iu.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["Les fichiers seront partagés vendredi. J'espère que cela vous aidera, et n'hésitez pas à partager !", "Les fichiers seront partagés vendredi."], ["Le dossier est prêt. Ensemble, nous allons réussir !", "Le dossier est prêt."]],
+    fine: ["Le train part à 8 h 10.", "Le fichier sera partagé vendredi.", "Bonne journée.", "Bonne continuation.", "Nous vous remercions par avance."],
   },
   {
     id: "fr-thanks-closer", strength: 2,
@@ -94,9 +101,9 @@ const rules = [
   },
   {
     id: "fr-empty-cta", strength: 2, onlyIn: ["general", "content", "product"],
-    why: "A comment or follow prompt that fits any post.", fix: "Stop at the last real point, or ask for one thing you really need.",
-    find: /qu['’]en pensez-vous|dites-moi en commentaire|commentez ci-dessous|abonnez-vous|likez et partagez|n['’]oubliez pas de (?:liker|partager|vous abonner)|partagez si vous êtes d['’]accord/giu,
-    examples: [["Qu'en pensez-vous ? Dites-moi en commentaire et n'oubliez pas de liker et partager !", "L'adresse du magasin est 3 rue de la Gare."], ["Abonnez-vous et likez et partagez cet article !", "Le prochain atelier aura lieu le 8 novembre."]],
+    why: "A comment, follow or generic contact prompt that fits any post.", fix: "Stop at the last real point, or ask for one thing you really need.",
+    find: /qu['’]en pensez-vous|dites-moi en commentaire|commentez ci-dessous|abonnez-vous|likez et partagez|n['’]oubliez pas de (?:liker|partager|vous abonner)|partagez si vous êtes d['’]accord|n['’]hésitez pas à (?:nous )?contacter|contactez-nous dès (?:aujourd'hui|maintenant)/giu,
+    examples: [["Qu'en pensez-vous ? Dites-moi en commentaire et n'oubliez pas de liker et partager !", "L'adresse du magasin est 3 rue de la Gare."], ["Abonnez-vous et likez et partagez cet article !", "Le prochain atelier aura lieu le 8 novembre."], ["L'essai gratuit est ouvert jusqu'au 15 avril. N'hésitez pas à nous contacter dès aujourd'hui !", "L'essai gratuit est ouvert jusqu'au 15 avril."]],
     fine: ["Si vous avez une question, posez-la à l'accueil.", "L'adresse est 3 rue de la Gare."],
   },
   {

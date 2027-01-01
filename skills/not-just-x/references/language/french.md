@@ -17,16 +17,16 @@ Le français est en beta. Les règles et exemples viennent de l'usage français,
 | Popularité sans preuve | « Des milliers d'entreprises nous font confiance », « Leader du marché », « N°1 en France » | Donner le nombre de clients ou la source ; sinon retirer l'affirmation |
 | Source vague | « Selon une étude », « Les experts recommandent », « Beaucoup de gens pensent » | Nommer la source ou retirer l'affirmation |
 | Tiret dramatique | « Le prix est bas — les fonctions sont nombreuses — le support suit » | Des points et des virgules ; garder un tiret pour une vraie interruption |
-| Fin pleine d'espoir | « J'espère que cela vous aidera », « N'hésitez pas à partager », « Bonne continuation ! » | Finir sur le dernier fait ou la prochaine étape datée |
+| Fin pleine d'espoir | « J'espère que cela vous aidera », « N'hésitez pas à partager », « Ensemble, nous allons réussir ! » | Finir sur le dernier fait ou la prochaine étape datée |
 | Remerciement de fin | « Merci de votre lecture », « J'espère que cet article vous a plu », « À bientôt pour un prochain article » | Finir sur le dernier fait ou la prochaine étape datée |
-| Appel générique | « Qu'en pensez-vous ? », « Commentez ci-dessous », « Abonnez-vous » | S'arrêter au dernier point concret ; une seule demande si elle est utile |
+| Appel générique | « Qu'en pensez-vous ? », « Commentez ci-dessous », « Abonnez-vous », « Contactez-nous dès aujourd'hui ! », « N'hésitez pas à nous contacter » | S'arrêter au dernier point concret ; une seule demande si elle est utile |
 | Hedges empilés | « Cela pourrait peut-être avoir un impact » | Un seul hedge, ou le chiffre et la limite |
 | Certitude excessive | « N'est rien d'autre qu'une révolution », « Il ne fait aucun doute que », « Sans l'ombre d'un doute » | Dire ce qui a changé et de combien |
 | Reste de chatbot | « En tant qu'IA », « Voici quelques conseils », « N'hésitez pas à demander » | Supprimer et commencer par la réponse |
 
 ## Ce qui n'est pas un problème
 
-La politesse (« vous », « nous vous prions », « cordialement »), les connecteurs (« cependant », « en effet », « par ailleurs »), les tournures passives et les mots précis ne sont pas des défauts. Ne pas ajouter d'argot, d'emoji ou d'abréviations que l'auteur n'utilise pas.
+La politesse (« vous », « nous vous prions », « cordialement »), les formules simples (« Bonne journée », « Nous vous remercions par avance »), les connecteurs (« cependant », « en effet », « par ailleurs »), les tournures passives et les mots précis ne sont pas des défauts. Ne pas ajouter d'argot, d'emoji ou d'abréviations que l'auteur n'utilise pas.
 
 ## Ton et registre
 
@@ -48,27 +48,33 @@ La politesse (« vous », « nous vous prions », « cordialement »), les conne
 
 **Ouverture**
 
-> Original : À l'ère du numérique, la transformation digitale est devenue indispensable pour les entreprises. Cet article présente les enjeux.
+> Original : À l'ère du numérique, la transformation digitale est devenue indispensable pour les entreprises. Depuis mars, les notes de frais passent en ligne et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier. Cet article présente les enjeux.
 >
 > Réécrit : Depuis mars, les notes de frais passent en ligne et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
 
 **Style de rapport**
 
-> Original : Il est important de noter que le dispositif permet d'améliorer les délais. Nous vous prions de bien vouloir le consulter.
+> Original : Il est important de noter que le dispositif permet d'améliorer les délais. Le dispositif réduit le délai de remboursement de cinq à deux jours. Le formulaire est ouvert jusqu'au 30 juin. Nous vous prions de bien vouloir le consulter.
 >
 > Réécrit : Le dispositif réduit le délai de remboursement de cinq à deux jours. Le formulaire est ouvert jusqu'au 30 juin.
 
 **Annonce de sommaire**
 
-> Original : Dans cet article, nous allons voir comment réduire vos notes de frais en cinq étapes. Plongeons ensemble dans les étapes clés.
+> Original : Dans cet article, nous allons voir comment réduire vos notes de frais en cinq étapes. Depuis mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier. Plongeons ensemble dans les étapes clés.
 >
-> Réécrit : En mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
+> Réécrit : Les notes de frais se font en cinq étapes : depuis mars, elles passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
 
 **Remerciement de fin**
 
 > Original : Le dossier est prêt. Merci de votre lecture.
 >
 > Réécrit : Le dossier est prêt.
+
+**Annonce, faits et limites**
+
+> Original : Grâce à notre solution innovante, le temps de traitement peut baisser de 40 % au maximum, soit environ deux heures par semaine. Des milliers d'entreprises nous font confiance. L'essai gratuit est ouvert jusqu'au 15 avril et l'accueil répond du lundi au vendredi, de 10 h à 17 h. N'hésitez pas à nous contacter dès aujourd'hui !
+>
+> Réécrit : Le temps de traitement peut baisser de 40 % au maximum, soit environ deux heures par semaine. L'essai gratuit est ouvert jusqu'au 15 avril et l'accueil répond du lundi au vendredi, de 10 h à 17 h.
 
 ## Typographie
 

@@ -1,12 +1,14 @@
 #!/usr/bin/env node
-// Checks GitHub for a newer not-just-x and optionally updates this skill folder in place.
+// Checks GitHub for a newer not-just-x and optionally updates only this skill folder in place.
 //   node scripts/update.mjs            show installed and latest version
-//   node scripts/update.mjs --apply    update this folder (git pull in a clone, or download the release)
+//   node scripts/update.mjs --apply    download the exact checked release and sync only this skill folder
 //   node scripts/update.mjs --json     print the check as JSON
 //   node scripts/update.mjs --version  print the installed version
-// Only this script uses the network. It never sends your texts or any other local data.
+// Only this script uses the network. It never sends your texts or any other local data. The update CLI never runs git; the exported
+// read-only gitRoot() diagnostic helper calls git rev-parse only when a caller imports it, and the CLI never calls it. It writes a
+// temporary download/extract folder under the OS temp directory, removes it in a finally block, and syncs files only inside the skill folder.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,7 +71,8 @@ function git(cwd, args) {
   return spawnSync("git", args, { cwd, encoding: "utf8" });
 }
 /**
- * Return the git top-level folder when it is a clone of this repository, otherwise null.
+ * Diagnostic helper: return the git top-level folder when it is a clone of this repository, otherwise null.
+ * The update CLI never runs git or changes a parent repository; only this exported read-only diagnostic helper calls git rev-parse.
  * @param {string} [root]
  * @returns {string | null}
  */
@@ -86,18 +89,33 @@ export function gitRoot(root = SKILL_ROOT) {
 
 /**
  * Copy every file from `from` into `to` and remove files and empty folders in `to` that are no longer in `from`.
+ * Refuses symlinks and paths outside the target so an update stays folder-local.
  * @param {string} from
  * @param {string} to
  * @returns {void}
  */
 export function syncDir(from, to) {
   const walk = (dir, base) => readdirSync(dir).flatMap((name) => {
-    const p = join(dir, name);
-    return statSync(p).isDirectory() ? walk(p, base) : [relative(base, p).split("\\").join("/")];
+    const p = join(dir, name), st = lstatSync(p);
+    if (st.isSymbolicLink()) throw new Error(`refusing symlink in update: ${relative(base, p)}`);
+    return st.isDirectory() ? walk(p, base) : [relative(base, p).split("\\").join("/")];
   });
+  if (existsSync(to)) {
+    const st = lstatSync(to);
+    if (st.isSymbolicLink() || !st.isDirectory()) throw new Error(`refusing unsafe skill folder: ${to}`);
+  }
   const files = walk(from, from), keep = new Set(files);
   for (const f of files) {
+    if (!f || f.startsWith("../") || f.startsWith("/") || /^[a-zA-Z]:/.test(f)) throw new Error(`refusing unsafe path in update: ${f}`);
+    let parent = to;
+    for (const part of f.split("/").slice(0, -1)) {
+      parent = join(parent, part);
+      if (!existsSync(parent)) continue;
+      const st = lstatSync(parent);
+      if (st.isSymbolicLink() || !st.isDirectory()) throw new Error(`refusing unsafe target path in update: ${relative(to, parent)}`);
+    }
     const dest = join(to, f);
+    if (existsSync(dest) && lstatSync(dest).isSymbolicLink()) throw new Error(`refusing unsafe target file in update: ${f}`);
     mkdirSync(dirname(dest), { recursive: true });
     cpSync(join(from, f), dest);
   }
@@ -106,7 +124,7 @@ export function syncDir(from, to) {
     const prune = (dir) => {
       for (const name of readdirSync(dir)) {
         const p = join(dir, name);
-        if (statSync(p).isDirectory()) { prune(p); if (readdirSync(p).length === 0) rmSync(p, { recursive: true, force: true }); }
+        if (lstatSync(p).isDirectory()) { prune(p); if (readdirSync(p).length === 0) rmSync(p, { recursive: true, force: true }); }
       }
     };
     prune(to);
@@ -137,13 +155,13 @@ export async function download(tag) {
 /**
  * Run the update CLI or one of its modes.
  * @param {string[]} [argv]
- * @param {{ root?: string, log?: (line: string) => void, error?: (line: string) => void, check?: () => Promise<{ version: string, tag: string }>, findGit?: (root: string) => string | null, pull?: (cwd: string) => { status: number | null, stdout?: string, stderr?: string }, fetchRelease?: (tag: string) => Promise<{ tmp: string, skill: string }>, version?: (root: string) => string }} [deps]
+ * @param {{ root?: string, log?: (line: string) => void, error?: (line: string) => void, check?: () => Promise<{ version: string, tag: string }>, fetchRelease?: (tag: string) => Promise<{ tmp: string, skill: string }>, version?: (root: string) => string }} [deps]
  * @returns {Promise<number>}
  */
 export async function main(argv = process.argv.slice(2), deps = {}) {
   for (const a of argv) if (!["--apply", "--json", "--version"].includes(a)) throw new Error(`Unknown flag: ${a}`);
   const root = deps.root ?? SKILL_ROOT, log = deps.log ?? console.log, error = deps.error ?? console.error;
-  const check = deps.check ?? latestVersion, findGit = deps.findGit ?? gitRoot, pull = deps.pull ?? ((cwd) => git(cwd, ["pull", "--ff-only"])), fetchRelease = deps.fetchRelease ?? download, version = deps.version ?? localVersion;
+  const check = deps.check ?? latestVersion, fetchRelease = deps.fetchRelease ?? download, version = deps.version ?? localVersion;
   const installed = version(root);
   if (argv.includes("--version")) { log(installed); return 0; }
   let latest;
@@ -156,13 +174,6 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   }
   if (!argv.includes("--apply")) {
     log(`not-just-x ${latest.version} is available (installed ${installed}). Update with: node "${join(root, "scripts", "update.mjs")}" --apply`);
-    return 0;
-  }
-  const repo = findGit(root);
-  if (repo) {
-    const r = pull(repo);
-    if (r.status !== 0) throw new Error(`git pull failed: ${(r.stderr || r.stdout || "").trim()}`);
-    log(`Updated not-just-x ${installed} -> ${version(root)} in ${repo}.`);
     return 0;
   }
   const { tmp, skill } = await fetchRelease(latest.tag);

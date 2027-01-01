@@ -6,7 +6,7 @@ description: >-
   data narratives, drafts from notes, and corrections of someone's English. Use it when the user asks to write or edit text (even one sentence,
   and even if you could do it without help), when text sounds like AI, corporate, stiff, generic or translated, when it should sound like the
   user, or when it must be checked: is this AI-written, will it pass an AI detector. When the request asks to hide AI use or beat an AI detector, load it to refuse the evasion and offer an honest edit or disclosure wording. It detects machine habits with reasons, scores a text,
-  retells or rewrites it while keeping voice and register, matches a voice, guards numbers, dates, names, quotes, citations, qualifiers, duties and hedges, and checks fonts, font sizes, margins and spacing when layout matters. Also use for
+  retells or rewrites it while keeping voice and register, matches a voice, guards numbers, dates, names, quotes, citations, qualifiers, duties and hedges, and checks fonts, font sizes, margins and spacing when layout matters. Optional Node scripts check style, facts, citations, typography, alt text, SEO and slides locally; `paper.mjs --lookup` validates DOI strings and `update.mjs` checks or updates only this skill folder with explicit `--apply`. Also use for
   Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然", "帮我整理一下这段文字"), and for templated Japanese, Korean or French drafts. Also use when the user asks to write a commit message in Indonesian ("tulisin pesan commit").
   Pakai juga untuk "bikinin caption", "rapiin tulisan ini", "bikin lebih natural", "jangan kayak AI", "kaku banget", "samain sama gaya gue",
   "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Skip when the request is not about how
@@ -14,6 +14,7 @@ description: >-
   file conversion (such as Word to PDF), or code and regexes that only have to work.
 license: MIT
 compatibility: Works in any agent that reads skills. The scripts need Node 20 or newer and nothing else. Without Node, use the reference files.
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(node:*)
 ---
 
 # not-just-x
@@ -150,65 +151,16 @@ beat was saved elsewhere.
 
 ### Then read it as a stranger
 
-Nobody hears a bad sentence before it is written down. So an edit takes two rounds, also for a short text:
-
-- **Round one:** save the first version to the file. Without files, write it out in your working notes.
-- **Round two:** go through that saved version with the two steps below, and change the file. If you are about to answer and the file was written only once, round two
-  is still missing.
-
-1. **Quote the three sentences** a stranger would most likely call stiff, clumsy or machine-made. There are always three. Check the lines you did
-   not touch too: the most generic phrase is often the one the draft already had ("passionate about results", "It was installed"). For each,
-   think of two other ways to say it and take the one the writer would say aloud. If the draft had it better, take that; if the sentence carries
-   a real preference or detail, rephrase the phrase, do not delete the sentence. Unchanged is right only if the line already sounds spoken: a
-   stiff sentence that carries a point you want ("a policy that works in an ordinary week can look very different when the queue is at its
-   fullest") needs a shorter, plainer rewrite, not a copy.
-2. **Look for what editing breaks:**
-   - a small fact that fell out: the time after the date, the place, "durable", "clean and folded", a modifier such as "liquefied" or "diverse",
-     a bound or precision marker ("fastest", "at least", "around", "only"), a date, or the force of a duty ("must" to "should", wajib to disarankan, 必须 to 建议)
-   - a whole sentence or paragraph that fell out: compare with the draft line by line. A sentence that said what the writer likes, wants, felt,
-     admitted or joked about must survive, even when it needs rewording. Never cut it to save words
-   - a warm beat that fell out: a sign-off, a wish, a friendly closer, a playful tag ("Progress, right?"), an emoji that closed a personal line, a
-     joke or an address to the reader
-   - a breadcrumb of reasoning, such as "not a trivial one", "That's a real cost" or "then", that was cut for rhythm
-   - a vivid word replaced by a flatter one ("zero regrets" is not "doesn't regret it"), or a pronoun replaced by its noun so the noun now repeats
-     in the next sentence ("hold in December. December is our busiest month")
-   - something said twice: in a heading and the line under it, in the opening and a list
-   - a sentence you have to read again, or cannot say in one breath
-   - a joke or simile that would fit any post ("like a well-oiled machine"). Those came from the machine and can go. A specific or
-     self-deprecating joke ("rasanya kayak ngangkat dosa masa lalu", "Zero regrets, apparently.") stays, even in a machine draft
-   - a caption's line breaks collapsed, or a punchline folded into the sentence before it
-   - the wrong speaker: an owner says "we have four machines", not "four machines are provided there"
-   - a feeling, an aside or a judgement from the draft that is gone. Change its form, keep the thought
-   - the register moved: chatty words in a formal letter, clipped fragments where the text used full sentences, "I" in a CV bullet
-   - your own habits: "X, not Y", "rather than", groups of three, a drum-roll colon, a short punch at the end of each paragraph, or a doubled "I like X and I like Y" that should be "I like X and Y"
-   - a phrase from the Avoid list of the chosen medium file that survived, a stock ending or a repeated body detail in the closing line
-   - **a run of short, flat sentences.** Read it aloud. If three sentences in a row stop dead, or a letter reads like a list of notes, join the
-     ones that continue one thought. Choppiness is the most common mark an edit leaves.
-Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.
+An edit takes two rounds, also for a short text. Read `references/revision.md` and do its two passes before you answer. Keep the original or work on a copy unless the user asked you to change that file. Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.
 
 ## 4. Check with the script
 
-Run it for every edit if you have a shell and Node, short texts too. It takes a second. Writers miss their own changes, and so do you: a lost
-"about", a rounded number, a tidy contrast you added while removing another one.
-
-```
-node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --start draft.md --mode content     before you edit
-node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" draft.md --mode content             after you edit
-node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" a.md b.md c.md                      one report per file
-```
-
-The first call lists what sounds machine-made and keeps a copy of the original. The second compares: score before and after, patterns that are
-left or new, and every number, name, date, quote, link, citation, qualifier, bound, duty marker or hedge that changed. For pasted text, save the original and your version in a
-temporary folder and pass both files. Modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`. If your agent does not fill in
-`${CLAUDE_SKILL_DIR}`, use the folder this file is in.
+Run `check.mjs` for every edit if you have a shell and Node, short texts too. The first call with `--start` keeps the original; the second compares it, lists new or remaining patterns, and flags every changed fact. For a check without an edit, `check.mjs draft.md` is enough. Script flags, other guards (`paper.mjs`, `alt.mjs`, `register.mjs`, `seo.mjs`, `slides.mjs`, `repro.mjs`), output limits and the optional network tools are in `references/cli.md`. Without Node, go through the tables in the language file by eye and compare the facts line by line.
 
 - Every line under "Facts" needs a reason, or you put the original back.
 - A pattern that remains is a question. Keep it if the sentence needs it; stock praise and distant boilerplate rarely do. A score of 0 is not the goal, and writing for the score makes bad text.
 - If your version has a new pattern that the original did not have, remove it.
-- In CI or a pre-commit hook, `check.mjs` with `--fail-on-facts` exits with code 3 when a fact changed outside the `--allow-facts` whitelist. Approve a line by adding its value or phrase to the whitelist; do not widen the whitelist to hide an accident.
-
-For a check without an edit, `check.mjs draft.md` is enough. `paper.mjs` checks citations, p-values and DOIs, see `references/mediums/academic/core.md`. For HTML, SVG or Markdown pages with images, `scripts/alt.mjs page.html` checks alt text for missing attributes, generic labels, filenames, redundant openers, keyword lists and long descriptions, with `--json`, `--redact` and `--fail`; the guidance is `references/mediums/ux/alt-text.md`. For a casual or spoken draft, `scripts/register.mjs draft.md edited.md` checks that casual terms and line breaks stayed and officialese was not added in English or Indonesian, with `--json` and `--fail`; the guidance is `references/language/register.md`. For an HTML page, `scripts/seo.mjs page.html` checks the SEO title, meta description and H1 for missing or long fields, keyword stuffing, ranking claims and stock phrases, with `--json`, `--redact` and `--fail`; the guidance is `references/mediums/product/seo.md`. For a Markdown slide deck, `scripts/slides.mjs deck.md` checks slides separated by `---` for dense slides, long or missing titles, long lines, buzzwords, all-caps lines, emoji bullets, stock closers and placeholder claims, with `--json`, `--redact` and `--fail`; the guidance is `references/mediums/formal/slides.md`. Without
-Node, go through the tables in the language file by eye and compare the facts line by line.
+- In CI or a pre-commit hook, `check.mjs --fail-on-facts` exits with code 3 when a fact changed outside the `--allow-facts` whitelist. Approve a line by adding its value or phrase to the whitelist; do not widen the whitelist to hide an accident.
 
 ## 5. Hand over
 
@@ -216,7 +168,7 @@ Run the final checklist in `references/hardening.md` before you write the answer
 
 **After an edit or a new text:** the text first, complete and ready to use, in one version unless the user asked for options. After it, at most
 three notes of one line each, unless the domain file asks for more: a gap to fill, a fact that looked wrong, a change of meaning the user should
-approve. Leave out what you did well, how long the text is, and why you chose each word. If the text is in a file, change the file and say in a
+approve. Leave out what you did well, how long the text is, and why you chose each word. If the user gave the text in the chat and did not name a file, put the finished text in the reply and do not create a file for it. If the text is in a file, change the file and say in a
 line or two what changed.
 
 **After a check:** the score with one line on what drives it, then the sentences worth fixing, each with the quote, the reason, and what
@@ -238,3 +190,8 @@ names and common Han-character names framed by a person cue; unusual names, name
 read. For Japanese, Korean and French it tracks dates and weekdays, units attached to numbers and common precision markers; unusual
 counters, paraphrased bounds and idioms still need a human read. Scores on short texts (under about 80 words, or 80 characters in Mandarin) are flagged as unreliable, so read the findings instead
 of trusting the number.
+
+The text stays local. No script runs automatically when this skill loads, and no editing script uploads text. Only two optional commands use the
+network: `paper.mjs --lookup` sends validated DOI strings to public registries, and `update.mjs` contacts GitHub to check or download a release.
+`update.mjs --apply` syncs only this skill folder from the release it checked; its CLI never runs git or edits parent folders (the exported read-only `gitRoot` diagnostics helper can call `git rev-parse` only when imported). Tool scope is declared
+in this file's `allowed-tools`; see `references/cli.md` for every flag and limit.
