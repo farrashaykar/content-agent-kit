@@ -171,7 +171,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
  * @returns {Promise<Record<string, any>>}
  */
 export async function lookup(doi, entry = "", get = fetch) {
-  const url = encodeURIComponent(doi).replace(/%2F/g, "/"), json = async (u) => { const r = await get(u, { headers: { "user-agent": "not-just-x (reference check)" }, signal: AbortSignal.timeout(15000) }); if (r.status === 429) throw new Error("the service asks to slow down, try again later"); return r.ok ? r.json() : null; };
+  const id = String(doi ?? "").trim();
+  if (!/^10\.\d+\/\S+$/.test(id)) throw new Error(`not a DOI: ${id || "(empty)"}`);
+  const url = encodeURIComponent(id).replace(/%2F/g, "/"), hosts = new Set(["doi.org", "api.crossref.org", "api.datacite.org"]);
+  const json = async (u) => {
+    if (!hosts.has(new URL(u).hostname)) throw new Error(`unexpected DOI lookup host: ${u}`);
+    const r = await get(u, { headers: { "user-agent": "not-just-x (reference check)" }, signal: AbortSignal.timeout(15000), redirect: "error" });
+    if (r.status === 429) throw new Error("the service asks to slow down, try again later");
+    return r.ok ? r.json() : null;
+  };
   const agency = (await json(`https://doi.org/doiRA/${url}`))?.[0]?.RA;
   if (!agency) return { doi, level: "important", message: "this DOI is not registered. Check it by hand, it may be mistyped" };
   let title, year, authors = [], retracted = false;

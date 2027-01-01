@@ -1,5 +1,6 @@
-// Rules for Japanese (beta), written from Japanese usage. Keigo, keigo-like forms used for real politeness and
-// ordinary conjunctions are not flagged by themselves. The pack is beta until it has a measured corpus and native review.
+// Rules for Japanese (beta), written from Japanese usage. Keigo, single ordinary polite requests (such as
+// ご確認いただければ幸いです), ordinary conjunctions and other real politeness are not flagged by themselves.
+// The pack is beta until it has a measured corpus and native review.
 const rules = [
   {
     id: "ja-leftover-chat", strength: 3,
@@ -32,8 +33,8 @@ const rules = [
   {
     id: "ja-buzzword", strength: 2,
     why: "Big borrowed nouns promise transformation without saying who does what.", fix: "Name the action, the number or the person.",
-    find: /(?:革新的|画期的|次世代)な(?:技術|ソリューション|サービス|プラットフォーム)|シームレスな(?:体験|ソリューション|連携)|全方位(?:的な)?サポート|持続可能な(?:未来|社会)を(?:実現|創造|目指)|未来を(?:切り開く|創造する)|新たな価値を(?:創造|提供|生み出す)|(?:課題|問題)を(?:解決|克服)し[^。\n]{0,20}未来|エコシステムを(?:構築|形成)|シナジー(?:効果)?を(?:生む|発揮|創出)/gu,
-    examples: [["革新的なテクノロジーでシームレスなソリューションを提供し、持続可能な未来を実現します。", "申請書をオンラインにして、窓口の待ち時間を30分から10分に短縮しました。"], ["新たな価値を創造し、課題を解決して未来を切り開くエコシステムを構築します。", "来月から注文データを毎晩集計し、欠品を翌朝までに発注します。"]],
+    find: /(?:革新的|画期的|次世代)な[^。、\n]{1,18}|シームレスな(?:体験|ソリューション|連携)|全方位(?:的な)?サポート|持続可能な(?:未来|社会)を(?:実現|創造|目指)|未来を(?:切り開く|創造する)|新たな価値を(?:創造|提供|生み出す)|(?:課題|問題)を(?:解決|克服)し[^。\n]{0,20}未来|エコシステムを(?:構築|形成)|シナジー(?:効果)?を(?:生む|発揮|創出)/gu,
+    examples: [["革新的なテクノロジーでシームレスなソリューションを提供し、持続可能な未来を実現します。", "申請書をオンラインにして、窓口の待ち時間を30分から10分に短縮しました。"], ["新たな価値を創造し、課題を解決して未来を切り開くエコシステムを構築します。", "来月から注文データを毎晩集計し、欠品を翌朝までに発注します。"], ["画期的な在庫管理システムで、作業時間を最大で約40%削減できます。", "在庫管理システムの導入で、作業時間が最大で約40%削減される可能性があります。"]],
     fine: ["このシステムは在庫を毎日1回集計します。", "駅前の再開発について市の担当者に聞いた。"],
   },
   {
@@ -45,10 +46,19 @@ const rules = [
   },
   {
     id: "ja-formal-pile", strength: 2,
-    why: "Report-style verbs and double politeness take three words to say one action.", fix: "Use the plain verb or say who does what by when.",
-    find: /[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|(?:検討|確認)させていただきます|ご確認いただければ幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)|させていただく形になります/gu,
+    why: "Stacked report-style verbs and double politeness bury a plain action; one ordinary polite request is normal Japanese.", fix: "Use the plain verb where it fits, or say who does what by when; keep normal keigo when the register needs it.",
+    measure: (doc) => {
+      const out = [];
+      for (const s of doc.sentences) {
+        const all = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)/gu)];
+        const hard = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります/gu)];
+        const chosen = hard.length ? hard : all.length >= 2 ? all : [];
+        for (const m of chosen) out.push({ index: s.index + m.index, quote: m[0] });
+      }
+      return out;
+    },
     examples: [["システムを導入することで、業務を効率化することが可能です。ぜひご検討いただければ幸いです。", "システムを入れると、伝票処理の時間が半分になります。"], ["資料を確認させていただきますので、ご確認のほどよろしくお願いいたします。", "資料を見て、金曜までに返事をください。"]],
-    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。"],
+    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。", "ご確認いただければ幸いです。", "ご確認のほどよろしくお願いいたします。", "資料を確認させていただきます。"],
   },
   {
     id: "ja-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],
@@ -59,17 +69,17 @@ const rules = [
   },
   {
     id: "ja-hope-ending", strength: 2,
-    why: "The text ends on a hope or a cheer for everyone.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)|(?:なれば|いただければ)幸いです[。！!]?$/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
-    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。ご参加いただければ幸いです。", "申込書は今週中に送ってください。"]],
-    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。"],
+    why: "The text ends on a cheer or a wish for everyone rather than a fact or next step.", fix: "End on the last fact, or what happens next and when; a single ordinary polite request is not a cheer.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。一緒に頑張りましょう！", "申込書は今週中に送ってください。"]],
+    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。", "ご確認いただければ幸いです。"],
   },
   {
     id: "ja-thanks-closer", strength: 2,
     why: "The text ends with a stock thank-you for reading.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:最後|さいご)まで(?:お読み|ご覧|読んで)(?:いただき|くださり|頂き)?(?:、)?(?:ありがとうございます|ありがとうございました)|(?:ご覧|お読み)いただき(?:、)?ありがとうございます|ご愛読(?:いただき|くださり)?ありがとうございます|(?:最後|さいご)まで(?:お付き合い|おつきあい)(?:いただき|くださり)(?:ありがとうございます|ありがとうございました)|(?:今後とも|引き続き)よろしくお願い(?:いたします|申し上げます|します)/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:最後|さいご)まで(?:お読み|ご覧|読んで)(?:いただき|くださり|頂き)?(?:、)?(?:ありがとうございます|ありがとうございました)|(?:ご覧|お読み)いただき(?:、)?ありがとうございます|ご愛読(?:いただき|くださり)?ありがとうございます|(?:最後|さいご)まで(?:お付き合い|おつきあい)(?:いただき|くださり)(?:ありがとうございます|ありがとうございました)/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
     examples: [["記事は金曜日に公開します。最後までお読みいただきありがとうございました。", "記事は金曜日に公開します。"], ["手順は3つで、所要時間は10分です。ご覧いただきありがとうございます。", "手順は3つで、所要時間は10分です。"]],
-    fine: ["最後まで残った課題は2つです。", "資料をお読みいただければ、担当者が確認します。"],
+    fine: ["最後まで残った課題は2つです。", "資料をお読みいただければ、担当者が確認します。", "引き続きよろしくお願いいたします。"],
   },
   {
     id: "ja-connector-pile", strength: 2,
@@ -95,8 +105,8 @@ const rules = [
   {
     id: "ja-empty-cta", strength: 2, onlyIn: ["general", "content", "product"],
     why: "A comment or follow prompt that fits any post.", fix: "Stop at the last real point, or ask for one thing you really need.",
-    find: /いかがでした(?:か|でしょうか)|ぜひコメント(?:で|欄で)?(?:教えて|お聞かせ)(?:ください|ね)|コメント欄で教えてね|フォローお願いします|拡散希望|いいね(?:と|&|＆)保存|参考になったら保存|チャンネル登録(?:を)?お願いします/gu,
-    examples: [["いかがでしたか？ぜひコメントで教えてください。参考になったら保存してください！", "店の住所は駅前通り3-2-1です。"], ["フォローお願いします！拡散希望です！", "次回の開催は11月8日です。"]],
+    find: /いかがでした(?:か|でしょうか)|ぜひコメント(?:で|欄で)?(?:教えて|お聞かせ)(?:ください|ね)|コメント欄で教えてね|フォローお願いします|拡散希望|いいね(?:と|&|＆)保存|参考になったら保存|チャンネル登録(?:を)?お願いします|ぜひ(?:この機会に)?ご検討(?:ください|いただければ幸いです)|ぜひお早めに(?:お問い合わせ|ご注文)ください/gu,
+    examples: [["いかがでしたか？ぜひコメントで教えてください。参考になったら保存してください！", "店の住所は駅前通り3-2-1です。"], ["フォローお願いします！拡散希望です！", "次回の開催は11月8日です。"], ["無料トライアルは4月15日までです。ぜひこの機会にご検討ください。", "無料トライアルは4月15日までです。"]],
     fine: ["この件について意見があれば、明日の会議で言ってください。", "住所は駅前通り3-2-1です。"],
   },
   {

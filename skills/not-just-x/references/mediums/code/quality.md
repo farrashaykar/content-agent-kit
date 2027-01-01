@@ -8,7 +8,7 @@ Use when: code quality reports, findings and review checklists, static analysis 
 - **Separate facts, risks and preferences.** A test failure or out-of-bounds read is a fact; a maintenance risk is a judgement with a reason; naming style is a preference unless the project style guide requires it. Keep the writer's/team's existing conventions and style guide ahead of generic advice.
 - **Make the fix actionable and small.** Say the concrete change, the test or check that should fail before and pass after, and any migration or rollback risk. Do not tell a team to "refactor everything" or "use best practices". Leave a missing fact as `[fill in: owner/date/test?]` rather than inventing it.
 - **Keep security and privacy honest.** Describe the threat and affected input without publishing secrets, tokens, private data or a working exploit payload against a real target. Redact sensitive values and point to `SECURITY.md` for vulnerability reporting.
-- **Indonesian reports** keep technical terms the team actually uses (test, deploy, input, error, endpoint), write actions with bare verbs, and keep every code identifier, flag, number and standard ID exact.
+- **Indonesian reports** keep technical terms the team actually uses (test, deploy, input, error, endpoint), write actions with bare verbs, and keep every code identifier, flag, number and standard ID exact. Keep hyphenated line ranges such as `42-51` exact too; do not turn the hyphen into an en dash.
 
 ## Standards lenses (short reference)
 - **ISO/IEC 25010:2023:** nine product quality characteristics: functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety.

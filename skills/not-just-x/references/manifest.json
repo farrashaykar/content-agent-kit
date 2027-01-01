@@ -10,9 +10,11 @@
     "fr": "language/french.md"
   },
   "shared": [
+    "cli.md",
     "formatting.md",
     "hardening.md",
     "localisation.md",
+    "revision.md",
     "language/register.md",
     "language/slang-abbreviations.md",
     "language/voice.md"
@@ -37,9 +39,6 @@
             "postingan linkedin",
             "postingan instagram",
             "unggahan",
-            "thread",
-            "utas",
-            "post",
             "caption tiktok",
             "tiktok caption",
             "caption youtube",
@@ -53,8 +52,6 @@
             "email",
             "emails",
             "surel",
-            "reply",
-            "balasan",
             "email ke klien",
             "client email",
             "supplier email",
@@ -167,18 +164,19 @@
         },
         "pricing-support": {
           "file": "mediums/product/pricing-support.md",
-          "when": "pricing, FAQ, support replies, user-facing release notes",
+          "when": "pricing pages, FAQ, customer reply drafts, user-facing release notes",
           "aliases": [
             "pricing",
-            "price",
+            "pricing page",
+            "pricing table",
+            "subscription tiers",
             "harga",
             "paket harga",
             "harga paket",
-            "plan",
             "faq",
-            "support",
-            "balasan support",
-            "refund",
+            "customer reply",
+            "balasan pelanggan",
+            "return policy",
             "pengembalian dana",
             "kebijakan pengembalian",
             "release notes",
@@ -221,11 +219,8 @@
           "when": "CVs, resumes, ATS bullets",
           "aliases": [
             "cv",
-            "resume",
             "riwayat hidup",
-            "riwayat",
             "ats",
-            "bullets",
             "cv bullets"
           ]
         },
@@ -262,7 +257,6 @@
           "when": "performance reviews, recommendation letters, interview prep",
           "aliases": [
             "performance review",
-            "review",
             "rekomendasi",
             "recommendation",
             "interview",
@@ -284,8 +278,10 @@
           "aliases": [
             "abstract",
             "abstrak",
-            "title",
-            "judul",
+            "academic title",
+            "paper title",
+            "judul skripsi",
+            "judul makalah",
             "keywords",
             "kata kunci",
             "lay summary",
@@ -307,10 +303,11 @@
             "pendahuluan",
             "kesimpulan",
             "bab kesimpulan",
-            "diskusi",
-            "discussion",
+            "discussion section",
+            "bagian diskusi",
             "literature review",
-            "metode",
+            "research method",
+            "metode penelitian",
             "bab 4"
           ]
         },
@@ -363,8 +360,6 @@
             "pesan commit",
             "pull request",
             "pr",
-            "review",
-            "issue",
             "changelog commit"
           ]
         },
@@ -392,7 +387,6 @@
           "aliases": [
             "readme",
             "changelog",
-            "kode",
             "codebase readme",
             "repo readme",
             "repo Readme"
@@ -426,17 +420,8 @@
             "error message",
             "pesan error",
             "pesan kesalahan",
-            "error",
-            "galat",
-            "log",
-            "logs",
             "exception",
             "validation error",
-            "di kode",
-            "dalam kode",
-            "kode ini",
-            "in the code",
-            "this code",
             "test names"
           ]
         }
@@ -455,28 +440,23 @@
             "error message",
             "pesan error",
             "form error",
-            "validation",
             "upload error",
-            "destructive",
-            "confirm",
             "error 413",
-            "microcopy error"
+            "microcopy error",
+            "validation error",
+            "destructive confirmation"
           ]
         },
         "microcopy": {
           "file": "mediums/ux/microcopy.md",
           "when": "buttons, labels, empty/loading states, onboarding",
           "aliases": [
-            "button",
-            "tombol",
-            "label",
             "empty state",
-            "loading",
             "onboarding",
             "microcopy",
             "ui copy",
             "success state",
-            "interface"
+            "loading state"
           ]
         },
         "notifications-a11y": {
@@ -531,9 +511,7 @@
             "quickstart",
             "cli docs",
             "technical docs",
-            "dokumentasi",
             "docs teknis",
-            "documentation",
             "product docs"
           ]
         },
@@ -607,13 +585,11 @@
           "file": "mediums/prompt/tools.md",
           "when": "tool and function descriptions, parameters, error cases",
           "aliases": [
-            "tool",
-            "alat",
             "function description",
             "tool description",
             "deskripsi tool",
-            "parameter",
-            "tool schema"
+            "tool schema",
+            "tool parameter"
           ]
         },
         "rag-structured": {
@@ -623,12 +599,16 @@
             "rag",
             "citations",
             "structured output",
-            "json",
-            "rubric",
-            "judge",
+            "json output prompt",
+            "json schema prompt",
+            "grading rubric",
+            "evaluation rubric",
+            "judge prompt",
+            "prompt judge",
             "kontrak output",
             "structured data",
-            "schema"
+            "prompt schema",
+            "output schema prompt"
           ]
         },
         "image-prompts": {
@@ -668,9 +648,7 @@
             "laporan manajemen",
             "ringkasan eksekutif",
             "sales report",
-            "sales summary",
-            "summary",
-            "analytics"
+            "executive dashboard"
           ]
         },
         "charts": {
@@ -713,15 +691,9 @@
           "file": "mediums/education/feedback.md",
           "when": "feedback on student work, messages to students or parents",
           "aliases": [
-            "feedback",
             "umpan balik",
             "student feedback",
-            "nilai",
-            "siswa",
-            "murid",
-            "guru",
             "draft siswa",
-            "esai",
             "umpan balik siswa",
             "feedback siswa"
           ]
@@ -734,8 +706,9 @@
             "rubrik",
             "lesson plan",
             "rencana pelajaran",
-            "explanation",
-            "penjelasan",
+            "lesson guide",
+            "teaching guide",
+            "panduan mengajar",
             "pengajaran",
             "teaching"
           ]

@@ -106,10 +106,10 @@ const rules = [
   },
   {
     id: "zh-ai-disclaimer", strength: 2,
-    why: "A generic disclaimer or capability denial belongs to a chatbot, not the text.", fix: "Delete it, or give the one limit or next step a reader can use.",
-    find: /以上(?:内容|建议|回答|信息)仅供参考|不构成(?:任何)?(?:专业|投资|医疗|法律|税务)建议|请(?:务必)?(?:咨询|结合)(?:专业|当地|相关)(?:人士|机构|部门|规定)|我无法(?:访问|浏览|获取|核实)[^。\n]{0,20}|本回答(?:仅|只)代表[^。\n]{0,20}/gu,
-    examples: [["以上内容仅供参考，不构成投资建议，请咨询专业人士。", "买之前先看费率表，去年这款产品年化是 2.1%。"], ["我无法获取您的实时库存，请以门店为准。", "门店库存每小时更新一次，去之前打 021-555-0134 问一声。"]],
-    fine: ["这份合同需要法务确认。"],
+    why: "A generic chatbot sign-off adds no information; substantive limits and warnings are not boilerplate.", fix: "Delete the empty sign-off, or keep the specific limit, warning or next step.",
+    find: /以上(?:内容|建议|回答|信息)仅供参考|本回答(?:仅|只)代表[^。\n]{0,20}|好的[，,]以下是[^。\n]{0,30}|希望(?:以上|这些)(?:内容|信息)?(?:能)?对(?:你|您)(?:有所|有)?帮助/gu,
+    examples: [["以上内容仅供参考，不构成投资建议，请咨询专业人士。", "买之前先看费率表，去年这款产品年化是 2.1%。"], ["希望以上内容对您有帮助，欢迎随时提问。", "门店库存每天 9 点更新，去之前打 021-555-0134 问一声。"]],
+    fine: ["这份合同需要法务确认。", "以上数据截至 2025 年 12 月，样本只覆盖三个城市，不能代表全国。", "如有胸痛、呼吸困难等症状，请立即拨打急救电话。"],
   },
   {
     id: "zh-hedge-stack", strength: 2,
